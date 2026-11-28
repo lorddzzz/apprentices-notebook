@@ -1,0 +1,58 @@
+{
+  "id": "tiles/bridges/span-chipped",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "span-chipped",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/span-chipped.master.png",
+    "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "ffba9ba3ef8b1e216db83f9b8cd0d871b3c4e542afd4e70b341ebf81680e40ae"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Directly overhead square game tile: a single worn bridge slab of blue-grey slate, with one distinct corner chipped away revealing soft fog beneath and one short hairline crack, still mostly intact. Fill entire square with stone and fog, opaque. Match first reference's stone texture and style, preserve unobtrusive mortar joints. Palette #252F39 #596D79 #ADBBBC, top-left light, hand-painted gouache and ink. No text, symbols, arrows, outlines, pips, UI or tactical marks.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/span-sound.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-a.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

@@ -1573,6 +1573,14 @@
       "bytes": 2819020,
       "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-sound.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-chipped.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2580852,
+      "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-chipped.master.png"
     }
   ]
 }
