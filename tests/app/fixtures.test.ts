@@ -395,6 +395,62 @@ describe('district fight fixtures (UF-15d)', () => {
   });
 });
 
+describe('lab and gallery fixtures (UF-15e)', () => {
+  const planted = saveText({ ...newSave(424242), seedCounter: 424242 });
+  const CASES = [
+    ['lab-play', 'lab', undefined, 'lab'],
+    ['lab-board', 'lab', undefined, 'mode-board'],
+    ['lab-lattices', 'lab', undefined, 'mode-lattices'],
+    ['gallery-glyphs', 'gallery', 'glyphs', undefined],
+    ['gallery-board', 'gallery', 'board', undefined],
+    ['gallery-tokens', 'gallery', 'tokens', undefined],
+    ['gallery-art', 'gallery', 'art', undefined],
+  ] as const;
+
+  test('fixtures: lab and gallery parts show the requested part', async () => {
+    const b = fakeBrowser('#/fixture?name=study-fresh', planted);
+    const { game, router } = await coldLoad(b);
+    const tapped = new Set<string>();
+    // The screens' own testids: the Lab and Gallery roots, a mode button, the part's page.
+    b.setMounted((id) => {
+      const screen = resolveScreen(
+        router.route,
+        game.save.trip,
+        game.wipe,
+        game.save.lastTrip,
+        game.profile,
+      ).screen;
+      if (screen === 'lab') return id === 'lab' || id.startsWith('mode-');
+      if (screen !== 'gallery') return false;
+      const part = router.params.get('part');
+      const page: Record<string, string> = {
+        glyphs: 'glyphs',
+        board: 'readout',
+        tokens: 'tokens-page',
+        art: 'art-page',
+      };
+      return id === 'gallery' || (part !== null && page[part] === id);
+    });
+    for (const [name, route, part, tap] of CASES) {
+      b.location.hash = `#/fixture?name=${name}`;
+      b.window.dispatchEvent(new Event('hashchange'));
+      await ready(b, name);
+      expect(FIXTURES[name].route).toBe(route);
+      expect(router.route).toBe(route);
+      expect(router.params.get('part')).toBe(part ?? null);
+      expect(
+        resolveScreen(router.route, game.save.trip, game.wipe, game.save.lastTrip, game.profile),
+      ).toEqual({ screen: route, redirect: null });
+      if (tap !== undefined && tap !== 'lab') expect(FIXTURES[name].taps).toEqual([tap]);
+      else expect(FIXTURES[name].taps).toBeUndefined();
+      tapped.add(name);
+    }
+    expect(tapped.size).toBe(CASES.length);
+    expect(b.storage.get(SAVE_KEY)).toBe(planted);
+    expect(b.writes).toEqual([]);
+  });
+});
+
 describe('fixture loader (production)', () => {
   test('fixtures: the production bundle has no loader and no fixtures', async () => {
     const { build } = await import('vite');
