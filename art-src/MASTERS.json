@@ -1389,6 +1389,30 @@
       "bytes": 2838291,
       "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
       "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/fight.master.png"
+    },
+    {
+      "file": "props/foundry/bell.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1231472,
+      "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/bell.master.png"
+    },
+    {
+      "file": "props/foundry/hook.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 445784,
+      "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/hook.master.png"
+    },
+    {
+      "file": "props/foundry/great-bell.master.png",
+      "width": 1164,
+      "height": 1351,
+      "bytes": 1686535,
+      "sha256": "f63a9d09ce3764324f4ccf25d3abe220a29c0937ab43867298a0762e57c2a7d5",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/great-bell.master.png"
     }
   ]
 }

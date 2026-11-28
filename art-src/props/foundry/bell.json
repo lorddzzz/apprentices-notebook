@@ -1,0 +1,59 @@
+{
+  "id": "props/foundry/bell",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "bell",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/foundry/bell.master.png",
+    "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "3df0761e358f381eaa09c7aa59022e139cbfad304da7d48564929761177b2a53",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached object into a single hanging foundry bell, dull bronze with a clearly engraved horizontal band, visible clapper and sturdy hanging loop. Match attached approved game art's broad matte gouache, fine grain and crisp readable silhouette, upper-left light, palette #292A2A #6F6956 #B19060. Isolated single object with real transparent background. No text, letters, numbers, symbols, UI, grid, shadows, pulse rings or watermark.",
+  "references": [
+    "src/assets/art/props/inkQuarter/clock.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "defringed 7427 partial-alpha pixels"
+    ]
+  }
+}
