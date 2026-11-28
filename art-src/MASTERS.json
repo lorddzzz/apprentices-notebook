@@ -1485,6 +1485,14 @@
       "bytes": 1290752,
       "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
       "archiveKey": "r2:apprentices-notebook-art/portraits/foundry/carillonneur.master.png"
+    },
+    {
+      "file": "props/foundry/rope.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 384688,
+      "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/rope.master.png"
     }
   ]
 }

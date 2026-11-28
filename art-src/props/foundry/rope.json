@@ -1,0 +1,59 @@
+{
+  "id": "props/foundry/rope",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "rope",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/foundry/rope.master.png",
+    "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached hook into one short coiled braided bell rope and tasselled pull, entire isolated object fitting within the canvas with generous empty transparent margin. No wall, no background, no shadow, no haze. Painted 2D matte gouache, upper-left light, muted #292A2A #6F6956 #B19060. No text, symbols, numbers, lettering, UI or watermark.",
+  "references": [
+    "/tmp/foundry-raw/props-hook.png",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "defringed 6205 partial-alpha pixels"
+    ]
+  }
+}
