@@ -13,6 +13,7 @@
     type StepDraw,
     stepsOf,
   } from '../../../app/overlay';
+  import type { PlaybackSpeed } from '../../../app/timing';
   import type { BoardView } from '../../../app/view';
   import { boardLayersFor } from '../../districts';
   import BadgeLayer from './BadgeLayer.svelte';
@@ -57,6 +58,8 @@
     markers?: readonly { n: number; at: Coord; first: boolean }[];
     /** A held beat: the board dims 30% (scene, tiles and figures; never the overlay or the markers). */
     beat?: Beat | null;
+    /** The playback speed, passed to the layers so their timers follow the shared scale. */
+    speed?: PlaybackSpeed;
     /** The room's district and arena flag: scene and tile art (FT-D7). None = no scene, shared tiles. */
     kit?: FightArtContext;
     /** UT's "See it" and the Lab placeholder: no taps, no hit rects, no focusable cells. */
@@ -76,6 +79,7 @@
     cellInputEpoch,
     markers = [],
     beat = null,
+    speed = 1,
     kit,
     readonly = false,
   }: Props = $props();
@@ -251,13 +255,13 @@
     <MarksLayer {marks} layer="badges" />
     <BadgeLayer badges={overlay.badges} {ghosts} occupied={living.map((u) => u.pos)} />
     {#each layers as Layer, i (i)}<Layer {view} layer="signals" />{/each}
-    <StepMarkerLayer {markers} />
+    <StepMarkerLayer {markers} {speed} />
   </g>
 
   <!-- 5 fx -->
   <g data-layer="fx">
     {#if playbackActive !== false}
-      <FxLayer {fx} {fxKey} width={view.width} height={view.height} />
+      <FxLayer {fx} {fxKey} width={view.width} height={view.height} {speed} />
     {/if}
   </g>
 

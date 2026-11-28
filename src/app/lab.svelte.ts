@@ -170,6 +170,7 @@ export class LabStore {
       footnotes: labFootnotes(this.variantsOn),
       // The Lab previews like a trip: only what the household has witnessed is described.
       witnessed: this.game.profile.witnessed,
+      named: this.game.profile.named,
       onAction: (before, action) => this.record(before, action),
     };
     return new BattleSession(init, 'lab', options);

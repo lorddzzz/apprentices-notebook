@@ -168,17 +168,19 @@
         {kit}
         markers={session.markers}
         beat={session.beat}
+        speed={session.playback.speed}
         cellInputEpoch={() => session.cellInputEpoch}
         ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
         onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
       />
       <div class="board-top">
-        <Caption text={session.caption.text} tone={session.caption.tone} />
         {#if busy}
           <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
+        {:else}
+          <Caption text={session.caption.text} tone={session.caption.tone} />
         {/if}
       </div>
-      <BeatCard beat={held} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
+      <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
       {#if meters.length > 0}
         <div class="meters">
           {#each meters as m, i (i)}

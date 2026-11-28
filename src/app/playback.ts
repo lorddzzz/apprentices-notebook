@@ -66,6 +66,7 @@ export function projectBatch(
     const fx = logOnly
       ? []
       : playbackFx([...fxFor(event, view), ...(i === 0 ? lead : [])], reduced);
+    const before = view;
     if (!logOnly) view = projectWith(view, event);
     if (event.type === 'round') round = event.round;
     const text = describe(event) ?? '';
@@ -81,7 +82,7 @@ export function projectBatch(
         actionId: sourceOffset,
         round,
         text,
-        anchor: anchorOf(event),
+        anchor: anchorOf(event, before),
         first: [],
         beat: beatOf(event, NO_FIRSTS),
       };
@@ -99,7 +100,7 @@ export function projectBatch(
 }
 
 /** Anchor each cause once, even if it affects many cells. */
-function anchorOf(event: GameEvent): Coord | null {
+function anchorOf(event: GameEvent, before: BoardView): Coord | null {
   switch (event.type) {
     case 'moved':
     case 'moveUndone':
@@ -115,7 +116,12 @@ function anchorOf(event: GameEvent): Coord | null {
     case 'spreadState':
       return event.from;
     case 'aimed':
-      return event.targets.find((target) => target.kind === 'tile')?.at ?? null;
+      for (const target of event.targets) {
+        const at =
+          target.kind === 'tile' ? target.at : before.units.find((u) => u.id === target.unit)?.pos;
+        if (at) return at;
+      }
+      return event.source ? null : null;
     case 'drift':
       return event.units[0]?.to ?? event.floats[0]?.to ?? event.floats[0]?.from ?? null;
     case 'stateFades':

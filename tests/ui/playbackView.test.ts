@@ -2,9 +2,13 @@ import type { Component } from 'svelte';
 import { render } from 'svelte/server';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { BattleSession } from '../../src/app/battle.svelte';
+import { NO_FIRSTS } from '../../src/app/beats';
 import { FIXTURES } from '../../src/app/dev/fixtures';
 import type { Fx } from '../../src/app/fx';
+import { projectBatch } from '../../src/app/playback';
 import { go } from '../../src/app/router.svelte';
+import { viewOf } from '../../src/app/view';
+import type { GameEvent } from '../../src/engine';
 import BeatCard from '../../src/ui/components/battle/BeatCard.svelte';
 import Readout from '../../src/ui/components/battle/Readout.svelte';
 import { fxRate, spriteIdOf } from '../../src/ui/components/board/fxSprites';
@@ -134,4 +138,17 @@ test('the playback fixtures are registered', () => {
     expect(FIXTURES[id].route).toBe('lab');
     expect(FIXTURES[id].params?.step).toMatch(/^\d+$/);
   }
+});
+
+test('an aimed step anchors on its unit target when no tile is aimed', () => {
+  const view = viewOf(battleOf(CAST_BOARD));
+  const dummy = view.units.find((u) => u.kind !== 'member');
+  expect(dummy).toBeDefined();
+  if (!dummy) return;
+  const events: GameEvent[] = [
+    { type: 'aimed', source: 'bolt', targets: [{ kind: 'unit', unit: dummy.id }], heading: null },
+  ];
+  const { shown } = projectBatch(view, events, NO_FIRSTS);
+  expect(shown).toHaveLength(1);
+  expect(shown[0]?.anchor).toEqual(dummy.pos);
 });
