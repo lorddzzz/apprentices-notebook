@@ -24,9 +24,9 @@
     gap: var(--space-2);
     margin: 0;
     padding: 2px var(--space-2);
-    border: 2px solid var(--danger);
+    border: 2px dashed var(--ink);
     border-radius: 8px;
-    background: var(--danger-tint);
+    background: var(--parchment-dark);
     font-size: 13px;
     line-height: 1.25;
     color: var(--ink);
@@ -34,7 +34,11 @@
   .mark {
     flex: none;
     font: bold 14px var(--mono);
-    color: var(--danger);
+    color: var(--parchment);
+    background: var(--ink);
+    width: 18px;
+    text-align: center;
+    border-radius: 50%;
   }
   .text {
     min-width: 0;

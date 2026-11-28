@@ -10,14 +10,16 @@
 </script>
 
 <!--
-  The house boils over (BH-12): a red wash and three rising puffs on every cloud tile, each tile a
-  beat after the last in reading order, ending where the storm lands.
+  The house boils over (BH-12): a pale steam burst (a scalloped dashed ring and a glow, no red:
+  the banner and the storm carry the danger) and three rising puffs on every cloud tile, each tile a
+  beat after the last in reading order, ending where the storm lands. Own cell only.
 -->
 <g data-fx="boil-over">
   {#each cells as at, i (`${at.x},${at.y}`)}
     {@const c = cellCenter(at)}
     <g style:--d="{Math.min(i, 8) * 30}ms">
-      <rect class="wash" x={c.x - 46} y={c.y - 46} width="92" height="92" rx="8" />
+      <circle class="wash" cx={c.x} cy={c.y} r="40" />
+      <circle class="ring" cx={c.x} cy={c.y} r="42" />
       <circle class="puff" cx={c.x - 20} cy={c.y + 10} r="16" />
       <circle class="puff two" cx={c.x + 18} cy={c.y + 4} r="20" />
       <circle class="puff three" cx={c.x} cy={c.y - 8} r="14" />
@@ -27,7 +29,15 @@
 
 <style>
   .wash {
-    fill: var(--danger);
+    fill: var(--parchment);
+    animation: wash 460ms ease-out var(--d) both;
+  }
+  .ring {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 4;
+    stroke-dasharray: 10 8;
+    stroke-linecap: round;
     animation: wash 460ms ease-out var(--d) both;
   }
   .puff {
@@ -47,7 +57,7 @@
       opacity: 0;
     }
     30% {
-      opacity: 0.4;
+      opacity: 0.55;
     }
     100% {
       opacity: 0;
@@ -68,6 +78,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .wash,
+    .ring,
     .puff {
       animation-duration: 120ms;
     }

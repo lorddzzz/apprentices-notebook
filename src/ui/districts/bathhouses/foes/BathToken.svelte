@@ -51,7 +51,7 @@
   <g data-unit="boilerman">
     <path d="M24 {CY - 6}H76V{CY + 14}Q76 {CY + 30} 50 {CY + 30}Q24 {CY + 30} 24 {CY + 14}z" fill="var(--m-ink)" stroke="var(--parchment)" stroke-width="6" stroke-linejoin="round" paint-order="stroke" />
     <rect x="20" y={CY - 12} width="60" height="10" rx="4" fill="var(--m-brass)" stroke="var(--ink)" stroke-width="2.5" />
-    <path d="M50 {CY - 40}Q62 {CY - 28} 56 {CY - 16}Q52 {CY - 22} 50 {CY - 20}Q46 {CY - 14} 42 {CY - 18}Q40 {CY - 30} 50 {CY - 40}z" fill="var(--danger)" stroke="var(--parchment)" stroke-width="3" stroke-linejoin="round" paint-order="stroke" class="flicker" />
+    <path d="M50 {CY - 40}Q62 {CY - 28} 56 {CY - 16}Q52 {CY - 22} 50 {CY - 20}Q46 {CY - 14} 42 {CY - 18}Q40 {CY - 30} 50 {CY - 40}z" fill="var(--m-oil)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" class="flicker" />
     <text x="50" y={CY + 20} text-anchor="middle" font-size="22" fill="var(--parchment)" font-family="Georgia, serif">{glyph}</text>
   </g>
 {:else}
