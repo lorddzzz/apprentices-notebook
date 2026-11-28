@@ -35,6 +35,8 @@
 | UF-15d, UF-15e (Pack D3) | 1d626c4, 09a4c49 (merge cdebdca) | Sonnet / medium | 0 | ~5% | fight-<id> for all nine districts (real board sizes), lab-play/board/lattices, gallery-glyphs/board/tokens/art; other gallery parts missing |
 | UD-1, UD-2, UD-3 (Pack 0) | e64f6ba..a163058 (merge) | Sonnet / medium | 0 | ~11% | theme tests, mark harness + allowlists, DISTRICT_REVIEW_RECIPES x9; zero-art switch missing; one fresh load per fixture |
 | UA owed cutouts 7 of 8 | 87f2e82..ac849d4 (merge) | Codex Terra / medium (recipe from Sol probe) | 0 | Codex ~4% | native alpha flag + references on every call worked; rain-light rejected; masters moved to R2 by orchestrator |
+| UA-20 Verloren Corner 19 of 19 | 9 commits (merge art/inkQuarter) | Codex Terra / medium | 0 | Codex ~6% | full pack with offline processing in the clone; masters uploaded by orchestrator (19, sha ok); border cooler than palette |
+| UA-18 trip scenes 14, UA-15 3 of 6 + door-plate | a7ea10d, 3906fd5 (merge) | Codex Terra raws -> Sonnet / medium | 0 | ~12% | 19 masters in R2 verified; scenes all blue-teal + amber (district distinction weak): playtest question; MASTERS.json union-merged by orchestrator |
 
 ## Usage readings
 
