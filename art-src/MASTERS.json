@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1493,6 +1493,14 @@
       "bytes": 384688,
       "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
       "archiveKey": "r2:apprentices-notebook-art/props/foundry/rope.master.png"
+    },
+    {
+      "file": "scenes/bridges/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2380306,
+      "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/fight.master.png"
     }
   ]
 }

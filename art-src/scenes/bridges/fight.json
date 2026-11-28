@@ -1,0 +1,59 @@
+{
+  "id": "scenes/bridges/fight",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/bridges/fight.master.png",
+    "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "f56d3a12cf89d44ddc5f63bd2eb2350f77da25f834cce3e05a19268dd35f7fde"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Use case: stylized-concept. Asset: muted painted fight scene background for The Apprentice's Notebook, aspect 750:800. The Fog Arches: slate bridges over a soft fog drop with pier caps in chalk light, distant arches fading into mist. Keep the central 60% calm, a subtle setting for a board overlay; no figures. Match the attached approved Seam anchor and recent district scene's hand-painted, restrained ink-and-wash game art finish. Top-left light. Palette #252F39 #596D79 #ADBBBC, subdued contrast and saturation. No text, letters, pseudo-lettering, UI, grid, tactical marks, arrows, or watermark. Entire image is an opaque scene.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "src/assets/art/scenes/inkQuarter/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}
