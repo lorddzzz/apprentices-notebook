@@ -5,19 +5,13 @@
   "subject": "fight",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/inkedPage/fight.master.png",
     "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
-    "origSize": [
-      1086,
-      1448
-    ],
+    "origSize": [1086, 1448],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -27,17 +21,10 @@
     ]
   },
   "crop": "centre cover to 750x800",
-  "focal": [
-    0.5,
-    0.5
-  ],
+  "focal": [0.5, 0.5],
   "angle": "flat",
   "light": "top-left",
-  "palette": [
-    "#373239",
-    "#867A72",
-    "#D9CDB5"
-  ],
+  "palette": ["#373239", "#867A72", "#D9CDB5"],
   "model": "unexposed (Codex built-in image tool)",
   "prompt": "A quiet Seam-like interior for a painted 2D game fight scene, vertical composition, pale paper-white margins around a subdued worn masonry room, calm central 60 percent for a separate game board, no objects or figures in centre. Flat scene camera, top-left soft light, muted palette #373239 #867A72 #D9CDB5. Broad matte gouache value masses, fine paint grain, sparse engraved ink on edges; match finish of attached Seam approved anchor and neighbouring floor. Restrained contrast and saturation. No figures, no letters, text, UI, grid, borders, tactical marks, watermark, shiny surfaces, glossy 3D rendering.",
   "references": [
@@ -56,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
-      "size": [
-        1086,
-        1448
-      ]
+      "size": [1086, 1448]
     }
   }
 }
