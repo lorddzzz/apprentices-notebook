@@ -1,8 +1,8 @@
 import type { DistrictUi } from '..';
 import BridgeArt from './BridgeArt.svelte';
 import BridgeLayer from './BridgeLayer.svelte';
-import FallArt from './FallArt.svelte';
 import Crest from './Crest.svelte';
+import FallArt from './FallArt.svelte';
 import KeystonePiece from './KeystonePiece.svelte';
 import LootNote from './LootNote.svelte';
 import { bindEventCard } from './ledger';

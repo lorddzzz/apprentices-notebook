@@ -2,8 +2,8 @@
   import type { BoardView } from '../../../app/view';
   import { cellOrigin } from '../../components/board/geometry';
   import type { BoardLayerSlot } from '..';
-  import { hasBridges } from './board';
   import BridgeSignals from './BridgeSignals.svelte';
+  import { hasBridges } from './board';
 
   interface Props {
     view: BoardView;
