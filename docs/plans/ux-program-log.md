@@ -39,6 +39,7 @@
 | UA-18 trip scenes 14, UA-15 3 of 6 + door-plate | a7ea10d, 3906fd5 (merge) | Codex Terra raws -> Sonnet / medium | 0 | ~12% | 19 masters in R2 verified; scenes all blue-teal + amber (district distinction weak): playtest question; MASTERS.json union-merged by orchestrator |
 | UA-21 Thermae 10 of 14 | 4 commits (merge art/bathhouses) | Codex Terra / medium | 0 | Codex ~6% | floor-b..d and border rejected twice (floor variants as edits of floor-a is the new recipe); bath-steward foe/portrait master name collision fixed |
 | UA-23 Klokhof 16 of 16 | 10 commits (merge art/foundry) | Codex Terra / medium | 0 | Codex ~6% | full set incl. floors; one painted bell (tone variants are vector); import script /tmp/import-art.sh (see status) |
+| UA-22 Fog Arches 19 of 19 | 21 commits (merge art/bridges) | Codex Terra / medium | 0 | Codex ~6% | span states differ by fracture; real-camera 7x9 review + UD-G3 readability gate still open (sheet has only a manual composite); lighting repeats on spans |
 
 ## Usage readings
 
