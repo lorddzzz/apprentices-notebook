@@ -949,6 +949,14 @@
       "bytes": 1237236,
       "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
       "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-compound.master.webp"
+    },
+    {
+      "file": "props/shared/flourish-name-flare.master.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 909774,
+      "sha256": "cd17decc9d9bf7071d52671864f36edf55ec09a71c2ffd4e0b9b6d3ab1525ad8",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-name-flare.master.webp"
     }
   ]
 }
