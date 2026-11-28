@@ -1,0 +1,59 @@
+{
+  "id": "scenes/inkQuarter/arena",
+  "screen": "fight",
+  "district": "inkQuarter",
+  "subject": "arena",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/inkQuarter/arena.master.png",
+    "sha256": "d9948c79c0c7e06821bb9552819974dff8a0f215ebb027859820d2ad435e46ee",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "41105954f6fd47fa6da0b7757f79c3687bdd70edf0428b9904fa3001d633b27e",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Edit the attached fight scene to show an empty postmaster's counter in a dead-letter sorting office with blank envelopes and dusty racks. Fill the entire rectangular canvas edge to edge with painted solid interior, no holes, no transparency in scenery, no figures. Muted matte gouache, calm central 60%, top-left light, palette #272632 #656475 #A28D6D. Match the attached approved finish. No text, pseudo-lettering, numbers, UI, tactical marks, arrows or watermark.",
+  "references": [
+    "src/assets/art/scenes/canals/fight.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "inkQuarter",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "d9948c79c0c7e06821bb9552819974dff8a0f215ebb027859820d2ad435e46ee",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

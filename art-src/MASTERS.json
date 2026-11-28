@@ -1029,6 +1029,14 @@
       "bytes": 2250479,
       "sha256": "e8a742de454fc4ad73875d16082388c223b26fe48d21aebdeaf63f10a09ed5b8",
       "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-d.master.png"
+    },
+    {
+      "file": "scenes/inkQuarter/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2844286,
+      "sha256": "d9948c79c0c7e06821bb9552819974dff8a0f215ebb027859820d2ad435e46ee",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/arena.master.png"
     }
   ]
 }
