@@ -1077,6 +1077,46 @@
       "bytes": 1281777,
       "sha256": "98979022d91b8dd105f7c4cd94fe19e6a1d1f193bb9dfb954d7c68b8a8cec1e3",
       "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/wax.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/dead-letter.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1145339,
+      "sha256": "ae997ed1e0d0ffb4db174320dde6fd68631865d2de33c332901b3225749c9e63",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/dead-letter.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/sorter.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 930287,
+      "sha256": "99f595d8eac4bd306c42cf3b2e262bbf92729b8418ae20fdec1468c148b4e159",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/sorter.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/sealer.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1426647,
+      "sha256": "c98ac9cea203b0432805923e77936a5fb11ea2dd90b38d6338e800f179ad7bcf",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/sealer.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/postmaster.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1095802,
+      "sha256": "dd6bd63af87a139f42055fcd0cd72b5712b367987852bd3fa98c217d6eed5f08",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/postmaster.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/letter.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 970990,
+      "sha256": "079c2e5e6526a6831cda1522c675aee80bcd23a09dfb46dd7c29731805641d37",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/letter.master.png"
     }
   ]
 }
