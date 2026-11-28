@@ -2,6 +2,7 @@
   import { APPRENTICES, DISTRICTS, MEMBERS } from '$data';
   import { compiledFor, pageOf } from '$engine';
   import { tripHighlights } from '../../app/flow';
+  import { homecomingLines } from '../../app/homecoming';
   import { game } from '../../app/instance';
   import { joinedHighlights } from '../../app/recruitNotes';
   import {
@@ -14,6 +15,8 @@
   } from '../../app/tripviews';
   import ApprenticeToken from '../components/common/ApprenticeToken.svelte';
   import Button from '../components/common/Button.svelte';
+  import HomecomingFirsts from '../components/home/HomecomingFirsts.svelte';
+  import HomecomingScene from '../components/home/HomecomingScene.svelte';
 
   const recap = $derived(game.save.lastTrip);
   const highlights = $derived(
@@ -26,6 +29,7 @@
         ]
       : [],
   );
+  const lines = $derived(recap ? homecomingLines(recap, highlights) : null);
   const spells = $derived(recap?.stats.spells ?? []);
   const terms = $derived(recap ? termsLine(recap) : null);
   const tierUps = $derived(recap?.stats.elegance ?? []);
@@ -37,8 +41,9 @@
   );
 </script>
 
-{#if recap}
-  <section class="page" data-testid="trip-page">
+{#if recap && lines}
+  <section class="page" data-world="home" data-testid="trip-page">
+    <HomecomingScene district={recap.district} />
     <header>
       <h1>
         {recap.outcome === 'returned'
@@ -57,62 +62,68 @@
     </header>
 
     <div class="mid">
+      <HomecomingFirsts lines={lines.firsts} />
       {#if tierUps.length}
         <ul class="highlights" data-testid="tier-ups">
           {#each tierUps as up (`${up.glyph}|${up.version}|${up.metric}|${up.tier}`)}
             <li class="note tier">
-              <h2>A Glyph proved itself</h2>
+              <h2 class="label">A Glyph proved itself</h2>
               <p>{tierUpLine(up)}</p>
             </li>
           {/each}
         </ul>
       {/if}
-      {#if highlights.length}
+      {#if lines.notes.length}
         <ul class="highlights" data-testid="highlights">
-          {#each highlights as h (`${h.kind}|${h.title}|${h.text}`)}
+          {#each lines.notes as h (`${h.kind}|${h.title}|${h.text}`)}
             <li class="note {h.kind}">
-              <h2>{h.title}</h2>
+              <h2 class="label">{h.title}</h2>
               <p>{h.text}</p>
             </li>
           {/each}
         </ul>
-      {:else}
-        {#if !tierUps.length}
-          <p class="none" data-testid="no-highlights">Nothing stood out this time.</p>
-        {/if}
+      {:else if !tierUps.length && !lines.firsts.length && !lines.ledgerNotes.length && !lines.reply}
+        <p class="none" data-testid="no-highlights">Nothing stood out this time.</p>
       {/if}
 
-      <details class="ledger" data-testid="ledger">
-        <summary>The ledger</summary>
-        {#if spells.length}
-          <table>
-            <thead>
-              <tr><th>Spell</th><th>Casts</th><th>Damage</th><th>Kills</th></tr>
-            </thead>
-            <tbody>
-              {#each spells as s, i (`${s.member}|${s.spell}`)}
-                <tr>
-                  <td>
-                    <span class="who" style:color="var(--hue-{APPRENTICES[s.member].look.hue})"
-                      ><ApprenticeToken def={APPRENTICES[s.member]} size="ledger"
-                      /> {MEMBERS[s.member].name}</span
-                    >
-                    {s.name}
-                    {#each notes[i] ?? [] as n (n)}
-                      <span class="dead" data-testid="dead-note">{n}</span>
-                    {/each}
-                  </td>
-                  <td>{s.casts}</td>
-                  <td>{s.damage}</td>
-                  <td>{s.kills}</td>
-                </tr>
-              {/each}
-            </tbody>
-          </table>
-        {:else}
-          <p class="none">No spell was cast.</p>
-        {/if}
-      </details>
+      {#if spells.length || lines.ledgerNotes.length}
+        <details class="ledger" data-testid="ledger" open>
+          <summary class="label">The ledger</summary>
+          {#each lines.ledgerNotes as h (`${h.kind}|${h.title}|${h.text}`)}
+            <p class="ledger-note {h.kind}"><span class="label">{h.title}</span> {h.text}</p>
+          {/each}
+          {#if spells.length}
+            <table>
+              <thead>
+                <tr><th>Spell</th><th>Casts</th><th>Damage</th><th>Kills</th></tr>
+              </thead>
+              <tbody>
+                {#each spells as s, i (`${s.member}|${s.spell}`)}
+                  <tr>
+                    <td>
+                      <span class="who" style:color="var(--hue-{APPRENTICES[s.member].look.hue})"
+                        ><ApprenticeToken def={APPRENTICES[s.member]} size="ledger"
+                        /> {MEMBERS[s.member].name}</span
+                      >
+                      {s.name}
+                      {#each notes[i] ?? [] as n (n)}
+                        <span class="dead" data-testid="dead-note">{n}</span>
+                      {/each}
+                    </td>
+                    <td>{s.casts}</td>
+                    <td>{s.damage}</td>
+                    <td>{s.kills}</td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          {/if}
+        </details>
+      {/if}
+
+      {#if lines.reply}
+        <p class="reply" data-testid="reply">{lines.reply}</p>
+      {/if}
     </div>
 
     <Button onclick={() => game.leaveTripPage()} testid="back-to-desk">Back to the desk</Button>
@@ -125,7 +136,7 @@
     flex-direction: column;
     gap: var(--space-3);
     height: 100%;
-    padding: var(--space-4) var(--space-3) calc(var(--space-3) + 14px);
+    padding: var(--space-3) var(--space-3) calc(var(--space-3) + 14px);
     background: linear-gradient(var(--parchment), var(--parchment-dark));
   }
   h1 {
@@ -177,12 +188,13 @@
   }
   h2 {
     margin: 0 0 2px;
-    font: 13px var(--mono);
+    font-size: 13px;
+    font-weight: normal;
     color: var(--ink-soft);
   }
   .note p {
     margin: 0;
-    font-family: var(--hand);
+    font-family: var(--font-script);
     font-size: 18px;
   }
   .none {
@@ -194,7 +206,7 @@
     min-height: var(--tap);
     display: flex;
     align-items: center;
-    font: 13px var(--mono);
+    font-size: 13px;
     color: var(--ink-soft);
     cursor: pointer;
   }
@@ -204,7 +216,7 @@
     font-size: 14px;
   }
   th {
-    font: 12px var(--mono);
+    font-size: 12px;
     font-weight: normal;
     text-align: right;
     color: var(--ink-soft);
@@ -228,8 +240,21 @@
     border-left-color: var(--lamp);
   }
   .who {
-    font: 12px var(--mono);
+    font-size: 12px;
     margin-right: 4px;
+  }
+  .ledger-note {
+    margin: 0 0 var(--space-2);
+    font-size: 14px;
+  }
+  .ledger-note .label {
+    color: var(--ink-soft);
+  }
+  .reply {
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: 22px;
+    color: var(--ink);
   }
   .page :global(.btn) {
     min-height: 56px;
