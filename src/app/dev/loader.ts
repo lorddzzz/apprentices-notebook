@@ -1,5 +1,5 @@
-import type { GameStore } from '../game.svelte';
 import { setZeroArt } from '$ui/art/registry';
+import type { GameStore } from '../game.svelte';
 import { go } from '../router.svelte';
 import { saveText } from '../save';
 import { type ThresholdStore, threshold as thresholdStore } from '../threshold.svelte';
