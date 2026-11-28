@@ -13,7 +13,7 @@
 </script>
 
 <!-- A muffled bell (BF-17): a steam cloud lies over it, so a strike stays silent (P4). -->
-<g data-district="foundry:muffled" pointer-events="none">
+<g data-mark="foundry:muffled" pointer-events="none">
   <g transform="translate({c.x} {c.y - 6})">
     <path
       d="M-34 18C-48 18-48 -2-34 -4C-34 -22-10 -28-2 -14C10 -26 34 -16 32 2C46 2 46 18 32 18Z"

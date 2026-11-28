@@ -25,7 +25,7 @@
   parchment so it reads on any tile. A Ringer's pull and the called note carry a badge (! and a
   note); the Great Peal wears a second, gold ring and the same badge; a previewed ring is solid.
 -->
-<g data-district="foundry:halo" data-why={why} data-tone={tone} pointer-events="none">
+<g data-mark="foundry:halo" data-why={why} data-tone={tone} pointer-events="none">
   <circle cx={c.x} cy={c.y} r="46" fill="none" stroke="var(--ink)" stroke-width="14" opacity="0.5" />
   <circle cx={c.x} cy={c.y} r="46" fill="none" stroke="var(--parchment)" stroke-width="11" opacity="0.9" />
   <circle

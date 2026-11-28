@@ -520,3 +520,6 @@ export function drawingFixtures(): DrawingFixture[] {
     { title: 'A page in use by a trip', view: tableView(saved, 1, null, inUse), slot: 1 },
   ];
 }
+
+/** UD-3: the district review recipes, handed to the Gallery adapter (`galleryDistricts.ts`). */
+export { districtReviewRows } from './galleryDistricts';

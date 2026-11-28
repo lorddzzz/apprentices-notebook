@@ -17,7 +17,7 @@
   The forwarded-harm ring (IQ-15): the addressee of a stamp takes the hit a preview aims at the
   unit on the stamp. `at` is the addressee; `to` the stamp, joined by a dotted line.
 -->
-<g data-district="inkQuarter:forwardRing">
+<g data-mark="inkQuarter:forwardRing">
   {#if to}
     <line x1={from.x} y1={from.y} x2={c.x} y2={c.y} stroke="var(--danger)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 11" />
   {/if}

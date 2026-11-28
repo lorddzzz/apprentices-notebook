@@ -7,6 +7,7 @@ import type { Fx } from '../../app/fx';
 import type { BoardView, UnitView } from '../../app/view';
 import type { DistrictFightTheme } from '../components/board/fightArt';
 import { crestSnippet } from '../components/common/header';
+import BlankPageCrest from './BlankPageCrest.svelte';
 import { BATHHOUSES_UI } from './bathhouses';
 import { BRIDGES_UI } from './bridges';
 import { CANALS_UI } from './canals';
@@ -18,6 +19,7 @@ import { INKED_PAGE_UI } from './inkedPage';
 import { INK_QUARTER_UI } from './inkQuarter';
 import { LOWER_SEAM_UI } from './lowerSeam';
 import { SEAM_UI } from './seam';
+import UnderjoinCrest from './UnderjoinCrest.svelte';
 
 export type { DistrictHighlight } from './logic';
 
@@ -113,9 +115,18 @@ export const DISTRICT_UI: Readonly<Partial<Record<DistrictId, DistrictUi>>> = {
   inkedPage: INKED_PAGE_UI,
 };
 
-/** The district's vector crest, or a disc with the district's initial. */
+/**
+ * Crests a district borrows until its own pack registers one (plan Proposal 4): the Underjoin takes
+ * the Seam's with a dashed lower line, the drawn pages their own blank page (never the Seam's).
+ */
+const CREST_FALLBACKS: Readonly<Partial<Record<DistrictId, Component<{ size: number }>>>> = {
+  lowerSeam: UnderjoinCrest,
+  inkedPage: BlankPageCrest,
+};
+
+/** The district's vector crest, its borrowed fallback, or a disc with the district's initial. */
 export function crestFor(id: DistrictId, size = 32): Snippet {
-  const crest = DISTRICT_UI[id]?.fightTheme?.crest;
+  const crest = DISTRICT_UI[id]?.fightTheme?.crest ?? CREST_FALLBACKS[id];
   return crest ? crestSnippet(id, crest, { size }) : crestSnippet(id);
 }
 

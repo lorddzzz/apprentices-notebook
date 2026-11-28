@@ -18,7 +18,7 @@
   "Sent back to" (IQ-15): where a unit that would land on a return stamp ends up. `at` is the
   target tile (a ghost ring with a U-turn mark), `to` the stamp it would land on (a dotted trail).
 -->
-<g data-district="inkQuarter:sentBack">
+<g data-mark="inkQuarter:sentBack">
   {#if to}
     <line x1={from.x} y1={from.y} x2={c.x} y2={c.y} stroke="var(--danger)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 11" opacity="0.8" />
   {/if}

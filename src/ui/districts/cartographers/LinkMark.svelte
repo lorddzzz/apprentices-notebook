@@ -39,7 +39,7 @@
   the Tracer to the apprentice whose damage it copies a round late.
 -->
 {#if seg}
-  <g data-district="cartographers:{kind}" pointer-events="none">
+  <g data-mark="cartographers:{kind}" pointer-events="none">
     {#if kind === 'swap'}
       <line x1={seg.p.x} y1={seg.p.y} x2={seg.q.x} y2={seg.q.y} stroke="var(--parchment)" stroke-width="14" stroke-linecap="round" />
       <line x1={seg.p.x} y1={seg.p.y} x2={seg.q.x} y2={seg.q.y} stroke="var(--danger)" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 9" />
