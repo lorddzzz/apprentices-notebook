@@ -1,0 +1,65 @@
+{
+  "id": "scenes/inkedPage/fight",
+  "screen": "fight",
+  "district": "inkedPage",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/inkedPage/fight.master.png",
+    "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
+    "origSize": [
+      1086,
+      1448
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "627c497d432d7d1dcbe86e27d2044c83a5c9a8b493515794f69c81fe474a3c48",
+      "2d75eec45a018fa9386c574144d2d443d2a4376e94d97407b8e13601f321e78f"
+    ]
+  },
+  "crop": "centre cover to 750x800",
+  "focal": [
+    0.5,
+    0.5
+  ],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": [
+    "#373239",
+    "#867A72",
+    "#D9CDB5"
+  ],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "A quiet Seam-like interior for a painted 2D game fight scene, vertical composition, pale paper-white margins around a subdued worn masonry room, calm central 60 percent for a separate game board, no objects or figures in centre. Flat scene camera, top-left soft light, muted palette #373239 #867A72 #D9CDB5. Broad matte gouache value masses, fine paint grain, sparse engraved ink on edges; match finish of attached Seam approved anchor and neighbouring floor. Restrained contrast and saturation. No figures, no letters, text, UI, grid, borders, tactical marks, watermark, shiny surfaces, glossy 3D rendering.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "art-src/anchors/seam/fight-v1.webp",
+    "src/assets/art/tiles/seam/floor-a.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "inkedPage",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
+      "size": [
+        1086,
+        1448
+      ]
+    }
+  }
+}
