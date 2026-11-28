@@ -1,0 +1,41 @@
+{
+  "id": "scenes/home/desk-strip",
+  "screen": "home room strip",
+  "district": "home",
+  "subject": "desk-strip",
+  "state": null,
+  "role": "strip",
+  "size": [750, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/desk-strip.master.png",
+    "sha256": "f20e93e01a25eee8d238abc42ab78cb59dab7e433786a4590dd0e50cf0bdb3ff",
+    "origSize": [2172, 724],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "cover crop 2172x724 to 750x128 (centre; aspect 3.000 vs 5.859)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#432824", "#6B351D", "#FAD48E"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case illustration-story. Style references only, do not copy their compositions: match attached attic anchor's painted gouache and the paper tile. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-writing. Palette #FAD48E #8C4C1D #2B63A2 #553530 #E7BA8D #29232E. Extremely wide narrow 6:1 horizontal banner of a desk, small squat oil lamp, pen, and blank ledger. All objects wholly inside central one third of image height, with unobtrusive dark timber above and below; no window. Flat front view. For 750x128 crop.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "room-strips",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f20e93e01a25eee8d238abc42ab78cb59dab7e433786a4590dd0e50cf0bdb3ff",
+      "size": [2172, 724]
+    }
+  }
+}

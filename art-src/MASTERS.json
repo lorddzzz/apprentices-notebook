@@ -1045,6 +1045,38 @@
       "bytes": 1948675,
       "sha256": "9f7b5711e9d76c54190a37c03179f9ed88e876033922ccd41413002d0da0f58b",
       "archiveKey": "r2:apprentices-notebook-art/scenes/shared/wiped.master.png"
+    },
+    {
+      "file": "scenes/home/bench-strip.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1856188,
+      "sha256": "34e0f5f0547de8891f87569ecc54ccc5481fcd67d9731155d619154844de7582",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/bench-strip.master.png"
+    },
+    {
+      "file": "scenes/home/desk-strip.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1884639,
+      "sha256": "f20e93e01a25eee8d238abc42ab78cb59dab7e433786a4590dd0e50cf0bdb3ff",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/desk-strip.master.png"
+    },
+    {
+      "file": "scenes/home/codex-strip.master.png",
+      "width": 2149,
+      "height": 732,
+      "bytes": 2388505,
+      "sha256": "e9a220f0746b658477576e3764a543bd398212c449521ca4c9c139397a4cd71f",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/codex-strip.master.png"
+    },
+    {
+      "file": "ui-plates/home/door-plate.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2117269,
+      "sha256": "bf546a0924b88db2a373bb9864b1dfbed7c15ac8805e2b09642881bbffae0062",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/door-plate.master.png"
     }
   ]
 }
