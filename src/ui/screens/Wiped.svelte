@@ -2,6 +2,7 @@
   import { wipeLine } from '$data/narration';
   import { namedTitle } from '../../app/describe';
   import { game } from '../../app/instance';
+  import { markNavigation } from '../../app/transition';
   import ArtImage from '../art/ArtImage.svelte';
   import type { ArtId } from '../art/registry';
   import ActionButton from '../components/common/ActionButton.svelte';
@@ -62,7 +63,10 @@
 
     <footer>
       <ActionButton onclick={() => game.dismissWipe()} testid="back-to-study">Home</ActionButton>
-      <ActionButton kind="secondary" onclick={() => game.readTrip()} testid="read-trip"
+      <ActionButton kind="secondary" onclick={() => {
+          markNavigation({ from: 'wiped', to: 'tripPage' });
+          game.readTrip();
+        }} testid="read-trip"
         >Read the trip</ActionButton
       >
     </footer>

@@ -47,6 +47,7 @@
     setGlyphOpenCells,
   } from '../../app/study';
   import { toast } from '../../app/toasts.svelte';
+  import { markNavigation } from '../../app/transition';
   import { rumourLine } from '../../app/tripviews';
   import Button from '../components/common/Button.svelte';
   import ArgPicker from '../components/lattice/ArgPicker.svelte';
@@ -305,7 +306,10 @@
       caption={doorCaption}
       disabled={blocker !== null}
       hidden={drawerUp}
-      onclick={() => go('map')}
+      onclick={() => {
+        markNavigation({ from: 'study', to: 'map' });
+        go('map');
+      }}
       testid="door"
     />
   {/if}
