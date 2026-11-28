@@ -1469,6 +1469,14 @@
       "bytes": 2576912,
       "sha256": "5e8e05ac39aa669a2d424aaabd399fcd4effce411cf5c18e160a835baa0859ea",
       "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/border.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2561083,
+      "sha256": "37be893d2802c7f01fb0dae48296f2506d96e7562b9e1c44e39596d7d58e65d8",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-d.master.png"
     }
   ]
 }
