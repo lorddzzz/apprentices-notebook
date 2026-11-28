@@ -18,7 +18,7 @@
     <svg width="44" height="44" viewBox="0 0 40 40" role="img" aria-label="A signed term">
       <rect x="7" y="5" width="26" height="30" rx="2" fill="var(--parchment)" stroke="var(--ink)" stroke-width="2" />
       <path d="M12 12h16M12 17h16" stroke="var(--ink-soft)" stroke-width="2" stroke-linecap="round" />
-      <circle cx="26" cy="28" r="5" fill="var(--danger)" stroke="var(--ink)" stroke-width="1.5" />
+      <circle cx="26" cy="28" r="5" fill="var(--district-mid, var(--ink-soft))" stroke="var(--ink)" stroke-width="1.5" />
     </svg>
   </span>
   <span class="words" data-testid="term-card">
@@ -56,6 +56,7 @@
     color: var(--ink);
   }
   .penalty b {
-    color: var(--danger);
+    color: var(--ink);
+    text-decoration: underline;
   }
 </style>

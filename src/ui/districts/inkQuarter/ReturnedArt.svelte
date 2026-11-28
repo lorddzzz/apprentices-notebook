@@ -30,7 +30,7 @@
     stroke-width: 1.3;
   }
   .stamp {
-    fill: var(--danger);
+    fill: var(--district-mid, var(--ink-soft));
     stroke: var(--ink);
     stroke-width: 1.5;
   }

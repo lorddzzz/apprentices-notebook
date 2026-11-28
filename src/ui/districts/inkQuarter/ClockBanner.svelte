@@ -45,10 +45,14 @@
     color: var(--ink);
   }
   .open .count {
-    color: var(--danger);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: underline;
   }
   .collected .mark {
-    color: var(--danger);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: underline;
   }
   .answered .mark,
   .stunned .mark {

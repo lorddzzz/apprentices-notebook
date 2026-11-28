@@ -7,19 +7,7 @@ import { type Allowlist, expectMarksWithin } from './harness';
  * removes entries as it restyles, until the constant is empty. Tactical files are never listed.
  */
 const DIR = 'inkQuarter';
-const ALLOWED: Allowlist = {
-  'inkQuarter/ClockBanner.svelte': ['danger'],
-  'inkQuarter/ClockCount.svelte': ['danger'],
-  'inkQuarter/ClockPiece.svelte': ['danger'],
-  'inkQuarter/ForwardRing.svelte': ['danger'],
-  'inkQuarter/ReturnPiece.svelte': ['danger'],
-  'inkQuarter/ReturnedArt.svelte': ['danger'],
-  'inkQuarter/SentBackGhost.svelte': ['danger'],
-  'inkQuarter/StaffToken.svelte': ['danger'],
-  'inkQuarter/TermBanner.svelte': ['danger'],
-  'inkQuarter/TermCard.svelte': ['danger'],
-  'inkQuarter/WaxPiece.svelte': ['danger'],
-};
+const ALLOWED: Allowlist = {};
 const TACTICAL: readonly string[] = [];
 
 describe(`${DIR}: decorative marks`, () => {
