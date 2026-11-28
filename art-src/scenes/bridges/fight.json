@@ -5,19 +5,13 @@
   "subject": "fight",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/bridges/fight.master.png",
     "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
-    "origSize": [
-      1214,
-      1295
-    ],
+    "origSize": [1214, 1295],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
-      "size": [
-        1214,
-        1295
-      ]
+      "size": [1214, 1295]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

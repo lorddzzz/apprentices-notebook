@@ -5,22 +5,13 @@
   "subject": "warden",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bridges/warden.master.png",
     "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,16 +41,10 @@
     "mode": "ship",
     "source": {
       "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        535,
-        1355
-      ],
+      "groundContact": [535, 1355],
       "bodyHeight": 1245,
       "drawHeight": 150,
       "scale": 0.12048

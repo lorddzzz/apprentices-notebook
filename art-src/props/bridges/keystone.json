@@ -5,19 +5,13 @@
   "subject": "keystone",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/bridges/keystone.master.png",
     "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -49,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

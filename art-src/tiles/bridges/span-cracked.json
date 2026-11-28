@@ -5,19 +5,13 @@
   "subject": "span-cracked",
   "state": null,
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bridges/span-cracked.master.png",
     "sha256": "67648593ebbe892edaa05d7500916c3d7ac10fc4dc5210ecf286c10abbff6a8c",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -49,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "67648593ebbe892edaa05d7500916c3d7ac10fc4dc5210ecf286c10abbff6a8c",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

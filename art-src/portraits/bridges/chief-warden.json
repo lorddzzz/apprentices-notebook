@@ -5,19 +5,13 @@
   "subject": "chief-warden",
   "state": null,
   "role": "portrait",
-  "size": [
-    192,
-    192
-  ],
+  "size": [192, 192],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/portraits/bridges/chief-warden.master.png",
     "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

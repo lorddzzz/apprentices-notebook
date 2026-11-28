@@ -5,19 +5,13 @@
   "subject": "floor",
   "state": "a",
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bridges/floor-a.master.png",
     "sha256": "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,10 +41,7 @@
     "mode": "ship",
     "source": {
       "sha256": "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
     "tile": true
   }

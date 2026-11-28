@@ -5,19 +5,13 @@
   "subject": "span-sound",
   "state": null,
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bridges/span-sound.master.png",
     "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -49,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

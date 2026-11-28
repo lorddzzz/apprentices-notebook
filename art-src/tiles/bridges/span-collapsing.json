@@ -5,19 +5,13 @@
   "subject": "span-collapsing",
   "state": null,
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bridges/span-collapsing.master.png",
     "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -49,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

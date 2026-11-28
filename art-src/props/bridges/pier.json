@@ -5,19 +5,13 @@
   "subject": "pier",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/bridges/pier.master.png",
     "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,10 +41,7 @@
     "mode": "ship",
     "source": {
       "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

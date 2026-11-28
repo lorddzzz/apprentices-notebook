@@ -5,22 +5,13 @@
   "subject": "chief-warden",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bridges/chief-warden.master.png",
     "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,16 +41,10 @@
     "mode": "ship",
     "source": {
       "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        535,
-        1450
-      ],
+      "groundContact": [535, 1450],
       "bodyHeight": 1435,
       "drawHeight": 150,
       "scale": 0.10453

@@ -5,19 +5,13 @@
   "subject": "span-chipped",
   "state": null,
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bridges/span-chipped.master.png",
     "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -49,10 +43,7 @@
     "mode": "ship",
     "source": {
       "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

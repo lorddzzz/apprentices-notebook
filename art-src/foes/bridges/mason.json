@@ -5,22 +5,13 @@
   "subject": "mason",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bridges/mason.master.png",
     "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
-    "origSize": [
-      1199,
-      1312
-    ],
+    "origSize": [1199, 1312],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,16 +41,10 @@
     "mode": "ship",
     "source": {
       "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
-      "size": [
-        1199,
-        1312
-      ]
+      "size": [1199, 1312]
     },
     "figure": {
-      "groundContact": [
-        590,
-        1270
-      ],
+      "groundContact": [590, 1270],
       "bodyHeight": 1205,
       "drawHeight": 150,
       "scale": 0.12448
