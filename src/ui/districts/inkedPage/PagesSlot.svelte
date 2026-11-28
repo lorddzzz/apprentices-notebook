@@ -19,6 +19,8 @@
 -->
 {#if under.pages.length > 0 || under.blank}
   <div class="pages" data-testid="under-pages">
+    <span class="stem"></span>
+    <svg class="leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5" /></svg>
     {#each under.pages as page (page.slot)}
       <button type="button" class="page" onclick={() => onopen(page.slot)} data-testid="page-{page.slot}" data-band={page.band}>
         <span class="name">{page.name}</span>
@@ -37,8 +39,21 @@
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    margin-top: var(--space-2);
+    margin-top: 2px;
     color: var(--ink-soft);
+  }
+  .stem {
+    width: 0;
+    height: 12px;
+    border-left: 2px dashed var(--ink-faint);
+  }
+  .leaf {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
   }
   .page {
     display: flex;
@@ -77,5 +92,6 @@
     font-style: italic;
     text-align: center;
     border: 1.5px dashed var(--ink-faint);
+    border-radius: var(--radius);
   }
 </style>

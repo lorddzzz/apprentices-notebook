@@ -60,6 +60,11 @@ export interface DistrictUi {
   roomLine?: Component<{ trip: Trip; view: BoardView }>;
   /** Lines in the trip status (the ink quarter's signed terms). */
   tripLines?: (trip: Trip) => readonly { text: string; status: string }[];
+  /**
+   * This district's trips run other districts' rules (the Underjoin's floors, a drawn page's lent
+   * hearts): its trips draw every district's banners, so a borrowed rule keeps its tell.
+   */
+  showsBorrowed?: true;
   /** Lines under the battle header (D5): each draws itself or nothing, from the battle and the trip. */
   banners?: readonly Component<BannerProps>[];
   /** By `PieceDef.art`: draws one piece inside a board tile. */
@@ -132,13 +137,19 @@ export function crestFor(id: DistrictId, size = 32): Snippet {
 
 /**
  * The banners to draw in the battle HUD: the trip's district's own, or every district's when
- * there is no trip (the Lab; each banner hides itself when it has nothing to say).
+ * there is no trip (the Lab) or the district borrows other districts' rules (`showsBorrowed`);
+ * each banner hides itself when it has nothing to say.
  */
 export function bannersFor(
   district: string | undefined,
   ui: Readonly<Partial<Record<DistrictId, DistrictUi>>> = DISTRICT_UI,
 ): readonly Component<BannerProps>[] {
-  const entries = Object.entries(ui).filter(([id]) => district === undefined || id === district);
+  const borrows =
+    district !== undefined &&
+    Object.entries(ui).some(([id, d]) => id === district && d?.showsBorrowed);
+  const entries = Object.entries(ui).filter(
+    ([id]) => borrows || district === undefined || id === district,
+  );
   return entries.flatMap(([, d]) => d?.banners ?? []);
 }
 
