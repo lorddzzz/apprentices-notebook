@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1365,6 +1365,14 @@
       "bytes": 1835046,
       "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
       "archiveKey": "r2:apprentices-notebook-art/portraits/bathhouses/bath-steward.master.png"
+    },
+    {
+      "file": "scenes/foundry/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 3028846,
+      "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/arena.master.png"
     }
   ]
 }
