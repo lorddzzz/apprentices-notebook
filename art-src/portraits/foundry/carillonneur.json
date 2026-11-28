@@ -33,7 +33,7 @@
   "model": "unexposed",
   "prompt": "Edit the attached person into a square head and shoulders portrait. SAME stern man, beard, high collar and tall bell-shaped hat. Show the COMPLETE hat including its top loop, with generous clear space above, and shoulders below. Plain flat solid painted wall #6F6956 filling the background to the edges. Matte gouache, top-left light, palette #292A2A #6F6956 #B19060. No text, letters, pseudo-writing, numbers, border, frame, UI or watermark.",
   "references": [
-    "/tmp/foundry-raw/foes-carillonneur.png",
+    "art-src/foes/foundry/carillonneur.master.png",
     "art-src/anchors/seam/plate.approved.webp"
   ],
   "generationId": null,

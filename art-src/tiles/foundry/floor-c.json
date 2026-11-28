@@ -33,8 +33,8 @@
   "model": "unexposed",
   "prompt": "Edit the first attached accepted floor into variant C: exactly the same charcoal limestone material, same scale and same lighting, with a different arrangement of surface detail, cracks, stains and seams. Overhead square, flat even light across every edge, no pools of light, no vignette. Muted painted matte gouache, palette #292A2A #6F6956 #B19060. The second reference provides the district. Fill every pixel, no text, letters, symbols, UI, tactical marks or watermark.",
   "references": [
-    "/tmp/foundry-raw/tiles-floor-a.png",
-    "/tmp/foundry-raw/scenes-arena.png"
+    "art-src/tiles/foundry/floor-a.master.png",
+    "art-src/scenes/foundry/arena.master.png"
   ],
   "generationId": null,
   "seed": null,

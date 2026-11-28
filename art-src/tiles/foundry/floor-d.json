@@ -33,8 +33,8 @@
   "model": "unexposed",
   "prompt": "Edit the first attached floor into another same-material charcoal foundry paving variant, change the cracks and seams only. Keep same scale, exposure and even lighting. Full bleed, flat square surface completely covering every pixel including all corners and edges, no transparency, no vignette, no shadow, no pools of light. Matte gouache, #292A2A #6F6956 #B19060. The second image is the district style. No text, UI, marks or watermark.",
   "references": [
-    "/tmp/foundry-raw/tiles-floor-a.png",
-    "/tmp/foundry-raw/scenes-arena.png"
+    "art-src/tiles/foundry/floor-a.master.png",
+    "art-src/scenes/foundry/arena.master.png"
   ],
   "generationId": null,
   "seed": null,

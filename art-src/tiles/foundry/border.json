@@ -34,7 +34,7 @@
   "prompt": "Edit the attached reference into a plain painted strip of Klokhof dark worn stone wall or ledge material with small dull bronze wear, seen flat, even lighting, same matte gouache finish and palette #292A2A #6F6956 #B19060. The strip fills the entire canvas edge to edge. No frames, text, letters, numbers, lettering, symbols, UI, tactical marks or watermark.",
   "references": [
     "src/assets/art/tiles/inkQuarter/floor-a.webp",
-    "/tmp/foundry-raw/scenes-arena.png"
+    "art-src/scenes/foundry/arena.master.png"
   ],
   "generationId": null,
   "seed": null,

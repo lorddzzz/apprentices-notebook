@@ -33,7 +33,7 @@
   "model": "unexposed",
   "prompt": "Edit the attached hook into one short coiled braided bell rope and tasselled pull, entire isolated object fitting within the canvas with generous empty transparent margin. No wall, no background, no shadow, no haze. Painted 2D matte gouache, upper-left light, muted #292A2A #6F6956 #B19060. No text, symbols, numbers, lettering, UI or watermark.",
   "references": [
-    "/tmp/foundry-raw/props-hook.png",
+    "art-src/props/foundry/hook.master.png",
     "art-src/anchors/seam/plate.approved.webp"
   ],
   "generationId": null,
