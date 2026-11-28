@@ -1125,6 +1125,14 @@
       "bytes": 1654345,
       "sha256": "770abe9d34ad6e5ae54a3442f7c7f1053c4bf404061203e18562cd7245390364",
       "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/clock.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2418747,
+      "sha256": "69e871900b6677c629aeec5d5cc32e264f64c829fa706968c77ab32dd1045bf3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/border.master.png"
     }
   ]
 }
