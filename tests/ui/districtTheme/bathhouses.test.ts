@@ -23,3 +23,12 @@ describe(`${ID}: theme`, () => {
     expect(DISTRICT_UI[ID]).toBeDefined();
   });
 });
+
+describe(`${ID}: fight theme`, () => {
+  test('the registry carries the fight theme and its vector crest', () => {
+    const theme = DISTRICT_UI[ID]?.fightTheme;
+    expect(theme?.id).toBe(ID);
+    expect(theme?.scene).toBe('scenes/bathhouses/fight');
+    expect(theme?.crest).toBeDefined();
+  });
+});

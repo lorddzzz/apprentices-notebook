@@ -42,8 +42,8 @@
     border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
   }
   .flame.lit {
-    border-color: var(--danger);
-    background: var(--danger);
+    border-color: var(--ink);
+    background: var(--ink);
   }
   .label {
     color: var(--ink);
