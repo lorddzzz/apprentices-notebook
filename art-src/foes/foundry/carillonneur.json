@@ -5,22 +5,13 @@
   "subject": "carillonneur",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/foundry/carillonneur.master.png",
     "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        470,
-        1430
-      ],
+      "groundContact": [470, 1430],
       "bodyHeight": 1410,
       "drawHeight": 140,
       "scale": 0.09929
     },
-    "notes": [
-      "defringed 9487 partial-alpha pixels"
-    ]
+    "notes": ["defringed 9487 partial-alpha pixels"]
   }
 }

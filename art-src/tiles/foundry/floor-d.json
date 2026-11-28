@@ -5,19 +5,13 @@
   "subject": "floor",
   "state": "d",
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/foundry/floor-d.master.png",
     "sha256": "37be893d2802c7f01fb0dae48296f2506d96e7562b9e1c44e39596d7d58e65d8",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,14 +41,9 @@
     "mode": "ship",
     "source": {
       "sha256": "37be893d2802c7f01fb0dae48296f2506d96e7562b9e1c44e39596d7d58e65d8",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
     "tile": true,
-    "notes": [
-      "edges shared with src/assets/art/tiles/foundry/floor-a.webp"
-    ]
+    "notes": ["edges shared with src/assets/art/tiles/foundry/floor-a.webp"]
   }
 }

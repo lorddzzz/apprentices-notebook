@@ -5,19 +5,13 @@
   "subject": "fight",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/foundry/fight.master.png",
     "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
-    "origSize": [
-      1214,
-      1295
-    ],
+    "origSize": [1214, 1295],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
-      "size": [
-        1214,
-        1295
-      ]
+      "size": [1214, 1295]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

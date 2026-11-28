@@ -5,22 +5,13 @@
   "subject": "attendant",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bathhouses/attendant.master.png",
     "sha256": "b04149f115ebecd6810b03820c0d7c48f676324d7d207aeb406624b0ee0fb3da",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "b04149f115ebecd6810b03820c0d7c48f676324d7d207aeb406624b0ee0fb3da",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        470,
-        1390
-      ],
+      "groundContact": [470, 1390],
       "bodyHeight": 1240,
       "drawHeight": 150,
       "scale": 0.12097
     },
-    "notes": [
-      "defringed 11404 partial-alpha pixels"
-    ]
+    "notes": ["defringed 11404 partial-alpha pixels"]
   }
 }

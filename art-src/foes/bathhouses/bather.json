@@ -5,22 +5,13 @@
   "subject": "bather",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bathhouses/bather.master.png",
     "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        530,
-        1370
-      ],
+      "groundContact": [530, 1370],
       "bodyHeight": 1230,
       "drawHeight": 110,
       "scale": 0.08943
     },
-    "notes": [
-      "defringed 7792 partial-alpha pixels"
-    ]
+    "notes": ["defringed 7792 partial-alpha pixels"]
   }
 }

@@ -5,22 +5,13 @@
   "subject": "detuner",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/foundry/detuner.master.png",
     "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        430,
-        1380
-      ],
+      "groundContact": [430, 1380],
       "bodyHeight": 1190,
       "drawHeight": 125,
       "scale": 0.10504
     },
-    "notes": [
-      "defringed 10757 partial-alpha pixels"
-    ]
+    "notes": ["defringed 10757 partial-alpha pixels"]
   }
 }

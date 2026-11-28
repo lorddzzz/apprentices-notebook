@@ -5,24 +5,16 @@
   "subject": "flourish-name-flare",
   "state": null,
   "role": "strip",
-  "size": [
-    512,
-    256
-  ],
+  "size": [512, 256],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/shared/flourish-name-flare.master.webp",
     "sha256": "cd17decc9d9bf7071d52671864f36edf55ec09a71c2ffd4e0b9b6d3ab1525ad8",
-    "origSize": [
-      1774,
-      887
-    ],
+    "origSize": [1774, 887],
     "processor": "art-process@1",
     "quality": 80,
-    "refSha256": [
-      "86370cb22c7ddd1923df8ca6b001c7d239e3756f971f1f16511ddcb3601027f3"
-    ]
+    "refSha256": ["86370cb22c7ddd1923df8ca6b001c7d239e3756f971f1f16511ddcb3601027f3"]
   },
   "crop": "",
   "focal": null,
@@ -31,9 +23,7 @@
   "palette": [],
   "model": "unexposed",
   "prompt": "Isolated abstract soft neutral ivory-brass flare of light, horizontal 2:1, centered and soft edges fading to transparent, only the light effect, no room, no scenery, no background, no card, no solid shapes. Match the attached flourish's finish but softer and less busy. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark, no pseudo-lettering.",
-  "references": [
-    "src/assets/art/props/shared/flourish-burst.webp"
-  ],
+  "references": ["src/assets/art/props/shared/flourish-burst.webp"],
   "generationId": null,
   "seed": null,
   "date": "2026-11-28",
@@ -45,13 +35,8 @@
     "mode": "ship",
     "source": {
       "sha256": "cd17decc9d9bf7071d52671864f36edf55ec09a71c2ffd4e0b9b6d3ab1525ad8",
-      "size": [
-        1774,
-        887
-      ]
+      "size": [1774, 887]
     },
-    "notes": [
-      "defringed 7819 partial-alpha pixels"
-    ]
+    "notes": ["defringed 7819 partial-alpha pixels"]
   }
 }

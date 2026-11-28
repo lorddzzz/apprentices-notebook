@@ -5,19 +5,13 @@
   "subject": "flourish-compound",
   "state": null,
   "role": "strip",
-  "size": [
-    512,
-    256
-  ],
+  "size": [512, 256],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/shared/flourish-compound.master.webp",
     "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
-    "origSize": [
-      1774,
-      887
-    ],
+    "origSize": [1774, 887],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
-      "size": [
-        1774,
-        887
-      ]
+      "size": [1774, 887]
     },
-    "notes": [
-      "defringed 9222 partial-alpha pixels"
-    ]
+    "notes": ["defringed 9222 partial-alpha pixels"]
   }
 }

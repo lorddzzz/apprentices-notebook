@@ -5,19 +5,13 @@
   "subject": "bell",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/foundry/bell.master.png",
     "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "defringed 7427 partial-alpha pixels"
-    ]
+    "notes": ["defringed 7427 partial-alpha pixels"]
   }
 }

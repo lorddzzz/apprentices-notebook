@@ -5,19 +5,13 @@
   "subject": "fight",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/inkQuarter/fight.master.png",
     "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
-    "origSize": [
-      1214,
-      1295
-    ],
+    "origSize": [1214, 1295],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -29,11 +23,7 @@
   "focal": null,
   "angle": "flat",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Edit the attached Lampwater scene into a Verloren Corner dead-letter office fight background. Preserve the reference's painted 2D gouache finish and calm composition, but replace the quay with shadowy sorters' racks, blank dusty envelopes and desaturated wax, lit softly from upper left. Palette #272632 #656475 #A28D6D. Portrait near-square scene for 750x800, muted, calm central 60%, no people, no text or pseudo-lettering, no symbols, no grid, no UI, no tactical marks, no watermark. Second image is an approved finish anchor.",
   "references": [
@@ -51,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
-      "size": [
-        1214,
-        1295
-      ]
+      "size": [1214, 1295]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

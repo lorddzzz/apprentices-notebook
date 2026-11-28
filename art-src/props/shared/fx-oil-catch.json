@@ -5,19 +5,13 @@
   "subject": "fx-oil-catch",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/shared/fx-oil-catch.master.webp",
     "sha256": "5f700a0aa4fd8e6070a1ff5f606a06fbf037646e4506dc9cf20fb88faaf4c6d7",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,10 +41,7 @@
     "mode": "ship",
     "source": {
       "sha256": "5f700a0aa4fd8e6070a1ff5f606a06fbf037646e4506dc9cf20fb88faaf4c6d7",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

@@ -5,19 +5,13 @@
   "subject": "arena",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/bathhouses/arena.master.png",
     "sha256": "d1ecb4b5889ca455815982cfb0732da8c5bb3035d13adfac9830df0c65034ab2",
-    "origSize": [
-      1214,
-      1295
-    ],
+    "origSize": [1214, 1295],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "d1ecb4b5889ca455815982cfb0732da8c5bb3035d13adfac9830df0c65034ab2",
-      "size": [
-        1214,
-        1295
-      ]
+      "size": [1214, 1295]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

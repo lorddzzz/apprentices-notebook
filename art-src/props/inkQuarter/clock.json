@@ -5,39 +5,25 @@
   "subject": "clock",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/inkQuarter/clock.master.png",
     "sha256": "770abe9d34ad6e5ae54a3442f7c7f1053c4bf404061203e18562cd7245390364",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
-    "refSha256": [
-      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
-    ]
+    "refSha256": ["7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"]
   },
   "crop": "",
   "focal": null,
   "angle": "high-3/4",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Edit the attached circular plate into an antique clock-face token: clearly visible two dark metal hands joined at the center, four simple small hour ticks, no numerals. A flat desaturated red-brown circular face with a thin brass rim. Isolated cutout, no surrounding glow or shadow. Painted 2D gouache, fine grain, top-left light. No lettering, numbers, pseudo-writing, UI, arrows, tactical marks or watermark.",
-  "references": [
-    "art-src/anchors/seam/plate.approved.webp"
-  ],
+  "references": ["art-src/anchors/seam/plate.approved.webp"],
   "generationId": null,
   "seed": null,
   "date": "2026-11-28",
@@ -49,13 +35,8 @@
     "mode": "ship",
     "source": {
       "sha256": "770abe9d34ad6e5ae54a3442f7c7f1053c4bf404061203e18562cd7245390364",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "defringed 6674 partial-alpha pixels"
-    ]
+    "notes": ["defringed 6674 partial-alpha pixels"]
   }
 }

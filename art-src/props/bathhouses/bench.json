@@ -5,19 +5,13 @@
   "subject": "bench",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/bathhouses/bench.master.png",
     "sha256": "afd02148c14ae1451e48e66ea2b645e61f3c6a712af76d9e88900cfa276349cf",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "afd02148c14ae1451e48e66ea2b645e61f3c6a712af76d9e88900cfa276349cf",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "defringed 3984 partial-alpha pixels"
-    ]
+    "notes": ["defringed 3984 partial-alpha pixels"]
   }
 }

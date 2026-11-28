@@ -5,19 +5,13 @@
   "subject": "feeder",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/bathhouses/feeder.master.png",
     "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "defringed 6181 partial-alpha pixels"
-    ]
+    "notes": ["defringed 6181 partial-alpha pixels"]
   }
 }

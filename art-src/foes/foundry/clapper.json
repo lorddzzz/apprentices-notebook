@@ -5,22 +5,13 @@
   "subject": "clapper",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/foundry/clapper.master.png",
     "sha256": "698a0f9996095f8a059dc1b8cae0f58958f7bc2b5c1f38bb9609d5d6cbd422f4",
-    "origSize": [
-      1147,
-      1372
-    ],
+    "origSize": [1147, 1372],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "698a0f9996095f8a059dc1b8cae0f58958f7bc2b5c1f38bb9609d5d6cbd422f4",
-      "size": [
-        1147,
-        1372
-      ]
+      "size": [1147, 1372]
     },
     "figure": {
-      "groundContact": [
-        560,
-        1180
-      ],
+      "groundContact": [560, 1180],
       "bodyHeight": 1040,
       "drawHeight": 110,
       "scale": 0.10577
     },
-    "notes": [
-      "defringed 10370 partial-alpha pixels"
-    ]
+    "notes": ["defringed 10370 partial-alpha pixels"]
   }
 }

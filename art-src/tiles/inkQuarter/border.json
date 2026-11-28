@@ -5,19 +5,13 @@
   "subject": "border",
   "state": null,
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/inkQuarter/border.master.png",
     "sha256": "69e871900b6677c629aeec5d5cc32e264f64c829fa706968c77ab32dd1045bf3",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -29,11 +23,7 @@
   "focal": null,
   "angle": "overhead",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Transform the reference tile into an overhead dark worn stone and wood office floor boundary edge, restrained, no ornament. Painted 2D game art, broad matte gouache value masses, fine grain and sparse inked material edges, top-left light. District palette #272632 #656475 #A28D6D. Match the style, proportions and finish of the attached approved anchors and Lampwater reference. No text, letters, numbers, pseudo-writing, UI, tactical marks, arrows, grids, rings, pips, watermark, baked shadow or side rim light.",
   "references": [
@@ -51,10 +41,7 @@
     "mode": "ship",
     "source": {
       "sha256": "69e871900b6677c629aeec5d5cc32e264f64c829fa706968c77ab32dd1045bf3",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     }
   }
 }

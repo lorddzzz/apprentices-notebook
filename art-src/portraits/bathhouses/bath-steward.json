@@ -5,19 +5,13 @@
   "subject": "bath-steward",
   "state": null,
   "role": "portrait",
-  "size": [
-    192,
-    192
-  ],
+  "size": [192, 192],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/portraits/bathhouses/bath-steward.master.png",
     "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

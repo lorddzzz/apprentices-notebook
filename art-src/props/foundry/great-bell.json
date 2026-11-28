@@ -5,22 +5,13 @@
   "subject": "great-bell",
   "state": null,
   "role": "boss-figure",
-  "size": [
-    192,
-    256
-  ],
+  "size": [192, 256],
   "alpha": true,
-  "groundContact": [
-    96,
-    232
-  ],
+  "groundContact": [96, 232],
   "master": {
     "path": "art-src/props/foundry/great-bell.master.png",
     "sha256": "f63a9d09ce3764324f4ccf25d3abe220a29c0937ab43867298a0762e57c2a7d5",
-    "origSize": [
-      1164,
-      1351
-    ],
+    "origSize": [1164, 1351],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "f63a9d09ce3764324f4ccf25d3abe220a29c0937ab43867298a0762e57c2a7d5",
-      "size": [
-        1164,
-        1351
-      ]
+      "size": [1164, 1351]
     },
     "figure": {
-      "groundContact": [
-        582,
-        1320
-      ],
+      "groundContact": [582, 1320],
       "bodyHeight": 1300,
       "drawHeight": 180,
       "scale": 0.13846
     },
-    "notes": [
-      "defringed 8886 partial-alpha pixels"
-    ]
+    "notes": ["defringed 8886 partial-alpha pixels"]
   }
 }

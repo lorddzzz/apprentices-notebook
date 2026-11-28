@@ -5,19 +5,13 @@
   "subject": "arena",
   "state": null,
   "role": "scene",
-  "size": [
-    750,
-    800
-  ],
+  "size": [750, 800],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/foundry/arena.master.png",
     "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
-    "origSize": [
-      1214,
-      1295
-    ],
+    "origSize": [1214, 1295],
     "processor": "art-process@1",
     "quality": 76,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
-      "size": [
-        1214,
-        1295
-      ]
+      "size": [1214, 1295]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

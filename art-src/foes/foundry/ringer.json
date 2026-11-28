@@ -5,22 +5,13 @@
   "subject": "ringer",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/foundry/ringer.master.png",
     "sha256": "edf521b02ace420c4b425f04efa6eb48c7c50ae40aa1b02a1a5d2064a5b626f2",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "edf521b02ace420c4b425f04efa6eb48c7c50ae40aa1b02a1a5d2064a5b626f2",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        500,
-        1400
-      ],
+      "groundContact": [500, 1400],
       "bodyHeight": 1220,
       "drawHeight": 120,
       "scale": 0.09836
     },
-    "notes": [
-      "defringed 10836 partial-alpha pixels"
-    ]
+    "notes": ["defringed 10836 partial-alpha pixels"]
   }
 }

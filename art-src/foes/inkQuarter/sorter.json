@@ -5,22 +5,13 @@
   "subject": "sorter",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/inkQuarter/sorter.master.png",
     "sha256": "99f595d8eac4bd306c42cf3b2e262bbf92729b8418ae20fdec1468c148b4e159",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -32,11 +23,7 @@
   "focal": null,
   "angle": "high-3/4",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Transform the reference figure into a narrow postal sorter clerk with tall stack of blank envelopes under one arm, low cap and long coat, clearly visible feet, full silhouette. High 3/4 camera, single isolated figure on transparent background, no ground shadow. Painted 2D game art, broad matte gouache value masses, fine grain and sparse inked material edges, top-left light. District palette #272632 #656475 #A28D6D. Match the style, proportions and finish of the attached approved anchors and Lampwater reference. No text, letters, numbers, pseudo-writing, UI, tactical marks, arrows, grids, rings, pips, watermark, baked shadow or side rim light.",
   "references": [
@@ -54,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "99f595d8eac4bd306c42cf3b2e262bbf92729b8418ae20fdec1468c148b4e159",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        540,
-        1376
-      ],
+      "groundContact": [540, 1376],
       "bodyHeight": 1283,
       "drawHeight": 135,
       "scale": 0.10522
     },
-    "notes": [
-      "defringed 9300 partial-alpha pixels"
-    ]
+    "notes": ["defringed 9300 partial-alpha pixels"]
   }
 }

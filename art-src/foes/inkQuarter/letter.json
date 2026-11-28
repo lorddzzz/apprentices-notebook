@@ -5,22 +5,13 @@
   "subject": "letter",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/inkQuarter/letter.master.png",
     "sha256": "079c2e5e6526a6831cda1522c675aee80bcd23a09dfb46dd7c29731805641d37",
-    "origSize": [
-      1448,
-      1086
-    ],
+    "origSize": [1448, 1086],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -32,11 +23,7 @@
   "focal": null,
   "angle": "high-3/4",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Transform the reference figure into one inert closed blank envelope sealed with a small wax disc, grounded upright on its bottom edge; no person. High 3/4 camera, single isolated figure on transparent background, no ground shadow. Painted 2D game art, broad matte gouache value masses, fine grain and sparse inked material edges, top-left light. District palette #272632 #656475 #A28D6D. Match the style, proportions and finish of the attached approved anchors and Lampwater reference. No text, letters, numbers, pseudo-writing, UI, tactical marks, arrows, grids, rings, pips, watermark, baked shadow or side rim light.",
   "references": [
@@ -54,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "079c2e5e6526a6831cda1522c675aee80bcd23a09dfb46dd7c29731805641d37",
-      "size": [
-        1448,
-        1086
-      ]
+      "size": [1448, 1086]
     },
     "figure": {
-      "groundContact": [
-        720,
-        870
-      ],
+      "groundContact": [720, 870],
       "bodyHeight": 750,
       "drawHeight": 90,
       "scale": 0.12
     },
-    "notes": [
-      "defringed 5794 partial-alpha pixels"
-    ]
+    "notes": ["defringed 5794 partial-alpha pixels"]
   }
 }

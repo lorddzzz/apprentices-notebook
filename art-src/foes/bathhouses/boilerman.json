@@ -5,22 +5,13 @@
   "subject": "boilerman",
   "state": null,
   "role": "figure",
-  "size": [
-    128,
-    176
-  ],
+  "size": [128, 176],
   "alpha": true,
-  "groundContact": [
-    64,
-    160
-  ],
+  "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/bathhouses/boilerman.master.png",
     "sha256": "598ca349c56a0b4bc09e94d73073d1aeb150fb954ea874c88a5ea1c353c0251c",
-    "origSize": [
-      1070,
-      1470
-    ],
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -50,22 +41,14 @@
     "mode": "ship",
     "source": {
       "sha256": "598ca349c56a0b4bc09e94d73073d1aeb150fb954ea874c88a5ea1c353c0251c",
-      "size": [
-        1070,
-        1470
-      ]
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [
-        530,
-        1430
-      ],
+      "groundContact": [530, 1430],
       "bodyHeight": 1380,
       "drawHeight": 150,
       "scale": 0.1087
     },
-    "notes": [
-      "defringed 9784 partial-alpha pixels"
-    ]
+    "notes": ["defringed 9784 partial-alpha pixels"]
   }
 }

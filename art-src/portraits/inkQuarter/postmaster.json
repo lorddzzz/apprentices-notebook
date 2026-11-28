@@ -5,19 +5,13 @@
   "subject": "postmaster",
   "state": null,
   "role": "portrait",
-  "size": [
-    192,
-    192
-  ],
+  "size": [192, 192],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/portraits/inkQuarter/postmaster.master.png",
     "sha256": "3ab8a39b4097537b3f5d2da1a353a470158748ba3bcb22e9afd5d32a19450966",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -29,11 +23,7 @@
   "focal": null,
   "angle": "flat",
   "light": "top-left",
-  "palette": [
-    "#272632",
-    "#656475",
-    "#A28D6D"
-  ],
+  "palette": ["#272632", "#656475", "#A28D6D"],
   "model": "unexposed",
   "prompt": "Edit this postmaster figure into a square head-and-shoulders portrait of the same man with his entire broad brimmed hat visible. Plain uniform matte #656475 painted wall fills every corner edge to edge, no halo. Keep face, moustache, stiff collar, hat and wax seal matching the figure. Matte gouache style, upper left lighting. No text, letters, numbers, pseudo-writing, symbols, frame or watermark.",
   "references": [
@@ -51,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "3ab8a39b4097537b3f5d2da1a353a470158748ba3bcb22e9afd5d32a19450966",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }

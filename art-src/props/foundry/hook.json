@@ -5,19 +5,13 @@
   "subject": "hook",
   "state": null,
   "role": "material-overlay-alpha",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/props/foundry/hook.master.png",
     "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "defringed 5780 partial-alpha pixels"
-    ]
+    "notes": ["defringed 5780 partial-alpha pixels"]
   }
 }

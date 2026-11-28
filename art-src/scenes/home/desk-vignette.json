@@ -5,19 +5,13 @@
   "subject": "desk-vignette",
   "state": null,
   "role": "strip",
-  "size": [
-    300,
-    120
-  ],
+  "size": [300, 120],
   "alpha": true,
   "groundContact": null,
   "master": {
     "path": "art-src/scenes/home/desk-vignette.master.webp",
     "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
-    "origSize": [
-      1983,
-      793
-    ],
+    "origSize": [1983, 793],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
-      "size": [
-        1983,
-        793
-      ]
+      "size": [1983, 793]
     },
-    "notes": [
-      "defringed 10549 partial-alpha pixels"
-    ]
+    "notes": ["defringed 10549 partial-alpha pixels"]
   }
 }

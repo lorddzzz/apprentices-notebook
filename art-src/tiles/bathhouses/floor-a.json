@@ -5,19 +5,13 @@
   "subject": "floor",
   "state": "a",
   "role": "tile-opaque",
-  "size": [
-    128,
-    128
-  ],
+  "size": [128, 128],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/tiles/bathhouses/floor-a.master.png",
     "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,10 +41,7 @@
     "mode": "ship",
     "source": {
       "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
     "tile": true
   }

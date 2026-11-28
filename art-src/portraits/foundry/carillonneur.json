@@ -5,19 +5,13 @@
   "subject": "carillonneur",
   "state": null,
   "role": "portrait",
-  "size": [
-    192,
-    192
-  ],
+  "size": [192, 192],
   "alpha": false,
   "groundContact": null,
   "master": {
     "path": "art-src/portraits/foundry/carillonneur.master.png",
     "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
-    "origSize": [
-      1254,
-      1254
-    ],
+    "origSize": [1254, 1254],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
@@ -47,13 +41,8 @@
     "mode": "ship",
     "source": {
       "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
-      "size": [
-        1254,
-        1254
-      ]
+      "size": [1254, 1254]
     },
-    "notes": [
-      "flattened onto the background colour (the raw had transparency)"
-    ]
+    "notes": ["flattened onto the background colour (the raw had transparency)"]
   }
 }
