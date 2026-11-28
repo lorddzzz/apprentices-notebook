@@ -1549,6 +1549,14 @@
       "bytes": 1751817,
       "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
       "archiveKey": "r2:apprentices-notebook-art/portraits/bridges/chief-warden.master.png"
+    },
+    {
+      "file": "props/bridges/pier.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1973395,
+      "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
+      "archiveKey": "r2:apprentices-notebook-art/props/bridges/pier.master.png"
     }
   ]
 }
