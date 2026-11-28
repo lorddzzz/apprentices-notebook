@@ -1,0 +1,59 @@
+{
+  "id": "props/shared/flourish-compound",
+  "screen": "",
+  "district": "shared",
+  "subject": "flourish-compound",
+  "state": null,
+  "role": "strip",
+  "size": [
+    512,
+    256
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/shared/flourish-compound.master.webp",
+    "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
+    "origSize": [
+      1774,
+      887
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "86370cb22c7ddd1923df8ca6b001c7d239e3756f971f1f16511ddcb3601027f3",
+      "e63bb8701ff3c26d5d30c37671a0af922162c3204b4a74d40fcafd191c765d91"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "A single abstract neutral ink-and-brass swirl flourish, horizontal 2:1, centered and soft-edged, fading to transparent, no text. Match attached effect and study style. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-lettering.",
+  "references": [
+    "src/assets/art/props/shared/flourish-burst.webp",
+    "art-src/anchors/study/header-v1.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "owed-cutouts",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
+      "size": [
+        1774,
+        887
+      ]
+    },
+    "notes": [
+      "defringed 9222 partial-alpha pixels"
+    ]
+  }
+}

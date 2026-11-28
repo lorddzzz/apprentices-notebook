@@ -933,6 +933,62 @@
       "bytes": 2270279,
       "sha256": "f8ada167a57e1fe4e6ec53da31c95fbdd7e32e5efb0f6d235b08117a99986e36",
       "archiveKey": "r2:apprentices-notebook-art/scenes/home/homecoming.master.png"
+    },
+    {
+      "file": "ui-plates/home/margin-strip.master.webp",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1012864,
+      "sha256": "ff2ada6542161f583328ce52971d070a277723750736b05869c3c649f68786b6",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-strip.master.webp"
+    },
+    {
+      "file": "props/shared/flourish-compound.master.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1237236,
+      "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-compound.master.webp"
+    },
+    {
+      "file": "props/shared/flourish-name-flare.master.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 909774,
+      "sha256": "cd17decc9d9bf7071d52671864f36edf55ec09a71c2ffd4e0b9b6d3ab1525ad8",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-name-flare.master.webp"
+    },
+    {
+      "file": "scenes/home/desk-vignette.master.webp",
+      "width": 1983,
+      "height": 793,
+      "bytes": 2015766,
+      "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/desk-vignette.master.webp"
+    },
+    {
+      "file": "props/shared/fx-oil-catch.master.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 360538,
+      "sha256": "5f700a0aa4fd8e6070a1ff5f606a06fbf037646e4506dc9cf20fb88faaf4c6d7",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/fx-oil-catch.master.webp"
+    },
+    {
+      "file": "ui-plates/home/margin-tape.master.webp",
+      "width": 2170,
+      "height": 725,
+      "bytes": 754470,
+      "sha256": "26d8257f6d66753069842b5e026c7c80e5d1e6c6b6d5f43476b71087fa9c21f9",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-tape.master.webp"
+    },
+    {
+      "file": "tiles/canals/lamp-pool.master.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 194974,
+      "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/lamp-pool.master.webp"
     }
   ]
 }

@@ -1,0 +1,59 @@
+{
+  "id": "scenes/home/desk-vignette",
+  "screen": "",
+  "district": "home",
+  "subject": "desk-vignette",
+  "state": null,
+  "role": "strip",
+  "size": [
+    300,
+    120
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/desk-vignette.master.webp",
+    "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
+    "origSize": [
+      1983,
+      793
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "702b83d99198556c3397c7996bf81abc2b0b6e3c8cf982146178aea6c9211a79",
+      "e790fa6143ec9b595405db7abeeedaa1ed3d4a26311d9a5fa809513cfc0b716a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "A small horizontal 5:2 cutout vignette: warm brass lamp, completely blank open ledger, pen on a short worn wooden desk edge. No writing or marks on pages. Soft painted edges fade to transparency; muted attic palette #FAD48E #6B351D #E7BA8D #29232E. Match attached attic style. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-lettering.",
+  "references": [
+    "src/assets/art/scenes/home/attic-header-night.webp",
+    "art-src/anchors/study/room-v1.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "owed-cutouts",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
+      "size": [
+        1983,
+        793
+      ]
+    },
+    "notes": [
+      "defringed 10549 partial-alpha pixels"
+    ]
+  }
+}
