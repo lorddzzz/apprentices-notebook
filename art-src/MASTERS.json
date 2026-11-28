@@ -1597,6 +1597,14 @@
       "bytes": 2741200,
       "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-collapsing.master.png"
+    },
+    {
+      "file": "tiles/bridges/drop-edge.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2432566,
+      "sha256": "a55734a0e32759532f1b9623a9ec4b968ea79be0061288b7fb1b4ba15cd32be3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/drop-edge.master.png"
     }
   ]
 }

@@ -1,0 +1,58 @@
+{
+  "id": "tiles/bridges/drop-edge",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "drop-edge",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/drop-edge.master.png",
+    "sha256": "a55734a0e32759532f1b9623a9ec4b968ea79be0061288b7fb1b4ba15cd32be3",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "5e6e7c2fbecca8d7c0e105e134d579ca30e9fa1691cd428de56cb9567602e9c7"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Directly overhead square game tile: on the left, a slate bridge slab ends in one open irregular vertical edge; on the right, pale uniform blue-grey fog extends fully to all four corners. No rail, wall, blackness, transparency, gradient fade or vignette. Match first reference stone. Full canvas opaque stone or mist, palette #252F39 #596D79 #ADBBBC. Painted gouache and ink. No text, lettering, symbols, UI, arrows, outlines or tactical marks.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/span-sound.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/canals/quay-edge.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "a55734a0e32759532f1b9623a9ec4b968ea79be0061288b7fb1b4ba15cd32be3",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}
