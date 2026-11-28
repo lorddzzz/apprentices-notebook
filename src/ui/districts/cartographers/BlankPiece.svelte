@@ -12,13 +12,12 @@
 </script>
 
 <!--
-  Blank paper (CG-12): no tile at all. A bare page, whiter than the floor, with a hand-torn edge and
-  a shadow cast inside the tear. It holds nothing and nobody can stand on it.
+  Erased space (UD-12): no tile at all. Nothing is filled: a torn outline with a bitten notch in one
+  corner and the bare page showing through. Pencil is dashed and thin, ink solid and heavy; this is
+  neither, an absence with a notch. It holds nothing and nobody can stand on it.
 -->
 <g transform="scale({k})" data-piece-art="cartographers:blank">
-  <rect width="100" height="100" fill="var(--ink)" opacity="0.5" />
-  <path d={EDGE} fill="none" stroke="var(--ink)" stroke-width="12" stroke-linejoin="round" opacity="0.55" />
-  <path d={EDGE} fill="#fbf7ea" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
-  <path d="M30 70H70M34 56H66M30 42H70" stroke="#d9cfb4" stroke-width="2" stroke-linecap="round" />
-  <path d={EDGE} fill="none" stroke="var(--parchment)" stroke-width="3" stroke-dasharray="2 7" transform="translate(50 50) scale(0.86) translate(-50 -50)" opacity="0.9" />
+  <path d={EDGE} fill="none" stroke="var(--ink-soft)" stroke-width="2.5" stroke-linejoin="round" opacity="0.8" />
+  <path d="M6 6H34L6 34Z" fill="var(--parchment)" stroke="var(--ink-soft)" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M40 66L66 40" stroke="var(--ink-soft)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
 </g>

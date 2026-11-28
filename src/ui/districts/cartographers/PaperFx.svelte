@@ -30,16 +30,16 @@
       <path class="scribble" pathLength="1" d="M{o.x + 10} {o.y + 24}L{o.x + 90} {o.y + 36}L{o.x + 10} {o.y + 52}L{o.x + 90} {o.y + 66}L{o.x + 10} {o.y + 80}" fill="none" stroke="var(--ink-soft)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
     {:else if paper.what === 'drawnIn'}
       <rect class="fill" x={o.x + 14} y={o.y + 14} width="72" height="72" rx="14" fill="var(--ink)" />
-      <rect class="settle" x={o.x + 6} y={o.y + 6} width="88" height="88" rx="6" fill="none" stroke="var(--danger)" stroke-width="6" stroke-dasharray="10 7" />
+      <rect class="settle" x={o.x + 6} y={o.y + 6} width="88" height="88" rx="6" fill="none" stroke="var(--ink)" stroke-width="6" stroke-dasharray="10 7" />
     {:else if paper.what === 'circled'}
       <ellipse class="draw" pathLength="1" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="none" stroke="var(--parchment)" stroke-width="12" />
-      <ellipse class="draw" pathLength="1" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="none" stroke="var(--danger)" stroke-width="7" stroke-linecap="round" />
+      <ellipse class="draw" pathLength="1" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" />
     {:else if paper.what === 'struck'}
-      <ellipse class="closing" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="var(--danger)" fill-opacity="0.35" stroke="var(--danger)" stroke-width="8" />
+      <ellipse class="closing" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="var(--ink)" fill-opacity="0.35" stroke="var(--ink)" stroke-width="8" />
       <path class="cross" pathLength="1" d="M{o.x + 20} {o.y + 20}L{o.x + 80} {o.y + 80}M{o.x + 80} {o.y + 20}L{o.x + 20} {o.y + 80}" fill="none" stroke="var(--parchment)" stroke-width="16" stroke-linecap="round" />
       <path class="cross" pathLength="1" d="M{o.x + 20} {o.y + 20}L{o.x + 80} {o.y + 80}M{o.x + 80} {o.y + 20}L{o.x + 20} {o.y + 80}" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" />
     {:else}
-      <ellipse class="lift" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="none" stroke="var(--danger)" stroke-width="6" stroke-dasharray="18 8" />
+      <ellipse class="lift" cx={c.x} cy={c.y + 2} rx="45" ry="43" fill="none" stroke="var(--ink)" stroke-width="6" stroke-dasharray="18 8" />
     {/if}
   </g>
 {/if}

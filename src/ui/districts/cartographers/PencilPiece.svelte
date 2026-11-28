@@ -32,7 +32,7 @@
       <path d={hatch(gap)} stroke="var(--ink)" stroke-width="1.6" opacity="0.4" fill="none" transform="translate(100 0) scale(-1 1)" />
     {/if}
   </g>
-  <rect x="5" y="5" width="90" height="90" rx="3" fill="none" stroke="var(--ink-soft)" stroke-width="2.4" stroke-dasharray={fate === 'rub' ? '7 5' : fate === 'ink' ? undefined : '2 6'} stroke-linecap="round" opacity="0.8" />
+  <rect x="5" y="5" width="90" height="90" rx="3" fill="none" stroke={fate === 'ink' ? 'var(--ink)' : 'var(--ink-soft)'} stroke-width={fate === 'ink' ? 8 : 1.6} stroke-dasharray={fate === 'rub' ? '7 5' : fate === 'ink' ? undefined : '6 6'} stroke-linecap="round" opacity={fate === 'ink' ? 1 : 0.8} />
 
   {#if fate}
     <g transform="translate(70 70)">

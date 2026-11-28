@@ -16,7 +16,7 @@
   const source = $derived(d.source === 'note' ? 'note' : 'registrar');
   const state = $derived(d.state === 'drawn' ? 'drawn' : 'shown');
   const holder = $derived(d.holder === 'self' ? 'self' : d.holder === 'member' ? 'member' : 'hand');
-  const colour = $derived(source === 'note' ? 'var(--m-ink)' : 'var(--danger)');
+  const colour = $derived(source === 'note' ? 'var(--m-ink)' : 'var(--ink)');
   const end = $derived(to ? cellCenter(to) : null);
   /** The holder line leaves the circle's rim toward its holder and stops at the holder's token. */
   const line = $derived.by(() => {
