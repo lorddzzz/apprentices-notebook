@@ -1509,6 +1509,14 @@
       "bytes": 2477361,
       "sha256": "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png"
+    },
+    {
+      "file": "foes/bridges/warden.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 962955,
+      "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/warden.master.png"
     }
   ]
 }

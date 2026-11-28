@@ -1,0 +1,68 @@
+{
+  "id": "foes/bridges/warden",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "warden",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bridges/warden.master.png",
+    "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "60c53bebedf15dbd73a693f64f86db3f773ae11b8e208842d38474adb0c717cd"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Game character sprite, one bridge warden, full body visible from high three-quarter view, feet at bottom center. A watchman in a long slate-blue coat with a short chalk pouch and a lantern, upright silhouette, small cap; restrained painted gouache and ink, matching reference figures. Fog Arches palette #252F39 #596D79 #ADBBBC; top left lighting. Isolated on transparent background, no cast shadow. No words, letters, signs, symbols, UI, tactical marks, watermark. Entire body and both feet visible with margin.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/inkQuarter/sorter.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        535,
+        1355
+      ],
+      "bodyHeight": 1245,
+      "drawHeight": 150,
+      "scale": 0.12048
+    }
+  }
+}
