@@ -37,6 +37,8 @@
 | UA owed cutouts 7 of 8 | 87f2e82..ac849d4 (merge) | Codex Terra / medium (recipe from Sol probe) | 0 | Codex ~4% | native alpha flag + references on every call worked; rain-light rejected; masters moved to R2 by orchestrator |
 | UA-20 Verloren Corner 19 of 19 | 9 commits (merge art/inkQuarter) | Codex Terra / medium | 0 | Codex ~6% | full pack with offline processing in the clone; masters uploaded by orchestrator (19, sha ok); border cooler than palette |
 | UA-18 trip scenes 14, UA-15 3 of 6 + door-plate | a7ea10d, 3906fd5 (merge) | Codex Terra raws -> Sonnet / medium | 0 | ~12% | 19 masters in R2 verified; scenes all blue-teal + amber (district distinction weak): playtest question; MASTERS.json union-merged by orchestrator |
+| UA-21 Thermae 10 of 14 | 4 commits (merge art/bathhouses) | Codex Terra / medium | 0 | Codex ~6% | floor-b..d and border rejected twice (floor variants as edits of floor-a is the new recipe); bath-steward foe/portrait master name collision fixed |
+| UA-23 Klokhof 16 of 16 | 10 commits (merge art/foundry) | Codex Terra / medium | 0 | Codex ~6% | full set incl. floors; one painted bell (tone variants are vector); import script /tmp/import-art.sh (see status) |
 
 ## Usage readings
 
@@ -47,3 +49,4 @@
 | 23:17 | 0% / 27% | 0% / 75% | windows reset; spawned UA floors + UA-C party (Codex), UF-A (Claude), resumed UF-B |
 | 2026-11-28 16:40 | 1% / 54% | 0% / 0% | resumed; spawned Codex H, I (Terra medium), Sonnet FT-C2 |
 | 2026-11-28 ~18:10 | 65% / 59% | 24% / 4% | Sol probe done (recipe in art briefs §0); D3 merged; spawned UD Pack 0, Codex owed-cutouts retry |
+| 2026-11-28 18:25 | 81% / 61% | 83% / 13% | both tools Narrow: no new packs until reset (Claude 21:29, Codex 21:40 Belgrade); art M, N, P, trip scenes, owed cutouts merged |
