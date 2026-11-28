@@ -1301,6 +1301,22 @@
       "bytes": 2998560,
       "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-a.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2930751,
+      "sha256": "5ad18572e7bb913ac04abf3f83c43773db7087170c089a15010b3b23744af7e6",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-d.master.png"
+    },
+    {
+      "file": "props/bathhouses/feeder.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1358427,
+      "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
+      "archiveKey": "r2:apprentices-notebook-art/props/bathhouses/feeder.master.png"
     }
   ]
 }

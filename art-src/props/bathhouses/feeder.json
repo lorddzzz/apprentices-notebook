@@ -1,0 +1,59 @@
+{
+  "id": "props/bathhouses/feeder",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "feeder",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/bathhouses/feeder.master.png",
+    "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "72aa1a80c4debb18487d79c5f54559e0e59274472414417ad4b2fe5f0c1e1322",
+      "d3b0a9e1ce0a1c22ad25bb2cce71eb7ee9825614317060f5cbd2aab47239002e"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Single compact antique bathhouse pressure gauge prop, round unnumbered face with broad wedge shaped threshold and a plain needle, bronze and limestone mounting, readable shape at small size, isolated transparent background. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match the style, proportions and finish of the attached approved anchor and Lampwater reference.",
+  "references": [
+    "art-src/anchors/seam/vent.approved.webp",
+    "src/assets/art/tiles/canals/grate.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "defringed 6181 partial-alpha pixels"
+    ]
+  }
+}

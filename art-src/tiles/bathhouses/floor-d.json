@@ -1,0 +1,60 @@
+{
+  "id": "tiles/bathhouses/floor-d",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "floor",
+  "state": "d",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bathhouses/floor-d.master.png",
+    "sha256": "5ad18572e7bb913ac04abf3f83c43773db7087170c089a15010b3b23744af7e6",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Square overhead seamless ground texture of small uneven blue-green mosaic stones, plain random scattered arrangement with occasional pale limestone stones. Uniform low contrast everywhere. No ornaments, medallions, symmetrical patterns, motifs, swirls, borders, highlights, shadows or light pools. Texture for repeated game tiles. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match attached references.",
+  "references": [
+    "art-src/anchors/seam/slick.approved.webp",
+    "/tmp/bathhouses-raw/floor-a.raw.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "5ad18572e7bb913ac04abf3f83c43773db7087170c089a15010b3b23744af7e6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true,
+    "notes": [
+      "edges shared with src/assets/art/tiles/bathhouses/floor-a.webp"
+    ]
+  }
+}
