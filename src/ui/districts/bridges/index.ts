@@ -2,6 +2,7 @@ import type { DistrictUi } from '..';
 import BridgeArt from './BridgeArt.svelte';
 import BridgeLayer from './BridgeLayer.svelte';
 import FallArt from './FallArt.svelte';
+import Crest from './Crest.svelte';
 import KeystonePiece from './KeystonePiece.svelte';
 import LootNote from './LootNote.svelte';
 import { bindEventCard } from './ledger';
@@ -20,6 +21,8 @@ import SpanPiece from './SpanPiece.svelte';
 export const BRIDGE_ART_DEFS: readonly string[] = ['warden', 'gargoyle', 'mason'];
 
 export const BRIDGES_UI: DistrictUi = {
+  // Scene and floor tiles resolve by convention (`scenes/bridges/*`, `tiles/bridges/*`); the vector floor is today's.
+  fightTheme: { id: 'bridges', scene: 'scenes/bridges/fight', crest: Crest },
   unitArt: Object.fromEntries(BRIDGE_ART_DEFS.map((def) => [def, BridgeArt])),
   fx: { fall: FallArt },
   boardLayers: [BridgeLayer],
