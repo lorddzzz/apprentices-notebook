@@ -1,5 +1,6 @@
 <script lang="ts">
   import { roomsOf, tripParty } from '$engine';
+  import { endSummaryFor } from '../../app/endSummary';
   import { game } from '../../app/instance';
   import BattleView from '../components/battle/BattleView.svelte';
   import { roomLineFor } from '../districts';
@@ -18,6 +19,17 @@
   const arena = $derived(trip ? (roomsOf(trip)[trip.encounter]?.heart ?? false) : false);
   // The inspection rules (RV-8): what the household has witnessed, null when nothing is masked.
   const inspection = $derived({ witnessed: new Set<string>(game.profile.witnessed) });
+  // The end overlay's lines, from the finished fight and the save as it is before `finishBattle`.
+  const summary = $derived(
+    session?.over
+      ? endSummaryFor({
+          state: session.state,
+          log: session.log,
+          carried: trip?.loot,
+          known: game.save.profile.named,
+        })
+      : null,
+  );
   // A district's line under the header (the canals' bonus pick, CN-10).
   const RoomLine = $derived(roomLineFor(game.save.trip?.district));
 </script>
@@ -30,6 +42,7 @@
       {district}
       {arena}
       {inspection}
+      {summary}
       continueLabel={session.state.phase === 'lost' ? 'See what is lost' : 'Gather the spoils'}
       oncontinue={() => game.finishBattle()}
     >
