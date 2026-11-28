@@ -1373,6 +1373,22 @@
       "bytes": 3028846,
       "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
       "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/arena.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2606148,
+      "sha256": "33e9e511291458d06b959f5c9b21d694dab11751c3b994d5ebc58a75ef30f0b2",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-a.master.png"
+    },
+    {
+      "file": "scenes/foundry/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2838291,
+      "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/fight.master.png"
     }
   ]
 }
