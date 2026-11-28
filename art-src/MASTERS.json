@@ -1581,6 +1581,14 @@
       "bytes": 2580852,
       "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-chipped.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-cracked.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2814260,
+      "sha256": "67648593ebbe892edaa05d7500916c3d7ac10fc4dc5210ecf286c10abbff6a8c",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-cracked.master.png"
     }
   ]
 }
