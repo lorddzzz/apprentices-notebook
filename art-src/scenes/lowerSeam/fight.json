@@ -1,0 +1,49 @@
+{
+  "id": "scenes/lowerSeam/fight",
+  "screen": "fight",
+  "district": "lowerSeam",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [750, 800],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/lowerSeam/fight.master.png",
+    "sha256": "366750a8b1a48bf06ef1254e1fd4e3d609ec79a7b744a92607b14894a6ff17d9",
+    "origSize": [1214, 1295],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "9614c66ffb3c94c0c304a9c8ac9f532390b1b94f32057533cb6f8143b402a42e",
+      "32eb25fc2caed730a831f454bb164efc113155a8befdf6468afbfefa379d1003"
+    ]
+  },
+  "crop": "centre crop",
+  "focal": null,
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#232D30", "#535E59", "#8F9280"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Portrait vertical composition 750 by 800 intended game fight backdrop, close view deep underground at the Underjoin: dark damp brick meeting a borrowed stone arch, descending stairs at the far edge, no lit lamps. Empty room with calm low contrast central 60 percent. Strict portrait framing, not panoramic. Palette #232D30 #535E59 #8F9280, no bright amber. Match the attached approved Seam anchor and style crop; palette strip supplies colours. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No figures, face, name or pen.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "/tmp/lowerSeam-raw/style.png",
+    "/tmp/lowerSeam-raw/palette.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "lowerSeam",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "366750a8b1a48bf06ef1254e1fd4e3d609ec79a7b744a92607b14894a6ff17d9",
+      "size": [1214, 1295]
+    }
+  }
+}

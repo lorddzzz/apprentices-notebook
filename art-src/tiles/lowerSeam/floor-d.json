@@ -1,0 +1,51 @@
+{
+  "id": "tiles/lowerSeam/floor-d",
+  "screen": "fight",
+  "district": "lowerSeam",
+  "subject": "floor",
+  "state": "d",
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/lowerSeam/floor-d.master.png",
+    "sha256": "273fb4898560be0701bc2918998ba0ff73fdbcd08829751e75790e0b67f60503",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "9614c66ffb3c94c0c304a9c8ac9f532390b1b94f32057533cb6f8143b402a42e",
+      "32eb25fc2caed730a831f454bb164efc113155a8befdf6468afbfefa379d1003"
+    ]
+  },
+  "crop": "centre crop; offset-wrap for floors",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#232D30", "#535E59", "#8F9280"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Overhead square seamless game ground tile: Underjoin damp patched stone with a subtle join of two brick courses, distinct arrangement of small irregular stones. Uniform evenly lit low contrast throughout, no light pools, no bright spots, no vignette. Palette #232D30 #535E59 #8F9280. Match attached approved Seam finish; style crop and palette strip. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "/tmp/lowerSeam-raw/style.png",
+    "/tmp/lowerSeam-raw/palette.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "lowerSeam",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "273fb4898560be0701bc2918998ba0ff73fdbcd08829751e75790e0b67f60503",
+      "size": [1254, 1254]
+    },
+    "tile": true,
+    "notes": ["edges shared with src/assets/art/tiles/lowerSeam/floor-a.webp"]
+  }
+}
