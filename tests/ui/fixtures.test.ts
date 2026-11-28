@@ -1,8 +1,13 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
+import { DISTRICT_IDS } from '$data';
 import { describeLog, parseBoard } from '$engine';
+import { FIXTURES, fixtureIds } from '../../src/app/dev/fixtures';
+import { startBattle } from '../../src/app/flow';
 import { buildSteps } from '../../src/app/playback';
 import { viewOfSpec } from '../../src/app/view';
+import { DISTRICT_REVIEW_RECIPES } from '../../src/ui/districts/fixtures';
 import {
+  districtReviewRows,
   OIL_CHAIN_BOARD,
   OIL_CHAIN_EVENTS,
   SHOWCASE_OVERLAY,
@@ -58,4 +63,42 @@ test('showcase board has every unit type, state and overlay piece', () => {
   expect(v.units.some((u) => u.collar)).toBe(true);
   expect(SHOWCASE_OVERLAY.intents.map((i) => i.order)).toEqual([1, 2]);
   expect(SHOWCASE_OVERLAY.badges.map((b) => b.kind)).toContain('kill');
+});
+
+/** UD-3 (Pack 0): a review recipe per district, onto UF's staged fight fixtures. */
+describe('district review recipes', () => {
+  test.each(DISTRICT_IDS)(
+    '%s: its recipe names a staged fight at the board the fixture opens',
+    (id) => {
+      const recipe = DISTRICT_REVIEW_RECIPES[id];
+      const fixture = FIXTURES[recipe.fixture];
+      expect(fixtureIds()).toContain(recipe.fixture);
+      expect(fixture.route).toBe('trip');
+      expect(fixture.expect).toBe('end-turn');
+      const { state } = startBattle(fixture.save());
+      expect([state.width, state.height]).toEqual([recipe.size.w, recipe.size.h]);
+      expect(recipe.sizes.join(' ')).toContain(`${recipe.size.w}×${recipe.size.h}`);
+    },
+  );
+
+  test('canals maps to fight-lampwater and seam to fight-seam', () => {
+    expect(DISTRICT_REVIEW_RECIPES.canals.fixture).toBe('fight-lampwater');
+    expect(DISTRICT_REVIEW_RECIPES.seam.fixture).toBe('fight-seam');
+  });
+
+  test('every recipe is zero-art with the 44/34 safe insets and an expectation to check', () => {
+    for (const id of DISTRICT_IDS) {
+      const r = DISTRICT_REVIEW_RECIPES[id];
+      expect(r.zeroArt, id).toBe(true);
+      expect(r.safeInsets, id).toEqual({ top: 44, bottom: 34 });
+      expect(r.expected.length, id).toBeGreaterThan(2);
+    }
+  });
+
+  test('the Gallery adapter has a row per id with a colour and a greyscale link', () => {
+    const rows = districtReviewRows();
+    expect(rows.map((r) => r.id)).toEqual([...DISTRICT_IDS]);
+    expect(rows.find((r) => r.id === 'canals')?.href).toBe('#/fixture?name=fight-lampwater');
+    for (const r of rows) expect(r.hrefGrey).toBe(`${r.href}&grey=1`);
+  });
 });

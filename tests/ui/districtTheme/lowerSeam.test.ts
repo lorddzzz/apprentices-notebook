@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { DISTRICT_UI, crestFor } from '../../../src/ui/districts';
+import { crestFor, DISTRICT_UI } from '../../../src/ui/districts';
 
 /** UD skeleton (Pack 0), owned by this district's pack from here on: theme and crest registration. */
 const ID = 'lowerSeam' as const;

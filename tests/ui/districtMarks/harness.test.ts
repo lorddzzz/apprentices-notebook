@@ -26,7 +26,7 @@ describe('scanDecorative', () => {
     expect(isRedHex('#8a5a44')).toBe(false); // brown, low saturation
     expect(isRedHex('#808080')).toBe(false);
     expect(isRedHex('#2244cc')).toBe(false);
-    expect(isRedHex('#cc2266')).toBe(false); // hue ~340 edge is red-ish: checked below
+    expect(isRedHex('#cc2266')).toBe(false); // hue 336: just outside the band
   });
 
   test('--gold, --danger and an --overlay-* fill are offences; an --overlay-* stroke is not', () => {
