@@ -133,8 +133,8 @@
     text-align: center;
     text-decoration: none;
     color: var(--ink);
-    border: 1px solid var(--ink-faint);
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     background: var(--parchment);
   }
   .visit .big {
