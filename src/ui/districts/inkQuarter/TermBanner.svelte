@@ -49,6 +49,8 @@
     color: var(--ink);
   }
   .over .count {
-    color: var(--danger);
+    color: var(--ink);
+    font-weight: 800;
+    text-decoration: underline;
   }
 </style>

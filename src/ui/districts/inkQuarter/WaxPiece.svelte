@@ -21,8 +21,8 @@
   and the "held" padlock marks whoever it holds.
 -->
 <g transform="scale({k})" data-piece-art="inkQuarter:wax" data-rounds={rounds}>
-  <path d={BLOB} fill="var(--danger)" stroke="var(--parchment)" stroke-width="8" stroke-linejoin="round" paint-order="stroke" />
-  <path d={BLOB} fill="var(--danger)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
+  <path d={BLOB} fill="var(--district-mid, var(--ink-soft))" stroke="var(--parchment)" stroke-width="8" stroke-linejoin="round" paint-order="stroke" />
+  <path d={BLOB} fill="var(--district-mid, var(--ink-soft))" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
   <circle cx="50" cy="50" r="20" fill="none" stroke="var(--parchment)" stroke-width="3" opacity="0.7" />
   {#each { length: rounds } as _, i (i)}
     <circle cx={50 + (i - (rounds - 1) / 2) * 12} cy="84" r="4" fill="var(--parchment)" stroke="var(--ink)" stroke-width="2" />

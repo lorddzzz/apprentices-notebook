@@ -3,6 +3,7 @@ import AddressPiece from './AddressPiece.svelte';
 import ClockBanner from './ClockBanner.svelte';
 import ClockCount from './ClockCount.svelte';
 import ClockPiece from './ClockPiece.svelte';
+import Crest from './Crest.svelte';
 import ForwardPiece from './ForwardPiece.svelte';
 import ForwardRing from './ForwardRing.svelte';
 import OrderPiece from './OrderPiece.svelte';
@@ -27,6 +28,14 @@ export const STAFF_DEFS: readonly string[] = [
 ];
 
 export const INK_QUARTER_UI: DistrictUi = {
+  // Scene, arena and floor tiles resolve by convention (`scenes/inkQuarter/*`, `tiles/inkQuarter/*`); the vector floor is a dusty vellum.
+  fightTheme: {
+    id: 'inkQuarter',
+    scene: 'scenes/inkQuarter/fight',
+    arena: 'scenes/inkQuarter/arena',
+    tileTone: '#cdbf9f',
+    crest: Crest,
+  },
   unitArt: Object.fromEntries(STAFF_DEFS.map((def) => [def, StaffArt])),
   tripLines: termStatusLines,
   banners: [TermBanner, ClockBanner],

@@ -19,8 +19,8 @@
 -->
 <g data-mark="inkQuarter:forwardRing">
   {#if to}
-    <line x1={from.x} y1={from.y} x2={c.x} y2={c.y} stroke="var(--danger)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 11" />
+    <line x1={from.x} y1={from.y} x2={c.x} y2={c.y} stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 11" />
   {/if}
-  <circle cx={c.x} cy={c.y - 6} r="44" fill="var(--danger)" fill-opacity="0.12" stroke="var(--danger)" stroke-width="7" stroke-dasharray="16 8" />
+  <circle cx={c.x} cy={c.y - 6} r="44" fill="var(--ink)" fill-opacity="0.12" stroke="var(--ink)" stroke-width="7" stroke-dasharray="16 8" />
   <circle cx={c.x} cy={c.y - 6} r="52" fill="none" stroke="var(--m-brass)" stroke-width="4" />
 </g>
