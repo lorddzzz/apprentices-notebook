@@ -28,6 +28,7 @@
 | UF-4 | be2c0e6 | Opus / high | 0 | ~5% | dev fixture loader (memory backend, go replace), burnt-threshold replay + study-fresh, grey=1; report lost, reviewed from branch |
 | UF-2 | b49271d | Opus / high | 0 | ~6% | registry, artMeta, role art:check (both gates), inventory; 26+8+5 tests; proposals accepted (2 MiB single-asset cap, ±4 px ground tolerance) |
 | FT-C2 (Pack C follow-ups 1-5) | 189a26f | Sonnet / medium | 0 | ~4% | speed to FxLayer/markers/BeatCard, caption hidden under Readout, Lab `named`, aimed unit anchor; item 6 (jar) not done; autofixer not run |
+| UA-13 23 of 24, UA-16 3 of 4 | 88d3b5f, 393b58b (merge 40ddbcf) | Sonnet / medium (processing of Codex Terra medium raws) | 0 | ~14% | Lampwater + transitions processed, 26 masters uploaded; lamp-pool, rain-light owed; Codex H/I returned raws only (no registry) |
 
 ## Usage readings
 
