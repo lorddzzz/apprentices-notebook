@@ -3,6 +3,7 @@
   import { crossroadsView } from '../../app/crossroads';
   import { game } from '../../app/instance';
   import { href } from '../../app/routes';
+  import { markNavigation } from '../../app/transition';
   import AppHeader from '../components/common/AppHeader.svelte';
   import CityScene from '../components/trip/CityScene.svelte';
   import CrossroadsActions from '../components/trip/CrossroadsActions.svelte';
@@ -56,7 +57,10 @@
 
     <footer>
       <a class="link" href={href('codex')}>Read the notebook</a>
-      <CrossroadsActions {view} onpush={() => game.pushOn()} onhome={() => game.returnHome()} />
+      <CrossroadsActions {view} onpush={() => game.pushOn()} onhome={() => {
+          markNavigation({ from: 'crossroads', to: 'tripPage' });
+          game.returnHome();
+        }} />
     </footer>
   </section>
 {/if}

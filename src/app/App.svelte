@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Toasts from '../ui/components/common/Toasts.svelte';
+  import TransitionLayer from '../ui/components/home/TransitionLayer.svelte';
   import Bench from '../ui/screens/Bench.svelte';
   import Cleared from '../ui/screens/Cleared.svelte';
   import Codex from '../ui/screens/Codex.svelte';
@@ -96,6 +97,7 @@
   {:else if resolved.screen === 'credits'}
     <Credits />
   {/if}
+  <TransitionLayer screen={resolved.screen} />
   <Toasts />
 </main>
 

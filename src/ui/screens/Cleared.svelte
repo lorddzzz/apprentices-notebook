@@ -2,6 +2,7 @@
   import { LOWEST_FLOOR_LINE } from '$data/narration';
   import { clearedHeading } from '../../app/drawing';
   import { game } from '../../app/instance';
+  import { markNavigation } from '../../app/transition';
   import ActionButton from '../components/common/ActionButton.svelte';
   import AppHeader from '../components/common/AppHeader.svelte';
   import CarriedList from '../components/trip/CarriedList.svelte';
@@ -41,7 +42,10 @@
     </div>
 
     <footer>
-      <ActionButton onclick={() => game.returnHome()} testid="return">
+      <ActionButton onclick={() => {
+          markNavigation({ from: 'cleared', to: 'tripPage' });
+          game.returnHome();
+        }} testid="return">
         Return home with {trip.loot.length} {trip.loot.length === 1 ? 'find' : 'finds'}
       </ActionButton>
     </footer>
