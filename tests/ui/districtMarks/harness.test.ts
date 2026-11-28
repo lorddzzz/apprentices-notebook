@@ -44,25 +44,19 @@ describe('scanDecorative', () => {
 
 describe('expectMarksWithin', () => {
   test('an unlisted offence fails and a stale entry fails', () => {
-    // seam is offending in CycleBanner only (danger): an empty allowlist must fail ...
-    expect(() => expectMarksWithin('seam', {})).toThrow();
-    // ... and an entry that does not offend is stale.
-    expect(() =>
-      expectMarksWithin('seam', {
-        'seam/CycleBanner.svelte': ['danger'],
-        'seam/MarginaliaToken.svelte': ['danger'],
-        'seam/HandTile.svelte': ['gold'],
-      }),
-    ).toThrow();
+    // seam is clean (UD-17): any entry is stale and must fail
+    expect(() => expectMarksWithin('seam', { 'seam/CycleBanner.svelte': ['danger'] })).toThrow();
+    // a synthetic offending source is found by the scanner
+    expect(scanDecorative('<g fill="var(--danger)" stroke="#d02020"/>').map((o) => o.rule)).toEqual(
+      ['red-hex', 'danger'],
+    );
   });
 
   test('a tactical file may never be allowlisted', () => {
     expect(() =>
-      expectMarksWithin(
-        'seam',
-        { 'seam/CycleBanner.svelte': ['danger'], 'seam/MarginaliaToken.svelte': ['danger'] },
-        ['seam/CycleBanner.svelte'],
-      ),
+      expectMarksWithin('seam', { 'seam/CycleBanner.svelte': ['danger'] }, [
+        'seam/CycleBanner.svelte',
+      ]),
     ).toThrow();
   });
 
