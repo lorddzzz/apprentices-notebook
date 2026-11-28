@@ -965,6 +965,14 @@
       "bytes": 2015766,
       "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
       "archiveKey": "r2:apprentices-notebook-art/scenes/home/desk-vignette.master.webp"
+    },
+    {
+      "file": "props/shared/fx-oil-catch.master.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 360538,
+      "sha256": "5f700a0aa4fd8e6070a1ff5f606a06fbf037646e4506dc9cf20fb88faaf4c6d7",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/fx-oil-catch.master.webp"
     }
   ]
 }
