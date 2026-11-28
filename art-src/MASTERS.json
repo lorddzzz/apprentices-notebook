@@ -1565,6 +1565,14 @@
       "bytes": 1260142,
       "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
       "archiveKey": "r2:apprentices-notebook-art/props/bridges/keystone.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-sound.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2819020,
+      "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-sound.master.png"
     }
   ]
 }
