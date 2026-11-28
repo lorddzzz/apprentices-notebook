@@ -1,0 +1,59 @@
+{
+  "id": "portraits/foundry/carillonneur",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "carillonneur",
+  "state": null,
+  "role": "portrait",
+  "size": [
+    192,
+    192
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/portraits/foundry/carillonneur.master.png",
+    "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached person into a square head and shoulders portrait. SAME stern man, beard, high collar and tall bell-shaped hat. Show the COMPLETE hat including its top loop, with generous clear space above, and shoulders below. Plain flat solid painted wall #6F6956 filling the background to the edges. Matte gouache, top-left light, palette #292A2A #6F6956 #B19060. No text, letters, pseudo-writing, numbers, border, frame, UI or watermark.",
+  "references": [
+    "/tmp/foundry-raw/foes-carillonneur.png",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}
