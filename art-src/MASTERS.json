@@ -1117,6 +1117,14 @@
       "bytes": 970990,
       "sha256": "079c2e5e6526a6831cda1522c675aee80bcd23a09dfb46dd7c29731805641d37",
       "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/letter.master.png"
+    },
+    {
+      "file": "props/inkQuarter/clock.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1654345,
+      "sha256": "770abe9d34ad6e5ae54a3442f7c7f1053c4bf404061203e18562cd7245390364",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/clock.master.png"
     }
   ]
 }
