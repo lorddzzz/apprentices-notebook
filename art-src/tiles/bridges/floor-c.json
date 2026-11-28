@@ -1,0 +1,62 @@
+{
+  "id": "tiles/bridges/floor-c",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "floor",
+  "state": "c",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/floor-c.master.png",
+    "sha256": "36d6ac490aec731d7d63e370e477abcb669945f9af3e0f9043130514af4532cf",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "829115dc4db35e46b87c97b30b7206ded750d1f4d9874c5e70ec6936283d85b9"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Square directly overhead seamless game floor texture, subtle variation on first reference: uniform fine-grained blue-grey slate with faint irregular wear and small mineral flecks, nearly uniform tone. No brickwork, seams, stripes, pools, shadows, or gradients. Uniform edges for repeating 128px tile. Restrained painted gouache and ink, palette #252F39 #596D79 #ADBBBC. No words, letters, symbols, UI, arrows or tactical marks.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-c.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "36d6ac490aec731d7d63e370e477abcb669945f9af3e0f9043130514af4532cf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true,
+    "notes": [
+      "edges shared with src/assets/art/tiles/bridges/floor-a.webp"
+    ]
+  }
+}

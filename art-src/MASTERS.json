@@ -1621,6 +1621,14 @@
       "bytes": 2235058,
       "sha256": "f3237be1d16514636786bd3bfb5eb82f4a08ce3a6cf7582ce4476fe199a6bcf3",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-b.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2239646,
+      "sha256": "36d6ac490aec731d7d63e370e477abcb669945f9af3e0f9043130514af4532cf",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-c.master.png"
     }
   ]
 }
