@@ -2,6 +2,7 @@ import type { DistrictUi } from '..';
 import BathDome from './BathDome.svelte';
 import BoilArt from './BoilArt.svelte';
 import BoilBanner from './BoilBanner.svelte';
+import Crest from './Crest.svelte';
 import BathArt from './foes/BathArt.svelte';
 import LabHeat from './foes/LabHeat.svelte';
 import { BATH_ART_DEFS } from './foes/view';
@@ -17,6 +18,14 @@ import { BATH_OFFER_LABELS } from './heat/view';
  * by the board's FxLayer). BH-13: the heat's trip screens and the plunge card. BH-14: the foes' tokens (`BathToken`, drawn dissolved on a cloud tile) and the Lab's heat selector.
  */
 export const BATHHOUSES_UI: DistrictUi = {
+  // Scene and arena resolve by convention (`scenes/bathhouses/*`); the floor tile is the merged `floor-a`, the rest fall back to the shared vector tiles.
+  fightTheme: {
+    id: 'bathhouses',
+    scene: 'scenes/bathhouses/fight',
+    arena: 'scenes/bathhouses/arena',
+    tiles: { floor: 'tiles/bathhouses/floor-a' },
+    crest: Crest,
+  },
   banners: [BoilBanner],
   unitArt: Object.fromEntries(BATH_ART_DEFS.map((def) => [def, BathArt])),
   fx: { boil: BoilArt },
