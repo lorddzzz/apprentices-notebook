@@ -1605,6 +1605,14 @@
       "bytes": 2432566,
       "sha256": "a55734a0e32759532f1b9623a9ec4b968ea79be0061288b7fb1b4ba15cd32be3",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/drop-edge.master.png"
+    },
+    {
+      "file": "scenes/bridges/arena.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2477465,
+      "sha256": "f7964e22c74b9a6ba259c91ebcfad0bee867938e0db7591a35024da5d27aa725",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/arena.master.png"
     }
   ]
 }
