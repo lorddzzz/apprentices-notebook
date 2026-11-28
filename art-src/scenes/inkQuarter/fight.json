@@ -27,9 +27,13 @@
   },
   "crop": "",
   "focal": null,
-  "angle": "",
+  "angle": "flat",
   "light": "top-left",
-  "palette": [],
+  "palette": [
+    "#272632",
+    "#656475",
+    "#A28D6D"
+  ],
   "model": "unexposed",
   "prompt": "Edit the attached Lampwater scene into a Verloren Corner dead-letter office fight background. Preserve the reference's painted 2D gouache finish and calm composition, but replace the quay with shadowy sorters' racks, blank dusty envelopes and desaturated wax, lit softly from upper left. Palette #272632 #656475 #A28D6D. Portrait near-square scene for 750x800, muted, calm central 60%, no people, no text or pseudo-lettering, no symbols, no grid, no UI, no tactical marks, no watermark. Second image is an approved finish anchor.",
   "references": [

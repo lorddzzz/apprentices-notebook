@@ -26,9 +26,13 @@
   },
   "crop": "",
   "focal": null,
-  "angle": "",
+  "angle": "high-3/4",
   "light": "top-left",
-  "palette": [],
+  "palette": [
+    "#272632",
+    "#656475",
+    "#A28D6D"
+  ],
   "model": "unexposed",
   "prompt": "Edit the attached circular plate into an antique clock-face token: clearly visible two dark metal hands joined at the center, four simple small hour ticks, no numerals. A flat desaturated red-brown circular face with a thin brass rim. Isolated cutout, no surrounding glow or shadow. Painted 2D gouache, fine grain, top-left light. No lettering, numbers, pseudo-writing, UI, arrows, tactical marks or watermark.",
   "references": [

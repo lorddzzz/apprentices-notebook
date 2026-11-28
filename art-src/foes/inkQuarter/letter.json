@@ -30,9 +30,13 @@
   },
   "crop": "",
   "focal": null,
-  "angle": "",
+  "angle": "high-3/4",
   "light": "top-left",
-  "palette": [],
+  "palette": [
+    "#272632",
+    "#656475",
+    "#A28D6D"
+  ],
   "model": "unexposed",
   "prompt": "Transform the reference figure into one inert closed blank envelope sealed with a small wax disc, grounded upright on its bottom edge; no person. High 3/4 camera, single isolated figure on transparent background, no ground shadow. Painted 2D game art, broad matte gouache value masses, fine grain and sparse inked material edges, top-left light. District palette #272632 #656475 #A28D6D. Match the style, proportions and finish of the attached approved anchors and Lampwater reference. No text, letters, numbers, pseudo-writing, UI, tactical marks, arrows, grids, rings, pips, watermark, baked shadow or side rim light.",
   "references": [

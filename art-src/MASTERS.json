@@ -1133,6 +1133,14 @@
       "bytes": 2418747,
       "sha256": "69e871900b6677c629aeec5d5cc32e264f64c829fa706968c77ab32dd1045bf3",
       "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/border.master.png"
+    },
+    {
+      "file": "portraits/inkQuarter/postmaster.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1954267,
+      "sha256": "3ab8a39b4097537b3f5d2da1a353a470158748ba3bcb22e9afd5d32a19450966",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/inkQuarter/postmaster.master.png"
     }
   ]
 }

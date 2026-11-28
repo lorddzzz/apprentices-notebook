@@ -27,9 +27,13 @@
   },
   "crop": "",
   "focal": null,
-  "angle": "",
+  "angle": "flat",
   "light": "top-left",
-  "palette": [],
+  "palette": [
+    "#272632",
+    "#656475",
+    "#A28D6D"
+  ],
   "model": "unexposed",
   "prompt": "Edit the attached fight scene to show an empty postmaster's counter in a dead-letter sorting office with blank envelopes and dusty racks. Fill the entire rectangular canvas edge to edge with painted solid interior, no holes, no transparency in scenery, no figures. Muted matte gouache, calm central 60%, top-left light, palette #272632 #656475 #A28D6D. Match the attached approved finish. No text, pseudo-lettering, numbers, UI, tactical marks, arrows or watermark.",
   "references": [
