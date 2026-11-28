@@ -12,8 +12,12 @@ export function cellCenter(c: Coord): Coord {
   return { x: c.x * CELL + CELL / 2, y: c.y * CELL + CELL / 2 };
 }
 
-export function boardViewBox(width: number, height: number): string {
-  return `${-GUTTER} ${-GUTTER} ${width * CELL + GUTTER} ${height * CELL + GUTTER}`;
+/**
+ * `headroom` adds drawing units above the label gutter, for a large figure in the top row (FT-22):
+ * the board is then a little smaller, but a 2-cell-tall boss is never clipped.
+ */
+export function boardViewBox(width: number, height: number, headroom = 0): string {
+  return `${-GUTTER} ${-GUTTER - headroom} ${width * CELL + GUTTER} ${height * CELL + GUTTER + headroom}`;
 }
 
 /** A standing figure rises a third of a cell into the row above (FT-D10). */
@@ -62,9 +66,10 @@ export function boardLayout(
   rows: number,
   availW: number,
   availH: number,
+  extraTop = 0,
 ): BoardLayout {
   const unitsW = cols * CELL + GUTTER;
-  const unitsH = rows * CELL + GUTTER;
+  const unitsH = rows * CELL + GUTTER + extraTop;
   const scale = Math.max(0, Math.min(availW / unitsW, availH / unitsH));
   const height = unitsH * scale;
   const cell = CELL * scale;
@@ -75,7 +80,7 @@ export function boardLayout(
     height,
     gutter: GUTTER * scale,
     lap: LAP * scale,
-    headroom: GUTTER * scale + (Math.max(availH, 0) - height) / 2,
+    headroom: (GUTTER + extraTop) * scale + (Math.max(availH, 0) - height) / 2,
   };
 }
 

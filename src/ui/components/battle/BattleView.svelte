@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { DISTRICTS, type DistrictId } from '$data';
+  import type { EnemyId } from '$data/types';
   import { canUndoMove, castableSpells, findUnit, members, roomsOf, tripParty } from '$engine';
   import { rulePreview } from '$engine/rules';
   import type { BattleSession } from '../../../app/battle.svelte';
@@ -8,9 +9,10 @@
   import { actionLabel } from '../../../app/describe';
   import { game } from '../../../app/instance';
   import { spellChipModel } from '../../../app/spellChip';
-  import { inSlotOrder } from '../../../app/view';
+  import { inSlotOrder, type UnitView } from '../../../app/view';
   import DistrictBanners from '../../districts/DistrictBanners.svelte';
   import BattleBoard from '../board/BattleBoard.svelte';
+  import { foeHeaderKind } from '../board/fightArt';
   import RuleMeter from '../board/RuleMeter.svelte';
   import ActionBar from './ActionBar.svelte';
   import BeatCard from './BeatCard.svelte';
@@ -106,6 +108,17 @@
     return b && b.kind !== 'ordinary' ? { name: b.name, first: b.first, kind: b.kind } : null;
   });
   const chip = $derived(spellChipModel(spells, input));
+  // The header's second line (FT-21): a boss or rival, with the room's rule when it has a gauge.
+  const rule = $derived(meters[0] ? `${meters[0].label} ${meters[0].value}/${meters[0].max}` : null);
+  const hasBoss = $derived(
+    view.units.some((u) => u.kind === 'enemy' && u.alive && foeHeaderKind(u.def as EnemyId)),
+  );
+  const ended = $derived(session.over && (battle.phase === 'won' || battle.phase === 'lost'));
+  // Reading a rival (a tap on his header) is the same as tapping his tile with nothing selected.
+  function readRival(u: UnitView): void {
+    session.cancel();
+    session.tapCell(u.pos);
+  }
   // The sheet is open only while it makes sense: nobody is selected, or a chain plays, closes it.
   const sheetShown = $derived(sheetOpen && !busy && !!selected);
   const targeting = $derived(
@@ -129,6 +142,10 @@
   const hurtsParty = $derived(input.kind === 'confirm' && input.preview.hurt.length > 0);
 </script>
 
+{#snippet status()}
+  <BossHeader units={view.units} {rule} onread={readRival} />
+{/snippet}
+
 <section
   class="battle"
   class:fight={chrome}
@@ -144,16 +161,16 @@
       {rooms}
       busy={busy}
       onpocket={() => (pocketOpen = !pocketOpen)}
+      status={hasBoss ? status : undefined}
     />
   {/if}
   <div class="body">
-    <!-- Lab and Threshold put their own top here; the fight's own lines (banners, the boss, a
-         rival's tricks) stay in flow until FT-21 folds them into the header and the board. -->
+    <!-- Lab and Threshold put their own top here, and keep their boss line in flow; a trip fight's
+         boss and rival line is the header's second line, its tricks overlay the board (FT-21). -->
     <div class="lead" class:legacy={chrome}>
       {@render top()}
       <DistrictBanners {battle} trip={session.mode === 'trip' ? game.save.trip : null} log={session.log} />
-      <TrickBanner tricks={session.overlay.tricks ?? []} />
-      <BossHeader units={view.units} />
+      {#if !chrome}<BossHeader units={view.units} {rule} />{/if}
     </div>
 
     <div class="board-wrap" class:reserve={hasNext || meters.length > 0}>
@@ -179,6 +196,7 @@
         {:else}
           <Caption text={session.caption.text} tone={session.caption.tone} />
         {/if}
+        <TrickBanner tricks={session.overlay.tricks ?? []} />
       </div>
       <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
       {#if meters.length > 0}
@@ -200,18 +218,19 @@
           Next round
         </button>
       {/if}
-      {#if session.over && (battle.phase === 'won' || battle.phase === 'lost')}
-        <EndOverlay
-          phase={battle.phase}
-          label={continueLabel}
-          {oncontinue}
-          onlog={() => (logOpen = true)}
-          {summary}
-          {inspection}
-        />
-      {/if}
     </div>
 
+    {#if ended && (battle.phase === 'won' || battle.phase === 'lost')}
+      <!-- FT-23: the end overlay takes the bottom stack's place; the board above stays whole. -->
+      <EndOverlay
+        phase={battle.phase}
+        label={continueLabel}
+        {oncontinue}
+        onlog={() => (logOpen = true)}
+        {summary}
+        {inspection}
+      />
+    {:else}
     <!-- While a chain plays only the board (tap faster) and Skip answer; the rest is inert (FT-D4). -->
     <div class="stack-row" inert={busy}>
       <PartyStrip
@@ -250,6 +269,7 @@
       onendturn={() => session.endTurn()}
       onskip={() => session.skip()}
     />
+    {/if}
   </div>
 </section>
 

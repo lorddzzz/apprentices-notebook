@@ -11,7 +11,7 @@
 </script>
 
 <!--
-  A rival's tricks under the room's header (RV-13): one line per telegraphed trick, drawn from the
+  A rival's tricks overlaying the board's top edge (RV-13, FT-21): one line per telegraphed trick, drawn from the
   trick's own `draw` descriptor. Its name, what it does and where, the `n/m` of a sequence and the
   rounds left; the board shows the same tiles, units and objects.
 -->
@@ -40,11 +40,14 @@
     flex-direction: column;
     gap: 2px;
     margin: 0;
-    padding: 0;
+    padding: 3px var(--space-2);
     list-style: none;
     font-size: 13px;
     line-height: 1.25;
-    color: var(--ink-soft);
+    /* Over the board's top edge (FT-21): a dark strip, so it reads on any scene and in greyscale. */
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: color-mix(in srgb, var(--night) 84%, transparent);
+    color: var(--parchment);
   }
   .trick {
     display: flex;
@@ -53,7 +56,7 @@
   }
   .mark {
     flex: none;
-    color: var(--danger);
+    color: var(--lamp);
   }
   .text {
     flex: 1;
@@ -62,14 +65,14 @@
   }
   .text b {
     font-style: normal;
-    color: var(--ink);
+    color: var(--parchment);
   }
   .count {
     flex: none;
     font: bold 13px var(--mono);
-    color: var(--ink);
+    color: var(--parchment);
   }
   .warn {
-    color: var(--danger);
+    color: var(--lamp);
   }
 </style>

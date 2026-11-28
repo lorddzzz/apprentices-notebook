@@ -12,7 +12,7 @@ import SeamMargin from './SeamMargin.svelte';
  */
 export const SEAM_UI: DistrictUi = {
   // Scene, tile and arena art resolve by convention (`scenes/seam/fight`, `tiles/seam/*`); the vector floor is a warm paper tone.
-  fightTheme: { id: 'seam', tileTone: '#d8c2a6', crest: SeamCrest },
+  fightTheme: { id: 'seam', arena: 'scenes/seam/arena', tileTone: '#d8c2a6', crest: SeamCrest },
   banners: [CycleBanner],
   unitArt: { marginalia: MarginaliaArt },
   highlightArt: { [HAND_HIGHLIGHT]: HandTile },

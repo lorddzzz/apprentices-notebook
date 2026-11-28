@@ -102,9 +102,14 @@ export function foeHeaderKind(def: EnemyId): 'rival' | 'boss' | undefined {
   return ENEMIES[def].boss ? 'boss' : undefined;
 }
 
+/** A true boss, the mother or the marginalia: drawn from the large canvas (FT-D8). Rivals are not. */
+export function isLargeFoe(def: EnemyId): boolean {
+  return foeHeaderKind(def) === 'boss' || def === 'mother' || def === 'marginalia';
+}
+
 const LARGE_FIGURES = new Set(
   ENEMY_IDS.flatMap((def) => {
-    if (foeHeaderKind(def) !== 'boss' && def !== 'mother' && def !== 'marginalia') return [];
+    if (!isLargeFoe(def)) return [];
     const id = enemyArtId(def);
     return id ? [id] : [];
   }),
