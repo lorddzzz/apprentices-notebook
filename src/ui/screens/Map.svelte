@@ -16,6 +16,10 @@
   import Unseen from '../components/common/Unseen.svelte';
   import DistrictNode from '../components/map/DistrictNode.svelte';
   import SetOutSheet from '../components/map/SetOutSheet.svelte';
+  import PocketButton from '../components/pocket/PocketButton.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import { DISTRICT_UI } from '../districts';
 
   // New ink shows once: remember what was fresh on arrival, then mark the map seen.
@@ -59,9 +63,13 @@
   const UnderNode = DISTRICT_UI.lowerSeam?.underNode;
   const UnderPages = DISTRICT_UI.inkedPage?.underPages;
   // Dev check only: `window.__lowerFloors = [...]` draws fixture floors under the Seam.
-  const fixtureFloors = import.meta.env.DEV ? (window as { __lowerFloors?: DistrictId[] }).__lowerFloors : undefined;
+  const fixtureFloors = import.meta.env.DEV && typeof window !== 'undefined' ? (window as { __lowerFloors?: DistrictId[] }).__lowerFloors : undefined;
   // The page grows with what hangs under the Seam (pages, the door row); the nodes keep their layer.
   const pageHeight = $derived(mapPageHeight(pagesExtra(underSeam(game.profile, undefined, fixtureFloors))));
+  // The pocket notebook (UT-10): read-only, over the party the save holds.
+  const pocket = new PocketController();
+  $effect(() => () => pocket.dispose());
+  const pocketSource = $derived(pocketSourceFor(game.profile, null));
   let target = $state<DistrictId | null>(null);
   /** The drawn page Set out is open for (EN-7), when `target` is 'inkedPage'. */
   let pageSlot = $state<0 | 1 | 2 | null>(null);
@@ -106,7 +114,17 @@
     {#snippet crest()}
       <a class="back" href={href('study')} data-testid="map-back">&larr; Study</a>
     {/snippet}
+    {#snippet right()}
+      <PocketButton onclick={() => pocket.toggle()} />
+    {/snippet}
   </AppHeader>
+  <PocketSheet
+    controller={pocket}
+    context="trip"
+    primaryLabel="Back to the map"
+    source={pocketSource}
+    onclose={() => pocket.close()}
+  />
   <div class="scroll" bind:this={scroller}>
     <div class="page" style:height="{pageHeight}px">
       <div class="layer" style:height="{MAP_PAGE_HEIGHT}px">
