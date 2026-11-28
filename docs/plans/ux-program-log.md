@@ -27,6 +27,7 @@
 | FT-13, FT-14, FT-15, FT-16, FT-16w | 28b6e19..955f85b | Sonnet / high | 1 (limit pause) | ~15% | spell chip, header, stack 200 px, wiring; 34 tests; 49.6 px cells at 812, 38.2 at 667 |
 | UF-4 | be2c0e6 | Opus / high | 0 | ~5% | dev fixture loader (memory backend, go replace), burnt-threshold replay + study-fresh, grey=1; report lost, reviewed from branch |
 | UF-2 | b49271d | Opus / high | 0 | ~6% | registry, artMeta, role art:check (both gates), inventory; 26+8+5 tests; proposals accepted (2 MiB single-asset cap, ±4 px ground tolerance) |
+| FT-C2 (Pack C follow-ups 1-5) | 189a26f | Sonnet / medium | 0 | ~4% | speed to FxLayer/markers/BeatCard, caption hidden under Readout, Lab `named`, aimed unit anchor; item 6 (jar) not done; autofixer not run |
 
 ## Usage readings
 
@@ -35,3 +36,4 @@
 | 2026-11-26 start | 1% / 19% | 3% / 61% | wave 0 spawn |
 | 22:48 | 93% / 27% | 92% / 75% | throttled; B1 merged |
 | 23:17 | 0% / 27% | 0% / 75% | windows reset; spawned UA floors + UA-C party (Codex), UF-A (Claude), resumed UF-B |
+| 2026-11-28 16:40 | 1% / 54% | 0% / 0% | resumed; spawned Codex H, I (Terra medium), Sonnet FT-C2 |

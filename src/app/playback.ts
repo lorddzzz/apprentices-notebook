@@ -121,7 +121,7 @@ function anchorOf(event: GameEvent, before: BoardView): Coord | null {
           target.kind === 'tile' ? target.at : before.units.find((u) => u.id === target.unit)?.pos;
         if (at) return at;
       }
-      return event.source ? null : null;
+      return null;
     case 'drift':
       return event.units[0]?.to ?? event.floats[0]?.to ?? event.floats[0]?.from ?? null;
     case 'stateFades':
