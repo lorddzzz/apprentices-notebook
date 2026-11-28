@@ -1,0 +1,68 @@
+{
+  "id": "foes/bridges/mason",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "mason",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bridges/mason.master.png",
+    "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
+    "origSize": [
+      1199,
+      1312
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "a26cb0a34c13468f92dc9ced64711c3c62106bd4ed3199a02f0e60f73f2f89b0"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Game character sprite, one bridge mason, high three-quarter view, full body and both feet visible, ground contact bottom center. Stocky working mason with a broad pale stone-dust apron, rolled sleeves and a small mallet; distinct low broad silhouette. Hand-painted gouache and fine ink as reference figures, top-left lighting, palette #252F39 #596D79 #ADBBBC. Isolated on transparent background, no glow or cast shadow. No letters, symbols, numbers, UI, tactical marks, or watermark.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/inkQuarter/sealer.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
+      "size": [
+        1199,
+        1312
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        590,
+        1270
+      ],
+      "bodyHeight": 1205,
+      "drawHeight": 150,
+      "scale": 0.12448
+    }
+  }
+}

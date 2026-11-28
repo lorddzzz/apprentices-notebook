@@ -1525,6 +1525,14 @@
       "bytes": 801395,
       "sha256": "d7cbc121fd8db221b2e1a18bf1db84925a38ca7129ddc334b3b7db63ea859746",
       "archiveKey": "r2:apprentices-notebook-art/foes/bridges/gargoyle.master.png"
+    },
+    {
+      "file": "foes/bridges/mason.master.png",
+      "width": 1199,
+      "height": 1312,
+      "bytes": 1403151,
+      "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/mason.master.png"
     }
   ]
 }
