@@ -1,0 +1,55 @@
+{
+  "id": "props/lowerSeam/sealed-door",
+  "screen": "fight",
+  "district": "lowerSeam",
+  "subject": "sealed-door",
+  "state": null,
+  "role": "figure",
+  "size": [128, 176],
+  "alpha": true,
+  "groundContact": [64, 160],
+  "master": {
+    "path": "art-src/props/lowerSeam/sealed-door.master.png",
+    "sha256": "129fbe4bc60ca021b2ddc7104d4050e41b23d5f76cebabac0175d1f89584c469",
+    "origSize": [1024, 1536],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "9614c66ffb3c94c0c304a9c8ac9f532390b1b94f32057533cb6f8143b402a42e",
+      "32eb25fc2caed730a831f454bb164efc113155a8befdf6468afbfefa379d1003"
+    ]
+  },
+  "crop": "source contact and height",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": ["#232D30", "#535E59", "#8F9280"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Single isolated sealed wooden arched door with plain horizontal iron braces, high 3/4 game prop, full object entirely visible and centred with clean crisp silhouette, completely transparent empty background, no ambient glow, no shadow, no floor or scenery. Muted matte dark grey green #232D30 #535E59 #8F9280. No person, face, pen, name, text or symbols. Match approved Seam anchor and style crop; palette strip is colour reference. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "/tmp/lowerSeam-raw/style.png",
+    "/tmp/lowerSeam-raw/palette.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "lowerSeam",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "129fbe4bc60ca021b2ddc7104d4050e41b23d5f76cebabac0175d1f89584c469",
+      "size": [1024, 1536]
+    },
+    "figure": {
+      "groundContact": [512, 1450],
+      "bodyHeight": 1370,
+      "drawHeight": 150,
+      "scale": 0.10949
+    }
+  }
+}

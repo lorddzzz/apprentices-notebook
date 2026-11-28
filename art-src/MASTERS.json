@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1645,6 +1645,62 @@
       "bytes": 2288109,
       "sha256": "60389a15c825846e5fd3c6ab97b4a8a3a5a08e56c7408cd00d549f7feddf1c65",
       "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/border.master.png"
+    },
+    {
+      "file": "tiles/lowerSeam/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2275991,
+      "sha256": "0010acccba08b89158ee71035a3d6f7bc26a8edf885dbd0e8cd291758b05bfef",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/floor-a.master.png"
+    },
+    {
+      "file": "tiles/lowerSeam/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2360122,
+      "sha256": "940107633edd46a449f991e5a4596c1ea8eb8cb9e9315a8331927454d581bb38",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/floor-b.master.png"
+    },
+    {
+      "file": "tiles/lowerSeam/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2208989,
+      "sha256": "273fb4898560be0701bc2918998ba0ff73fdbcd08829751e75790e0b67f60503",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/floor-d.master.png"
+    },
+    {
+      "file": "scenes/lowerSeam/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2011233,
+      "sha256": "366750a8b1a48bf06ef1254e1fd4e3d609ec79a7b744a92607b14894a6ff17d9",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/lowerSeam/fight.master.png"
+    },
+    {
+      "file": "tiles/lowerSeam/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2341906,
+      "sha256": "58db01d6865edfd5062de95f6e3faef58785d28c983375fef63b1fbbb8c2d35b",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/floor-c.master.png"
+    },
+    {
+      "file": "props/lowerSeam/sealed-door.master.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2065999,
+      "sha256": "129fbe4bc60ca021b2ddc7104d4050e41b23d5f76cebabac0175d1f89584c469",
+      "archiveKey": "r2:apprentices-notebook-art/props/lowerSeam/sealed-door.master.png"
+    },
+    {
+      "file": "tiles/lowerSeam/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2054789,
+      "sha256": "e610610b2a6ae3992686b229e2c3c41c3355a9ce508897827034acc57f543780",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/border.master.png"
     }
   ]
 }
