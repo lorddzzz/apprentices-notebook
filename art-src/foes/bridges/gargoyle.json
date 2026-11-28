@@ -1,0 +1,68 @@
+{
+  "id": "foes/bridges/gargoyle",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "gargoyle",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bridges/gargoyle.master.png",
+    "sha256": "d7cbc121fd8db221b2e1a18bf1db84925a38ca7129ddc334b3b7db63ea859746",
+    "origSize": [
+      1312,
+      1199
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "64047780ffc9db54374065138c4d7b586a46d1a8a4455edd5c91d6ac695f066a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "A single slate gargoyle, game character sprite. High three-quarter view; small squat winged stone creature with angular folded wings, claw feet visible at bottom center. Restrained hand-painted gouache and ink in slate blue grey, #252F39 #596D79 #ADBBBC, top-left light. Isolated clean sharp-edged cutout on fully transparent background. Absolutely no glow, haze, shadow, backdrop or atmosphere around the figure. No text, symbols, letters, UI, grid or tactical marks.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/canals/moth.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "d7cbc121fd8db221b2e1a18bf1db84925a38ca7129ddc334b3b7db63ea859746",
+      "size": [
+        1312,
+        1199
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        650,
+        1115
+      ],
+      "bodyHeight": 670,
+      "drawHeight": 100,
+      "scale": 0.14925
+    }
+  }
+}

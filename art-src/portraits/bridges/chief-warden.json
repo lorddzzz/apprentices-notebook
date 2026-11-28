@@ -1,0 +1,59 @@
+{
+  "id": "portraits/bridges/chief-warden",
+  "screen": "portrait",
+  "district": "bridges",
+  "subject": "chief-warden",
+  "state": null,
+  "role": "portrait",
+  "size": [
+    192,
+    192
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/portraits/bridges/chief-warden.master.png",
+    "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
+      "128317fd861d775949720212e5d227070d8b1cc2beffded3f51398118c41e8a7"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Square painted game portrait, head and shoulders of the man in the first reference, same face, grey beard, tall cylindrical hat and arch cape. Place him against a completely solid mid-slate painted rectangle #596D79 that fills the entire canvas to every edge, with no transparency, no gradient, no halo or vignette. Entire hat visible with margin. Gouache and fine ink, top-left light. No words, letters, symbols, frame, UI or tactical marks.",
+  "references": [
+    "r2:apprentices-notebook-art/foes/bridges/chief-warden.master.png",
+    "src/assets/art/portraits/inkQuarter/postmaster.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

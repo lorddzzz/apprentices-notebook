@@ -1,0 +1,58 @@
+{
+  "id": "tiles/bridges/border",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "border",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/border.master.png",
+    "sha256": "60389a15c825846e5fd3c6ab97b4a8a3a5a08e56c7408cd00d549f7feddf1c65",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "778d39d38f6ac86abb07efcc2a85545cf4321a96c94b6dfd8ea4f987f1bc9216",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Direct overhead square game border tile: a single strip of dark blue-grey slate masonry along the top edge of a quiet smooth slate field, subtle weathering and pale chalk edge light. One straight strip only; no frame, lettering, decorative marks, patterns or symbols. Match the references' hand-painted gouache and ink finish, Fog Arches palette #252F39 #596D79 #ADBBBC. Entire square opaque, no UI, arrows, grid lines or tactical marks.",
+  "references": [
+    "src/assets/art/tiles/inkQuarter/border.webp",
+    "art-src/anchors/seam/slick.approved.webp",
+    "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "60389a15c825846e5fd3c6ab97b4a8a3a5a08e56c7408cd00d549f7feddf1c65",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

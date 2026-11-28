@@ -1,0 +1,58 @@
+{
+  "id": "tiles/bridges/span-collapsing",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "span-collapsing",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/span-collapsing.master.png",
+    "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "67648593ebbe892edaa05d7500916c3d7ac10fc4dc5210ecf286c10abbff6a8c",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "ffba9ba3ef8b1e216db83f9b8cd0d871b3c4e542afd4e70b341ebf81680e40ae"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Directly overhead square opaque game tile: collapsing bridge stone, the slab broken into three broad separated irregular fragments with wide fog gaps and a jagged missing center. Read as more damaged than the first reference, with distinct fractured stone edges. Fill the square with stone and soft mist, no transparency. Match first reference's slate texture, palette #252F39 #596D79 #ADBBBC, gouache and ink with top-left light. No lettering, symbols, pips, tactical marks, arrows, outlines or UI.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/span-cracked.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-a.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

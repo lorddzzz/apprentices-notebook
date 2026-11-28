@@ -1,0 +1,58 @@
+{
+  "id": "tiles/bridges/span-sound",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "span-sound",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/span-sound.master.png",
+    "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "ffba9ba3ef8b1e216db83f9b8cd0d871b3c4e542afd4e70b341ebf81680e40ae",
+      "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Square game tile, directly overhead: a single intact slate bridge slab filling the cell, softly textured blue-grey stone, two understated natural mortar joints, clean straight outer edges, no cracks. Fog Arches palette #252F39 #596D79 #ADBBBC. Painted gouache and ink matching references; even light from upper left. Opaque entire square, no holes, no text, symbols, arrows, tactical outlines, pips or UI.",
+  "references": [
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-a.webp",
+    "r2:apprentices-notebook-art/props/bridges/pier.master.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

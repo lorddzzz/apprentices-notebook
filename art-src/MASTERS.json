@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1493,6 +1493,158 @@
       "bytes": 384688,
       "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
       "archiveKey": "r2:apprentices-notebook-art/props/foundry/rope.master.png"
+    },
+    {
+      "file": "scenes/bridges/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2380306,
+      "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/fight.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2477361,
+      "sha256": "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png"
+    },
+    {
+      "file": "foes/bridges/warden.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 962955,
+      "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/warden.master.png"
+    },
+    {
+      "file": "foes/bridges/gargoyle.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 801395,
+      "sha256": "d7cbc121fd8db221b2e1a18bf1db84925a38ca7129ddc334b3b7db63ea859746",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/gargoyle.master.png"
+    },
+    {
+      "file": "foes/bridges/mason.master.png",
+      "width": 1199,
+      "height": 1312,
+      "bytes": 1403151,
+      "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/mason.master.png"
+    },
+    {
+      "file": "foes/bridges/chief-warden.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1244474,
+      "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/chief-warden.master.png"
+    },
+    {
+      "file": "portraits/bridges/chief-warden.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1751817,
+      "sha256": "48a198987d8668b805e8f34141df84c7fe13436867c8d3589fcd1414966d9e36",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/bridges/chief-warden.master.png"
+    },
+    {
+      "file": "props/bridges/pier.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1973395,
+      "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
+      "archiveKey": "r2:apprentices-notebook-art/props/bridges/pier.master.png"
+    },
+    {
+      "file": "props/bridges/keystone.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1260142,
+      "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
+      "archiveKey": "r2:apprentices-notebook-art/props/bridges/keystone.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-sound.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2819020,
+      "sha256": "b6475731f95d4d6e47f586137ae8694813e2de6038a1d1d5fff0799de9844590",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-sound.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-chipped.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2580852,
+      "sha256": "2d3590b1196a426595f2e5e16c345e97dff7592fa2adf44bb4c8345e6de1be96",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-chipped.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-cracked.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2814260,
+      "sha256": "67648593ebbe892edaa05d7500916c3d7ac10fc4dc5210ecf286c10abbff6a8c",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-cracked.master.png"
+    },
+    {
+      "file": "tiles/bridges/span-collapsing.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2741200,
+      "sha256": "17e7592d1a4f143fcb281ede58f5b2b9e7c4ea6e4585f4438c2bc05644d221b4",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/span-collapsing.master.png"
+    },
+    {
+      "file": "tiles/bridges/drop-edge.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2432566,
+      "sha256": "a55734a0e32759532f1b9623a9ec4b968ea79be0061288b7fb1b4ba15cd32be3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/drop-edge.master.png"
+    },
+    {
+      "file": "scenes/bridges/arena.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2477465,
+      "sha256": "f7964e22c74b9a6ba259c91ebcfad0bee867938e0db7591a35024da5d27aa725",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/arena.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2235058,
+      "sha256": "f3237be1d16514636786bd3bfb5eb82f4a08ce3a6cf7582ce4476fe199a6bcf3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-b.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2239646,
+      "sha256": "36d6ac490aec731d7d63e370e477abcb669945f9af3e0f9043130514af4532cf",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-c.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2202158,
+      "sha256": "0bc21330837fce918b6b3140553fb1729af729a36735f7f6f5705b1f99471082",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-d.master.png"
+    },
+    {
+      "file": "tiles/bridges/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2288109,
+      "sha256": "60389a15c825846e5fd3c6ab97b4a8a3a5a08e56c7408cd00d549f7feddf1c65",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/border.master.png"
     }
   ]
 }

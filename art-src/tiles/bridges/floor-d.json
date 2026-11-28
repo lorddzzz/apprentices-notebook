@@ -1,0 +1,62 @@
+{
+  "id": "tiles/bridges/floor-d",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "floor",
+  "state": "d",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/floor-d.master.png",
+    "sha256": "0bc21330837fce918b6b3140553fb1729af729a36735f7f6f5705b1f99471082",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "67bd34b0317b91bbaefaadffef848f65157feb5c7d7270b94640a4818310295e"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Square directly overhead seamless game floor texture, subtle fourth variation on first reference: even fine-grained blue-grey slate with faint scattered fine mineral specks, uniformly distributed and nearly uniform tone. No bricks, mortar seams, stripes, pools, shadow, or strong gradients. Repeats on all edges for a 128px tile. Restrained hand-painted gouache and ink, palette #252F39 #596D79 #ADBBBC. No writing, letters, symbols, UI, tactical marks or arrows.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-d.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "0bc21330837fce918b6b3140553fb1729af729a36735f7f6f5705b1f99471082",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true,
+    "notes": [
+      "edges shared with src/assets/art/tiles/bridges/floor-a.webp"
+    ]
+  }
+}

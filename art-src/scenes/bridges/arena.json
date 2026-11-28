@@ -1,0 +1,59 @@
+{
+  "id": "scenes/bridges/arena",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "arena",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/bridges/arena.master.png",
+    "sha256": "f7964e22c74b9a6ba259c91ebcfad0bee867938e0db7591a35024da5d27aa725",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "a1d3eefe902d24715fd3e0fbcb058b47f44c61c6ffce68db2dd392656090453b"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Painted fantasy game arena background. Portrait near-square composition: a high stone bridge platform high above an abyss filled with pale fog, framed by the vast soaring single great arch above. Pier caps catch chalk light in distant mist. Calm broad dark slate platform fills the central lower 60%. NO water, quay, lamp, candles, furniture, people, guardrails or chains. Fog fills the entire distance. Entire canvas painted opaque, no gaps. Muted blue-grey #252F39 #596D79 #ADBBBC, hand-painted gouache and ink, soft top-left light. No text, symbols, UI, grids, tactical marks, arrows or watermark.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "src/assets/art/scenes/inkQuarter/arena.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f7964e22c74b9a6ba259c91ebcfad0bee867938e0db7591a35024da5d27aa725",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

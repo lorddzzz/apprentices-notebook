@@ -1,0 +1,56 @@
+{
+  "id": "props/bridges/pier",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "pier",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/bridges/pier.master.png",
+    "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "72aa1a80c4debb18487d79c5f54559e0e59274472414417ad4b2fe5f0c1e1322",
+      "69af9fe787ff2334848f1663957626f519602dc5f509828d629d5dd08023bc41"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Game prop sprite: one massive bridge pier footing viewed high from above, a dark squat masonry block with a broad chalk-light capstone and heavy base plinth; distinct solid square silhouette, centered within transparent square canvas. Restrained gouache and ink, upper left light; Fog Arches palette #252F39 #596D79 #ADBBBC. No cast shadow, glow, lettering, symbols, UI, arrows, tactical marks, cracks or pips.",
+  "references": [
+    "art-src/anchors/seam/vent.approved.webp",
+    "src/assets/art/props/canals/crate.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}
