@@ -1285,6 +1285,22 @@
       "bytes": 2117269,
       "sha256": "bf546a0924b88db2a373bb9864b1dfbed7c15ac8805e2b09642881bbffae0062",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/door-plate.master.png"
+    },
+    {
+      "file": "scenes/bathhouses/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2695606,
+      "sha256": "8a32c436bc0b019dff668e2ddc3d478d6f8d1445566bebadbfb05cb4115fbaa2",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bathhouses/fight.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2998560,
+      "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-a.master.png"
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "id": "tiles/bathhouses/floor-a",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "floor",
+  "state": "a",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bathhouses/floor-a.master.png",
+    "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "4b4eaa9cf5ed44869a5cbe3a8143a67b736cd23dd6918728d1a4889021205663"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Full opaque square overhead game ground texture: blue-green mosaic tesserae and pale limestone, evenly lit matte surface, subtle irregular small stones, uniform density and value across image, no light pools, no vignette, no grid, no symbols. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match the style and finish of the attached approved anchor and Lampwater floor.",
+  "references": [
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/canals/floor-a.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "1b93290062a7b32fda12e863ffa35acfd796dcf5a719deca1b743ae65fac70c9",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true
+  }
+}
