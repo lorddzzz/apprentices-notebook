@@ -72,7 +72,7 @@
   .hand.next {
     opacity: 1;
     transform: scale(1.18);
-    filter: drop-shadow(0 0 2px var(--danger));
+    filter: drop-shadow(0 0 2px var(--ink));
   }
   .sr {
     position: absolute;

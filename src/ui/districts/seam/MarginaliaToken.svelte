@@ -28,12 +28,12 @@
 <!--
   The Marginalia (SM-2): the notebook's margin come alive, one great inked hand. The palm is a
   blot with the heart's glyph; its five fingers are the five hands of its cycle, and the one that
-  writes next is lit in its kind's colour with a red rim (read from its telegraph).
+  writes next is lit in its kind's colour with an ink rim (read from its telegraph).
 -->
 <g data-unit="marginalia" data-next={next?.kind ?? ''}>
   {#each FINGERS as f (f.kind)}
     {@const lit = next?.kind === f.kind}
-    <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke={lit ? 'var(--danger)' : 'var(--parchment)'} stroke-width={lit ? 19 : 17} stroke-linecap="round" />
+    <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke={lit ? 'var(--ink)' : 'var(--parchment)'} stroke-width={lit ? 19 : 17} stroke-linecap="round" />
     <line
       x1={f.x1}
       y1={f.y1}
