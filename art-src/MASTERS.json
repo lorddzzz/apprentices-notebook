@@ -997,6 +997,14 @@
       "bytes": 2426686,
       "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
       "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/fight.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2240787,
+      "sha256": "05d09904130563a724bd35693899652b5b52681e566fa5c0b9ef6b68395717d2",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-a.master.png"
     }
   ]
 }
