@@ -1,0 +1,59 @@
+{
+  "id": "scenes/bathhouses/arena",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "arena",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/bathhouses/arena.master.png",
+    "sha256": "d1ecb4b5889ca455815982cfb0732da8c5bb3035d13adfac9830df0c65034ab2",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "72aa1a80c4debb18487d79c5f54559e0e59274472414417ad4b2fe5f0c1e1322",
+      "41105954f6fd47fa6da0b7757f79c3687bdd70edf0428b9904fa3001d633b27e"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Make a complete rectangular opaque painted background with artwork covering every pixel, no transparent or darkened edges, no vignette. A quiet empty indoor bathhouse caldarium, limestone vaults and blue-green mosaic side walls, pale haze, no figures. No floor design; centre is calm and plain. Portrait 750:800 composition. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match attached references.",
+  "references": [
+    "art-src/anchors/seam/vent.approved.webp",
+    "src/assets/art/scenes/canals/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "d1ecb4b5889ca455815982cfb0732da8c5bb3035d13adfac9830df0c65034ab2",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

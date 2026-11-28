@@ -1303,14 +1303,6 @@
       "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-a.master.png"
     },
     {
-      "file": "tiles/bathhouses/floor-d.master.png",
-      "width": 1254,
-      "height": 1254,
-      "bytes": 2930751,
-      "sha256": "5ad18572e7bb913ac04abf3f83c43773db7087170c089a15010b3b23744af7e6",
-      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-d.master.png"
-    },
-    {
       "file": "props/bathhouses/feeder.master.png",
       "width": 1254,
       "height": 1254,
@@ -1341,6 +1333,38 @@
       "bytes": 1213536,
       "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
       "archiveKey": "r2:apprentices-notebook-art/foes/bathhouses/bather.master.png"
+    },
+    {
+      "file": "scenes/bathhouses/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2508305,
+      "sha256": "d1ecb4b5889ca455815982cfb0732da8c5bb3035d13adfac9830df0c65034ab2",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bathhouses/arena.master.png"
+    },
+    {
+      "file": "props/bathhouses/bench.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 480068,
+      "sha256": "afd02148c14ae1451e48e66ea2b645e61f3c6a712af76d9e88900cfa276349cf",
+      "archiveKey": "r2:apprentices-notebook-art/props/bathhouses/bench.master.png"
+    },
+    {
+      "file": "foes/bathhouses/attendant.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1220209,
+      "sha256": "b04149f115ebecd6810b03820c0d7c48f676324d7d207aeb406624b0ee0fb3da",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bathhouses/attendant.master.png"
+    },
+    {
+      "file": "portraits/bathhouses/bath-steward.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1835046,
+      "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/bathhouses/bath-steward.master.png"
     }
   ]
 }

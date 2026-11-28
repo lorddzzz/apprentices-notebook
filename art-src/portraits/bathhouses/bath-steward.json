@@ -1,0 +1,59 @@
+{
+  "id": "portraits/bathhouses/bath-steward",
+  "screen": "portrait",
+  "district": "bathhouses",
+  "subject": "bath-steward",
+  "state": null,
+  "role": "portrait",
+  "size": [
+    192,
+    192
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/portraits/bathhouses/bath-steward.master.png",
+    "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "8a7f2b8465b71a9bff96eab4b51b744646e5cc514d1904beb6d6a77b538cdceb",
+      "d3ab63d187a8c314b6ae0fbb2ac35ddd44f34c18041005e9df15dd8f8cdbfb91"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Square opaque painted head-and-shoulders portrait of the SAME Bath-Steward shown in the attached full-body identity reference: dignified older steward, exactly the same face, white beard, pale cloud-crowned head, dark formal coat, with plain muted blue-green background #5F8482. Show full cloud crown with breathing room. No body other than bust. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "/tmp/bathhouses-raw/bath-steward.raw.png",
+    "src/assets/art/foes/canals/lamplighter.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}
