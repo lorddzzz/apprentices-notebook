@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { EnemyId } from '$data/types';
   import type { Coord } from '$engine';
   import type { Beat } from '../../../app/beats';
   import type { Fx } from '../../../app/fx';
@@ -18,8 +19,8 @@
   import { boardLayersFor } from '../../districts';
   import BadgeLayer from './BadgeLayer.svelte';
   import FxLayer from './FxLayer.svelte';
-  import type { FightArtContext } from './fightArt';
-  import { byRow } from './figure';
+  import { type FightArtContext, isLargeFoe } from './fightArt';
+  import { BOSS_HEADROOM, byRow } from './figure';
   import { boardLayout, boardViewBox, CELL, GUTTER } from './geometry';
   import HighlightLayer from './HighlightLayer.svelte';
   import HpPips from './HpPips.svelte';
@@ -87,7 +88,15 @@
   let boxW = $state(0);
   let boxH = $state(0);
   // The cell's size in px at the board's current box (the visual size; the hit rect is the same cell).
-  const layout = $derived(boardLayout(view.width, view.height, boxW, boxH));
+  // A large figure (true boss, mother, marginalia) rises two cells: room is kept above the top row
+  // for as long as one is on the board, so the board does not resize as it moves or dies.
+  const headroom = $derived(
+    view.units.some((u) => u.kind === 'enemy' && isLargeFoe(u.def as EnemyId)) ? BOSS_HEADROOM : 0,
+  );
+  const largeFoes = $derived(
+    view.units.filter((u) => u.alive && u.kind === 'enemy' && isLargeFoe(u.def as EnemyId)),
+  );
+  const layout = $derived(boardLayout(view.width, view.height, boxW, boxH, headroom));
 
   // The districts' own layers (KIT-R2): each draws its `layer` or nothing.
   const layers = boardLayersFor();
@@ -176,7 +185,7 @@
   data-testid="board"
   data-district={kit?.district}
   data-cell={layout.cell > 0 ? layout.cell.toFixed(1) : undefined}
-  viewBox={boardViewBox(view.width, view.height)}
+  viewBox={boardViewBox(view.width, view.height, headroom)}
   preserveAspectRatio="xMidYMid meet"
   role="group"
   aria-label="Battle board"
@@ -243,6 +252,14 @@
   <!-- 4 overlay: what the next moves mean, always above every figure -->
   <g data-layer="overlay">
     <HighlightLayer highlights={overlay.highlights} />
+    <!-- A large figure's own cell: the painting overlaps its neighbours, the engine's unit does not.
+         Dark under-stroke and a light dashed core, so it reads in greyscale (FT-22). -->
+    {#each largeFoes as u (u.id)}
+      <g data-trait="boss-cell" data-cell-at="{u.pos.x},{u.pos.y}" pointer-events="none" fill="none">
+        <rect x={u.pos.x * CELL + 3} y={u.pos.y * CELL + 3} width={CELL - 6} height={CELL - 6} stroke="var(--ink)" stroke-width="9" />
+        <rect x={u.pos.x * CELL + 3} y={u.pos.y * CELL + 3} width={CELL - 6} height={CELL - 6} stroke="var(--parchment)" stroke-width="4" stroke-dasharray="12 8" />
+      </g>
+    {/each}
     <HpPips units={living} />
     {#if next}<RulePreviewLayer shapes={next.shapes} />{/if}
     <StepLayer {steps} layer="under" />
