@@ -1,0 +1,48 @@
+{
+  "id": "foes/canals/mother",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "mother",
+  "state": null,
+  "role": "boss-figure",
+  "size": [192, 256],
+  "alpha": true,
+  "groundContact": [96, 232],
+  "master": {
+    "path": "art-src/foes/canals/mother.master.png",
+    "sha256": "71a42cd295673255fc8da4023fa7692db1dd339a9ced53a18ec633d59f68076a",
+    "origSize": [1199, 1312],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "grey background flood-filled to alpha (master = the extracted cutout PNG)",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create mother: the lamp-mother boss, an uncanny floating lantern with broad lantern body, crown-like roof, hanging tendrils, imposing distinct silhouette. One isolated full-body game figure, high 3/4 view, centred with generous margin, flat uniform light-grey background, no glow, no mist, no cast shadow or reflection; clean edges for extraction. Silhouette must read at 24 pixels. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. Palette #172C39 #456675 #BC8A57 and city #1F2A3A #3A4148. Match the style, proportions and finish of the attached approved lampwater anchors and reference sheet of v2 floors, seam and party. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No side rim light.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "71a42cd295673255fc8da4023fa7692db1dd339a9ced53a18ec633d59f68076a",
+      "size": [1199, 1312]
+    },
+    "figure": {
+      "groundContact": [591, 1206],
+      "bodyHeight": 1178,
+      "drawHeight": 220,
+      "scale": 0.18676
+    },
+    "notes": ["defringed 10966 partial-alpha pixels"]
+  }
+}

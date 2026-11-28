@@ -1,0 +1,41 @@
+{
+  "id": "scenes/canals/fight",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [750, 800],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/canals/fight.master.png",
+    "sha256": "2358b7b4c8dcdcfd944eb2fc433532c1fdfd6973ecc76cc8d58f2a48dc2514bf",
+    "origSize": [1672, 941],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": []
+  },
+  "crop": "cover crop of the landscape raw to 750x800",
+  "focal": [0.3, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create fight: a muted empty nighttime canal quay battle backdrop, cold water and slick stone, distant amber lamps, centre 60 percent calm, no figures. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. Palette #172C39 #456675 #BC8A57. Match the style and finish of the attached approved lampwater anchors and reference sheet of v2 floors, seam and party. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "2358b7b4c8dcdcfd944eb2fc433532c1fdfd6973ecc76cc8d58f2a48dc2514bf",
+      "size": [1672, 941]
+    }
+  }
+}

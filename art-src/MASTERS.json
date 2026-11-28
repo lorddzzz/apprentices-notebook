@@ -725,6 +725,190 @@
       "bytes": 2244266,
       "sha256": "6cc2a5ca89ea9f4195f14f80e59d9946e2777e41452f29be33bdf024bef904d2",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/rune-card.master.png"
+    },
+    {
+      "file": "tiles/canals/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2150362,
+      "sha256": "92a29a9fe111b36a4490d8296ffe64fecb33cad54d670bd9f9a7f275a401393b",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/floor-a.master.png"
+    },
+    {
+      "file": "tiles/canals/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2056883,
+      "sha256": "fde9eb6d610f2fc28742923f4712e3c60daa4e04fd2b74956f46b6f3db215721",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/floor-b.master.png"
+    },
+    {
+      "file": "tiles/canals/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2478122,
+      "sha256": "ac6a5e7250f71b5ec7b0855350fb4cef1f8a20640ed75ffce9857ee35cea3307",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/floor-c.master.png"
+    },
+    {
+      "file": "tiles/canals/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2177992,
+      "sha256": "77d89cb0decbdd823a80d1fc67995ff053526027c455aa0855e4aa12d20db89f",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/floor-d.master.png"
+    },
+    {
+      "file": "tiles/canals/water-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1490155,
+      "sha256": "8e40810a7018f9da97c0dc47bc3d1cc9cbd8979555a3cd5cb8a6a3581f1d1571",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/water-a.master.png"
+    },
+    {
+      "file": "tiles/canals/water-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1780053,
+      "sha256": "81819aaeedaeca6218ed0d7c9455fc3375c795e3d5470a76a7866769d5d5e3b3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/water-b.master.png"
+    },
+    {
+      "file": "tiles/canals/quay-edge.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1890184,
+      "sha256": "87710d77787b5e300916fbba2f62ce624d6f84620110112d88c56725df08e3e5",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/quay-edge.master.png"
+    },
+    {
+      "file": "tiles/canals/lock-gate.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2059381,
+      "sha256": "02cbbf578ff2a65013f497cb40b09348d671930d089078d782ae17a9ce13b332",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/lock-gate.master.png"
+    },
+    {
+      "file": "tiles/canals/grate.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2170888,
+      "sha256": "f61dd29948c542cb83b7793697f1b16c44d2e55a6366d06607a4d28dc14e793d",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/grate.master.png"
+    },
+    {
+      "file": "props/canals/lamp.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1495519,
+      "sha256": "3a4dcfd8f27a4a7e1eff33e680525f315cbb6d6233b6a88909eb78f10b85d489",
+      "archiveKey": "r2:apprentices-notebook-art/props/canals/lamp.master.png"
+    },
+    {
+      "file": "foes/canals/lamplighter.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1597354,
+      "sha256": "da1d04d04aaac29d0d15860a4cd4eec6c6da4be62eb119d5e94e57373d9b7667",
+      "archiveKey": "r2:apprentices-notebook-art/foes/canals/lamplighter.master.png"
+    },
+    {
+      "file": "foes/canals/snuffer.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1383968,
+      "sha256": "fac151a429ec94af004b7d4f70f3f32cb597094d9a6e2b50d1afa5b577c28fb5",
+      "archiveKey": "r2:apprentices-notebook-art/foes/canals/snuffer.master.png"
+    },
+    {
+      "file": "foes/canals/eel.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1259416,
+      "sha256": "edbf4a7826b59aa960e785939cc391ff5714fe43fcc8ab9ef1a2a5c492f8d77e",
+      "archiveKey": "r2:apprentices-notebook-art/foes/canals/eel.master.png"
+    },
+    {
+      "file": "foes/canals/moth.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1472396,
+      "sha256": "5b5f54e4e514360f83e3a4eec4862b00de694c4bbb9a484f0a40a1579f40e9eb",
+      "archiveKey": "r2:apprentices-notebook-art/foes/canals/moth.master.png"
+    },
+    {
+      "file": "foes/canals/mother.master.png",
+      "width": 1199,
+      "height": 1312,
+      "bytes": 1758603,
+      "sha256": "71a42cd295673255fc8da4023fa7692db1dd339a9ced53a18ec633d59f68076a",
+      "archiveKey": "r2:apprentices-notebook-art/foes/canals/mother.master.png"
+    },
+    {
+      "file": "props/canals/crate.master.png",
+      "width": 704,
+      "height": 704,
+      "bytes": 766903,
+      "sha256": "aff4d2fd5270b1ea536b3bcdc7dd07c538d221a8de81c4642d44bb2c2ec8e0b8",
+      "archiveKey": "r2:apprentices-notebook-art/props/canals/crate.master.png"
+    },
+    {
+      "file": "props/canals/mooring.master.png",
+      "width": 699,
+      "height": 699,
+      "bytes": 667064,
+      "sha256": "0c280e50d30627d282edb350623078d32fe9e3c389bc2d85ab0d6dbcc6ecee13",
+      "archiveKey": "r2:apprentices-notebook-art/props/canals/mooring.master.png"
+    },
+    {
+      "file": "props/canals/barrel.master.png",
+      "width": 941,
+      "height": 941,
+      "bytes": 1374588,
+      "sha256": "d4743fade2500c4c371c5765ef132199cf14def560a11e97ef2c8a4bcbd56661",
+      "archiveKey": "r2:apprentices-notebook-art/props/canals/barrel.master.png"
+    },
+    {
+      "file": "props/canals/rope-coil.master.png",
+      "width": 931,
+      "height": 931,
+      "bytes": 1059578,
+      "sha256": "b1368f8d1c74eb2bf0e178804dd22830b2e79d30ecb9749b8170809aed1188a9",
+      "archiveKey": "r2:apprentices-notebook-art/props/canals/rope-coil.master.png"
+    },
+    {
+      "file": "scenes/canals/fight.master.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 1972169,
+      "sha256": "2358b7b4c8dcdcfd944eb2fc433532c1fdfd6973ecc76cc8d58f2a48dc2514bf",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/canals/fight.master.png"
+    },
+    {
+      "file": "scenes/canals/arena.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 1858042,
+      "sha256": "8834b97f2e86a5d328b0f0be22d46893ac55421719ceb6a7cb6f71a5e4cba0e1",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/canals/arena.master.png"
+    },
+    {
+      "file": "portraits/canals/lamplighter.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2169020,
+      "sha256": "88722b2654bce1cefac92d0464bd2e3d723736e6ca4b7cc79609e8f97cc4accb",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/canals/lamplighter.master.png"
+    },
+    {
+      "file": "portraits/canals/mother.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2045361,
+      "sha256": "4a605f3f3e91d8f0cc6b5d462f2c4f10a33a184407064d9086890c835b59d28e",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/canals/mother.master.png"
     }
   ]
 }

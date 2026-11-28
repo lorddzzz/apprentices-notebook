@@ -1,0 +1,41 @@
+{
+  "id": "tiles/canals/grate",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "grate",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/canals/grate.master.png",
+    "sha256": "f61dd29948c542cb83b7793697f1b16c44d2e55a6366d06607a4d28dc14e793d",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "centre cover crop, not made seamless (unique terrain cell)",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create grate: an overhead square opaque terrain tile showing an iron drainage grate embedded in wet quay stone. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. Palette #172C39 #456675 #BC8A57. Match the style and finish of the attached approved lampwater anchors and reference sheet of v2 floors, seam and party. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f61dd29948c542cb83b7793697f1b16c44d2e55a6366d06607a4d28dc14e793d",
+      "size": [1254, 1254]
+    }
+  }
+}

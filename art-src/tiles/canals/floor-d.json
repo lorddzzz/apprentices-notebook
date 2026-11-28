@@ -1,0 +1,43 @@
+{
+  "id": "tiles/canals/floor-d",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "floor",
+  "state": "d",
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/canals/floor-d.master.png",
+    "sha256": "77d89cb0decbdd823a80d1fc67995ff053526027c455aa0855e4aa12d20db89f",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create floor-d: broad polygonal quay flagstones, small central chips. Single square overhead repeating ground texture. Uniform even lighting everywhere: no lamp reflection, no warm patches, no gradient, no directional shading, no light lattice. Details stay away from the edges. Cool blue-grey stone or water throughout. Match the v2 floor anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. District palette #172C39 #456675 #BC8A57. Match attached approved lampwater anchors and the v2 floors, seam and party reference sheet.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "77d89cb0decbdd823a80d1fc67995ff053526027c455aa0855e4aa12d20db89f",
+      "size": [1254, 1254]
+    },
+    "tile": true,
+    "notes": ["edges shared with src/assets/art/tiles/canals/floor-a.webp"]
+  }
+}
