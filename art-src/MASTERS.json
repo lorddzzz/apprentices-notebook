@@ -909,6 +909,30 @@
       "bytes": 2045361,
       "sha256": "4a605f3f3e91d8f0cc6b5d462f2c4f10a33a184407064d9086890c835b59d28e",
       "archiveKey": "r2:apprentices-notebook-art/portraits/canals/mother.master.png"
+    },
+    {
+      "file": "scenes/shared/transition-door.master.png",
+      "width": 852,
+      "height": 1846,
+      "bytes": 2092024,
+      "sha256": "6d2c89780c813d5f5b81f8f2d17f3eae1b34164a8c1b3e4cefaf079e07b75d1b",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/shared/transition-door.master.png"
+    },
+    {
+      "file": "scenes/shared/transition-stair.master.png",
+      "width": 852,
+      "height": 1846,
+      "bytes": 2002141,
+      "sha256": "86dce85ffe3adc4d05a00992f2b01d89c3913dd91052af7e6e1bdd72d4cf9b82",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/shared/transition-stair.master.png"
+    },
+    {
+      "file": "scenes/home/homecoming.master.png",
+      "width": 1760,
+      "height": 893,
+      "bytes": 2270279,
+      "sha256": "f8ada167a57e1fe4e6ec53da31c95fbdd7e32e5efb0f6d235b08117a99986e36",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/homecoming.master.png"
     }
   ]
 }

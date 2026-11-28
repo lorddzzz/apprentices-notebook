@@ -1,0 +1,41 @@
+{
+  "id": "scenes/shared/transition-stair",
+  "screen": "transition",
+  "district": "shared",
+  "subject": "transition-stair",
+  "state": null,
+  "role": "scene",
+  "size": [750, 1624],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/shared/transition-stair.master.png",
+    "sha256": "86dce85ffe3adc4d05a00992f2b01d89c3913dd91052af7e6e1bdd72d4cf9b82",
+    "origSize": [852, 1846],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": []
+  },
+  "crop": "cover crop 852x1846 to 750x1624 (same aspect, no loss)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#101820", "#E9A24B", "#2B63A2"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a vertical portrait game transition background, aspect 750:1624, at least 750x1624 pixels. Old timber stair ascending toward a warm lamp at the top; cold rain fades below, lamp glow grows above. Central 60% calm and uncluttered. Shape key: upward stair and warm glow. Use the attached images as style and colour references, not as compositions to copy: match the style, proportions and finish of the attached approved anchors. Flat scene, upper-left light; warm amber #FAD48E #FBA731 #8C4C1D, cold rain blue #2B63A2 #346489 #283549, timber #6B351D #553530 #432824. No people or figures, no lettering, pseudo-writing, symbols, signage or UI. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "transitions",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "86dce85ffe3adc4d05a00992f2b01d89c3913dd91052af7e6e1bdd72d4cf9b82",
+      "size": [852, 1846]
+    }
+  }
+}
