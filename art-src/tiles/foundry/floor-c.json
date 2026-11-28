@@ -1,0 +1,60 @@
+{
+  "id": "tiles/foundry/floor-c",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "floor",
+  "state": "c",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/foundry/floor-c.master.png",
+    "sha256": "2eed3649064bcd04fbabccf9b883c9b7c2242c08e9f01a31a9bf0514ab450dfc",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "33e9e511291458d06b959f5c9b21d694dab11751c3b994d5ebc58a75ef30f0b2",
+      "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the first attached accepted floor into variant C: exactly the same charcoal limestone material, same scale and same lighting, with a different arrangement of surface detail, cracks, stains and seams. Overhead square, flat even light across every edge, no pools of light, no vignette. Muted painted matte gouache, palette #292A2A #6F6956 #B19060. The second reference provides the district. Fill every pixel, no text, letters, symbols, UI, tactical marks or watermark.",
+  "references": [
+    "art-src/tiles/foundry/floor-a.master.png",
+    "art-src/scenes/foundry/arena.master.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "2eed3649064bcd04fbabccf9b883c9b7c2242c08e9f01a31a9bf0514ab450dfc",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true,
+    "notes": [
+      "edges shared with src/assets/art/tiles/foundry/floor-a.webp"
+    ]
+  }
+}

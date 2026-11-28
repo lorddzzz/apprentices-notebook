@@ -1,0 +1,59 @@
+{
+  "id": "scenes/foundry/arena",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "arena",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/foundry/arena.master.png",
+    "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "a1d3eefe902d24715fd3e0fbcb058b47f44c61c6ffce68db2dd392656090453b",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "flat",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached arena into a full-bleed Klokhof bell foundry heart, an imposing vast Great Bell hanging over a tuning gallery with dull bronze, old stone, ropes and rafters. Calm center, no people. Painted matte gouache, upper-left light, muted palette #292A2A #6F6956 #B19060. Fill all pixels edge to edge; no text, letters, pseudo-writing, frames, grid, UI, pulse rings or tactical marks.",
+  "references": [
+    "src/assets/art/scenes/inkQuarter/arena.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

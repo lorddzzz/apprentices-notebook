@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1365,6 +1365,134 @@
       "bytes": 1835046,
       "sha256": "26663bdce7dccac78c5ad7f3ddd88896aace9daacf60e70b48306d0393897175",
       "archiveKey": "r2:apprentices-notebook-art/portraits/bathhouses/bath-steward.master.png"
+    },
+    {
+      "file": "scenes/foundry/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 3028846,
+      "sha256": "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/arena.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2606148,
+      "sha256": "33e9e511291458d06b959f5c9b21d694dab11751c3b994d5ebc58a75ef30f0b2",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-a.master.png"
+    },
+    {
+      "file": "scenes/foundry/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2838291,
+      "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/fight.master.png"
+    },
+    {
+      "file": "props/foundry/bell.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1231472,
+      "sha256": "cd8f70d95dfe2bfb46eb2066c96780454f29fb7f02f8b77965f7864ecbdaafde",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/bell.master.png"
+    },
+    {
+      "file": "props/foundry/hook.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 445784,
+      "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/hook.master.png"
+    },
+    {
+      "file": "props/foundry/great-bell.master.png",
+      "width": 1164,
+      "height": 1351,
+      "bytes": 1686535,
+      "sha256": "f63a9d09ce3764324f4ccf25d3abe220a29c0937ab43867298a0762e57c2a7d5",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/great-bell.master.png"
+    },
+    {
+      "file": "foes/foundry/detuner.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 778074,
+      "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/detuner.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2573529,
+      "sha256": "06c5237640a907896c3ea5578597bf6526888ac184c6451635e1601dffcc48eb",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-b.master.png"
+    },
+    {
+      "file": "foes/foundry/clapper.master.png",
+      "width": 1147,
+      "height": 1372,
+      "bytes": 1065499,
+      "sha256": "698a0f9996095f8a059dc1b8cae0f58958f7bc2b5c1f38bb9609d5d6cbd422f4",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/clapper.master.png"
+    },
+    {
+      "file": "foes/foundry/carillonneur.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1011272,
+      "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/carillonneur.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2499195,
+      "sha256": "2eed3649064bcd04fbabccf9b883c9b7c2242c08e9f01a31a9bf0514ab450dfc",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-c.master.png"
+    },
+    {
+      "file": "foes/foundry/ringer.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 993286,
+      "sha256": "edf521b02ace420c4b425f04efa6eb48c7c50ae40aa1b02a1a5d2064a5b626f2",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/ringer.master.png"
+    },
+    {
+      "file": "tiles/foundry/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2576912,
+      "sha256": "5e8e05ac39aa669a2d424aaabd399fcd4effce411cf5c18e160a835baa0859ea",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/border.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2561083,
+      "sha256": "37be893d2802c7f01fb0dae48296f2506d96e7562b9e1c44e39596d7d58e65d8",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-d.master.png"
+    },
+    {
+      "file": "portraits/foundry/carillonneur.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1290752,
+      "sha256": "e6f56992a96b91423e619a421b913f4c572cc9753d84203f068af8f7866b843f",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/foundry/carillonneur.master.png"
+    },
+    {
+      "file": "props/foundry/rope.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 384688,
+      "sha256": "d7d8aeca1380f7e630bd6021c1b98f51ad1d253d661d2e527bf306063cc779ea",
+      "archiveKey": "r2:apprentices-notebook-art/props/foundry/rope.master.png"
     }
   ]
 }

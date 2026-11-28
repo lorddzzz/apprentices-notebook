@@ -1,0 +1,71 @@
+{
+  "id": "foes/foundry/detuner",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "detuner",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/foundry/detuner.master.png",
+    "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "60c53bebedf15dbd73a693f64f86db3f773ae11b8e208842d38474adb0c717cd",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached figure into a single full-body Klokhof bell foundry worker, high three-quarter camera, visible feet, full silhouette, no baked ground shadow. Matte painted 2D gouache, upper-left light, no side rim. Palette #292A2A #6F6956 #B19060. No text, letters, numbers, pseudo-writing, UI, grid, tactical marks or watermark. A slender tuning worker in a long coat and cap holds an oversized tuning fork diagonally, a distinct narrow silhouette, full feet visible.",
+  "references": [
+    "src/assets/art/foes/inkQuarter/sorter.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        430,
+        1380
+      ],
+      "bodyHeight": 1190,
+      "drawHeight": 125,
+      "scale": 0.10504
+    },
+    "notes": [
+      "defringed 10757 partial-alpha pixels"
+    ]
+  }
+}

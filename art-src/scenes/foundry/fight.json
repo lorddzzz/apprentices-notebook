@@ -1,0 +1,59 @@
+{
+  "id": "scenes/foundry/fight",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/foundry/fight.master.png",
+    "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "41105954f6fd47fa6da0b7757f79c3687bdd70edf0428b9904fa3001d633b27e",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "flat",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the reference into a complete opaque full-bleed painted Klokhof bell foundry tuning gallery background, filling every pixel to every edge. Dull bronze bells and rope on shadowed gallery walls, calm worn stone floor in central 60%. Muted matte gouache, soft top-left light. Palette #292A2A #6F6956 #B19060. No people, text, letters, numbers, pseudo-writing, UI, frames, grid, tactical marks, pulse rings or watermark.",
+  "references": [
+    "src/assets/art/scenes/canals/fight.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "9a4d88e5eea00f6bbd4641c275ec8dabf905aef277a2103d43533aa5dd1edadb",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}

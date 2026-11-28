@@ -1,0 +1,59 @@
+{
+  "id": "props/foundry/hook",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "hook",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/foundry/hook.master.png",
+    "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "3df0761e358f381eaa09c7aa59022e139cbfad304da7d48564929761177b2a53",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached object into one empty dark iron hanging hook with short mounting beam, simple J silhouette, entirely visible. Match attached approved game art's broad matte gouache, fine grain and crisp readable silhouette, upper-left light, palette #292A2A #6F6956 #B19060. Isolated single object with real transparent background. No text, letters, numbers, symbols, UI, grid, shadows, pulse rings or watermark.",
+  "references": [
+    "src/assets/art/props/inkQuarter/clock.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "0dfc96be5c804f340a87d5769d12f8eb99ce4665d8d8a54832b99ceedb04527c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "notes": [
+      "defringed 5780 partial-alpha pixels"
+    ]
+  }
+}

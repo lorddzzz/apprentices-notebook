@@ -1,0 +1,57 @@
+{
+  "id": "tiles/foundry/border",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "border",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/foundry/border.master.png",
+    "sha256": "5e8e05ac39aa669a2d424aaabd399fcd4effce411cf5c18e160a835baa0859ea",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "ffba9ba3ef8b1e216db83f9b8cd0d871b3c4e542afd4e70b341ebf81680e40ae",
+      "a7121e6a493be248715ef0455ee3dc2ff7511c01a8b81f77efd65d4e518edb37"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached reference into a plain painted strip of Klokhof dark worn stone wall or ledge material with small dull bronze wear, seen flat, even lighting, same matte gouache finish and palette #292A2A #6F6956 #B19060. The strip fills the entire canvas edge to edge. No frames, text, letters, numbers, lettering, symbols, UI, tactical marks or watermark.",
+  "references": [
+    "src/assets/art/tiles/inkQuarter/floor-a.webp",
+    "art-src/scenes/foundry/arena.master.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "5e8e05ac39aa669a2d424aaabd399fcd4effce411cf5c18e160a835baa0859ea",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true
+  }
+}
