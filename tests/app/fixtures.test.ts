@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, test, vi } from 'vitest';
 import type { DistrictId } from '$data';
-import { DISTRICTS } from '$data';
+import { DISTRICT_IDS, DISTRICTS } from '$data';
 import {
   applyAction,
   canBeOpen,
@@ -350,6 +350,104 @@ describe('fight fixtures (UF-15c)', () => {
       expect(tripParty(game.profile)).toHaveLength(3);
     }
     expect(compiledFor(game.profile, 'draughtsman').spells.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('district fight fixtures (UF-15d)', () => {
+  const planted = saveText({ ...newSave(424242), seedCounter: 424242 });
+  // [district, columns, rows]: the first room's authored board (the engine's own, read off setOut + startBattle).
+  const DISTRICT_BOARDS = [
+    ['seam', 6, 6],
+    ['canals', 5, 9],
+    ['inkQuarter', 6, 8],
+    ['bathhouses', 6, 8],
+    ['bridges', 7, 9],
+    ['foundry', 5, 7],
+    ['cartographers', 6, 8],
+    ['lowerSeam', 7, 8],
+    ['inkedPage', 5, 6],
+  ] as const;
+  const fixtureOf = (d: DistrictId): FixtureId =>
+    d === 'seam' ? 'fight-seam' : d === 'canals' ? 'fight-lampwater' : (`fight-${d}` as FixtureId);
+
+  test('fixtures: every district has a fight fixture at its authored board size, resolving to the fight screen', async () => {
+    expect(DISTRICT_BOARDS.map(([d]) => d)).toEqual([...DISTRICT_IDS]);
+    const b = fakeBrowser('#/fixture?name=fight-seam', planted);
+    const { game, router } = await coldLoad(b);
+    for (const [district, width, height] of DISTRICT_BOARDS) {
+      const name = fixtureOf(district);
+      expect(fixtureIds()).toContain(name);
+      b.location.hash = `#/fixture?name=${name}`;
+      b.window.dispatchEvent(new Event('hashchange'));
+      await ready(b, name);
+      expect(FIXTURES[name].expect).toBe('end-turn');
+      expect(game.save.trip?.district).toBe(district);
+      expect(game.save.trip?.encounter).toBe(0);
+      expect(
+        resolveScreen(router.route, game.save.trip, game.wipe, game.save.lastTrip, game.profile),
+      ).toEqual({ screen: 'battle', redirect: null });
+      expect(game.battle?.state.phase).toBe('player');
+      expect(game.battle?.state.width, name).toBe(width);
+      expect(game.battle?.state.height, name).toBe(height);
+    }
+    expect(b.storage.get(SAVE_KEY)).toBe(planted);
+    expect(b.writes).toEqual([]);
+  });
+});
+
+describe('lab and gallery fixtures (UF-15e)', () => {
+  const planted = saveText({ ...newSave(424242), seedCounter: 424242 });
+  const CASES = [
+    ['lab-play', 'lab', undefined, 'lab'],
+    ['lab-board', 'lab', undefined, 'mode-board'],
+    ['lab-lattices', 'lab', undefined, 'mode-lattices'],
+    ['gallery-glyphs', 'gallery', 'glyphs', undefined],
+    ['gallery-board', 'gallery', 'board', undefined],
+    ['gallery-tokens', 'gallery', 'tokens', undefined],
+    ['gallery-art', 'gallery', 'art', undefined],
+  ] as const;
+
+  test('fixtures: lab and gallery parts show the requested part', async () => {
+    const b = fakeBrowser('#/fixture?name=study-fresh', planted);
+    const { game, router } = await coldLoad(b);
+    const tapped = new Set<string>();
+    // The screens' own testids: the Lab and Gallery roots, a mode button, the part's page.
+    b.setMounted((id) => {
+      const screen = resolveScreen(
+        router.route,
+        game.save.trip,
+        game.wipe,
+        game.save.lastTrip,
+        game.profile,
+      ).screen;
+      if (screen === 'lab') return id === 'lab' || id.startsWith('mode-');
+      if (screen !== 'gallery') return false;
+      const part = router.params.get('part');
+      const page: Record<string, string> = {
+        glyphs: 'glyphs',
+        board: 'readout',
+        tokens: 'tokens-page',
+        art: 'art-page',
+      };
+      return id === 'gallery' || (part !== null && page[part] === id);
+    });
+    for (const [name, route, part, tap] of CASES) {
+      b.location.hash = `#/fixture?name=${name}`;
+      b.window.dispatchEvent(new Event('hashchange'));
+      await ready(b, name);
+      expect(FIXTURES[name].route).toBe(route);
+      expect(router.route).toBe(route);
+      expect(router.params.get('part')).toBe(part ?? null);
+      expect(
+        resolveScreen(router.route, game.save.trip, game.wipe, game.save.lastTrip, game.profile),
+      ).toEqual({ screen: route, redirect: null });
+      if (tap !== undefined && tap !== 'lab') expect(FIXTURES[name].taps).toEqual([tap]);
+      else expect(FIXTURES[name].taps).toBeUndefined();
+      tapped.add(name);
+    }
+    expect(tapped.size).toBe(CASES.length);
+    expect(b.storage.get(SAVE_KEY)).toBe(planted);
+    expect(b.writes).toEqual([]);
   });
 });
 

@@ -17,8 +17,10 @@ import type { Route } from '../routes';
 import type { ThresholdStore } from '../threshold.svelte';
 import { wipeFixture } from '../tripUx';
 import { BOSS_FIXTURES, type BossFixtureId } from './fixtures/bossFixtures';
+import { DISTRICT_FIGHT_FIXTURES, type DistrictFixtureId } from './fixtures/districtFixtures';
 import { FIGHT_EXTRA_FIXTURES, type FightExtraFixtureId } from './fixtures/fightFixtures';
 import { HOMECOMING_FIXTURES, type HomecomingFixtureId } from './fixtures/homecomingFixtures';
+import { LAB_GALLERY_FIXTURES, type LabGalleryFixtureId } from './fixtures/homeFixtures';
 import { PLAYBACK_FIXTURES, type PlaybackFixtureId } from './fixtures/playbackFixtures';
 import { POCKET_FIXTURES, type PocketFixtureId } from './fixtures/pocketFixtures';
 import {
@@ -78,7 +80,9 @@ export type FixtureId =
   | PlaybackFixtureId
   | BossFixtureId
   | HomecomingFixtureId
-  | PocketFixtureId;
+  | PocketFixtureId
+  | DistrictFixtureId
+  | LabGalleryFixtureId;
 
 /** What a setup recipe may reach besides the game: the app's transient stores and the URL's step. */
 export interface FixtureContext {
@@ -626,6 +630,8 @@ export const FIXTURES: Record<FixtureId, Fixture> = {
   ...BOSS_FIXTURES,
   ...HOMECOMING_FIXTURES,
   ...POCKET_FIXTURES,
+  ...DISTRICT_FIGHT_FIXTURES,
+  ...LAB_GALLERY_FIXTURES,
   'threshold-canals-burnt': {
     id: 'threshold-canals-burnt',
     route: 'threshold',
