@@ -1317,6 +1317,30 @@
       "bytes": 1358427,
       "sha256": "48b1c7a1d573768a78464902365915082aeb665b541cf4b244771e3c435451cc",
       "archiveKey": "r2:apprentices-notebook-art/props/bathhouses/feeder.master.png"
+    },
+    {
+      "file": "foes/bathhouses/boilerman.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1184821,
+      "sha256": "598ca349c56a0b4bc09e94d73073d1aeb150fb954ea874c88a5ea1c353c0251c",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bathhouses/boilerman.master.png"
+    },
+    {
+      "file": "foes/bathhouses/bath-steward.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1221426,
+      "sha256": "8a7f2b8465b71a9bff96eab4b51b744646e5cc514d1904beb6d6a77b538cdceb",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bathhouses/bath-steward.master.png"
+    },
+    {
+      "file": "foes/bathhouses/bather.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1213536,
+      "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bathhouses/bather.master.png"
     }
   ]
 }

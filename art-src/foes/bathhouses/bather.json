@@ -1,0 +1,71 @@
+{
+  "id": "foes/bathhouses/bather",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "bather",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bathhouses/bather.master.png",
+    "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "bd2cb18bc2086d21757d455b6b7a49528d53a454162fa7e70895accdd273dd3b"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Single short full-body bathhouse bather, rounded head and broad wrapped towel body, uncanny pale appearance, high 3/4 standing figure, visible feet, no shadow, isolated transparent background. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match the style, proportions and finish of the attached approved anchor and Lampwater reference.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/canals/snuffer.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "dae68e9ae3ed02d944e3952e5eaf1f96b340f3b9aa52e4c3155896890239692c",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        530,
+        1370
+      ],
+      "bodyHeight": 1230,
+      "drawHeight": 110,
+      "scale": 0.08943
+    },
+    "notes": [
+      "defringed 7792 partial-alpha pixels"
+    ]
+  }
+}
