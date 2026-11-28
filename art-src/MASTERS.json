@@ -1613,6 +1613,14 @@
       "bytes": 2477465,
       "sha256": "f7964e22c74b9a6ba259c91ebcfad0bee867938e0db7591a35024da5d27aa725",
       "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/arena.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2235058,
+      "sha256": "f3237be1d16514636786bd3bfb5eb82f4a08ce3a6cf7582ce4476fe199a6bcf3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-b.master.png"
     }
   ]
 }

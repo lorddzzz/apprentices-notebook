@@ -1,0 +1,62 @@
+{
+  "id": "tiles/bridges/floor-b",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "floor",
+  "state": "b",
+  "role": "tile-opaque",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/bridges/floor-b.master.png",
+    "sha256": "f3237be1d16514636786bd3bfb5eb82f4a08ce3a6cf7582ce4476fe199a6bcf3",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "7ad3d90af6cca6fbf629d99f531724d8332cf504491124f1240832e8ac5388ff"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Square directly overhead seamless game floor texture, a subtle variation on the first reference: uniform fine-grained blue-grey slate with very faint irregular stone flecks, even value throughout. No blocks, seams, lines, pools or directional gradients. Repeats uniformly at edges, 128px floor tile for repeated battle board. Muted hand-painted gouache and ink, palette #252F39 #596D79 #ADBBBC. No text, letters, symbols, UI, tactical marks or arrows.",
+  "references": [
+    "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png",
+    "art-src/anchors/seam/slick.approved.webp",
+    "src/assets/art/tiles/inkQuarter/floor-b.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f3237be1d16514636786bd3bfb5eb82f4a08ce3a6cf7582ce4476fe199a6bcf3",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "tile": true,
+    "notes": [
+      "edges shared with src/assets/art/tiles/bridges/floor-a.webp"
+    ]
+  }
+}
