@@ -22,4 +22,9 @@ describe(`${ID}: theme`, () => {
   test('the registry has an entry for the district', () => {
     expect(DISTRICT_UI[ID]).toBeDefined();
   });
+
+  test('UD-11: the fight theme registers its own crest', () => {
+    expect(DISTRICT_UI[ID]?.fightTheme?.id).toBe(ID);
+    expect(DISTRICT_UI[ID]?.fightTheme?.crest).toBeDefined();
+  });
 });
