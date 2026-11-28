@@ -1,0 +1,71 @@
+{
+  "id": "foes/bathhouses/boilerman",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "boilerman",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bathhouses/boilerman.master.png",
+    "sha256": "598ca349c56a0b4bc09e94d73073d1aeb150fb954ea874c88a5ea1c353c0251c",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "d3ab63d187a8c314b6ae0fbb2ac35ddd44f34c18041005e9df15dd8f8cdbfb91"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Single full-body stocky bathhouse boilerman, dark work apron, carrying a squat stoking pot, small warm furnace glow, high 3/4 standing figure, visible feet, no shadow, isolated transparent background. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match the style, proportions and finish of the attached approved anchor and Lampwater reference.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/canals/lamplighter.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "598ca349c56a0b4bc09e94d73073d1aeb150fb954ea874c88a5ea1c353c0251c",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        530,
+        1430
+      ],
+      "bodyHeight": 1380,
+      "drawHeight": 150,
+      "scale": 0.1087
+    },
+    "notes": [
+      "defringed 9784 partial-alpha pixels"
+    ]
+  }
+}

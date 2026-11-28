@@ -1,0 +1,71 @@
+{
+  "id": "foes/bathhouses/attendant",
+  "screen": "fight",
+  "district": "bathhouses",
+  "subject": "attendant",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bathhouses/attendant.master.png",
+    "sha256": "b04149f115ebecd6810b03820c0d7c48f676324d7d207aeb406624b0ee0fb3da",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "72aa1a80c4debb18487d79c5f54559e0e59274472414417ad4b2fe5f0c1e1322",
+      "d3ab63d187a8c314b6ae0fbb2ac35ddd44f34c18041005e9df15dd8f8cdbfb91"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Single human bathhouse attendant in a plain white linen work coat, full body, wide triangular coat silhouette, one open palm extended in a shove. Human face and hands, no armor, no robot, no helmet, no metal body. High 3/4 standing figure, fully visible feet, isolated on transparent background, no shadow. Allow generous margins around the whole person. Palette #25373B #5F8482 #ACC7BE. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Match the style of the attached references.",
+  "references": [
+    "art-src/anchors/seam/vent.approved.webp",
+    "src/assets/art/foes/canals/lamplighter.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bathhouses",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "b04149f115ebecd6810b03820c0d7c48f676324d7d207aeb406624b0ee0fb3da",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        470,
+        1390
+      ],
+      "bodyHeight": 1240,
+      "drawHeight": 150,
+      "scale": 0.12097
+    },
+    "notes": [
+      "defringed 11404 partial-alpha pixels"
+    ]
+  }
+}
