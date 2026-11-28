@@ -1,0 +1,58 @@
+{
+  "id": "props/bridges/keystone",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "keystone",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/bridges/keystone.master.png",
+    "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "72aa1a80c4debb18487d79c5f54559e0e59274472414417ad4b2fe5f0c1e1322",
+      "0560eccd2f879337810f4fe0c18622c725954e10dff262d187adb97bc66f92e9",
+      "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "Single bridge keystone game prop viewed from high above: one squat trapezoidal wedge of chalk-lit slate with a subtle thin dull brass edge, broad at bottom, centered within transparent square canvas. Reads at 128 pixels as a solid wedge. Restrained gouache and ink, top-left light, palette #252F39 #596D79 #ADBBBC. No painted fractures, pips, numbers, words, letters, symbols, arrows, UI, shadow, or glow.",
+  "references": [
+    "art-src/anchors/seam/vent.approved.webp",
+    "src/assets/art/props/inkQuarter/wax.webp",
+    "r2:apprentices-notebook-art/props/bridges/pier.master.png"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

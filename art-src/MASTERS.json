@@ -1557,6 +1557,14 @@
       "bytes": 1973395,
       "sha256": "80a0a7e4c523a14bee41ce0b39e1e14485a65be8c07693627d23af91bd00716b",
       "archiveKey": "r2:apprentices-notebook-art/props/bridges/pier.master.png"
+    },
+    {
+      "file": "props/bridges/keystone.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1260142,
+      "sha256": "c8db422273ae270a73fa001887a2ade84d9cfbd346984859391ea34636021bde",
+      "archiveKey": "r2:apprentices-notebook-art/props/bridges/keystone.master.png"
     }
   ]
 }
