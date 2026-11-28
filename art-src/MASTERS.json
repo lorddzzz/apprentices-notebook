@@ -957,6 +957,14 @@
       "bytes": 909774,
       "sha256": "cd17decc9d9bf7071d52671864f36edf55ec09a71c2ffd4e0b9b6d3ab1525ad8",
       "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-name-flare.master.webp"
+    },
+    {
+      "file": "scenes/home/desk-vignette.master.webp",
+      "width": 1983,
+      "height": 793,
+      "bytes": 2015766,
+      "sha256": "fb81ed17063400e18dd913a91bd8b36916484dde904e678ae0a953c3e4490bc8",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/desk-vignette.master.webp"
     }
   ]
 }
