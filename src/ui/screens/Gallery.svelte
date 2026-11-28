@@ -2,6 +2,8 @@
   import {
     APPRENTICE_IDS,
     APPRENTICES,
+    DISTRICT_IDS,
+    DISTRICTS,
     MEMBERS,
     METHOD_IDS,
     METHODS,
@@ -45,6 +47,7 @@
   import LatticeEditor from '../components/lattice/LatticeEditor.svelte';
   import RuneGlyph from '../components/RuneGlyph.svelte';
   import SolventIcon from '../components/SolventIcon.svelte';
+  import { crestFor } from '../districts';
   import HallSheet from '../districts/cartographers/HallSheet.svelte';
   import ToneSheet from '../districts/foundry/ToneSheet.svelte';
   import { METHOD_ART } from '../runeArt';
@@ -66,7 +69,7 @@
 
   let sheetOpen = $state(false);
 
-  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'art'] as const;
+  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'crests', 'art'] as const;
 
   // board part
   const showcase = showcaseView();
@@ -363,6 +366,16 @@
     {/each}
   {:else if part === 'tokens'}
     <TokensPage />
+  {:else if part === 'crests'}
+    <div class="crests" data-testid="gallery-crests">
+      {#each DISTRICT_IDS as id (id)}
+        <div class="crest-row" data-testid="crest-{id}">
+          <span class="crest-name">{DISTRICTS[id].name}</span>
+          <span class="crest-box s24">{@render crestFor(id, 24)()}</span>
+          <span class="crest-box s96">{@render crestFor(id, 96)()}</span>
+        </div>
+      {/each}
+    </div>
   {:else if part === 'art'}
     <ArtPage />
   {:else}
@@ -377,6 +390,33 @@
 </section>
 
 <style>
+  .crests {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .crest-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .crest-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .crest-box {
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .s24 {
+    width: 24px;
+    height: 24px;
+  }
+  .s96 {
+    width: 96px;
+    height: 96px;
+  }
   section {
     display: flex;
     flex-direction: column;

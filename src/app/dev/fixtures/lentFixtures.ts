@@ -1,13 +1,14 @@
 import { DISTRICT_IDS, type DistrictId, type Drawing } from '$data';
-import { newSave, type Profile, type SaveData } from '$engine';
+import { newSave, type Profile, pickLoot, type SaveData, type Trip, takeChoice } from '$engine';
 import { KIT } from '$engine/districts';
 import type { RuleId } from '$engine/districts/types';
 import { inkRoom } from '$engine/drawing/generate';
 import { BOIL_OVER } from '$engine/drawing/kits/bathhouses';
 import { WRITS } from '$engine/drawing/kits/inkQuarter';
+import { choicesAt } from '$engine/trip/choices';
 import { setOut, startBattle } from '../../flow';
 import type { Fixture } from '../fixtures';
-import { inkedPagesProfile, openProfile } from '../recipes';
+import { fightSave, inkedPagesProfile, midProfile, openProfile, winRoom } from '../recipes';
 
 /**
  * UF follow-up: the boards the district evidence still lacked. The drawn page's lent hearts at the
@@ -23,7 +24,8 @@ export type LentFixtureId =
   | 'fight-lowerSeam-7x9'
   | 'fight-inkedPage-mid'
   | 'fight-bridges-mid'
-  | 'fight-inkQuarter-stamps';
+  | 'fight-inkQuarter-stamps'
+  | 'pocket-readonly';
 
 /** The rule a heart's frame needs on the page (the table greys the heart without it). */
 const RULE_OF: Partial<Record<Drawing['heart'], RuleId>> = {
@@ -55,13 +57,46 @@ function pageProfile(page: Drawing): Profile {
   };
 }
 
+/** Takes every pick, never a doorway (it would leave the trip in the doorway, not the next fight). */
+function takePicks(t: Trip): Trip {
+  let trip = t;
+  for (let guard = 0; guard < 12 && trip.status === 'looting'; guard++) {
+    const plain = trip.offers.findIndex((o) => o.kind !== 'doorway');
+    trip = pickLoot(trip, Math.max(plain, 0));
+  }
+  return trip;
+}
+
+/**
+ * The save's trip walked to `room` the way a player gets there (win, take the picks, push on), so
+ * the Crossroads choices a save must carry are there. A drawn trip's rooms are stored first (P31).
+ */
+export function walkTo(save: SaveData, room: number, drawn = false, prefer?: string): SaveData {
+  const p = save.profile;
+  let t = save.trip;
+  if (t === null) throw new Error('No trip to walk');
+  const stored = (trip: Trip): Trip => (drawn ? inkRoom(p, trip) : trip);
+  while (t.encounter < room) {
+    t = takePicks(winRoom(p, stored(t)));
+    if (t.status === 'crossroads') {
+      // A module names its ways on (the Fog Arches' spans); `prefer` names one, else the first plain one.
+      const ways = choicesAt(t).filter(
+        (c) => c.kind !== 'return' && c.kind !== 'through' && !c.disabled,
+      );
+      const way = ways.find((c) => c.id === prefer) ?? ways[0];
+      if (!way) throw new Error('No way on from the crossroads');
+      t = takeChoice(t, way.id);
+    }
+  }
+  return { ...save, trip: stored(t) };
+}
+
 /** A drawn trip standing in its last room, the heart, with the room stored (P31). */
 export function lentHeartSave(heart: Drawing['heart']): SaveData {
   const profile = pageProfile(HEART_PAGE(heart));
   const out = setOut({ ...newSave(1), profile }, 'inkedPage', { page: 0 });
   if (out.trip === null) throw new Error('The drawn page did not set out');
-  const trip = inkRoom(profile, { ...out.trip, encounter: 2 });
-  return { ...out, trip };
+  return walkTo(out, 2, true);
 }
 
 /**
@@ -82,10 +117,11 @@ export function sizedSave(
     if (base.trip === null) continue;
     for (let room = 0; room < 6; room++) {
       try {
-        const at = { ...base.trip, encounter: room };
-        const save = { ...base, trip: store ? inkRoom(profile, at) : at };
-        const { state } = startBattle(save);
-        if (state.width === w && state.height === h) return save;
+        for (const prefer of [undefined, 'crumbling']) {
+          const save = walkTo(base, room, store, prefer);
+          const { state } = startBattle(save);
+          if (state.width === w && state.height === h) return save;
+        }
       } catch {
         break; // a room this trip does not have
       }
@@ -113,10 +149,18 @@ const heart = (id: LentFixtureId, hearts: Drawing['heart'], size: string): Fixtu
 function inkQuarterStamps(): SaveData {
   const base = seeded('inkQuarter', openProfile(DISTRICT_IDS.filter((d) => d !== 'seam')), 1);
   if (base.trip === null) throw new Error('The Verloren Corner did not set out');
-  return { ...base, trip: { ...base.trip, encounter: 3 } };
+  return walkTo(base, 3);
 }
 
 export const LENT_FIXTURES: Record<LentFixtureId, Fixture> = {
+  'pocket-readonly': {
+    id: 'pocket-readonly',
+    route: 'trip',
+    save: () => fightSave('seam', midProfile()),
+    expect: 'end-turn',
+    taps: ['pocket', 'pocket-tab-lattices'],
+    note: 'The pocket notebook open on its Lattices tab over the Seam fight: the pages in read-only mode (no tap, hold or lift edits a rune; seats switch). Idle fight behind.',
+  },
   'fight-inkQuarter-stamps': {
     id: 'fight-inkQuarter-stamps',
     route: 'trip',
