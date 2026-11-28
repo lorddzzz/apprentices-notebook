@@ -989,6 +989,158 @@
       "bytes": 194974,
       "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
       "archiveKey": "r2:apprentices-notebook-art/tiles/canals/lamp-pool.master.webp"
+    },
+    {
+      "file": "scenes/inkQuarter/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2426686,
+      "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/fight.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2240787,
+      "sha256": "05d09904130563a724bd35693899652b5b52681e566fa5c0b9ef6b68395717d2",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-a.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2187709,
+      "sha256": "daf0458e9a3c3af541ab050c325d417fcfff78d1442c0a30e58204911a0d72f1",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-b.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2260881,
+      "sha256": "df329bbcd9388bd15a0813df6aa4dec0290362e984a880a11c0218d470d52946",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-c.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2250479,
+      "sha256": "e8a742de454fc4ad73875d16082388c223b26fe48d21aebdeaf63f10a09ed5b8",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-d.master.png"
+    },
+    {
+      "file": "scenes/inkQuarter/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2844286,
+      "sha256": "d9948c79c0c7e06821bb9552819974dff8a0f215ebb027859820d2ad435e46ee",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/arena.master.png"
+    },
+    {
+      "file": "props/inkQuarter/address.master.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1903576,
+      "sha256": "7b32da3adfec56e39653ee675d039190265a26003959690bfcbc6b9147b64374",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/address.master.png"
+    },
+    {
+      "file": "props/inkQuarter/forward.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1327370,
+      "sha256": "b5d03fdb3f1457c776d56f3a88c9ef27b24450ba8b6cc4fb094912f30e5ae5d4",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/forward.master.png"
+    },
+    {
+      "file": "props/inkQuarter/order.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 986282,
+      "sha256": "b3a1ba3350bf592a820a9b643cb9b79c07b7b8e488b7da94d0408e1f0b24f4a6",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/order.master.png"
+    },
+    {
+      "file": "props/inkQuarter/return.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 998714,
+      "sha256": "5e5a23b96a4e4f5eda2b823e0121ff5bdf044715a053eae2ea39103e178c4c13",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/return.master.png"
+    },
+    {
+      "file": "props/inkQuarter/wax.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1281777,
+      "sha256": "98979022d91b8dd105f7c4cd94fe19e6a1d1f193bb9dfb954d7c68b8a8cec1e3",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/wax.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/dead-letter.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1145339,
+      "sha256": "ae997ed1e0d0ffb4db174320dde6fd68631865d2de33c332901b3225749c9e63",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/dead-letter.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/sorter.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 930287,
+      "sha256": "99f595d8eac4bd306c42cf3b2e262bbf92729b8418ae20fdec1468c148b4e159",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/sorter.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/sealer.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1426647,
+      "sha256": "c98ac9cea203b0432805923e77936a5fb11ea2dd90b38d6338e800f179ad7bcf",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/sealer.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/postmaster.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1095802,
+      "sha256": "dd6bd63af87a139f42055fcd0cd72b5712b367987852bd3fa98c217d6eed5f08",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/postmaster.master.png"
+    },
+    {
+      "file": "foes/inkQuarter/letter.master.png",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 970990,
+      "sha256": "079c2e5e6526a6831cda1522c675aee80bcd23a09dfb46dd7c29731805641d37",
+      "archiveKey": "r2:apprentices-notebook-art/foes/inkQuarter/letter.master.png"
+    },
+    {
+      "file": "props/inkQuarter/clock.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1654345,
+      "sha256": "770abe9d34ad6e5ae54a3442f7c7f1053c4bf404061203e18562cd7245390364",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/clock.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2418747,
+      "sha256": "69e871900b6677c629aeec5d5cc32e264f64c829fa706968c77ab32dd1045bf3",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/border.master.png"
+    },
+    {
+      "file": "portraits/inkQuarter/postmaster.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1954267,
+      "sha256": "3ab8a39b4097537b3f5d2da1a353a470158748ba3bcb22e9afd5d32a19450966",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/inkQuarter/postmaster.master.png"
     }
   ]
 }
