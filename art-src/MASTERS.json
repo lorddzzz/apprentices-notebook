@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -941,6 +941,14 @@
       "bytes": 1012864,
       "sha256": "ff2ada6542161f583328ce52971d070a277723750736b05869c3c649f68786b6",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-strip.master.webp"
+    },
+    {
+      "file": "props/shared/flourish-compound.master.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 1237236,
+      "sha256": "cdd71236ad059a8f677e517910fce6980a0cc7127f8e1cfc33fc02541c498ab6",
+      "archiveKey": "r2:apprentices-notebook-art/props/shared/flourish-compound.master.webp"
     }
   ]
 }
