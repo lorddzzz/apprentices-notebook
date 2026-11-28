@@ -33,6 +33,8 @@
 | UH-12, UH-13, UH-14 | b0f7832..72f45fd (merge 89f179f) | Sonnet / medium | 0 | ~12% | transition.ts + layer, homecoming page; reload/back/quick not browser-checked; rain-light fallback; fixtures.ts conflict (union) resolved by orchestrator |
 | FT-24..FT-27 (Pack E) | 8c5a30c, bd24199 (merge fe2d6d3) | Sonnet / medium | 0 | ~10% | pocket sheet + controller, read-only lattice, fight/field mounts; 20 tests; 343 px lattice (not 351); browser taps/tabs not driven; fixtures.ts union by orchestrator |
 | UF-15d, UF-15e (Pack D3) | 1d626c4, 09a4c49 (merge cdebdca) | Sonnet / medium | 0 | ~5% | fight-<id> for all nine districts (real board sizes), lab-play/board/lattices, gallery-glyphs/board/tokens/art; other gallery parts missing |
+| UD-1, UD-2, UD-3 (Pack 0) | e64f6ba..a163058 (merge) | Sonnet / medium | 0 | ~11% | theme tests, mark harness + allowlists, DISTRICT_REVIEW_RECIPES x9; zero-art switch missing; one fresh load per fixture |
+| UA owed cutouts 7 of 8 | 87f2e82..ac849d4 (merge) | Codex Terra / medium (recipe from Sol probe) | 0 | Codex ~4% | native alpha flag + references on every call worked; rain-light rejected; masters moved to R2 by orchestrator |
 
 ## Usage readings
 
