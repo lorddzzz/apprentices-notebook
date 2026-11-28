@@ -1,0 +1,57 @@
+{
+  "id": "props/inkQuarter/address",
+  "screen": "fight",
+  "district": "inkQuarter",
+  "subject": "address",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/props/inkQuarter/address.master.png",
+    "sha256": "7b32da3adfec56e39653ee675d039190265a26003959690bfcbc6b9147b64374",
+    "origSize": [
+      1536,
+      1024
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Transform the reference plate into a single blank closed parchment envelope with a brass-edged blank address window, cutout. High 3/4 camera, single isolated object on transparent background. Painted 2D game art, broad matte gouache value masses, fine grain and sparse inked material edges, top-left light. District palette #272632 #656475 #A28D6D. Match the style, proportions and finish of the attached approved anchors and Lampwater reference. No text, letters, numbers, pseudo-writing, UI, tactical marks, arrows, grids, rings, pips, watermark, baked shadow or side rim light.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "inkQuarter",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "7b32da3adfec56e39653ee675d039190265a26003959690bfcbc6b9147b64374",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "notes": [
+      "defringed 6481 partial-alpha pixels"
+    ]
+  }
+}

@@ -1037,6 +1037,46 @@
       "bytes": 2844286,
       "sha256": "d9948c79c0c7e06821bb9552819974dff8a0f215ebb027859820d2ad435e46ee",
       "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/arena.master.png"
+    },
+    {
+      "file": "props/inkQuarter/address.master.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1903576,
+      "sha256": "7b32da3adfec56e39653ee675d039190265a26003959690bfcbc6b9147b64374",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/address.master.png"
+    },
+    {
+      "file": "props/inkQuarter/forward.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1327370,
+      "sha256": "b5d03fdb3f1457c776d56f3a88c9ef27b24450ba8b6cc4fb094912f30e5ae5d4",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/forward.master.png"
+    },
+    {
+      "file": "props/inkQuarter/order.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 986282,
+      "sha256": "b3a1ba3350bf592a820a9b643cb9b79c07b7b8e488b7da94d0408e1f0b24f4a6",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/order.master.png"
+    },
+    {
+      "file": "props/inkQuarter/return.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 998714,
+      "sha256": "5e5a23b96a4e4f5eda2b823e0121ff5bdf044715a053eae2ea39103e178c4c13",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/return.master.png"
+    },
+    {
+      "file": "props/inkQuarter/wax.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1281777,
+      "sha256": "98979022d91b8dd105f7c4cd94fe19e6a1d1f193bb9dfb954d7c68b8a8cec1e3",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/wax.master.png"
     }
   ]
 }
