@@ -1,0 +1,41 @@
+{
+  "id": "scenes/foundry/threshold",
+  "screen": "trip threshold",
+  "district": "foundry",
+  "subject": "threshold",
+  "state": null,
+  "role": "scene",
+  "size": [750, 580],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/foundry/threshold.master.png",
+    "sha256": "592c63251e99250caf7e8a32b816e731992d1a84f0455a14bdf11a2ac7787371",
+    "origSize": [1426, 1103],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "cover crop 1426x1103 to 750x580 (centre; aspect 1.293 vs 1.293)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#292A2A", "#6F6956", "#B19060"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a NEW distinct opaque flat game scene in a 750:580 landscape composition at largest size offered: the far bell threshold: a quiet bronze and rope hall with two matching low bells far apart, one near and one at the far wall, a smaller muffled high bell between them, a door hung from the far bell. Calm central 60% for overlay. District palette #292A2A #6F6956 #B19060. Match the style, proportions and finish of the attached district anchor and existing fight scenes; do not copy their actual compositions. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No figures or animals, no signs or pseudo-writing, no borders or vignette.\nReferences: /Users/olivera/.ai-whiteboard-workers/codex-2417460417/art-src/anchors/seam/fight-v1.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/canals/fight.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/seam/fight.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/seam/arena.webp",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "trip-scenes",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "592c63251e99250caf7e8a32b816e731992d1a84f0455a14bdf11a2ac7787371",
+      "size": [1426, 1103]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "scenes/canals/crossroads",
+  "screen": "trip crossroads",
+  "district": "canals",
+  "subject": "crossroads",
+  "state": null,
+  "role": "scene",
+  "size": [750, 440],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/canals/crossroads.master.png",
+    "sha256": "a6216f1895b9ab2b43f3087c85971823dda1485715eb15df8a0d2d9916eaaa28",
+    "origSize": [1637, 961],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "cover crop 1637x961 to 750x440 (centre; aspect 1.703 vs 1.705)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a NEW distinct opaque landscape 750:440 game scene, largest landscape size offered: quayside paths fork around a canal junction, visible blue-black canal water and amber lamps reflecting on slick stone landing edges, with distinct canal houses. Show a clear fork and a single lamp-post, whose slender straight shaft, stepped foot and square peaked lantern match the silhouette in the first reference. Do not copy its architecture or composition: invent this district scene. Calm lower third and central 60% for overlay. District palette #172C39 #456675 #BC8A57. Match painted finish of attached district anchor and fight scenes. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No figures, animals, signs, pseudo-writing, borders or vignette.\nReferences: /tmp/trip-scenes-raw/seam-crossroads.png, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/art-src/anchors/lampwater/fight-v1.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/canals/fight.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/seam/fight.webp, /Users/olivera/.ai-whiteboard-workers/codex-2417460417/src/assets/art/scenes/seam/arena.webp",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "trip-scenes",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "a6216f1895b9ab2b43f3087c85971823dda1485715eb15df8a0d2d9916eaaa28",
+      "size": [1637, 961]
+    }
+  }
+}
