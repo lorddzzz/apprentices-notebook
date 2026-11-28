@@ -1,5 +1,9 @@
 import { DISTRICT_IDS, DISTRICTS, type DistrictId } from '$data';
-import { DISTRICT_REVIEW_RECIPES, type DistrictReviewRecipe } from '../districts/fixtures';
+import {
+  DISTRICT_REVIEW_RECIPES,
+  type DistrictReviewRecipe,
+  EXTRA_REVIEW_RECIPES,
+} from '../districts/fixtures';
 
 /**
  * UD-3: the Gallery adapter. It hands the district review recipes to the Gallery (UE-6 renders
@@ -42,4 +46,23 @@ export function districtReviewRows(): DistrictReviewRow[] {
       hrefZeroArt: recipeHash(recipe, false, true),
     };
   });
+}
+
+export interface ExtraReviewRow {
+  title: string;
+  recipe: DistrictReviewRecipe;
+  href: string;
+  hrefGrey: string;
+  hrefZeroArt: string;
+}
+
+/** The extra boards (lent hearts, mid sizes, stamps), in the recipes' order. */
+export function extraReviewRows(): ExtraReviewRow[] {
+  return EXTRA_REVIEW_RECIPES.map((recipe) => ({
+    title: recipe.title,
+    recipe,
+    href: recipeHash(recipe),
+    hrefGrey: recipeHash(recipe, true),
+    hrefZeroArt: recipeHash(recipe, false, true),
+  }));
 }
