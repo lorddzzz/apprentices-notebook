@@ -1,6 +1,7 @@
 import type { DistrictUi } from '..';
 import BellPiece from './BellPiece.svelte';
 import FoundryArt from './FoundryArt.svelte';
+import FoundryCrest from './FoundryCrest.svelte';
 import GreatBellPiece from './GreatBellPiece.svelte';
 import Halo from './Halo.svelte';
 import HookPiece from './HookPiece.svelte';
@@ -22,6 +23,13 @@ import TuneBanner from './TuneBanner.svelte';
 export const FOUNDRY_DEF_IDS: readonly string[] = ['ringer', 'detuner', 'clapper'];
 
 export const FOUNDRY_UI: DistrictUi = {
+  // Scene (`scenes/foundry/fight`), tiles and arena resolve by convention; the vector floor is a warm bronze-grey.
+  fightTheme: {
+    id: 'foundry',
+    arena: 'scenes/foundry/arena',
+    tileTone: '#b8a583',
+    crest: FoundryCrest,
+  },
   banners: [TuneBanner],
   unitArt: Object.fromEntries(FOUNDRY_DEF_IDS.map((def) => [def, FoundryArt])),
   fx: { ring: RingArt },

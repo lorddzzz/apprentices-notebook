@@ -46,8 +46,8 @@
     color: var(--ink);
   }
   .tune.peal {
-    border-color: var(--danger);
-    background: var(--danger-tint);
+    border: 3px double var(--ink);
+    background: var(--parchment);
   }
   .name {
     flex: none;
@@ -100,7 +100,8 @@
   .peal .count {
     font-style: normal;
     font-weight: bold;
-    color: var(--danger);
+    color: var(--ink);
+    text-decoration: underline;
   }
   .sr {
     position: absolute;

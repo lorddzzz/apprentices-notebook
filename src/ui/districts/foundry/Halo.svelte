@@ -21,7 +21,7 @@
 </script>
 
 <!--
-  A bell that is about to ring, or would (BF-17, BF-18): a dashed ring in its tone, edged in
+  A bell that is about to ring, or would (BF-17, BF-18; a tactical pulse ring, UD-10): a dashed ring in its tone, edged in
   parchment so it reads on any tile. A Ringer's pull and the called note carry a badge (! and a
   note); the Great Peal wears a second, gold ring and the same badge; a previewed ring is solid.
 -->
@@ -44,7 +44,7 @@
   {/if}
   {#if why !== 'ring'}
     <g transform="translate({c.x + 34} {c.y - 36})">
-      <circle r="14" fill={why === 'note' ? 'var(--ink)' : 'var(--danger)'} stroke="var(--parchment)" stroke-width="3.5" />
+      <circle r="14" fill={why === 'note' ? 'var(--ink)' : 'var(--overlay-danger)'} stroke="var(--parchment)" stroke-width="3.5" />
       {#if why === 'note'}
         <path d="M-3 6V-6L6 -8V3" fill="none" stroke="var(--parchment)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         <circle cx="-5" cy="6" r="3" fill="var(--parchment)" />
