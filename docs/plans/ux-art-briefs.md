@@ -2,6 +2,19 @@
 
 Plan: [ux-art-plan.md](ux-art-plan.md). **Dispatch precondition (R24): the plan files, board snapshot and art studies are committed on `main` at the base SHA; the orchestrator verifies every input a brief lists exists at that SHA before spawning.** Program contracts C1–C8: [ux-program.md](ux-program.md) §3. Paste **§1 (preamble) + the pack's brief** into the Codex spawn (Whiteboard `git: true`, branch `art/<pack>`). Pack A (Claude) uses the standard `pack-worker` spawn with its brief only.
 
+## 0. Codex worker recipe (probe 2026-11-28, evidence in [docs/art/codex-probe-2026-11-28.md](../art/codex-probe-2026-11-28.md); paste into every Codex brief)
+
+```
+WHY EARLIER PACKS FAILED: no registry (DNS), so no sharp; transparency asked in the prompt text instead of the tool flag; some workers attached no references; workers stopped after 5-6 minutes. Fixes:
+1. The image tool is `image_gen.imagegen({prompt, referenced_image_paths?: string[], transparent_background?: boolean})`. Pass `transparent_background: true` for EVERY cutout, glow, strip and plate (it gives real alpha; the grey/magenta background trick is only a fallback). Pass `referenced_image_paths` (absolute paths) on EVERY call: the anchor, a style crop and the district/neighbour asset.
+2. Processing offline (try in this order, stop at the first that works; if none works, leave raws in /tmp/<pack>-raw with prompts and a MANIFEST.md):
+   a. `NODE_PATH=/Users/olivera/Repos/apprentices-notebook/node_modules node scripts/art/process.mjs ...` (the host checkout's sharp; read-only use).
+   b. `cp -R /Users/olivera/Library/pnpm/store /tmp/pnpm-store-copy` (or the path `pnpm store path` prints in the host checkout), then `pnpm install --offline --frozen-lockfile --ignore-scripts --store-dir /tmp/pnpm-store-copy`.
+   Run `pnpm art:process`/`art:check`/`art:sheet` only after a preflight (`node -e "require('sharp')"` or the processor's --help) passes.
+3. Recipes: opaque scene: the brief's aspect, muted, calm middle 60%, no UI or figures. Opaque floor: overhead, even values, no pools; process with --tile and --edge-from. Figure: transparent_background true, high 3/4, visible feet, NO shadow. Glow/FX/light pool: abstract prompt on a black matte, restrict the references to the emitted hue (do NOT attach stone or scenery references: they leak paving and rain into the light), then luminance-key. Strip/plate: transparent_background true; check on #FFF and #101820. Seamless texture: ask for periodic streaks with uniform density; the processor's offset-wrap blend repairs seams; if rain still fails, say so (the orchestrator will make it procedurally).
+4. KEEP GOING: work through the whole queue within the budget; at most two retries per asset; after each asset save its PNG, prompt and verdict to /tmp/<pack>-raw immediately (so a stop loses nothing) and commit processed assets as they pass. Do not end early while assets are unfinished: if you stop, say why in the report (the exit reason).
+```
+
 ## 1. Codex art-worker preamble (paste before every Codex brief)
 
 ```
