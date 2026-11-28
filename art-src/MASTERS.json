@@ -1533,6 +1533,14 @@
       "bytes": 1403151,
       "sha256": "383ad50575b4237dd17bc8db0cdfab9aaac58c8d799dfa081e8fe29709fccc83",
       "archiveKey": "r2:apprentices-notebook-art/foes/bridges/mason.master.png"
+    },
+    {
+      "file": "foes/bridges/chief-warden.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1244474,
+      "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/chief-warden.master.png"
     }
   ]
 }

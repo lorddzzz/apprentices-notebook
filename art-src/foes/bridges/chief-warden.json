@@ -1,0 +1,68 @@
+{
+  "id": "foes/bridges/chief-warden",
+  "screen": "fight",
+  "district": "bridges",
+  "subject": "chief-warden",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/bridges/chief-warden.master.png",
+    "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "b0d782b3aa03a730d39561dace7ff830da95ddbba275ae51073bd242234b7cca",
+      "e4fccafe60bafcc0aaf462bf168c52a421b70d0b0834a3ba7a2a4fb0319fd066"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": "[\"#252F39\",\"#596D79\",\"#ADBBBC\"]",
+  "model": "unexposed",
+  "prompt": "One Chief Warden game character sprite, an older man. Full body high three-quarter view, both feet visible; isolated transparent cutout. Senior bridge watch leader with tall narrow stovepipe hat, broad stiff shoulder cape shaped like an arch, long dark coat, pale stone staff held upright. A stern older man's face, grey beard. No peaked cap, no lantern. Hand-painted gouache and ink, top-left light, Fog Arches palette #252F39 #596D79 #ADBBBC. No cast shadow, no haze or glow, no words, letters, symbols, arrows, UI or tactical marks.",
+  "references": [
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/foes/inkQuarter/postmaster.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "bridges",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "4362405684b04d8304455bda64adf7ac35f5d2c34680ec1bd86268612a79386f",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        535,
+        1450
+      ],
+      "bodyHeight": 1435,
+      "drawHeight": 150,
+      "scale": 0.10453
+    }
+  }
+}
