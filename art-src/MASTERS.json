@@ -1501,6 +1501,14 @@
       "bytes": 2380306,
       "sha256": "7c14df5ac7db2176e570f30e4380e33e0e2a8a08d421100f2f61ec902954694d",
       "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/fight.master.png"
+    },
+    {
+      "file": "tiles/bridges/floor-a.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2477361,
+      "sha256": "6ea75b0c3f09a1a451a581e359d7c0dc0d6b46372f4e82e8dad21b6340591205",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bridges/floor-a.master.png"
     }
   ]
 }
