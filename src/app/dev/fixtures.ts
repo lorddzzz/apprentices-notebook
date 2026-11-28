@@ -20,6 +20,7 @@ import { BOSS_FIXTURES, type BossFixtureId } from './fixtures/bossFixtures';
 import { FIGHT_EXTRA_FIXTURES, type FightExtraFixtureId } from './fixtures/fightFixtures';
 import { HOMECOMING_FIXTURES, type HomecomingFixtureId } from './fixtures/homecomingFixtures';
 import { PLAYBACK_FIXTURES, type PlaybackFixtureId } from './fixtures/playbackFixtures';
+import { POCKET_FIXTURES, type PocketFixtureId } from './fixtures/pocketFixtures';
 import {
   benchProfile,
   creditsProfile,
@@ -76,7 +77,8 @@ export type FixtureId =
   | FightExtraFixtureId
   | PlaybackFixtureId
   | BossFixtureId
-  | HomecomingFixtureId;
+  | HomecomingFixtureId
+  | PocketFixtureId;
 
 /** What a setup recipe may reach besides the game: the app's transient stores and the URL's step. */
 export interface FixtureContext {
@@ -623,6 +625,7 @@ export const FIXTURES: Record<FixtureId, Fixture> = {
   ...PLAYBACK_FIXTURES,
   ...BOSS_FIXTURES,
   ...HOMECOMING_FIXTURES,
+  ...POCKET_FIXTURES,
   'threshold-canals-burnt': {
     id: 'threshold-canals-burnt',
     route: 'threshold',

@@ -52,6 +52,9 @@
   import Button from '../components/common/Button.svelte';
   import ArgPicker from '../components/lattice/ArgPicker.svelte';
   import LatticeEditor from '../components/lattice/LatticeEditor.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import RuneGlyph from '../components/RuneGlyph.svelte';
   import NoteUnderDoor from '../components/recruits/NoteUnderDoor.svelte';
   import AtticHeader from '../components/study/AtticHeader.svelte';
@@ -77,6 +80,9 @@
   const party = $derived(tripParty(profile));
   let householdOpen = $state(false);
   let drawerUp = $state(false);
+  // The field header's pocket notebook (FT-27): read-only, over the doorway's draft.
+  const pocket = new PocketController();
+  $effect(() => () => pocket.dispose());
 
   // Fair copy: proven cells glow; the mode selects the maximal proven cluster and trims it.
   const glow = $derived(glowCells(profile, game.member));
@@ -199,6 +205,7 @@
     onbench={!field && benchUnlocked(profile) ? () => go('bench') : null}
     ondesk={!field && deskUnlocked(profile) ? () => go('desk') : null}
     {note}
+    onpocket={field ? () => pocket.toggle() : null}
   />
 
   <!-- display: contents, so their sheets still cover the whole screen; the cards are positioned
@@ -314,6 +321,15 @@
     />
   {/if}
 
+  {#if field}
+    <PocketSheet
+      controller={pocket}
+      context="field"
+      primaryLabel="Back to the doorway"
+      source={pocketSourceFor(profile, null)}
+      onclose={() => pocket.close()}
+    />
+  {/if}
   <FairCopySheet
     preview={fairOpen ? preview : null}
     vellum={profile.vellum}

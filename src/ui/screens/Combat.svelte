@@ -3,6 +3,9 @@
   import { endSummaryFor } from '../../app/endSummary';
   import { game } from '../../app/instance';
   import BattleView from '../components/battle/BattleView.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import { roomLineFor } from '../districts';
 
   // The save says "fight"; the live battle is built from it (also after a reload).
@@ -32,6 +35,11 @@
   );
   // A district's line under the header (the canals' bonus pick, CN-10).
   const RoomLine = $derived(roomLineFor(game.save.trip?.district));
+
+  // The pocket notebook (FT-27): the header's icon toggles it, BattleView hands the sheet its state.
+  const pocketController = new PocketController();
+  const source = $derived(pocketSourceFor(game.save.profile, session?.projectedLog ?? null));
+  $effect(() => () => pocketController.dispose());
 </script>
 
 {#if session}
@@ -48,6 +56,16 @@
     >
       {#snippet top()}
         {#if RoomLine && trip}<RoomLine {trip} view={session.view} />{/if}
+      {/snippet}
+      {#snippet pocket(open, close)}
+        <PocketSheet
+          controller={pocketController}
+          {open}
+          context="fight"
+          primaryLabel="Back to the fight"
+          {source}
+          onclose={close}
+        />
       {/snippet}
     </BattleView>
   {/key}
