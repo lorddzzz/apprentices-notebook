@@ -1,5 +1,6 @@
 import type { DistrictUi } from '..';
 import BlankPageCrest from '../BlankPageCrest.svelte';
+import LentTermBanner from './LentTermBanner.svelte';
 import PagesSlot from './PagesSlot.svelte';
 
 /**
@@ -10,6 +11,8 @@ import PagesSlot from './PagesSlot.svelte';
  */
 export const INKED_PAGE_UI: DistrictUi = {
   fightTheme: { id: 'inkedPage', scene: 'scenes/inkedPage/fight', crest: BlankPageCrest },
+  showsBorrowed: true,
+  banners: [LentTermBanner],
   underPages: PagesSlot,
 };
 

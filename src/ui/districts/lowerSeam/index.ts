@@ -7,6 +7,7 @@ import StairSlot from './StairSlot.svelte';
 export const LOWER_SEAM_UI: DistrictUi = {
   // Floor and border tiles resolve by convention (`tiles/lowerSeam/*`); the vector floor is the shared one.
   fightTheme: { id: 'lowerSeam', scene: 'scenes/lowerSeam/fight', crest: UnderjoinCrest },
+  showsBorrowed: true,
   crossroadsLine: DoorLine,
   underNode: StairSlot,
 };
