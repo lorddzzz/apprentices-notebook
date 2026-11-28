@@ -1,0 +1,54 @@
+{
+  "id": "tiles/canals/lamp-pool",
+  "screen": "",
+  "district": "canals",
+  "subject": "lamp-pool",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [
+    128,
+    128
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/canals/lamp-pool.master.webp",
+    "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
+    "origSize": [
+      1254,
+      1254
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "26ada397d59df1619d840102da2d9b2d5c063cf6c350168a91d297e6a7613694"
+    ]
+  },
+  "crop": "Black matte luminance keyed, rim cleared, hue normalized to #BC8A57",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "A centered, perfectly soft circular diffuse patch of emitted amber light, flat overhead, ONLY LIGHT in #BC8A57, fading smoothly to complete black before all four edges, abstract light emission mask on black matte. No stone, surface, ground, paving, rain, texture, objects, lines or scenery. Match reference emitted hue. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-lettering.",
+  "references": [
+    "src/assets/art/props/shared/fx-fire.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "owed-cutouts",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  }
+}

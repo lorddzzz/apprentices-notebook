@@ -981,6 +981,14 @@
       "bytes": 754470,
       "sha256": "26d8257f6d66753069842b5e026c7c80e5d1e6c6b6d5f43476b71087fa9c21f9",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-tape.master.webp"
+    },
+    {
+      "file": "tiles/canals/lamp-pool.master.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 194974,
+      "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/canals/lamp-pool.master.webp"
     }
   ]
 }
