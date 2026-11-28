@@ -132,3 +132,38 @@ export const DISTRICT_REVIEW_RECIPES: Readonly<Record<DistrictId, DistrictReview
     ['a lent heart keeps its visible tell; the crest is the blank page, never the Seam crest'],
   ),
 };
+
+/** A review board beyond a district's first room: the lent hearts, a mid size, a stamp board. */
+export interface ExtraReviewRecipe extends DistrictReviewRecipe {
+  title: string;
+}
+
+const extra = (
+  title: string,
+  fixture: FixtureId,
+  w: number,
+  h: number,
+  expected: readonly string[],
+): ExtraReviewRecipe => ({ ...recipe(fixture, w, h, [`${w}×${h}`], expected), title });
+
+/** UF follow-ups: the boards the district evidence lacked. Thermae's 1-cell cloud and Sestante's planted ink are not staged (no room has them). */
+export const EXTRA_REVIEW_RECIPES: readonly ExtraReviewRecipe[] = [
+  extra('Lent heart 7×7 (Marginalia frame)', 'fight-lowerSeam-7x7', 7, 7, [
+    'a lent heart keeps its visible tell; the crest is the blank page',
+  ]),
+  extra('Lent heart 7×8 (Steward frame, boil-over)', 'fight-lowerSeam-7x8', 7, 8, [
+    'the lent boil-over gauge stays visible on a drawn page',
+  ]),
+  extra('Lent heart 7×9 (Postmaster frame, writs)', 'fight-lowerSeam-7x9', 7, 9, [
+    'the lent writs stay visible on a drawn page',
+  ]),
+  extra('Drawn page, mid room 6×7', 'fight-inkedPage-mid', 6, 7, [
+    'borrowed pieces keep their look at a mid size',
+  ]),
+  extra('Fog Arches, 5×7', 'fight-bridges-mid', 5, 7, [
+    'the narrow end: fracture shapes and the load path still read',
+  ]),
+  extra('Verloren Corner stamps, 6×9', 'fight-inkQuarter-stamps', 6, 9, [
+    'Forwarding and Standing Order are two distinct stamps beside Return to Sender',
+  ]),
+];

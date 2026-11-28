@@ -1,11 +1,14 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test } from 'vitest';
 import { DISTRICT_IDS } from '$data';
 import { describeLog, parseBoard } from '$engine';
 import { FIXTURES, fixtureIds } from '../../src/app/dev/fixtures';
+import { zeroArtRequested } from '../../src/app/dev/loader';
 import { startBattle } from '../../src/app/flow';
 import { buildSteps } from '../../src/app/playback';
 import { viewOfSpec } from '../../src/app/view';
+import { artIds, artUrl, setZeroArt } from '../../src/ui/art/registry';
 import { DISTRICT_REVIEW_RECIPES } from '../../src/ui/districts/fixtures';
+import { recipeHash } from '../../src/ui/screens/galleryDistricts';
 import {
   districtReviewRows,
   OIL_CHAIN_BOARD,
@@ -100,5 +103,28 @@ describe('district review recipes', () => {
     expect(rows.map((r) => r.id)).toEqual([...DISTRICT_IDS]);
     expect(rows.find((r) => r.id === 'canals')?.href).toBe('#/fixture?name=fight-lampwater');
     for (const r of rows) expect(r.hrefGrey).toBe(`${r.href}&grey=1`);
+  });
+});
+
+/** UF follow-up: the zero-art switch of the fixture link. */
+describe('zero art', () => {
+  afterEach(() => setZeroArt(false));
+
+  test('the link carries zeroArt=1 and the loader reads it', () => {
+    const r = DISTRICT_REVIEW_RECIPES.seam;
+    expect(recipeHash(r, false, true)).toBe('#/fixture?name=fight-seam&zeroArt=1');
+    expect(zeroArtRequested('#/fixture?name=fight-seam&zeroArt=1')).toBe(true);
+    expect(zeroArtRequested('#/fixture?name=fight-seam')).toBe(false);
+    expect(districtReviewRows()[0]?.hrefZeroArt).toContain('zeroArt=1');
+  });
+
+  test('with it on, artUrl answers null for a registered id; off, it answers again', () => {
+    const id = artIds()[0];
+    if (id === undefined) return; // a checkout with no shipped art has nothing to switch off
+    expect(artUrl(id)).not.toBeNull();
+    setZeroArt(true);
+    expect(artUrl(id)).toBeNull();
+    setZeroArt(false);
+    expect(artUrl(id)).not.toBeNull();
   });
 });

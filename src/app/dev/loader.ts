@@ -1,3 +1,4 @@
+import { setZeroArt } from '$ui/art/registry';
 import type { GameStore } from '../game.svelte';
 import { go } from '../router.svelte';
 import { saveText } from '../save';
@@ -28,6 +29,12 @@ export function fixtureRequest(hash: string): FixtureRequest | null {
   const raw = q.get('step');
   const step = raw !== null && /^\d+$/.test(raw) ? Number(raw) : null;
   return { name: q.get('name'), step, grey: q.get('grey') === '1' };
+}
+
+/** `#/fixture?…&zeroArt=1`: the review's art-free setting (artUrl answers null). Not part of the request. */
+export function zeroArtRequested(hash: string): boolean {
+  const query = hash.split('?')[1] ?? '';
+  return new URLSearchParams(query).get('zeroArt') === '1';
 }
 
 /** A clickable element; the DOM's elements are one. */
@@ -138,7 +145,10 @@ export function startFixtures(game: GameStore): void {
   const deps: LoaderDeps = { game, threshold: thresholdStore, doc: document as FixtureDocument };
   const run = (): void => {
     const req = fixtureRequest(location.hash);
-    if (req) void runFixture(req, deps);
+    if (req) {
+      setZeroArt(zeroArtRequested(location.hash));
+      void runFixture(req, deps);
+    }
   };
   window.addEventListener('hashchange', run);
   run();

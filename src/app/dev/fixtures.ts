@@ -21,6 +21,7 @@ import { DISTRICT_FIGHT_FIXTURES, type DistrictFixtureId } from './fixtures/dist
 import { FIGHT_EXTRA_FIXTURES, type FightExtraFixtureId } from './fixtures/fightFixtures';
 import { HOMECOMING_FIXTURES, type HomecomingFixtureId } from './fixtures/homecomingFixtures';
 import { LAB_GALLERY_FIXTURES, type LabGalleryFixtureId } from './fixtures/homeFixtures';
+import { LENT_FIXTURES, type LentFixtureId } from './fixtures/lentFixtures';
 import { PLAYBACK_FIXTURES, type PlaybackFixtureId } from './fixtures/playbackFixtures';
 import { POCKET_FIXTURES, type PocketFixtureId } from './fixtures/pocketFixtures';
 import {
@@ -82,7 +83,8 @@ export type FixtureId =
   | HomecomingFixtureId
   | PocketFixtureId
   | DistrictFixtureId
-  | LabGalleryFixtureId;
+  | LabGalleryFixtureId
+  | LentFixtureId;
 
 /** What a setup recipe may reach besides the game: the app's transient stores and the URL's step. */
 export interface FixtureContext {
@@ -632,6 +634,7 @@ export const FIXTURES: Record<FixtureId, Fixture> = {
   ...POCKET_FIXTURES,
   ...DISTRICT_FIGHT_FIXTURES,
   ...LAB_GALLERY_FIXTURES,
+  ...LENT_FIXTURES,
   'threshold-canals-burnt': {
     id: 'threshold-canals-burnt',
     route: 'threshold',

@@ -36,8 +36,15 @@ const INDEX = buildIndex(
   }),
 );
 
+/** Dev review switch (`?zeroArt=1` on a fixture link): every lookup answers null, images still load elsewhere. */
+let zeroArt = false;
+
+export function setZeroArt(on: boolean): void {
+  zeroArt = on;
+}
+
 export function artUrl(id: ArtId): string | null {
-  return INDEX.get(id) ?? null;
+  return zeroArt ? null : (INDEX.get(id) ?? null);
 }
 
 export function artIds(): ArtId[] {
