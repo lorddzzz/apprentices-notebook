@@ -5,12 +5,21 @@
   import { markNavigation } from '../../app/transition';
   import ActionButton from '../components/common/ActionButton.svelte';
   import AppHeader from '../components/common/AppHeader.svelte';
+  import PocketButton from '../components/pocket/PocketButton.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import CarriedList from '../components/trip/CarriedList.svelte';
   import CityScene from '../components/trip/CityScene.svelte';
   import StakeHeading from '../components/trip/StakeHeading.svelte';
   import { crestFor, DISTRICT_UI } from '../districts';
 
   const trip = $derived(game.save.trip);
+
+  // The pocket notebook (UT-10): read-only, over the party the save holds; no fight log out here.
+  const pocket = new PocketController();
+  $effect(() => () => pocket.dispose());
+  const pocketSource = $derived(pocketSourceFor(game.profile, null));
   // The bottom of a trip is this screen, not a Crossroads; a district may add a line above the
   // way home (the lower Seam's door, SM-10).
   const Line = $derived(trip ? DISTRICT_UI[trip.district]?.crossroadsLine : undefined);
@@ -21,7 +30,19 @@
 
 {#if trip}
   <section class="cleared" data-world="city" data-district={trip.district} data-testid="cleared">
-    <AppHeader variant="city" title="District cleared" {crest} />
+    <PocketSheet
+      controller={pocket}
+      context="trip"
+      primaryLabel="Back to the stair"
+      source={pocketSource}
+      onclose={() => pocket.close()}
+    />
+
+    <AppHeader variant="city" title="District cleared" {crest}>
+      {#snippet right()}
+        <PocketButton onclick={() => pocket.toggle()} />
+      {/snippet}
+    </AppHeader>
 
     <div class="body">
       <CityScene district={trip.district} kind="stair" />

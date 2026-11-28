@@ -2,9 +2,12 @@
   import { crossroadsChoices } from '$engine/districts/api';
   import { crossroadsView } from '../../app/crossroads';
   import { game } from '../../app/instance';
-  import { href } from '../../app/routes';
   import { markNavigation } from '../../app/transition';
   import AppHeader from '../components/common/AppHeader.svelte';
+  import PocketButton from '../components/pocket/PocketButton.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import CityScene from '../components/trip/CityScene.svelte';
   import CrossroadsActions from '../components/trip/CrossroadsActions.svelte';
   import CrossroadsChoices from '../components/trip/CrossroadsChoices.svelte';
@@ -14,6 +17,11 @@
   import { crestFor, DISTRICT_UI } from '../districts';
 
   const trip = $derived(game.save.trip);
+
+  // The pocket notebook (UT-10): read-only, over the party the save holds; no fight log out here.
+  const pocket = new PocketController();
+  $effect(() => () => pocket.dispose());
+  const pocketSource = $derived(pocketSourceFor(game.profile, null));
   // The district module names the ways on; the Seam and the canals get push and return (P4).
   const Note = $derived(trip ? DISTRICT_UI[trip.district]?.crossroadsNote : undefined);
   const crest = $derived(trip ? crestFor(trip.district) : undefined);
@@ -32,7 +40,19 @@
 
 {#if trip && view}
   <section class="crossroads" data-world="city" data-district={trip.district} data-testid="crossroads">
-    <AppHeader variant="city" title="Crossroads" {crest} />
+    <PocketSheet
+      controller={pocket}
+      context="trip"
+      primaryLabel="Back to the road"
+      source={pocketSource}
+      onclose={() => pocket.close()}
+    />
+
+    <AppHeader variant="city" title="Crossroads" {crest}>
+      {#snippet right()}
+        <PocketButton onclick={() => pocket.toggle()} />
+      {/snippet}
+    </AppHeader>
 
     <div class="body">
       <CityScene district={trip.district} kind="crossroads" />
@@ -56,7 +76,6 @@
     </div>
 
     <footer>
-      <a class="link" href={href('codex')}>Read the notebook</a>
       <CrossroadsActions {view} onpush={() => game.pushOn()} onhome={() => {
           markNavigation({ from: 'crossroads', to: 'tripPage' });
           game.returnHome();
@@ -102,12 +121,5 @@
     padding: var(--space-1) var(--space-3) calc(var(--space-3) + 14px);
     border-top: 1px solid var(--line);
     background: var(--parchment);
-  }
-  .link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--tap);
-    font-size: var(--type-sm);
   }
 </style>

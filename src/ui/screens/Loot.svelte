@@ -4,16 +4,24 @@
   import { inSentence } from '../../app/describe';
   import { game } from '../../app/instance';
   import { paperNote } from '../../app/lootviews';
-  import { href } from '../../app/routes';
   import { offerNovelty } from '../../app/tripUx';
   import ActionButton from '../components/common/ActionButton.svelte';
   import AppHeader from '../components/common/AppHeader.svelte';
+  import PocketButton from '../components/pocket/PocketButton.svelte';
+  import PocketSheet from '../components/pocket/PocketSheet.svelte';
+  import { PocketController } from '../components/pocket/pocketController.svelte';
+  import { pocketSourceFor } from '../components/pocket/pocketSource';
   import OfferCard from '../components/trip/OfferCard.svelte';
   import TripStrip from '../components/trip/TripStrip.svelte';
   import { crestFor, DISTRICT_UI } from '../districts';
   import { settledTermLine } from '../districts/inkQuarter/terms';
 
   const trip = $derived(game.save.trip);
+
+  // The pocket notebook (UT-10): read-only, over the party the save holds; no fight log out here.
+  const pocket = new PocketController();
+  $effect(() => () => pocket.dispose());
+  const pocketSource = $derived(pocketSourceFor(game.profile, null));
   let chosen = $state<number | null>(null);
 
   // The room just won filed a paper for the first time (DK-12): one line, until the trip moves on.
@@ -50,7 +58,19 @@
 
 {#if trip}
   <section class="loot" data-world="city" data-district={trip.district} data-testid="loot">
-    <AppHeader variant="city" title="A find" {crest} />
+    <PocketSheet
+      controller={pocket}
+      context="trip"
+      primaryLabel="Back to the spoils"
+      source={pocketSource}
+      onclose={() => pocket.close()}
+    />
+
+    <AppHeader variant="city" title="A find" {crest}>
+      {#snippet right()}
+        <PocketButton onclick={() => pocket.toggle()} />
+      {/snippet}
+    </AppHeader>
 
     <div class="body">
       <header>
@@ -100,7 +120,6 @@
     </div>
 
     <footer>
-      <a class="link" href={href('codex')}>Read the notebook</a>
       <ActionButton onclick={take} disabled={pick === null} testid="take" label="Take" />
     </footer>
   </section>
@@ -174,12 +193,5 @@
   footer :global(.action) {
     min-height: 52px;
     font-size: 18px;
-  }
-  .link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--tap);
-    font-size: var(--type-sm);
   }
 </style>
