@@ -973,6 +973,14 @@
       "bytes": 360538,
       "sha256": "5f700a0aa4fd8e6070a1ff5f606a06fbf037646e4506dc9cf20fb88faaf4c6d7",
       "archiveKey": "r2:apprentices-notebook-art/props/shared/fx-oil-catch.master.webp"
+    },
+    {
+      "file": "ui-plates/home/margin-tape.master.webp",
+      "width": 2170,
+      "height": 725,
+      "bytes": 754470,
+      "sha256": "26d8257f6d66753069842b5e026c7c80e5d1e6c6b6d5f43476b71087fa9c21f9",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-tape.master.webp"
     }
   ]
 }
