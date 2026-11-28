@@ -1701,6 +1701,14 @@
       "bytes": 2054789,
       "sha256": "e610610b2a6ae3992686b229e2c3c41c3355a9ce508897827034acc57f543780",
       "archiveKey": "r2:apprentices-notebook-art/tiles/lowerSeam/border.master.png"
+    },
+    {
+      "file": "scenes/inkedPage/fight.master.png",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 1786260,
+      "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkedPage/fight.master.png"
     }
   ]
 }
