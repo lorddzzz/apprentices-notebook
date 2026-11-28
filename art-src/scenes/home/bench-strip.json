@@ -1,0 +1,41 @@
+{
+  "id": "scenes/home/bench-strip",
+  "screen": "home room strip",
+  "district": "home",
+  "subject": "bench-strip",
+  "state": null,
+  "role": "strip",
+  "size": [750, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/bench-strip.master.png",
+    "sha256": "34e0f5f0547de8891f87569ecc54ccc5481fcd67d9731155d619154844de7582",
+    "origSize": [2172, 724],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "cover crop 2172x724 to 750x128 (centre; aspect 3.000 vs 5.859)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#432824", "#6B351D", "#FAD48E"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case illustration-story. Style references only, do not copy their compositions: match attached attic anchor's painted gouache and the paper tile. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-writing. Palette #FAD48E #8C4C1D #2B63A2 #553530 #E7BA8D #29232E. Extremely wide narrow 6:1 horizontal banner of a workbench, little jars and a small squat oil lamp. Depict all objects wholly inside the central one third of image height, with unobtrusive dark wood background above and below; no window. Flat front view. For 750x128 crop.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "room-strips",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "34e0f5f0547de8891f87569ecc54ccc5481fcd67d9731155d619154844de7582",
+      "size": [2172, 724]
+    }
+  }
+}

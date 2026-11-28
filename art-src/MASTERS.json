@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1141,6 +1141,150 @@
       "bytes": 1954267,
       "sha256": "3ab8a39b4097537b3f5d2da1a353a470158748ba3bcb22e9afd5d32a19450966",
       "archiveKey": "r2:apprentices-notebook-art/portraits/inkQuarter/postmaster.master.png"
+    },
+    {
+      "file": "scenes/seam/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2057218,
+      "sha256": "6b3ebd6ef1a5e41abd627296cc74fd1bc77597ddd57efac9b5473d6d9c004b40",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/seam/crossroads.master.png"
+    },
+    {
+      "file": "scenes/canals/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2190351,
+      "sha256": "a6216f1895b9ab2b43f3087c85971823dda1485715eb15df8a0d2d9916eaaa28",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/canals/crossroads.master.png"
+    },
+    {
+      "file": "scenes/inkQuarter/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2073092,
+      "sha256": "c37eb53303a0c4e83967096e7dc85358f45b2f7371e3e494d582e6340b269431",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/crossroads.master.png"
+    },
+    {
+      "file": "scenes/bathhouses/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2323034,
+      "sha256": "ee02194ce3aeea2dbabff1eb1fca823b9e0036ba5c28a821038c73db79431074",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bathhouses/crossroads.master.png"
+    },
+    {
+      "file": "scenes/bridges/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 1941303,
+      "sha256": "31cb6ad6d247ccf5751ebafe2e769d3b9a42a183ae613312f09cd5fc971691ba",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bridges/crossroads.master.png"
+    },
+    {
+      "file": "scenes/foundry/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2179642,
+      "sha256": "75f87fe2f108e85b19b8d9166a5f7e8b675596985827779f87cfe301e28df34d",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/crossroads.master.png"
+    },
+    {
+      "file": "scenes/cartographers/crossroads.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 2102035,
+      "sha256": "a0d1ca442b7e6f7137a8699665c02704451d432802e8ef782ff82eb1b655d1b3",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/cartographers/crossroads.master.png"
+    },
+    {
+      "file": "scenes/canals/threshold.master.png",
+      "width": 1426,
+      "height": 1103,
+      "bytes": 2108888,
+      "sha256": "9b4e738d179c5f605a196db12b2beccc8a59895983429ab067fe5766a33e170e",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/canals/threshold.master.png"
+    },
+    {
+      "file": "scenes/inkQuarter/threshold.master.png",
+      "width": 1426,
+      "height": 1103,
+      "bytes": 2029371,
+      "sha256": "519e4cdbcc49c3294b24214e0f26a20bb6b4b68aeb1dbc6a091ffc80c2a6af6c",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/threshold.master.png"
+    },
+    {
+      "file": "scenes/bathhouses/threshold.master.png",
+      "width": 1426,
+      "height": 1103,
+      "bytes": 2396755,
+      "sha256": "e3dcf07153aab70de5867977394db73947c5b68641123e2f6cb2461b48594c92",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/bathhouses/threshold.master.png"
+    },
+    {
+      "file": "scenes/foundry/threshold.master.png",
+      "width": 1426,
+      "height": 1103,
+      "bytes": 2069170,
+      "sha256": "592c63251e99250caf7e8a32b816e731992d1a84f0455a14bdf11a2ac7787371",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/foundry/threshold.master.png"
+    },
+    {
+      "file": "scenes/cartographers/threshold.master.png",
+      "width": 1426,
+      "height": 1103,
+      "bytes": 2245547,
+      "sha256": "51f50d0fae02ed7ce156d74ff1151416f127d0369414bd8d1d278931ca914f57",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/cartographers/threshold.master.png"
+    },
+    {
+      "file": "scenes/shared/stair.master.png",
+      "width": 1506,
+      "height": 1044,
+      "bytes": 2023562,
+      "sha256": "bbb8140a1006f2af0c6c3b1f0a04d2518e285fb5f58a02154c6ffef47bde1cf9",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/shared/stair.master.png"
+    },
+    {
+      "file": "scenes/shared/wiped.master.png",
+      "width": 1637,
+      "height": 961,
+      "bytes": 1948675,
+      "sha256": "9f7b5711e9d76c54190a37c03179f9ed88e876033922ccd41413002d0da0f58b",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/shared/wiped.master.png"
+    },
+    {
+      "file": "scenes/home/bench-strip.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1856188,
+      "sha256": "34e0f5f0547de8891f87569ecc54ccc5481fcd67d9731155d619154844de7582",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/bench-strip.master.png"
+    },
+    {
+      "file": "scenes/home/desk-strip.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1884639,
+      "sha256": "f20e93e01a25eee8d238abc42ab78cb59dab7e433786a4590dd0e50cf0bdb3ff",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/desk-strip.master.png"
+    },
+    {
+      "file": "scenes/home/codex-strip.master.png",
+      "width": 2149,
+      "height": 732,
+      "bytes": 2388505,
+      "sha256": "e9a220f0746b658477576e3764a543bd398212c449521ca4c9c139397a4cd71f",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/codex-strip.master.png"
+    },
+    {
+      "file": "ui-plates/home/door-plate.master.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2117269,
+      "sha256": "bf546a0924b88db2a373bb9864b1dfbed7c15ac8805e2b09642881bbffae0062",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/door-plate.master.png"
     }
   ]
 }
