@@ -1413,6 +1413,54 @@
       "bytes": 1686535,
       "sha256": "f63a9d09ce3764324f4ccf25d3abe220a29c0937ab43867298a0762e57c2a7d5",
       "archiveKey": "r2:apprentices-notebook-art/props/foundry/great-bell.master.png"
+    },
+    {
+      "file": "foes/foundry/detuner.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 778074,
+      "sha256": "649b4c16670c4a29b432dca630ad00e333e5ba6c3240ec1719bc8000a9ecb995",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/detuner.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2573529,
+      "sha256": "06c5237640a907896c3ea5578597bf6526888ac184c6451635e1601dffcc48eb",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-b.master.png"
+    },
+    {
+      "file": "foes/foundry/clapper.master.png",
+      "width": 1147,
+      "height": 1372,
+      "bytes": 1065499,
+      "sha256": "698a0f9996095f8a059dc1b8cae0f58958f7bc2b5c1f38bb9609d5d6cbd422f4",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/clapper.master.png"
+    },
+    {
+      "file": "foes/foundry/carillonneur.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1011272,
+      "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/carillonneur.master.png"
+    },
+    {
+      "file": "tiles/foundry/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2499195,
+      "sha256": "2eed3649064bcd04fbabccf9b883c9b7c2242c08e9f01a31a9bf0514ab450dfc",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/floor-c.master.png"
+    },
+    {
+      "file": "foes/foundry/ringer.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 993286,
+      "sha256": "edf521b02ace420c4b425f04efa6eb48c7c50ae40aa1b02a1a5d2064a5b626f2",
+      "archiveKey": "r2:apprentices-notebook-art/foes/foundry/ringer.master.png"
     }
   ]
 }

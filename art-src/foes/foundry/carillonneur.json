@@ -1,0 +1,71 @@
+{
+  "id": "foes/foundry/carillonneur",
+  "screen": "fight",
+  "district": "foundry",
+  "subject": "carillonneur",
+  "state": null,
+  "role": "figure",
+  "size": [
+    128,
+    176
+  ],
+  "alpha": true,
+  "groundContact": [
+    64,
+    160
+  ],
+  "master": {
+    "path": "art-src/foes/foundry/carillonneur.master.png",
+    "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
+    "origSize": [
+      1070,
+      1470
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "e4fccafe60bafcc0aaf462bf168c52a421b70d0b0834a3ba7a2a4fb0319fd066",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": "[\"#292A2A\",\"#6F6956\",\"#B19060\"]",
+  "model": "unexposed",
+  "prompt": "Edit the attached figure into a single full-body Klokhof bell foundry worker, high three-quarter camera, visible feet, full silhouette, no baked ground shadow. Matte painted 2D gouache, upper-left light, no side rim. Palette #292A2A #6F6956 #B19060. No text, letters, numbers, pseudo-writing, UI, grid, tactical marks or watermark. The Carillonneur rival: a stern male bell master in a long dark coat, distinctive tall bell-shaped hat and thick leather gloves, holding a small bell mallet; dignified upright silhouette, full feet visible.",
+  "references": [
+    "src/assets/art/foes/inkQuarter/postmaster.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "foundry",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "cb0be77de2e1252617d521c47da4e7076b09fc3e1d924f54a86457bfc46ecd1f",
+      "size": [
+        1070,
+        1470
+      ]
+    },
+    "figure": {
+      "groundContact": [
+        470,
+        1430
+      ],
+      "bodyHeight": 1410,
+      "drawHeight": 140,
+      "scale": 0.09929
+    },
+    "notes": [
+      "defringed 9487 partial-alpha pixels"
+    ]
+  }
+}
