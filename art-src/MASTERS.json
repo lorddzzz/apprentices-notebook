@@ -1461,6 +1461,14 @@
       "bytes": 993286,
       "sha256": "edf521b02ace420c4b425f04efa6eb48c7c50ae40aa1b02a1a5d2064a5b626f2",
       "archiveKey": "r2:apprentices-notebook-art/foes/foundry/ringer.master.png"
+    },
+    {
+      "file": "tiles/foundry/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2576912,
+      "sha256": "5e8e05ac39aa669a2d424aaabd399fcd4effce411cf5c18e160a835baa0859ea",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/foundry/border.master.png"
     }
   ]
 }
