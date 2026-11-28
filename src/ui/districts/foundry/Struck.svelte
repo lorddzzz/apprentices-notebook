@@ -14,7 +14,7 @@
 </script>
 
 <!-- The bell a previewed cast would strike (BF-17): a gold ring with eight rays. -->
-<g data-district="foundry:struck" pointer-events="none">
+<g data-mark="foundry:struck" pointer-events="none">
   <circle cx={c.x} cy={c.y} r="47" fill="var(--m-brass)" fill-opacity="0.18" stroke="var(--parchment)" stroke-width="12" />
   <circle cx={c.x} cy={c.y} r="47" fill="none" stroke="var(--m-brass)" stroke-width="7" />
   {#each RAYS as a (a)}

@@ -16,7 +16,7 @@
   The strike affordance (BF-18): a hung great bell is yours to ring on your turn. A slow gold
   pulse marks it as a target; casting at it (or shoving a foe into it) is the tap that strikes.
 -->
-<g data-district="foundry:hung" pointer-events="none">
+<g data-mark="foundry:hung" pointer-events="none">
   <circle class="beat" cx={c.x} cy={c.y} r="44" fill="none" stroke="var(--parchment)" stroke-width="10" />
   <circle class="beat" cx={c.x} cy={c.y} r="44" fill="none" stroke="var(--m-brass)" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round" />
   <g transform="translate({c.x - 34} {c.y - 36})">

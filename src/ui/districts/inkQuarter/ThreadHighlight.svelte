@@ -17,7 +17,7 @@
 </script>
 
 <!-- The thread between a forwarding stamp (`at`) and its address (`to`) (IQ-15): dotted brass. -->
-<g data-district="inkQuarter:thread">
+<g data-mark="inkQuarter:thread">
   <line
     x1={a.x + ux * 36}
     y1={a.y + uy * 36}

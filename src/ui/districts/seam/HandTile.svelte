@@ -23,7 +23,7 @@
   token leaves clear), over the room's usual hatch for a foe's telegraphed tile.
 -->
 {#if kind}
-  <g data-district="seam:hand" data-kind={kind} data-tile="{at.x},{at.y}">
+  <g data-mark="seam:hand" data-kind={kind} data-tile="{at.x},{at.y}">
     <title>{KIND_NAME[kind]} lands here next round</title>
     <g transform="translate({o.x + 22} {o.y + 14}) scale(2.3)" opacity="0.5">
       <path d={kindPath(kind)} fill="none" stroke={KIND_FILL[kind]} stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />

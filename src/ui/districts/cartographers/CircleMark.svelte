@@ -38,7 +38,7 @@
   apprentice for the household's) and ends in a ring whose centre says which: a dot for a hand,
   a cross for the Registrar, a bar for a member.
 -->
-<g data-district="cartographers:circle" data-source={source} data-state={state} data-holder={holder} pointer-events="none">
+<g data-mark="cartographers:circle" data-source={source} data-state={state} data-holder={holder} pointer-events="none">
   {#if line}
     <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--parchment)" stroke-width="10" stroke-linecap="round" />
     <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke={colour} stroke-width="4.5" stroke-linecap="round" stroke-dasharray={source === 'note' ? '2 9' : '10 7'} />
