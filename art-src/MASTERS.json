@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -933,6 +933,14 @@
       "bytes": 2270279,
       "sha256": "f8ada167a57e1fe4e6ec53da31c95fbdd7e32e5efb0f6d235b08117a99986e36",
       "archiveKey": "r2:apprentices-notebook-art/scenes/home/homecoming.master.png"
+    },
+    {
+      "file": "ui-plates/home/margin-strip.master.webp",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1012864,
+      "sha256": "ff2ada6542161f583328ce52971d070a277723750736b05869c3c649f68786b6",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/margin-strip.master.webp"
     }
   ]
 }

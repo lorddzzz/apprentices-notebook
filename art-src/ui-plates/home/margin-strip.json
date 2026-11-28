@@ -1,0 +1,59 @@
+{
+  "id": "ui-plates/home/margin-strip",
+  "screen": "",
+  "district": "home",
+  "subject": "margin-strip",
+  "state": null,
+  "role": "strip",
+  "size": [
+    640,
+    120
+  ],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/ui-plates/home/margin-strip.master.webp",
+    "sha256": "ff2ada6542161f583328ce52971d070a277723750736b05869c3c649f68786b6",
+    "origSize": [
+      2172,
+      724
+    ],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "e63bb8701ff3c26d5d30c37671a0af922162c3204b4a74d40fcafd191c765d91",
+      "e790fa6143ec9b595405db7abeeedaa1ed3d4a26311d9a5fa809513cfc0b716a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "A horizontal 16:3 cutout of worn cream paper strip, torn natural edges, calm blank center, no writing or marks, transparent surroundings, matte gouache texture. Attic palette #F1E6CC #E7BA8D #6B351D. Match attached attic style. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No pseudo-lettering.",
+  "references": [
+    "art-src/anchors/study/header-v1.webp",
+    "art-src/anchors/study/room-v1.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "owed-cutouts",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "ff2ada6542161f583328ce52971d070a277723750736b05869c3c649f68786b6",
+      "size": [
+        2172,
+        724
+      ]
+    },
+    "notes": [
+      "defringed 10351 partial-alpha pixels"
+    ]
+  }
+}
