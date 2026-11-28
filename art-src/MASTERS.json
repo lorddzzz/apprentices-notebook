@@ -989,6 +989,14 @@
       "bytes": 194974,
       "sha256": "5c0aec88ba7e2dc739b715a3cf90a641ad2ea33293abce36cac3248dd3e132dd",
       "archiveKey": "r2:apprentices-notebook-art/tiles/canals/lamp-pool.master.webp"
+    },
+    {
+      "file": "scenes/inkQuarter/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 2426686,
+      "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/inkQuarter/fight.master.png"
     }
   ]
 }

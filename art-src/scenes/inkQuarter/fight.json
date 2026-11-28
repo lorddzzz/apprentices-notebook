@@ -1,0 +1,59 @@
+{
+  "id": "scenes/inkQuarter/fight",
+  "screen": "fight",
+  "district": "inkQuarter",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [
+    750,
+    800
+  ],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/inkQuarter/fight.master.png",
+    "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
+    "origSize": [
+      1214,
+      1295
+    ],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "41105954f6fd47fa6da0b7757f79c3687bdd70edf0428b9904fa3001d633b27e",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a"
+    ]
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed",
+  "prompt": "Edit the attached Lampwater scene into a Verloren Corner dead-letter office fight background. Preserve the reference's painted 2D gouache finish and calm composition, but replace the quay with shadowy sorters' racks, blank dusty envelopes and desaturated wax, lit softly from upper left. Palette #272632 #656475 #A28D6D. Portrait near-square scene for 750x800, muted, calm central 60%, no people, no text or pseudo-lettering, no symbols, no grid, no UI, no tactical marks, no watermark. Second image is an approved finish anchor.",
+  "references": [
+    "src/assets/art/scenes/canals/fight.webp",
+    "art-src/anchors/seam/plate.approved.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "inkQuarter",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "34b424ba2b1ac3dd48c0448918ae1b146198056c9e4876ffc093e5697e93cf6b",
+      "size": [
+        1214,
+        1295
+      ]
+    },
+    "notes": [
+      "flattened onto the background colour (the raw had transparency)"
+    ]
+  }
+}
