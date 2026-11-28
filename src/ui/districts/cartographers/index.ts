@@ -1,6 +1,7 @@
 import type { DistrictUi } from '..';
 import BlankPiece from './BlankPiece.svelte';
 import CircleMark from './CircleMark.svelte';
+import Crest from './Crest.svelte';
 import HallArt from './HallArt.svelte';
 import { CIRCLE, LINK } from './highlights';
 import LinkMark from './LinkMark.svelte';
@@ -20,6 +21,8 @@ import PencilPiece from './PencilPiece.svelte';
 export const CARTOGRAPHERS_FOE_DEFS: readonly string[] = ['surveyor', 'eraser', 'tracer'];
 
 export const CARTOGRAPHERS_UI: DistrictUi = {
+  // The Sestante's scene and tile art is not merged yet: scene/tiles stay unset and the board falls back to the vector floor.
+  fightTheme: { id: 'cartographers', crest: Crest },
   unitArt: Object.fromEntries(CARTOGRAPHERS_FOE_DEFS.map((def) => [def, HallArt])),
   fx: { paper: PaperFx },
   pieceArt: {
