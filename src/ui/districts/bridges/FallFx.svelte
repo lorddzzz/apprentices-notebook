@@ -21,7 +21,7 @@
       <g transform="translate({o.x} {o.y})">
         <g class="slab">
           <rect x="5" y="9" width="90" height="82" rx="6" fill="var(--parchment-deep)" stroke="var(--ink-soft)" stroke-width="3.5" />
-          <path d="M46 6L38 34L52 50L40 66L47 94" fill="none" stroke="var(--danger)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M46 6L38 34L52 50L40 66L47 94" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
         </g>
         <circle class="puff" cx="30" cy="64" r="20" />
         <circle class="puff two" cx="68" cy="56" r="24" />
