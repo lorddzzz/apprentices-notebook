@@ -32,6 +32,7 @@
 | FT-21, FT-22, FT-23 | 66a28ee..09d1758 (merge 16b78f0) | Sonnet / medium | 0 | ~12% | boss/rival header, boss cell, end overlay; 16 tests; Lab ending + rival-boss not screenshotted; EndOverlay `inspection` unused |
 | UH-12, UH-13, UH-14 | b0f7832..72f45fd (merge 89f179f) | Sonnet / medium | 0 | ~12% | transition.ts + layer, homecoming page; reload/back/quick not browser-checked; rain-light fallback; fixtures.ts conflict (union) resolved by orchestrator |
 | FT-24..FT-27 (Pack E) | 8c5a30c, bd24199 (merge fe2d6d3) | Sonnet / medium | 0 | ~10% | pocket sheet + controller, read-only lattice, fight/field mounts; 20 tests; 343 px lattice (not 351); browser taps/tabs not driven; fixtures.ts union by orchestrator |
+| UF-15d, UF-15e (Pack D3) | 1d626c4, 09a4c49 (merge cdebdca) | Sonnet / medium | 0 | ~5% | fight-<id> for all nine districts (real board sizes), lab-play/board/lattices, gallery-glyphs/board/tokens/art; other gallery parts missing |
 
 ## Usage readings
 
@@ -41,3 +42,4 @@
 | 22:48 | 93% / 27% | 92% / 75% | throttled; B1 merged |
 | 23:17 | 0% / 27% | 0% / 75% | windows reset; spawned UA floors + UA-C party (Codex), UF-A (Claude), resumed UF-B |
 | 2026-11-28 16:40 | 1% / 54% | 0% / 0% | resumed; spawned Codex H, I (Terra medium), Sonnet FT-C2 |
+| 2026-11-28 ~18:10 | 65% / 59% | 24% / 4% | Sol probe done (recipe in art briefs §0); D3 merged; spawned UD Pack 0, Codex owed-cutouts retry |
