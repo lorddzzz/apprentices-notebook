@@ -3,6 +3,7 @@
   import Sheet from '../common/Sheet.svelte';
   import HomeStrip from '../home/HomeStrip.svelte';
   import RoomObject from '../home/RoomObject.svelte';
+  import PocketButton from '../pocket/PocketButton.svelte';
   import StudyScene from './StudyScene.svelte';
 
   /**
@@ -24,9 +25,18 @@
     /** Set once a rune has footnote points; null keeps an empty slot. */
     ondesk?: (() => void) | null;
     note?: { text: string; title: string; testid: string } | null;
+    /** The pocket notebook's icon (FT-27): the field header only, left of the Codex object. */
+    onpocket?: (() => void) | null;
   }
 
-  let { doorway = false, oncodex, onbench = null, ondesk = null, note = null }: Props = $props();
+  let {
+    doorway = false,
+    oncodex,
+    onbench = null,
+    ondesk = null,
+    note = null,
+    onpocket = null,
+  }: Props = $props();
 
   const STRIP = 'scenes/home/attic-header-night';
   const painted = artUrl(STRIP) !== null;
@@ -34,10 +44,11 @@
   let reading = $state(false);
 </script>
 
-<div class="attic" class:doorway data-testid={doorway ? 'field-header' : 'study-header'}>
+<div class="attic" class:doorway class:pocketed={doorway && onpocket} data-testid={doorway ? 'field-header' : 'study-header'}>
   <HomeStrip strip={STRIP} title={doorway ? 'A quiet doorway' : 'The Study'} variant="study">
     {#snippet right()}
       <div class="objects">
+        {#if doorway && onpocket}<PocketButton onclick={onpocket} />{/if}
         <RoomObject
           art="props/home/book"
           label="Codex"
@@ -107,6 +118,10 @@
   }
   .attic.doorway {
     --note-w: 250px;
+  }
+  /* The notebook icon takes the room the note had: the note is narrower beside it. */
+  .attic.pocketed {
+    --note-w: 190px;
   }
   /* Out of the header's flex row: the labels are wider than the objects, so they need the room.
      They stand on the shelf, left of the ⋯ (AppHeader's last control: 44 px and 4 px of padding). */
