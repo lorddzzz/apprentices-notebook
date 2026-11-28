@@ -1,0 +1,42 @@
+{
+  "id": "tiles/canals/water-b",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "water",
+  "state": "b",
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/canals/water-b.master.png",
+    "sha256": "81819aaeedaeca6218ed0d7c9455fc3375c795e3d5470a76a7866769d5d5e3b3",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create water-b: blue-black canal water with another subtle vertical ripple pattern. Single square overhead repeating ground texture. Uniform even lighting everywhere: no lamp reflection, no warm patches, no gradient, no directional shading, no light lattice. Details stay away from the edges. Cool blue-grey stone or water throughout. Match the v2 floor anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. District palette #172C39 #456675 #BC8A57. Match attached approved lampwater anchors and the v2 floors, seam and party reference sheet.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "81819aaeedaeca6218ed0d7c9455fc3375c795e3d5470a76a7866769d5d5e3b3",
+      "size": [1254, 1254]
+    },
+    "tile": true
+  }
+}

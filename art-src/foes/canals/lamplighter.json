@@ -1,0 +1,47 @@
+{
+  "id": "foes/canals/lamplighter",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "lamplighter",
+  "state": null,
+  "role": "figure",
+  "size": [128, 176],
+  "alpha": true,
+  "groundContact": [64, 160],
+  "master": {
+    "path": "art-src/foes/canals/lamplighter.master.png",
+    "sha256": "da1d04d04aaac29d0d15860a4cd4eec6c6da4be62eb119d5e94e57373d9b7667",
+    "origSize": [1070, 1470],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "grey background flood-filled to alpha (master = the extracted cutout PNG)",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create lamplighter: a solitary canal guild lamplighter, narrow long coat, brimmed cap and long lamp-lighting pole. One isolated full-body game figure, high 3/4 view, centred with generous margin, flat uniform light-grey background, no glow, no mist, no cast shadow or reflection; clean edges for extraction. Silhouette must read at 24 pixels. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. Palette #172C39 #456675 #BC8A57 and city #1F2A3A #3A4148. Match the style, proportions and finish of the attached approved lampwater anchors and reference sheet of v2 floors, seam and party. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No side rim light.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "da1d04d04aaac29d0d15860a4cd4eec6c6da4be62eb119d5e94e57373d9b7667",
+      "size": [1070, 1470]
+    },
+    "figure": {
+      "groundContact": [520, 1310],
+      "bodyHeight": 1182,
+      "drawHeight": 150,
+      "scale": 0.1269
+    }
+  }
+}

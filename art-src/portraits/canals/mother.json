@@ -1,0 +1,41 @@
+{
+  "id": "portraits/canals/mother",
+  "screen": "fight",
+  "district": "canals",
+  "subject": "mother",
+  "state": null,
+  "role": "portrait",
+  "size": [192, 192],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/portraits/canals/mother.master.png",
+    "sha256": "4a605f3f3e91d8f0cc6b5d462f2c4f10a33a184407064d9086890c835b59d28e",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "high-3/4",
+  "light": "top-left",
+  "palette": ["#172C39", "#456675", "#BC8A57"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a square portrait crop derived from the attached lamp-mother figure. Preserve the same crowned lantern roof, golden lantern body, silhouette and colors; plain painted #456675 backdrop, no border. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. Palette #172C39 #456675 #BC8A57. Match the attached approved lampwater anchors and reference sheet of v2 floors, seam and party. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "canals",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "4a605f3f3e91d8f0cc6b5d462f2c4f10a33a184407064d9086890c835b59d28e",
+      "size": [1254, 1254]
+    }
+  }
+}

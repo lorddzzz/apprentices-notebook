@@ -1,0 +1,41 @@
+{
+  "id": "scenes/home/homecoming",
+  "screen": "transition",
+  "district": "home",
+  "subject": "homecoming",
+  "state": null,
+  "role": "scene",
+  "size": [750, 380],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/homecoming.master.png",
+    "sha256": "f8ada167a57e1fe4e6ec53da31c95fbdd7e32e5efb0f6d235b08117a99986e36",
+    "origSize": [1760, 893],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "cover crop 1760x893 to 750x380 (centre; aspect 1.971 vs 1.974)",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left",
+  "palette": ["#101820", "#E9A24B", "#2B63A2"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a wide homecoming scene background, aspect 750:380, at least 750x380 pixels. Attic study, warm oil lamp glowing again beside the rain-blue window, wet coat hanging on a hook; quiet contrast with the cold city outside. Central 60% calm and uncluttered. Shape key: lamp and hanging coat. Use the attached images as style and colour references, not as compositions to copy: match the style, proportions and finish of the attached approved anchors. Flat scene, upper-left light; warm amber #FAD48E #FBA731 #8C4C1D, cold rain blue #2B63A2 #346489 #283549, timber #6B351D #553530 #432824. No people or figures, no lettering, pseudo-writing, symbols, signage or UI. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-28",
+  "pack": "transitions",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f8ada167a57e1fe4e6ec53da31c95fbdd7e32e5efb0f6d235b08117a99986e36",
+      "size": [1760, 893]
+    }
+  }
+}
