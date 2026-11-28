@@ -1517,6 +1517,14 @@
       "bytes": 962955,
       "sha256": "21166367d1de2abdf9260af8cd17fbd7d28c2818111eb9e1b50d79d9eda23827",
       "archiveKey": "r2:apprentices-notebook-art/foes/bridges/warden.master.png"
+    },
+    {
+      "file": "foes/bridges/gargoyle.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 801395,
+      "sha256": "d7cbc121fd8db221b2e1a18bf1db84925a38ca7129ddc334b3b7db63ea859746",
+      "archiveKey": "r2:apprentices-notebook-art/foes/bridges/gargoyle.master.png"
     }
   ]
 }
