@@ -1005,6 +1005,30 @@
       "bytes": 2240787,
       "sha256": "05d09904130563a724bd35693899652b5b52681e566fa5c0b9ef6b68395717d2",
       "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-a.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-b.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2187709,
+      "sha256": "daf0458e9a3c3af541ab050c325d417fcfff78d1442c0a30e58204911a0d72f1",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-b.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-c.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2260881,
+      "sha256": "df329bbcd9388bd15a0813df6aa4dec0290362e984a880a11c0218d470d52946",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-c.master.png"
+    },
+    {
+      "file": "tiles/inkQuarter/floor-d.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2250479,
+      "sha256": "e8a742de454fc4ad73875d16082388c223b26fe48d21aebdeaf63f10a09ed5b8",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkQuarter/floor-d.master.png"
     }
   ]
 }
