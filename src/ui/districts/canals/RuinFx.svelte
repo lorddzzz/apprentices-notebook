@@ -48,7 +48,7 @@
   }
   .ripple {
     fill: none;
-    stroke: var(--danger);
+    stroke: var(--ink-soft);
     stroke-width: 6;
     transform-box: fill-box;
     transform-origin: center;

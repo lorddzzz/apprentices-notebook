@@ -45,6 +45,6 @@
     opacity: 0.6;
   }
   .lost .mark {
-    color: var(--danger);
+    color: var(--ink-soft);
   }
 </style>
