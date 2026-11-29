@@ -18,7 +18,7 @@ Plan: [<plan>](<plan>.md). Log: [<plan>-log.md](<plan>-log.md) (not read on resu
 2. <what follows>
 
 ## Running or partial
-- Running <pack> · <agent/session ID, model and effort> · <branch @ base> · <worktree or /tmp mbox>
+- Running <pack> · <agent/session ID, model and effort> · <branch @ base, or tandem/<sid>/<branch> once imported> · <worktree or /tmp mbox>
 - Partial <pack> · <checkpoint and next step>
 
 ## Needs design review (left unmerged by a routine window)
@@ -51,7 +51,7 @@ Append-only, one line per merged task. Keep the table format so IDs can be match
 
 **Returns** counts review rounds that sent work back (0 = merged on the first report); write an escalation as `from → to`. Usage Δ is per pack when tasks cannot be told apart: put it on the pack's last row. These two columns are how model and effort choices get judged, so fill them every time. Every row has all six cells, and task rows go in the Tasks table only; the ledger script fails on a row that breaks either rule, so run it after adding rows.
 
-Usage readings go in a second table (time, Claude 5h % / weekly %, Codex 5h % / weekly %, action), one row per spawn and merge batch; `node .claude/skills/implement/usage.mjs` prints both.
+Usage readings go in a second table (time, Claude 5h % / weekly %, Codex 5h % / weekly %, action), one row per spawn and merge batch; `get_usage` (or `node .claude/skills/implement/usage.mjs`) gives both.
 
 ## Spawn prompt
 
@@ -80,21 +80,21 @@ For a **Wave 0** pack, replace Contract with: "Define <owned contracts>. Report 
 
 ## Standing-rules preamble (runners without an agent definition)
 
-Paste this before the brief for any Codex run and for any `spawn_subagent` that cannot name `pack-worker`. Also paste the [Codex addendum](#codex-addendum) for every Codex brief. Fill in `<branch>` and keep the applicable startup and commit rules. Whiteboard with `git: true` uses **Whiteboard clone** and **worker commits**. The Codex CLI uses **prepared worktree** and **orchestrator commits**. Fill in the absolute `<path>` for a prepared worktree.
+Paste this before the brief for any Codex run and for any `spawn_subagent` that cannot name `pack-worker`. Also paste the [worker addendum](#worker-addendum) for every Tandem Git worker. Fill in `<branch>` and keep the applicable startup and commit rules. Tandem with `git: true` (any runner) uses **Tandem clone** and **worker commits**. The Codex CLI uses **prepared worktree** and **orchestrator commits**. Fill in the absolute `<path>` for a prepared worktree.
 
 ```
 You implement one PACK of an implementation plan in The Apprentice's Notebook. Standing rules (the brief wins where it differs):
 
 START
-1. <Whiteboard clone:> Work only in the clone you start in. Check its root and HEAD with Git and create <branch> from that HEAD. Use the starting commit as the base. Use the brief's offline dependency setup when needed.
+1. <Tandem clone:> Work only in the clone you start in. Check its root and HEAD with Git and create <branch> from that HEAD. Use the starting commit as the base. Use the brief's offline dependency setup when needed.
    <Prepared worktree:> Work only in <path> on <branch>, with dependencies already installed. Check the worktree root and branch before editing.
-2. <Whiteboard clone:> Keep commits local and export them per the Codex addendum. <Prepared worktree with worker commits:> Run `git merge --ff-only main` and report if it fails. <Orchestrator commits:> Use read-only Git commands such as status, diff and log. The orchestrator handles Git writes.
+2. <Tandem clone:> Keep commits local on <branch>; Tandem imports the branch when you finish. <Prepared worktree with worker commits:> Run `git merge --ff-only main` and report if it fails. <Orchestrator commits:> Use read-only Git commands such as status, diff and log. The orchestrator handles Git writes.
 3. Read AGENTS.md and only what the brief lists. Not the status file, the build log, or whole design docs.
 
 WORK
 - Tasks in order. <Worker commits:> One commit per task. <Orchestrator commits:> Finish each item with its tests green and list its changed files by task.
 - Edit only the files you OWN. An OPTIONAL field, parameter or registry entry in another file is allowed when the task needs it, behaviour without it is identical and existing tests pass unchanged: do it and list it under Proposals. Anything more (changed behaviour, a changed test) leaves THAT ITEM undone: say so, and carry on with the other items instead of stopping the pack.
-- Time budget: the brief gives a wall-clock budget (default 90 minutes for the pack, 30 per command). Shard longer runs by district with separate logs and `*_SEEDS=10`. <Worker commits:> Replace `/tmp/<pack>.mbox` after each commit with `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`. At the budget or a checkpoint request, record your partial work and report which shards finished.
+- Time budget: the brief gives a wall-clock budget (default 90 minutes for the pack, 30 per command). Shard longer runs by district with separate logs and `*_SEEDS=10`. <Worker commits:> <CLI fallback:> Replace `/tmp/<pack>.mbox` after each commit with `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`. At the budget or a checkpoint request, record your partial work and report which shards finished.
 - For a red gate outside your files, describe the failure and record verified partial work.
 - Stopping early. <Worker commits:> Commit what you have as `wip(<area>): <ID> <what is missing>`. <Orchestrator commits:> Leave the files as they are and say what is missing.
 - No balance tuning. Don't edit DESIGN.md, TECH.md, docs/design/*, the roadmap or the status file. No refactors beyond the tasks.
@@ -110,17 +110,19 @@ REPORT
 Once, under 200 words, unverified items first: the branch name for worker commits, per task the commit (or files changed) and the test summary line; what is not done and the exact next step; PROPOSALS (each rule you decided that the brief did not, one line with the reason).
 ```
 
-## Codex addendum
+## Worker addendum
 
-Every Codex brief names the starting SHA and requires `/tmp/<pack>.mbox`. Paste the applicable lines below, even for a task-specific preamble.
+Every Tandem Git worker brief names the starting SHA and the branch. Paste the applicable lines below, even for a task-specific preamble.
 
-- **Whiteboard worker:** After each commit and before reporting, run `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`. Verify it is non-empty and report its path, branch and tip. The orchestrator imports with `git am --3way`. Whiteboard clone folders are off-limits to fetch, and Whiteboard workers cannot receive follow-up or checkpoint messages. Include partial-work instructions at spawn.
-- **CLI fallback:** The orchestrator commits the verified work in the prepared worktree and writes the same mbox. The worker reports verified paths and any partial work.
+- **Tandem Git worker:** Commit on the named branch (it need not be exported by hand). Tandem imports every committed branch as `tandem/<sid>/<branch>` when the run ends, including on failure, pause or stop, and the report lists each branch, its tip and its commit count. A worker that stops early still commits `wip(...)`. Report `0 commits` explicitly when there is nothing to import. The orchestrator reviews and merges from the main repository and never fetches from a clone folder. A Codex worker that needs the network is spawned with `network: true`; without it, hand the networked step to the orchestrator.
+- **CLI fallback:** The orchestrator commits the verified work in the prepared worktree and writes `/tmp/<pack>.mbox` (`git format-patch --binary --stdout <base>..HEAD`); import with `git am --3way`. The worker reports verified paths and any partial work.
 - **Art anchors:** Before spawning, verify every reference exists at the base SHA. Name each exact path in the brief, such as `art-src/anchors/study/header-v1.webp`. Resolve paths in the worker's checkout for the image tool. Use the checked filenames in place of wildcard or assumed suffixes.
 - **Art worker:** Use offline dependencies (see `docs/plans/ux-art-briefs.md` §0). Commit accepted assets, sidecars and their `art-src/MASTERS.json` records. Save native masters and the processor's exact `rclone copyto` lines in `/tmp/<pack>-raw` (one upload line per master in `MANIFEST.md`). Checkpoint assets and masters as they pass. Run `pnpm exec biome format --write art-src` before the gate. For a raw-only brief or failed offline processing, hand off raw paths and processing commands for the orchestrator to ship. Report explicitly when there are zero commits to export.
 - **Art orchestrator:** Upload the masters and compare each remote SHA-256 (`rclone cat` piped to `shasum -a 256`) with its record before integration. Apply the mbox in a fresh worktree. Union `MASTERS.json` by `file`, retaining order and appending only new records. Run `pnpm exec biome format --write art-src` before the gate. For a raw-only handoff, process the raws, commit the checked assets and records, and export the binary mbox from the shipping worktree.
 
-## Messages to a running agent (where supported)
+## Messages to a worker (`message_subagent`)
+
+Send with `message_subagent` (`sid`, `message`). It steers an active turn, queues for the next turn, starts a turn for a waiting worker, and reopens the same session for a paused, stopped or finished one. It returns a receipt at once, so the reply arrives as the worker's next report. For a checkpoint: send **Checkpoint and report**, wait for the report, then message again to continue.
 
 **Grant (an additive edit outside Owns)**
 ```

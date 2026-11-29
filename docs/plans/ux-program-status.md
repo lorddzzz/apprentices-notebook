@@ -38,8 +38,8 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 - Decisions in ux-decisions-review.md (UX-G1 anchors, Pell's hat, handwriting face, forward-to-map plate, rotate prompt).
 
 ## Rough edges
-- Subagents spawned through `spawn_subagent` have no worktree isolation: Claude packs use prepared worktrees `.claude/worktrees/pack-<x>`; Codex uses Whiteboard clones and a /tmp mbox.
-- Codex sandbox has no network: the orchestrator uploads masters (`rclone copyto --s3-no-check-bucket`, sha-verify with `rclone cat | shasum -a 256`). `MASTERS.json` merges: union on `file`, keep order, append only; run `pnpm exec biome format --write art-src` before the gate.
+- Subagents spawned through `spawn_subagent` have no worktree isolation: Claude packs use prepared worktrees `.claude/worktrees/pack-<x>`; Tandem Git workers (`git: true`, any runner) use clones and arrive as `tandem/<sid>/<branch>` (no mbox needed; the mbox is only the CLI fallback). Message workers with `message_subagent`; check `get_usage` before fanning out.
+- Codex has no network unless spawned with `network: true` (Tandem setting defaults to Never): the orchestrator uploads masters (`rclone copyto --s3-no-check-bucket`, sha-verify with `rclone cat | shasum -a 256`). `MASTERS.json` merges: union on `file`, keep order, append only; run `pnpm exec biome format --write art-src` before the gate.
 - Heavy tests (lab-variants, generator EN-2, boardLayout, ink-sentence, inkedPage districtMarks) time out under load: run the gate alone, rerun the named failures with `--testTimeout=400000`.
 
 ## Close checklist

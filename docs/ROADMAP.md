@@ -126,7 +126,7 @@ New possibilities arising from the shipped systems (all **proposals**):
 | BL-84 | Development event inspector | tech / S | tooling | idea | Filter by cast origin, line and delayed object; useful for BL-105–109. |
 | BL-85 | Long-fight proof/replay cost | test / S | tooling | idea | Measure lifetime traces and proof after large jar/mark networks; optimize only observed costs. |
 | BL-86 | Dependency refresh | tech / S | tooling | idea | Check installed versions first; verify offline build, typecheck and tests after upgrades. |
-| BL-87 | Build workflow documentation | docs / XS | tooling | idea | Refresh preview/worktree instructions when that workflow is used again. |
+| BL-87 | Build workflow documentation | docs / XS | tooling | idea | Refresh preview/worktree instructions when that workflow is used again. Tandem Git workers, `message_subagent`, `get_usage` and plan-limit auto-resume are documented in `implement` (2026-11-29); try them on the next pack and fold what the log shows back in. |
 | BL-123 | Stable footnote and Bind-event contracts | tech / S | mastery, save | ready **→ FD-8, FD-9** | Use variant IDs rather than display-text comparisons in runtime context; store learned Bind events explicitly instead of deriving them from open districts before more gates/rewards ship. |
 
 ## 5. Parked, cut or deferred

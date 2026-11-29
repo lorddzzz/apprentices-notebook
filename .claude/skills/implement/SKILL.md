@@ -12,7 +12,7 @@ You are the **orchestrator**. You own contracts, briefs, reviews, merges and rec
 | The work is | Do this |
 |---|---|
 | **Small** (up to about 5 tasks, one area) | No status file or log. Do it directly, or spawn one agent with one brief. Run the fast gate, review, commit, then the Close steps that apply |
-| **A plan** (one `docs/plans/<feature>-plan.md`) | Everything below, with `<plan>-status.md` and `<plan>-log.md`. A single worker can use a branch `build/<plan>` in the main checkout if its runner supports that workflow and you leave the checkout free for it. Whiteboard’s Git-enabled Codex runner uses a clone even for one worker. Use separate worktrees or worker clones when workers overlap |
+| **A plan** (one `docs/plans/<feature>-plan.md`) | Everything below, with `<plan>-status.md` and `<plan>-log.md`. A single worker can use a branch `build/<plan>` in the main checkout if its runner supports that workflow and you leave the checkout free for it. Tandem’s Git workers (any runner) use a clone even for one worker. Use separate worktrees or worker clones when workers overlap |
 | **A program** (several plans) | Everything below, with one status file and one log for the whole program and a boundary map of which plan owns which system |
 
 ## Start or resume
@@ -36,7 +36,7 @@ A **pack** is one agent run: two to four tasks that touch the same files, done i
 
 ### The brief
 
-Spawn the `pack-worker` agent with the brief in [templates.md](templates.md). The agent's definition carries the standing rules and its worktree isolation, so the brief holds only what differs per pack. For other agent types writing files concurrently, use Whiteboard’s Git-enabled clone, request `isolation: "worktree"` where supported, or prepare a separate pack worktree as described under Runners. A good brief lets the agent start without exploring (and names the **base commit** the pack starts from, so an exported patch applies cleanly on `main`):
+Spawn the `pack-worker` agent with the brief in [templates.md](templates.md). The agent's definition carries the standing rules and its worktree isolation, so the brief holds only what differs per pack. For other agent types writing files concurrently, use a Tandem Git worker (`git: true`), request `isolation: "worktree"` where supported, or prepare a separate pack worktree as described under Runners. A good brief lets the agent start without exploring (and names the **base commit** the pack starts from, so an exported patch applies cleanly on `main`):
 
 - **Owns:** the exact files or directories. Everything else is read-only. For a pack that changes authored numbers, also list the tests that pin the old values (`grep` the old numbers across `tests/`) and put them in Owns: a pack that leaves them red cannot pass its own gate, and a fix pack is a second spawn. Before writing this list, trace the task through the code: where the new behaviour is called from, which shared type or registry it must touch, which tests and fixtures it will change. A brief whose Owns list was guessed from the plan stops its pack before the first commit.
 - **Read:** at most three things: the plan rows, one design section, and **one pattern file** to copy (the nearest finished example).
@@ -63,21 +63,23 @@ Start at the role's first setting; move to its escalation only after a failed re
 - Pass the role's model and effort when spawning (see Runners below; `pack-worker`'s own default is Sonnet 5.5 medium). Don't restart a running agent to change its model.
 - Record the model, the effort and any escalation in the log row.
 
-## Runners: Claude and Codex together
+## Runners: Claude, Codex and others together
 
-Split concurrent packs across eligible runners with headroom ([usage-pacing.md](usage-pacing.md)).
+Tandem (the AI Whiteboard app) runs the workers. Split concurrent packs across eligible runners with headroom ([usage-pacing.md](usage-pacing.md)).
 
 | Runner | How to spawn | Commits | Has |
 |---|---|---|---|
-| **Claude** | The app's `spawn_subagent` (agent `claude`, model and effort from the table), or the `pack-worker` agent where the runtime has agent definitions | The agent, on its branch | Svelte MCP (autofixer), browser tools, everything the session has |
-| **Codex via Whiteboard** | `spawn_subagent` with `agent: "codex"`, `git: true` and the table's GPT model | **The worker** commits in its clone and exports an mbox | Local editing, tests and app tools. Sandbox has no network |
-| **Codex via the CLI** | `node .claude/skills/implement/codex-pack.mjs <worktree> <prompt-file> --model <id> --effort <e>`, in the background | **The orchestrator** reviews, commits and exports in the pack worktree | Editing, tests and shell. No MCP servers |
+| **Tandem Git worker** (Claude, Cursor, pi or Codex) | `spawn_subagent` with `git: true`, the `agent` and the table's model and effort | **The worker** commits in its own clone, cut at the chat repository's current commit. Tandem imports the branches as `tandem/<sid>/<branch>` before it delivers the report | Claude: Svelte MCP (autofixer), browser tools. Codex: local editing, tests and app tools; no network unless the spawn passes `network: true` |
+| **Claude `pack-worker`** | The `pack-worker` agent where the runtime has agent definitions (worktree isolation) | The agent, on its branch | Everything the session has |
+| **Codex via the CLI** (fallback) | `node .claude/skills/implement/codex-pack.mjs <worktree> <prompt-file> --model <id> --effort <e>`, in the background | **The orchestrator** reviews, commits and exports in the pack worktree | Editing, tests and shell. No MCP servers |
 
 Routing rules:
 - Name board models as `list_subagent_models` lists them (Claude: `sonnet`, `opus`, `haiku`; not `claude-sonnet-5-5`).
-- Route by capability first. Phone checks and the Svelte autofixer go to Claude. Assign registry installs and archive transfers to a runner with network access. Check offline dependencies before assigning Codex local processing.
-- Use Whiteboard’s Git-enabled Codex spawn first. Commit inputs and check `HEAD` is the intended base. Give the branch, base and [Codex addendum](templates.md#codex-addendum) in every Codex brief. Whiteboard workers cannot receive messages during or after a run, so put handoff and checkpoint instructions in the initial brief.
-- If the Whiteboard spawn is unavailable or fails before doing work, record the CLI fallback. Run `git worktree add .claude/worktrees/pack-<x> -b build/pack-<x> main` and install dependencies there with `pnpm install --frozen-lockfile --prefer-offline`. Give the absolute path and the orchestrator-commits preamble. Use the prepared-worktree preamble for Claude without `pack-worker` as well.
+- Route by capability first. Phone checks and the Svelte autofixer go to Claude. A Codex worker that needs the network (registry installs, archive uploads) gets `network: true`; the setting *Codex worker network* in Tandem defaults to Never and rejects the spawn, so when it does, give that work to Claude or do it yourself. Check offline dependencies before assigning Codex local processing.
+- Prefer Tandem Git workers. **Commit every input the worker needs before spawning** (briefs, fixtures, anchors) and check `HEAD` is the intended base: the clone is cut from the committed HEAD, not the working tree. Give the branch, base and [worker addendum](templates.md#worker-addendum) in every brief.
+- Workers can be messaged after spawning, so a brief no longer has to carry every handoff instruction, but it still states partial-work rules in case a worker dies.
+- If the Git spawn is unavailable or fails before doing work, record the CLI fallback. Run `git worktree add .claude/worktrees/pack-<x> -b build/pack-<x> main` and install dependencies there with `pnpm install --frozen-lockfile --prefer-offline`. Give the absolute path and the orchestrator-commits preamble. Use the prepared-worktree preamble for Claude without `pack-worker` as well.
+- Existing Docker-backed Claude accounts need a one-time Tandem restart before they can run Git workers. Clones live in `tandem-worker-clones`; older clones still resume and import. Never fetch from a clone folder: use the imported `tandem/<sid>/<branch>` refs.
 
 ## Verify in tiers
 
@@ -108,12 +110,12 @@ A calibration or sweep pack once sat three hours in one household-sweep process 
 
 When a pack reports:
 
-1. **Import and review.** Apply the Whiteboard worker’s `/tmp/<pack>.mbox` in a fresh worktree with `git am --3way`. Whiteboard clone folders are off-limits to fetch. Review tests, public contracts and UI screenshots against Done-when. Leave line-level review to Close.
+1. **Import and review.** Read the report's imported branches (`tandem/<sid>/<branch>`, tip and commit count), which are already in the main repository: Tandem leaves the checked-out branch and working tree alone. Review them in a fresh worktree (`git worktree add .claude/worktrees/review-<x> tandem/<sid>/<branch>`), or squash-merge from the main checkout when it is clean. For a CLI-fallback pack, apply its `/tmp/<pack>.mbox` with `git am --3way`. Review tests, public contracts and UI screenshots against Done-when. Leave line-level review to Close.
 2. **Art import.** The worker commits accepted assets, sidecars and `art-src/MASTERS.json` records and stages masters and `rclone copyto` lines in `/tmp/<pack>-raw`. The orchestrator uploads, checks the SHA-256 of `rclone cat` output against each record, and applies the mbox. Resolve `MASTERS.json` conflicts by union on `file`, keeping existing order and appending new records. Run `pnpm exec biome format --write art-src` before the gate. Follow the addendum for raw-only handoffs.
-3. **One return per pack.** Widen ownership for additive edits that preserve behaviour and tests. Park changes to rules, contracts, tests or fixtures under Needs design review. Send all corrections in one message where supported. For Whiteboard or a failed return, fix small issues yourself or rebrief larger fixes from the checkpoint at the escalation setting.
+3. **One return per pack.** Widen ownership for additive edits that preserve behaviour and tests. Park changes to rules, contracts, tests or fixtures under Needs design review. Send all corrections in one `message_subagent` call (it reopens a finished worker's same session, so the worker keeps its context). If the worker cannot be reopened, fix small issues yourself or rebrief larger fixes from its imported branch at the escalation setting.
 4. **Squash-merge** one commit per task (in the log row, note the model, effort and how many times the work was sent back). Put the detail in the commit body (what was built, test names, accepted Proposals): `git log --grep '<ID>'` finds it later for free.
-5. **Record** in the same commit: fill the six-cell log row and update Next, Owed and Rough edges. Usage Δ is report minus spawn, shared for overlapping packs. Remove integrated pack worktrees and branches. Keep partial work and its checkpoint under Running or partial.
-6. Check usage, then start the next pack.
+5. **Record** in the same commit: fill the six-cell log row and update Next, Owed and Rough edges. Usage Δ is report minus spawn, shared for overlapping packs. Remove integrated pack worktrees and branches, including merged `tandem/<sid>/*` refs. Keep partial work and its checkpoint under Running or partial.
+6. Check usage (`get_usage`), then start the next pack.
 
 **Owed list.** Whenever a contract leaves something for later ("each district registers its frame when it runs", "BF-5 routes X before Y"), write it in the status file's **Owed** list with the task that must do it, and copy it into that task's brief. Fields that are declared and never filled are the commonest kind of hidden work.
 
@@ -136,7 +138,7 @@ A routine orchestrator does not decide contracts or accept Proposals that change
 
 ## Sessions
 
-End the session at each Hold and start a fresh one at the reset, resuming from the status file. A long session carries its whole history through every turn (a routine orchestrator grows by about 60k tokens per window), and the cache does not survive a hold anyway. Schedule the wake-up when the runtime allows it and the player's pacing rule says to continue ([usage-pacing.md](usage-pacing.md)). A wake-up that fires inside the old session is not a fresh session: prefer a scheduler that opens a new one, and otherwise tell the player the reset time and the continuation prompt.
+End the session at each Hold and start a fresh one at the reset, resuming from the status file. A long session carries its whole history through every turn (a routine orchestrator grows by about 60k tokens per window), and the cache does not survive a hold anyway. Tandem pauses workers and ends the chat turn by itself when a known plan limit resets within 12 hours (it resumes 30 seconds after the reset, survives a server restart, and `Stop` cancels the wait), so a reset inside that window needs no wake-up from you. Otherwise schedule the wake-up when the runtime allows it and the player's pacing rule says to continue ([usage-pacing.md](usage-pacing.md)). A wake-up that fires inside the old session is not a fresh session: prefer a scheduler that opens a new one, and otherwise tell the player the reset time and the continuation prompt.
 
 ## Close (a plan, or a wave of a program)
 
