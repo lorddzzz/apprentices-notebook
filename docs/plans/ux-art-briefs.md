@@ -13,6 +13,7 @@ WHY EARLIER PACKS FAILED: no registry (DNS), so no sharp; transparency asked in 
    Run `pnpm art:process`/`art:check`/`art:sheet` only after a preflight (`node -e "require('sharp')"` or the processor's --help) passes.
 3. Recipes: opaque scene: the brief's aspect, muted, calm middle 60%, no UI or figures. Opaque floor: overhead, even values, no pools; process with --tile and --edge-from. Figure: transparent_background true, high 3/4, visible feet, NO shadow. Glow/FX/light pool: abstract prompt on a black matte, restrict the references to the emitted hue (do NOT attach stone or scenery references: they leak paving and rain into the light), then luminance-key. Strip/plate: transparent_background true; check on #FFF and #101820. Seamless texture: ask for periodic streaks with uniform density; the processor's offset-wrap blend repairs seams; if rain still fails, say so (the orchestrator will make it procedurally).
 4. KEEP GOING: work through the whole queue within the budget; at most two retries per asset; after each asset save its PNG, prompt and verdict to /tmp/<pack>-raw immediately (so a stop loses nothing) and commit processed assets as they pass. Do not end early while assets are unfinished: if you stop, say why in the report (the exit reason).
+5. HANDOFF (2026-11-29, proven on finds, ending, map): your sandbox has no network, so the master upload fails. Process with host sharp, COMMIT assets, sidecars and the `art-src/MASTERS.json` records anyway, save each master PNG under its archive-key basename in /tmp/<pack>-raw with the exact `rclone copyto` lines in MANIFEST.md, and write `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox` (non-empty; name it in the report). The orchestrator cannot fetch from your clone or message you: it uploads the masters, sha-verifies, applies the mbox and merges `MASTERS.json` by union on `file`. Run `pnpm exec biome format --write art-src` before reporting. Floors: use docs/art/floors-design.md (sharp layout + image-tool grain, never `--tile` on jointed stone).
 ```
 
 ## 1. Codex art-worker preamble (paste before every Codex brief)
@@ -62,7 +63,7 @@ CHECKS BEFORE COMMIT (each must hold; list results in the report)
 COMMIT (stage explicit named paths only, never a directory glob shared with another pack: src/assets/art/<pack's named files>, art-src/<same>, docs/art/contact/<pack>.png)
 `art(<pack>): <UA-ids> <summary>`, body = asset count, size total, rejects; end with the attribution line the session gives. Also write `git format-patch --binary` of the commits to /tmp/<pack>.mbox; the orchestrator applies it in a clean checkout and re-opens the images to confirm the binary handoff.
 
-REPORT once, under 250 words: branch, assets by ArtId count vs the brief, bytes shipped vs the estimate, contact sheet path, check results 1-5, rejects and drift you noticed, PROPOSALS (anything the brief did not decide).
+REPORT once, under 200 words (put what you could not verify first): branch, assets by ArtId count vs the brief, bytes shipped vs the estimate, contact sheet path, check results 1-5, rejects and drift you noticed, PROPOSALS (anything the brief did not decide).
 ```
 
 ### Palettes (the style sheet §3 holds these; board §7 swatches)
