@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import OrientationHint from '../ui/components/shell/OrientationHint.svelte';
   import Toasts from '../ui/components/common/Toasts.svelte';
   import TransitionLayer from '../ui/components/home/TransitionLayer.svelte';
   import Bench from '../ui/screens/Bench.svelte';
@@ -20,7 +21,12 @@
   import { resolveScreen } from './flow';
   import { game } from './instance';
   import { go, router } from './router.svelte';
+  import { shellMode } from './shell';
   import { toast } from './toasts.svelte';
+
+  let size = $state({ w: window.innerWidth, h: window.innerHeight });
+  let hintDismissed = $state(false);
+  const shell = $derived(shellMode(size.w, size.h));
 
   const resolved = $derived(resolveScreen(router.route, game.save.trip, game.wipe, game.save.lastTrip, game.save.profile));
 
@@ -50,6 +56,9 @@
   });
 </script>
 
+<svelte:window onresize={() => (size = { w: window.innerWidth, h: window.innerHeight })} />
+
+<div class="shell" class:column={shell.mode === 'column'}>
 <main>
   {#if game.refusal}
     <section class="refusal" aria-labelledby="refusal-title">
@@ -100,8 +109,27 @@
   <TransitionLayer screen={resolved.screen} />
   <Toasts />
 </main>
+{#if shell.hint && !hintDismissed}
+  <OrientationHint ondismiss={() => (hintDismissed = true)} />
+{/if}
+</div>
 
 <style>
+  .shell {
+    position: relative;
+    height: 100%;
+  }
+  .shell.column {
+    width: min(100%, 480px);
+    height: min(100%, 1000px);
+    margin: 0 auto;
+    /* A column wider than the phone is a page on the ink desk: centred vertically too. */
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
+    contain: layout;
+  }
   main {
     position: relative;
     height: 100%;
