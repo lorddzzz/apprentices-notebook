@@ -5,7 +5,7 @@ description: Execute or resume a larger feature from an implementation plan in d
 
 # Implement a feature
 
-You are the **orchestrator**. You own contracts, briefs, reviews, merges and the records. Subagents write the code. Usage is the scarce resource: every spawn, every check run and every line you read or write is paid for, so the rules below aim at the fewest spawns and the least repeated verification that still give correct work.
+You are the **orchestrator**. You own contracts, briefs, reviews, merges and records. Subagents write the code. Batch spawns and verification to conserve usage.
 
 ## Pick the size first
 
@@ -18,7 +18,7 @@ You are the **orchestrator**. You own contracts, briefs, reviews, merges and the
 ## Start or resume
 
 1. **Resume:** read the status file only (never the log), check `git status`, `git worktree list` and recent commits against it, then continue from **Next**. If the status file and Git disagree, Git is right: correct the file first.
-2. **No plan:** delegate planning to the strongest model available at high effort, giving it [plan-template.md](plan-template.md). The plan states settled rules and open Proposals, shared contracts, and tasks **already grouped into packs** (see below) with owned files, dependencies and acceptance written as test names. Summarize it for the player and get their go, unless already authorized.
+2. **No plan:** project usage before spawning the strongest available model at high effort with [plan-template.md](plan-template.md). The plan states settled rules, open Proposals, contracts and tasks grouped into packs with ownership, dependencies and named acceptance tests. Summarize it and get the player's go unless already authorized.
 3. Design wins over the plan. Resolve conflicts with the player through `design-round`, or follow the autonomy log when they are away.
 4. Create the status file from [templates.md](templates.md) and commit it before spawning.
 5. Read [usage-pacing.md](usage-pacing.md) and record the usage baseline.
@@ -28,7 +28,7 @@ You are the **orchestrator**. You own contracts, briefs, reviews, merges and the
 A **pack** is one agent run: two to four tasks that touch the same files, done in sequence, one commit each. Packs running at the same time own disjoint files. Spawning has a fixed cost (the agent reads the project rules, the plan and the code around its task), so pay it once per area, not once per task.
 
 - Write the window's packs up front: decide the two or three to run, write their briefs, then spend the window merging and recording.
-- Run **two or three** agents at a time. Four gives the same output per unit of usage and makes tests time out (a load average near 28 timed out heavy tests and killed a sweep). Run one slow sim or sweep at a time, and no full gate beside it.
+- Run **two or three** agents at a time. Run slow sims and sweeps one at a time, and reserve an idle machine for gates.
 - **Wave 0** (shared types, contracts, stubs) is its own pack and merges before anything that depends on it. Do it yourself when it is small or needs the player.
 - **Engine work is tests-first.** Its Wave 0 also writes the acceptance tests for the packs that follow: scenario tests asserting the settled rules, marked `it.fails` (or `it.todo` where the setup cannot exist yet), named by task ID. A later pack is done when its tests pass with the marker removed and unchanged otherwise; a test it had to change is a Proposal in its report. Review then reads the test diff, which is small.
 - **UI work is not tests-first.** Its acceptance is a list of states to show (screen, data fixture, light or dark) and what must be visible in each, checked on screenshots. App-layer logic behind a screen (view models, projections) is engine-like: test it first.
@@ -58,27 +58,26 @@ Start at the role's first setting; move to its escalation only after a failed re
 | **Routine orchestrator** | Sonnet 5.5 medium | Sol 6.2 medium | See "Two kinds of window" |
 | **Design orchestrator, planner** | Opus 5.5 high, one window per wave (docs only, no sims) | The strongest model available, high effort | Planning, briefs with traced Owns and held defaults, bug diagnosis from code, Wave 0 and Close reviews, audits |
 
-- **Spread by task type, not by count** (experiment, below): long measurement and sweep packs (little editing, hours of sims) go to Codex Sol; edit-heavy packs (UI, engine logic, test updates, Svelte) and anything needing the autofixer or a browser go to Claude. Check both tools' usage at each spawn; shift a pack of either type to the other tool when one is past 50 % and the other under 30 %.
+- **Spread by task type** within the player's rules: prefer Codex Sol for long sweeps, Claude for edit-heavy packs. If both fit the task, shift work when one is past 50 % and the other under 30 %.
 - A Fast pack that fails review moves to Default; it does not get a second Fast attempt.
 - Pass the role's model and effort when spawning (see Runners below; `pack-worker`'s own default is Sonnet 5.5 medium). Don't restart a running agent to change its model.
 - Record the model, the effort and any escalation in the log row.
 
 ## Runners: Claude and Codex together
 
-Both tools may be available; use both. Usage is spent per tool, so spreading packs over the two tools keeps each window lower. When two or more packs start together, **give them different tools** unless one tool has no headroom (see [usage-pacing.md](usage-pacing.md): read both, then route).
+Split concurrent packs across eligible runners with headroom ([usage-pacing.md](usage-pacing.md)).
 
 | Runner | How to spawn | Commits | Has |
 |---|---|---|---|
 | **Claude** | The app's `spawn_subagent` (agent `claude`, model and effort from the table), or the `pack-worker` agent where the runtime has agent definitions | The agent, on its branch | Svelte MCP (autofixer), browser tools, everything the session has |
-| **Codex via Whiteboard** | `spawn_subagent` with `agent: "codex"`, `git: true` and the table's GPT model | **The worker** commits on a branch in Whiteboard’s clone | Whatever the app gives it |
-| **Codex via the CLI** | `node .claude/skills/implement/codex-pack.mjs <worktree> <prompt-file> --model <id> --effort <e>`, started in the background; it exits when the agent is done | **The orchestrator** reviews and commits in the pack worktree | Editing, tests, shell. No MCP servers, so no autofixer and no browser |
+| **Codex via Whiteboard** | `spawn_subagent` with `agent: "codex"`, `git: true` and the table's GPT model | **The worker** commits in its clone and exports an mbox | Local editing, tests and app tools. Sandbox has no network |
+| **Codex via the CLI** | `node .claude/skills/implement/codex-pack.mjs <worktree> <prompt-file> --model <id> --effort <e>`, in the background | **The orchestrator** reviews, commits and exports in the pack worktree | Editing, tests and shell. No MCP servers |
 
 Routing rules:
 - Name board models as `list_subagent_models` lists them (Claude: `sonnet`, `opus`, `haiku`; not `claude-sonnet-5-5`).
-- **Packs that need the Svelte autofixer or a phone check go to Claude.** Engine packs, tests, data and refactors with a `Verify` command go to either.
-- Use Whiteboard’s Git-enabled Codex spawn first. Commit anything the worker needs and verify the chat checkout’s `HEAD` is the intended base. Whiteboard clones that commit for each spawn. Give the worker a branch name and the Whiteboard clone preamble in [templates.md](templates.md). The worker installs dependencies in the clone, verifies its pack, and reports its branch and commit IDs. Keep the clone path from the receipt or result.
-- If Whiteboard’s Git-enabled spawn is unavailable or fails at startup with no work done, use the Codex CLI runner and record the fallback in the status file. Prepare a pack worktree with `git worktree add .claude/worktrees/pack-<x> -b build/pack-<x> main` and install dependencies there with `pnpm install --frozen-lockfile --prefer-offline`. Give the worker the absolute path and the orchestrator-commits preamble. The worker reports verified file paths by task, and the orchestrator reviews and commits in that worktree. Use the prepared-worktree preamble for Claude spawns without a `pack-worker` definition as well.
-- A runner that stops at an ownership edge has not finished the pack: read what it did, commit the verified part as `wip(...)`, widen or re-brief, and send the rest to a second agent on the same branch (it costs one return). Record both runners in the log row (`Codex Terra high → Sonnet medium`).
+- Route by capability first. Phone checks and the Svelte autofixer go to Claude. Assign registry installs and archive transfers to a runner with network access. Check offline dependencies before assigning Codex local processing.
+- Use Whiteboard’s Git-enabled Codex spawn first. Commit inputs and check `HEAD` is the intended base. Give the branch, base and [Codex addendum](templates.md#codex-addendum) in every Codex brief. Whiteboard workers cannot receive messages during or after a run, so put handoff and checkpoint instructions in the initial brief.
+- If the Whiteboard spawn is unavailable or fails before doing work, record the CLI fallback. Run `git worktree add .claude/worktrees/pack-<x> -b build/pack-<x> main` and install dependencies there with `pnpm install --frozen-lockfile --prefer-offline`. Give the absolute path and the orchestrator-commits preamble. Use the prepared-worktree preamble for Claude without `pack-worker` as well.
 
 ## Verify in tiers
 
@@ -92,9 +91,7 @@ Verification is the largest avoidable cost. Each tier runs once, at its own leve
 | CI | The full gate (`pnpm check`) | On push; **read the last run's result before the next push** (`gh run list --limit 3`) instead of repeating it locally |
 | Orchestrator | The full gate locally and a full-loop phone check | Only at Close |
 
-- Send check output to a file and read the tail. A passing run's output is never worth reading in full.
-- Only a pack that owns the slow sims runs them.
-- A test that fails on timing, not logic, is a bug in the gate: fix its timeout or move it to the slow tier the same day. The heavy drawing tests (generator EN-2/EN-5, honest-trial EN-K9, kits-c EN-K6) are the known case: they need a longer timeout or the slow tier, and meanwhile rerun them alone with `--testTimeout=400000` before calling a gate red. Don't rerun and carry on.
+- Run the gate alone, with other packs, dev servers and sims idle. Log the output and read the tail on success. On failure, read the `FAIL` names first, then the relevant diagnostics. Rerun named heavy timeouts alone with `--testTimeout=400000`. Fix recurring timeout failures or move the tests to the slow tier.
 - Push once per merge batch, records included, so CI finishes on a commit instead of being cancelled by the next push. Hold every push until the batch's last merge and record are in; a second push inside a CI run cancels it (it happened three times in the calibration window).
 - **A Claude pack runs `pnpm check:fast` to the end before it reports**, and a pack that changes authored numbers also runs the tests that pin them (see Owns). CAL-2 and CAL-3 skipped this and left 17 red tests for a fix pack.
 - The slow sims run only in CI, so a red run is the only signal that a pack broke them. A red run is a fix pack in the current wave, started before any new pack. A pack that changes what the sims can reach (opens a district, adds a member, a habit or a rule to the defaults) names the sim files to run in its brief.
@@ -104,18 +101,18 @@ Verification is the largest avoidable cost. Each tier runs once, at its own leve
 
 A calibration or sweep pack once sat three hours in one household-sweep process and was stopped with its work unmerged. So:
 - **Every brief states a wall-clock budget** (default: 90 minutes for a pack, 30 minutes for any single command). A command that would exceed it is **sharded**: one run per district or lineup, each in the background with its own log and its own cap, `HOUSEHOLD_SEEDS` (or the sim's seed variable) **at 10, not 50**, and the pack reports the shards that finished. A full-seed run is a nightly CI job, not a pack's gate.
-- **The orchestrator time-boxes measurement packs automatically** (experiment): when a pack is past its budget, or its sim log has not grown for 20 minutes, send the checkpoint message; five minutes later stop it and take the exported patch. Stopping early with a patch is a normal outcome, recorded in the log row, not a failure.
-- **Workers export a patch after every commit** (`git format-patch <base>..HEAD > /tmp/<pack>.mbox`, overwritten each time), so a stop or a rate limit loses nothing.
+- At the measurement budget or after 20 minutes without sim log growth, request a checkpoint where messaging exists. After five minutes, stop the pack and take the exported patch. Record partial results in the log.
+- **Workers that commit export after every commit:** `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`. Replace the mbox at each checkpoint.
 
 ## Review, merge, record
 
 When a pack reports:
 
-1. **Import and review.** If the worker wrote `/tmp/<pack>.mbox`, apply it in a fresh worktree with `git am --3way` (the clone folder is off-limits to agents and a fetch from it is denied; do not ask the player about it). Otherwise, for a Whiteboard clone, run `git fetch -- "<clone path>" "refs/heads/<branch>"` in the source checkout. This writes source Git metadata under the orchestrator’s approval policy. Verify the reported tip against `FETCH_HEAD` and retain it on a local pack branch if review spans another fetch. Review the test diff and the public surface (exported names, contracts, data shapes) against the brief's Done-when. For UI, look at the screenshots. Leave line-level review to the Close review.
-2. **Widen, don't park, when the request is additive.** A pack that stopped because it needs an edit outside its Owns list gets a message granting it, in any kind of window, when the edit only adds something optional, behaviour without it is identical and existing tests pass unchanged. Park the pack under Needs design review only when the edit changes a rule, a contract, a test or a fixture.
-3. **One return per pack.** Send the agent one message with every correction and the reason. If a problem remains after that: fix it yourself when it is small (about 30 lines), otherwise write a new brief with the review notes and spawn it at the role's escalation setting.
+1. **Import and review.** Apply the Whiteboard worker’s `/tmp/<pack>.mbox` in a fresh worktree with `git am --3way`. Whiteboard clone folders are off-limits to fetch. Review tests, public contracts and UI screenshots against Done-when. Leave line-level review to Close.
+2. **Art import.** The worker commits accepted assets, sidecars and `art-src/MASTERS.json` records and stages masters and `rclone copyto` lines in `/tmp/<pack>-raw`. The orchestrator uploads, checks the SHA-256 of `rclone cat` output against each record, and applies the mbox. Resolve `MASTERS.json` conflicts by union on `file`, keeping existing order and appending new records. Run `pnpm exec biome format --write art-src` before the gate. Follow the addendum for raw-only handoffs.
+3. **One return per pack.** Widen ownership for additive edits that preserve behaviour and tests. Park changes to rules, contracts, tests or fixtures under Needs design review. Send all corrections in one message where supported. For Whiteboard or a failed return, fix small issues yourself or rebrief larger fixes from the checkpoint at the escalation setting.
 4. **Squash-merge** one commit per task (in the log row, note the model, effort and how many times the work was sent back). Put the detail in the commit body (what was built, test names, accepted Proposals): `git log --grep '<ID>'` finds it later for free.
-5. **Record** in the same commit: one row in the log with all six cells (ID, commit, model and effort, returns, usage Δ, one clause), and the status file's Next, Owed and Rough edges. The usage Δ is the reading at the pack's report minus the reading at its spawn, shared between packs that ran together. Remove the pack’s worktree and branch after integration. For Whiteboard clones, remove the clone after fetching and integrating its work and once the worker no longer needs to resume. Whiteboard retains these clones under its state directory’s `-workers` sibling. Keep any unintegrated or uncommitted work and list its branch and checkout path under Running or partial.
+5. **Record** in the same commit: fill the six-cell log row and update Next, Owed and Rough edges. Usage Δ is report minus spawn, shared for overlapping packs. Remove integrated pack worktrees and branches. Keep partial work and its checkpoint under Running or partial.
 6. Check usage, then start the next pack.
 
 **Owed list.** Whenever a contract leaves something for later ("each district registers its frame when it runs", "BF-5 routes X before Y"), write it in the status file's **Owed** list with the task that must do it, and copy it into that task's brief. Fields that are declared and never filled are the commonest kind of hidden work.
@@ -133,7 +130,7 @@ Orchestration does not need the strongest model all the time. The orchestrator's
 
 A routine orchestrator does not decide contracts or accept Proposals that change a rule. When a report needs that, it leaves the pack unmerged under **Needs design review** in the status file with the branch and the question, and goes on to the next pack. A program normally runs one design window, then routine windows until the briefs run out or the review list has three entries. One parked pack is not a reason for a design window while other briefs can run.
 
-- **Don't ask to start a design window.** When one is due, a routine orchestrator spawns it at once as a single agent on the strongest model at high effort, in a worktree, writing docs only, then merges its branch and carries on with the routine work. Questions only the player can answer go to the status file's open questions with a default held; they never stop the window.
+- When design is due, project the strong agent’s usage with [usage-pacing.md](usage-pacing.md). If it fits, spawn one high-effort agent in a worktree for docs only, merge its work and resume routine work. Record player questions in status with defaults held.
 - A design window writes briefs for every pack it can unblock, not only the next wave, and traces each brief's Owns list through the code (see The brief).
 - The status file's **State** line names which kind of window comes next. If the session's own model does not match it (a routine window on the strongest model, or a design window run directly on a cheaper one), say so in the first update and continue.
 
@@ -160,6 +157,6 @@ Each is tried from the next session on; record the result in the log's usage tab
 | Experiment | What to try | Judge by |
 |---|---|---|
 | **Sharded sweeps, 10 seeds** | Every sweep or calibration pack runs per-district shards at `*_SEEDS=10` with a cap per shard (Time-boxes above) | Wall time per pack against the old 50-seed runs (CAL-5 took about 3 h and never finished); do the 10-seed rates stay within the bands' noise? If a shard's rate swings more than 10 points on a rerun, raise that shard to 20 |
-| **Automatic time-box for measurement packs** | Orchestrator sends the checkpoint message at the budget or after 20 minutes without log growth, and stops the pack five minutes later | Packs that end with a usable patch vs packs lost; pack wall time in the log's Note |
+| **Automatic time-box for measurement packs** | Use the checkpoint and stop steps above | Packs that end with a usable patch vs packs lost; wall time in the log |
 | **Spread by task type** | Long measurement and sweeps on Codex Sol, edit-heavy packs on Claude (Routing rules) | Peak of each tool's 5h use per window (the calibration window stayed under 50 % on both); returns per pack by tool |
 
