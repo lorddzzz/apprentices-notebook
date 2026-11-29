@@ -1,0 +1,84 @@
+{
+  "id": "units/shared/owner",
+  "screen": "party",
+  "district": "shared",
+  "subject": "owner",
+  "state": null,
+  "role": "figure",
+  "size": [128, 176],
+  "alpha": true,
+  "groundContact": [64, 160],
+  "master": {
+    "path": "art-src/units/shared/owner.master.png",
+    "sha256": "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7",
+    "origSize": [1024, 1536],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "977f0abbc42debcd060f0601d49dfc254a42c8b940c7638e9ec71ee24b48e569",
+      "aa936a6fe8fda13f8c10aa70f1a9d3774884e2cb8c81aefd918f3a34357efd55",
+      "35a49b2f750abb1e50802cb2b8c0f764ede46310298ef0333ad6a46202fa6714",
+      "b88299b095ac369607836e251190675892793cb05dd9722f1e0caaadfaca2b11"
+    ]
+  },
+  "crop": "Full native identity cutout. Boot contact [519,1503] maps to [64,160]; 150 px body height and standard processor shadow.",
+  "focal": [0.5, 0.5],
+  "angle": "high-3/4",
+  "light": "top-left; faint warm key over cool cloth",
+  "palette": ["#253235", "#55625E", "#BC9273", "#6E5200", "#3A4148"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case: stylized-concept. One original full-body tactics figure for The Apprentice's Notebook and the master identity for later crops: the owner, an older, lean mender worn thin from years of keeping the join together. Distinct silhouette key: a shallow, swept-back silver braid loop visible behind the head, sloped shoulders, a long mender's apron of muted blue-grey cloth with a deep split up the hem, and a broad rounded thread-and-needle satchel held out at the front hip, with its wide binding and a single short spool projecting above the rim. One small dull gilt ring-shaped satchel clasp and a small gilt fastening at the throat. Practical rough undershirt, worn trousers and scuffed shoes. A little fatigue and dry warmth in a weathered, uncovered three-quarter face. Keep the body and costume shapes simple and legible at 24px in greyscale. Standing at rest facing screen right, slightly high 3/4 camera as in the ensemble, entire head and both boots cleanly visible; soles close to a common bottom baseline; a narrow margin on all sides. Use a large portrait canvas and true transparent RGBA for the entire area outside the body. No ground, no cast or contact shadow, no rim light. Upper-left key light is soft and faint; cloth, skin and leather all read as flat matte pigment with broad opaque strokes and only soft small highlights. No plastic or polished leather; no fantasy armour or badges. Palette Seam #253235 #55625E #BC9273 plus cool charcoal; gilt #6E5200 is a small accent. Image 1 is the party lineup for proportion and camera, image 2 is the approved stoker for cropped portrait-friendly face detail and pigment finish, image 3 is the approved Seam foe for restrained matte fill, image 4 is the swatch strip. Match the style, proportions and finish of the attached approved anchors. Invent the distinct mender identity above. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/party/stoker-identity.approved.webp",
+    "art-src/anchors/seam/sentry.approved.webp",
+    "src/assets/art/units/shared/copyist.webp",
+    "src/assets/art/units/shared/draughtsman.webp",
+    "src/assets/art/units/shared/exile.webp",
+    "src/assets/art/units/shared/notary.webp",
+    "src/assets/art/units/shared/runaway.webp",
+    "src/assets/art/units/shared/stoker.webp",
+    "src/assets/art/units/shared/towelBearer.webp",
+    "src/assets/art/units/shared/tuner.webp",
+    "src/assets/art/units/shared/warden.webp",
+    "docs/art/style-sheet.md"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "ending",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7",
+      "size": [1024, 1536]
+    },
+    "figure": {
+      "groundContact": [519, 1503],
+      "bodyHeight": 1459,
+      "drawHeight": 150,
+      "scale": 0.10281
+    },
+    "notes": ["defringed 9979 partial-alpha pixels"]
+  },
+  "referencePreparation": [
+    {
+      "file": "party-reference.png",
+      "sha256": "977f0abbc42debcd060f0601d49dfc254a42c8b940c7638e9ec71ee24b48e569"
+    },
+    {
+      "file": "figure-style.png",
+      "sha256": "aa936a6fe8fda13f8c10aa70f1a9d3774884e2cb8c81aefd918f3a34357efd55"
+    },
+    {
+      "file": "seam-style.png",
+      "sha256": "35a49b2f750abb1e50802cb2b8c0f764ede46310298ef0333ad6a46202fa6714"
+    },
+    {
+      "file": "figure-palette.png",
+      "sha256": "b88299b095ac369607836e251190675892793cb05dd9722f1e0caaadfaca2b11"
+    }
+  ]
+}
