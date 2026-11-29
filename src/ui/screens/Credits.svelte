@@ -214,7 +214,7 @@
     align-items: center;
     gap: var(--space-1);
     min-width: 84px;
-    font-size: 18px;
+    font-size: var(--type-lg);
   }
   .place-list {
     flex-direction: column;
