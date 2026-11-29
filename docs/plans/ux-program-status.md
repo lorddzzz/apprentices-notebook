@@ -7,7 +7,7 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 **Usage at 2026-11-29 close:** Claude 5h 80 %, week 73 %; Codex 5h about 55 %, week 26 %.
 
 ## Running
-- Codex Sol 6.2 high `art/exp-figures` (matte-finish recipe, gloss metric, foot-contact experiment), sid 12e701e0409a, started 16:55; its brief did not demand a /tmp mbox: if it ends without one, only its report text survives (its clone is not fetchable).
+- Codex Sol 6.2 high `art/exp-figures` RERUN (sid 4fc6d48dc3c6, started ~17:40; gloss.mjs, contact.mjs, figures-matte.md, recipes/figure.md) must write /tmp/exp-figures.mbox; apply with `git am --3way`. First run's key result: finish-only references (Seam dummy + Draughtsman) + matte wording cut tracer gloss 59.9 to 26.9; contact estimator median error 2 px.
 
 - Codex Sol 6.2 high `art/exp-tiles` RERUN (sid 044500de1a02, started ~17:25) must write /tmp/exp-tiles.mbox (flattenLight, ghostCheck + tests, tiles-light.md); apply with `git am --3way`.
 
