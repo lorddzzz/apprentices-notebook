@@ -74,7 +74,7 @@ Scratch result with a stand-in skin (the Seam fight scene; a real grain skin sho
   - reach, intent, preview and marks.
   
   The scene sits behind. Light pools are the scene's or code's job. No grid lines, cell outlines, decals or marks go in a tile.
-- **Not wired yet.** The board looks up `fightTheme.tiles.floor`, falling back to `tiles/<district>/floor`. There is no A–D variant picker and no border placement (`src/ui/components/board/fightArt.ts`). Only Thermae shows a floor (`floor-a`, repeated). New variants appear in play only after a code task (see Open question in the report). Make them to the rule anyway.
+- **In play (UX-N3).** The board hashes cell coordinates to choose from the shipped `floor-a` through `floor-d` tiles for its district. Where a `border` tile ships, perimeter cells use it with the kerb rotated outward. At corners the top and bottom edges take priority so their kerbs run continuously across the board. The kerb faces up in the source art by default. The lower Seam and Cartographers set it to face right.
 
 ## 5. Per-asset design and queue
 

@@ -216,7 +216,7 @@
 
     {#each cells as { at, tile } (`${at.x},${at.y}`)}
       {#if tile}
-        <TileLayer {tile} {at} {kit} />
+        <TileLayer {tile} {at} board={view} {kit} />
       {/if}
     {/each}
 

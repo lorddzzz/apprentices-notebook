@@ -1,22 +1,24 @@
 <script lang="ts">
   import type { Coord, Dir } from '$engine';
-  import type { TileView } from '../../../app/view';
+  import type { BoardView, TileView } from '../../../app/view';
   import { DROP, firstArt, materialOf, maxHits, PLATE_LIKE, stampsOf, TILE_STAMP } from './art';
   import { FIGHT_KITS, type FightArtContext, fightArtIds } from './fightArt';
-  import { cellOrigin } from './geometry';
+  import { floorArtAt } from './floorArt';
+  import { CELL, cellOrigin } from './geometry';
 
   interface Props {
     tile: TileView;
     at: Coord;
+    board: Pick<BoardView, 'width' | 'height'>;
     /** The room's district (FT-D7): its tile art, else the shared art, else the vector below. */
     kit?: FightArtContext;
   }
 
-  let { tile, at, kit }: Props = $props();
+  let { tile, at, board, kit }: Props = $props();
 
   const owner = $derived(kit?.district);
   const material = $derived(materialOf(tile));
-  const floorArt = $derived(firstArt(fightArtIds(owner, { kind: 'tile', material: 'floor' })));
+  const floorArt = $derived(floorArtAt(owner, at, board));
   // A material with its own art replaces the vector body; the stamp, pips and timers stay vector.
   const bodyArt = $derived(
     material === 'floor' ? null : firstArt(fightArtIds(owner, { kind: 'tile', material })),
@@ -48,7 +50,12 @@
 
 <g transform="translate({origin.x} {origin.y})">
   {#if floorArt}
-    <image href={floorArt.url} width="100" height="100" />
+    <image
+      href={floorArt.url}
+      width={CELL}
+      height={CELL}
+      transform={floorArt.rotation ? `rotate(${floorArt.rotation} ${CELL / 2} ${CELL / 2})` : undefined}
+    />
   {:else}
     <rect width="100" height="100" fill={floorFill} fill-opacity={floorOpacity} stroke="var(--line)" stroke-width="1.5" />
   {/if}

@@ -3,6 +3,7 @@ import type { ApprenticeId } from '$data/apprentices';
 import { ENEMIES, ENEMY_IDS } from '$data/enemies';
 import { RIVALS } from '$data/rivals';
 import type { DistrictId, EnemyId } from '$data/types';
+import type { Dir } from '$engine';
 import { foeArt, refArtId } from '$ui/art/inventory';
 import type { ArtId } from '$ui/art/registry';
 import { DISTRICT_UI } from '$ui/districts';
@@ -19,6 +20,8 @@ export interface DistrictFightTheme {
   arena?: ArtId;
   /** Base asset overrides by material. A requested state appends its own suffix. */
   tiles?: Partial<Record<TileKind, ArtId>>;
+  /** Which edge the border tile's kerb faces in the source image. Defaults to up. */
+  borderEdge?: Dir;
   /** CSS colour for the vector floor when there is no tile asset. */
   tileTone?: string;
   crest?: Component<{ size: number }>;

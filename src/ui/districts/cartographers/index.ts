@@ -21,8 +21,7 @@ import PencilPiece from './PencilPiece.svelte';
 export const CARTOGRAPHERS_FOE_DEFS: readonly string[] = ['surveyor', 'eraser', 'tracer'];
 
 export const CARTOGRAPHERS_UI: DistrictUi = {
-  // The Sestante's scene and tile art is not merged yet: scene/tiles stay unset and the board falls back to the vector floor.
-  fightTheme: { id: 'cartographers', crest: Crest },
+  fightTheme: { id: 'cartographers', borderEdge: 'right', crest: Crest },
   unitArt: Object.fromEntries(CARTOGRAPHERS_FOE_DEFS.map((def) => [def, HallArt])),
   fx: { paper: PaperFx },
   pieceArt: {

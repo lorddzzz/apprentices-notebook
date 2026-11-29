@@ -170,6 +170,21 @@ describe('FT-6 SceneLayer', () => {
 });
 
 describe('FT-7 TileLayer', () => {
+  test('the board renders shipped floor variants and turns only the perimeter art', () => {
+    shipped.ids.add('tiles/bathhouses/floor-d');
+    shipped.ids.add('tiles/bathhouses/border');
+    try {
+      const out = html({ kit: { district: 'bathhouses' } });
+      expect(out).toContain('href="/art/tiles/bathhouses/floor-d.webp"');
+      expect(out).toMatch(
+        /<image href="\/art\/tiles\/bathhouses\/border\.webp"[^>]*transform="rotate\(90 50 50\)"/,
+      );
+      expect(out).toContain('data-stamp="slick"');
+    } finally {
+      shipped.ids.clear();
+    }
+  });
+
   test('every material has its own stamp silhouette, so none needs colour', () => {
     const paths = Object.values(TILE_STAMP).map((s) => s.path);
     expect(new Set(paths).size).toBe(paths.length);
