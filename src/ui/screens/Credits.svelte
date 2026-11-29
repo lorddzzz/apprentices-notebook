@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { tick } from 'svelte';
   import { APPRENTICES, DISTRICTS } from '$data';
+  import { OWNER } from '$data/apprentices/owner';
   import { CREDITS_LINES, OWNER_FULL_NAME } from '$data/ending';
   import { creditsOf, endingOf, seeCredits } from '$engine/drawing';
   import { namedTitle } from '../../app/describe';
@@ -8,13 +8,21 @@
   import { game } from '../../app/instance';
   import { go, router } from '../../app/router.svelte';
   import { placeInText } from '../../app/tripviews';
+  import ActionButton from '../components/common/ActionButton.svelte';
+  import { isTap, rollStep, seenOnce } from '../components/ending/creditsRoll';
+  import EndingScene from '../components/ending/EndingScene.svelte';
+  import ApprenticePortrait from '../components/study/ApprenticePortrait.svelte';
+  import { crestFor } from '../districts';
 
   // Read once on arrival: the scroll is a record of the moment, not a live view.
   const profile = game.profile;
   const credits = creditsOf(profile);
   // Skip returns to where the credits were opened from; read once, as the roll is.
   const origin = originOf(router.params.get('from'), creditsFallback(profile));
-  const keepers = credits.household.map((id) => (id === 'owner' ? OWNER_FULL_NAME : APPRENTICES[id].name));
+  const keepers = credits.household.map((id) => {
+    const def = id === 'owner' ? OWNER.owner : APPRENTICES[id];
+    return { id, def, name: id === 'owner' ? OWNER_FULL_NAME : def.name };
+  });
   const { biggest } = credits;
   const chainLine = biggest
     ? CREDITS_LINES.chain
@@ -26,25 +34,57 @@
     .replace('{trips}', () => String(credits.trips))
     .replace('{casts}', () => String(credits.casts));
 
-  // Watched to the end or skipped, it counts as seen; leaving any other way (history back, a
-  // reduced-motion scroll with no animation end) is a skip too.
-  function finish(): void {
-    if (!endingOf(game.profile).creditsSeen) game.updateProfile(seeCredits);
-  }
+  // Seen at the end, on Skip, or on leaving any other way (history back, a reduced-motion list
+  // that was never scrolled to the end): the first of them writes, the rest do nothing.
+  const finish = seenOnce(
+    () => endingOf(game.profile).creditsSeen,
+    () => game.updateProfile(seeCredits),
+  );
   $effect(() => finish);
 
-  // The reel moves by `transform`, so while it rolls the window must not scroll (a swipe would add
-  // to the roll). When it ends the window takes over: the roll's offset becomes the scroll position
-  // (no jump) and the end state can be scrolled back through.
-  let rolling = $state(true);
+  const reduced =
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let win = $state<HTMLElement | null>(null);
-  async function rolled(e: AnimationEvent): Promise<void> {
-    finish();
-    const reel = e.currentTarget as HTMLElement;
-    const shift = -new DOMMatrixReadOnly(getComputedStyle(reel).transform).m42;
-    rolling = false;
-    await tick();
-    if (win) win.scrollTop = shift;
+  let paused = $state(false);
+
+  // The roll is the window's own scroll position, so a swipe scrolls by hand and the roll goes on
+  // from where the reader left it. A touch holds the roll; a tap (short, still) pauses or resumes it.
+  $effect(() => {
+    const el = win;
+    if (reduced || !el) return;
+    let raf = 0;
+    let last = 0;
+    let pos = el.scrollTop;
+    const frame = (t: number): void => {
+      if (last && !paused && !touching) {
+        const max = el.scrollHeight - el.clientHeight;
+        const step = rollStep(pos, el.scrollTop, t - last, max);
+        pos = step.pos;
+        el.scrollTop = pos;
+        if (step.atEnd) {
+          finish();
+          return;
+        }
+      }
+      last = t;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  let touching = false;
+  let down = { x: 0, y: 0, t: 0 };
+  function press(e: PointerEvent): void {
+    touching = true;
+    down = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  }
+  function release(e: PointerEvent): void {
+    touching = false;
+    if (isTap(e.clientX - down.x, e.clientY - down.y, e.timeStamp - down.t)) paused = !paused;
+  }
+  function onscroll(): void {
+    if (win && win.scrollTop >= win.scrollHeight - win.clientHeight - 1) finish();
   }
   function skip(): void {
     finish();
@@ -52,104 +92,180 @@
   }
 </script>
 
-<section class="credits" data-testid="credits">
-  <div class="window" class:rolling={rolling} bind:this={win} data-testid="credits-window">
-    <div class="reel" data-testid="credits-reel" onanimationend={rolled}>
-      <h2>{CREDITS_LINES.household}</h2>
-      <p>{keepers.join(', ')}</p>
+<section class="credits" data-world="home" data-testid="credits">
+  <EndingScene dim>
+    <div
+      class="window"
+      bind:this={win}
+      onpointerdown={press}
+      onpointerup={release}
+      onpointercancel={() => (touching = false)}
+      {onscroll}
+      role="presentation"
+      data-testid="credits-window"
+    >
+      <div class="reel" data-testid="credits-reel">
+        <h1>The Apprentice’s Notebook</h1>
 
-      <h2>{CREDITS_LINES.districts}</h2>
-      {#each credits.districts as d (d)}<p>{DISTRICTS[d].name}</p>{/each}
+        <h2>{CREDITS_LINES.household}</h2>
+        <ul class="kept-list" data-testid="credits-household">
+          {#each keepers as k (k.id)}
+            <li class="kept">
+              <ApprenticePortrait def={k.def} size={64} />
+              <span>{k.name}</span>
+            </li>
+          {/each}
+        </ul>
 
-      <h2>{CREDITS_LINES.idioms}</h2>
-      {#each credits.idioms as i (i)}<p>{namedTitle(i)}</p>
-      {:else}<p class="soft">{CREDITS_LINES.noIdioms}</p>{/each}
+        <h2>{CREDITS_LINES.districts}</h2>
+        <ul class="place-list" data-testid="credits-districts">
+          {#each credits.districts as d (d)}
+            {@const crest = crestFor(d, 96)}
+            <li class="place">
+              <span class="sigil">{@render crest()}</span>
+              <span>{DISTRICTS[d].name}</span>
+            </li>
+          {/each}
+        </ul>
 
-      <h2>{CREDITS_LINES.counts}</h2>
-      <p>{tally}</p>
-      {#if chainLine}<p>{chainLine}</p>{/if}
+        <h2>{CREDITS_LINES.idioms}</h2>
+        {#each credits.idioms as i (i)}<p>{namedTitle(i)}</p>
+        {:else}<p class="soft">{CREDITS_LINES.noIdioms}</p>{/each}
 
-      <p class="close">{CREDITS_LINES.close}</p>
+        <h2>{CREDITS_LINES.counts}</h2>
+        <p>{tally}</p>
+        {#if chainLine}<p>{chainLine}</p>{/if}
+
+        <p class="close">{CREDITS_LINES.close}</p>
+        <div class="end">
+          <ActionButton onclick={() => go('study')} testid="credits-back">Back to the study</ActionButton>
+        </div>
+      </div>
     </div>
-  </div>
-  <button type="button" class="skip" onclick={skip} data-testid="credits-skip">Skip</button>
+    {#if paused}<p class="paused" role="status" data-testid="credits-paused">Paused. Tap to go on.</p>{/if}
+    <div class="skip">
+      <ActionButton kind="secondary" onclick={skip} testid="credits-skip">Skip</ActionButton>
+    </div>
+  </EndingScene>
 </section>
 
 <style>
   .credits {
-    position: relative;
     height: 100%;
-    background: var(--parchment);
   }
-  /* The scroll starts below the Skip button, so no line passes under it. */
+  /* The scroll starts below the Skip button, so no line passes under it. Sizes come from the
+     window itself (container units), never the viewport: the 1000 px column cap holds. */
   .window {
     position: absolute;
     inset: calc(var(--tap) + var(--space-3) + var(--safe-top)) 0 0;
+    container-type: size;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(43, 33, 24, 0.06) 27px 28px);
-  }
-  .window.rolling {
-    overflow: hidden;
+    touch-action: pan-y;
   }
   .reel {
-    padding: 60vh var(--space-4);
+    padding: 60cqh var(--space-4) 50cqh;
     text-align: center;
     font-family: var(--hand);
+    color: var(--home-paper);
   }
-  .rolling .reel {
-    animation: roll 50s linear forwards;
+  h1 {
+    margin: 0 0 var(--space-4);
+    font-size: 44px;
+    font-weight: normal;
+    line-height: 1.1;
+    color: var(--home-lamp);
   }
   h2 {
     margin: var(--space-4) 0 var(--space-2);
+    font-family: var(--font-serif);
     font-size: 13px;
     font-weight: normal;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--home-paper-deep);
   }
   p {
     margin: 0 0 var(--space-1);
     font-size: 22px;
     line-height: 30px;
-    color: var(--ink);
   }
   .soft {
     font-style: italic;
-    color: var(--ink-soft);
+    color: var(--home-paper-deep);
   }
   .close {
     margin-top: var(--space-4);
     font-size: 26px;
   }
+  .kept-list,
+  .place-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kept {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 84px;
+    font-size: 18px;
+  }
+  .place-list {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 120px;
+    gap: var(--space-1);
+    font-size: 22px;
+  }
+  .sigil {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+  }
+  .end {
+    margin-top: var(--space-5, 32px);
+  }
+  .end :global(.action) {
+    width: 100%;
+    min-height: 56px;
+  }
+  .paused {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--space-3) + var(--safe-bottom, 0px));
+    margin: 0;
+    text-align: center;
+    font: 14px var(--font-serif);
+    color: var(--home-paper-deep);
+    pointer-events: none;
+  }
   .skip {
     position: absolute;
-    top: calc(var(--space-2) + var(--safe-top));
-    right: var(--space-2);
-    min-height: var(--tap);
-    padding: 0 var(--space-3);
-    font: 700 14px var(--mono);
-    color: var(--ink);
-    background: var(--parchment-dark);
-    border: 1px solid var(--ink-faint);
-    border-radius: 18px;
+    top: calc(var(--space-1) + var(--safe-top));
+    right: var(--space-1);
   }
-  @keyframes roll {
-    /* Ends with the closing line still on the page (the reel's bottom padding is 60vh). */
-    to {
-      transform: translateY(calc(-100% + 100vh));
-    }
+  .skip :global(.action) {
+    color: var(--home-paper);
+    background: rgba(42, 29, 21, 0.55);
   }
-  /* Without motion the credits are a page to scroll, and the skip button still leaves. */
+  /* Without motion the credits are a page to scroll; Skip and the end button still leave. */
   @media (prefers-reduced-motion: reduce) {
-    .window.rolling {
-      overflow-y: auto;
-    }
     .reel {
-      padding-block: var(--space-6, 48px);
-    }
-    .rolling .reel {
-      animation: none;
+      padding-block: var(--space-4) var(--space-6, 48px);
     }
   }
 </style>

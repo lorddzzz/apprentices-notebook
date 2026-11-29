@@ -11,8 +11,8 @@
   } from '../../app/drawing';
   import { game } from '../../app/instance';
   import { toast } from '../../app/toasts.svelte';
-  import BackLink from '../components/common/BackLink.svelte';
   import DrawingEditor from '../components/drawing/DrawingEditor.svelte';
+  import HomeStrip from '../components/home/HomeStrip.svelte';
 
   let slot = $state<0 | 1 | 2>(0);
   let draft = $state.raw<Drawing | null>(null);
@@ -49,11 +49,12 @@
   }
 </script>
 
-<section class="table" data-testid="drawing-table">
-  <header>
-    <BackLink to="desk" label="Desk" />
-    <h1>The drawing table</h1>
-  </header>
+<section class="table" data-world="home" data-testid="drawing-table">
+  <HomeStrip
+    strip="scenes/home/drawing-table-strip"
+    title="The drawing table"
+    back={{ to: 'desk', label: 'Desk' }}
+  />
 
   <div class="leaf">
     <DrawingEditor
@@ -76,20 +77,6 @@
     height: 100%;
     background: var(--parchment);
     overflow: hidden;
-  }
-  header {
-    flex: none;
-    display: flex;
-    align-items: center;
-    padding-right: var(--space-3);
-    border-bottom: 2px solid var(--ink);
-    background: var(--parchment-dark);
-  }
-  h1 {
-    margin: 0 auto;
-    font-size: 20px;
-    font-weight: normal;
-    letter-spacing: 0.03em;
   }
   .leaf {
     flex: 1;

@@ -36,36 +36,50 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2);
   }
+  /* Inked pages: solid frame and ink name. Pencilled (blank) pages: dashed, italic. */
   .tab {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    min-height: 64px;
-    padding: 6px var(--space-2);
-    border: 2px solid var(--line);
+    justify-content: center;
+    min-height: var(--tap);
+    height: var(--tap);
+    padding: 0 var(--space-2);
+    border: 2px solid var(--ink);
     border-radius: var(--radius);
     background: var(--parchment-dark);
     color: var(--ink);
     font: 13px Georgia, serif;
     text-align: left;
     cursor: pointer;
+    overflow: hidden;
+  }
+  .tab.empty {
+    border-style: dashed;
+    border-color: var(--ink-faint);
   }
   .on {
-    border-color: var(--ink);
-    background: #f6e3b4;
+    background: var(--parchment);
+    box-shadow: inset 0 -3px 0 var(--lamp);
   }
   .which {
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
   .what {
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
   }
   .empty .what {
     font-family: var(--hand);
-    font-size: 15px;
+    font-size: 13px;
+    font-style: italic;
     color: var(--ink-soft);
+  }
+  .tab:focus-visible {
+    outline: 3px solid var(--select);
   }
 </style>
