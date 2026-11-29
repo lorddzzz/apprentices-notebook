@@ -7,7 +7,7 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 **Usage at 2026-11-29 close:** Claude 5h 80 %, week 73 %; Codex 5h about 55 %, week 26 %.
 
 ## Running
-- none
+- UX-N0 (Codex sid f956a69587d8, scripts/art ghostCheck wiring) · UX-N3 (Codex sid 5a14b1ccfc39, floor variants wiring). Both Tandem Git workers from 6ce9e5a. Session rule: Codex only; end session when limits tight.
 
 ## Next
 0. Wire (advisory) `scripts/art/ghostCheck.mjs` into `art:sheet` on final decoded 128x128 variants and offer `flattenLight.mjs` as an opt-in processor step after resize, before seam blending (docs/art/experiments/tiles-light.md; merged, tests/art green; detector 10/11 suspect floors, 0/17 false positives, misses canals floor-a).
