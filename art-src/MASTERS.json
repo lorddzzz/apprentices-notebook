@@ -1997,6 +1997,78 @@
       "bytes": 1745897,
       "sha256": "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7",
       "archiveKey": "r2:apprentices-notebook-art/units/shared/owner.master.png"
+    },
+    {
+      "file": "map/city/halvemeer.master.png",
+      "width": 750,
+      "height": 3800,
+      "bytes": 3794457,
+      "sha256": "212e5a3f1fad7a05e4fcaac5f84fd7d3f1e5e27bf6a0ee0d4ddc9bb5a5271fb5",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/halvemeer.master.png"
+    },
+    {
+      "file": "map/city/ink-foundry.master.png",
+      "width": 1092,
+      "height": 1274,
+      "bytes": 1591841,
+      "sha256": "d236d85d8da489cd8c8758e8d1b31b7b936d6b4b5388efe5f13f7b703ada919a",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-foundry.master.png"
+    },
+    {
+      "file": "map/city/ink-seam.master.png",
+      "width": 1023,
+      "height": 1302,
+      "bytes": 1887807,
+      "sha256": "6255cb1bde98391186fa2cf7491127c09331c16a771cf00b7841966d40a5cadb",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-seam.master.png"
+    },
+    {
+      "file": "map/city/ink-inkQuarter.master.png",
+      "width": 1086,
+      "height": 1267,
+      "bytes": 1944278,
+      "sha256": "3a9ccbf04403845c378b888ce86abc96b8015493529dc84f081ef759afcc10b1",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-inkQuarter.master.png"
+    },
+    {
+      "file": "map/city/ink-bathhouses.master.png",
+      "width": 984,
+      "height": 1148,
+      "bytes": 1635982,
+      "sha256": "efaae82a9ed48e99409313dc8c543d84180e9412e183bae361270cef31765efc",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-bathhouses.master.png"
+    },
+    {
+      "file": "map/city/ink-cartographers.master.png",
+      "width": 1350,
+      "height": 1512,
+      "bytes": 1980217,
+      "sha256": "33f9446bfc0f26beef9fa3fc4430305ee12a7891e9ff7654789ff3ae6156d36e",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-cartographers.master.png"
+    },
+    {
+      "file": "map/city/ink-bridges.master.png",
+      "width": 1552,
+      "height": 1792,
+      "bytes": 2146568,
+      "sha256": "965345517238a217cf243f2aa65cba7f27e922ce8edc52df0f8d7704348d92dd",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-bridges.master.png"
+    },
+    {
+      "file": "map/city/ink-canals.master.png",
+      "width": 1284,
+      "height": 1498,
+      "bytes": 1127162,
+      "sha256": "9af2ccf8b1b2c8f57375d856ac7a72bf41b9f31cab914010460a4288554b7949",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-canals.master.png"
+    },
+    {
+      "file": "map/city/ink-lowerSeam.master.png",
+      "width": 1081,
+      "height": 1288,
+      "bytes": 1784967,
+      "sha256": "42669a3edcc39853d18a732eb414320842b7596e80d7f8e4d762a33b1db620b4",
+      "archiveKey": "r2:apprentices-notebook-art/map/city/ink-lowerSeam.master.png"
     }
   ]
 }

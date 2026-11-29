@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-lowerSeam",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-lowerSeam",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [188, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-lowerSeam.master.png",
+    "sha256": "42669a3edcc39853d18a732eb414320842b7596e80d7f8e4d762a33b1db620b4",
+    "origSize": [1081, 1288],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "91357159f3e4c24636ffd3dd287fef9e1c7c7e08cdc8ec474558a6720298b542"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#232D30", "#535E59", "#8F9280", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Asset: one softly painted district reveal for an antique canal city survey. Image 1 is the approved map plate cropped at this exact district position, used for placement: maintain its framing and its flat survey perspective. Put a deep rectangular excavation showing a small crooked stair descending under layered damp masonry and a receding dark arch, subtle olive-grey reflected light in its middle, so the landmark takes up about 64% of the width and 68% of the height, with at least 16% empty safe space all around. Image 2 is a clean approved map style crop. Image 3 is the district identity and material reference. Borrow materials only. Image 4 is the district and paper palette strip. Match the approved map's fine graphite and subtly broken engraved edges, ultra-muted watercolor survey markings on paper. Directly overhead with small high-oblique roof forms, no horizon. Upper-left light. District wash #535E59 with dark #232D30 and light #8F9280. The silhouette at map display size must read clearly as a deep rectangular excavation showing a small crooked stair descending under layered damp masonry and a receding dark arch, subtle olive-grey reflected light. Keep landscape detail small and values softly grouped. For use on this plate, isolate the painted buildings and wisps of softly fading cool ink wash on true transparency, including transparent spaces between details. Edge pigment should peter out irregularly with clean transparent edges and no neutral matte or white paper rim. No backing sheet, plaque, outer border, margin writing, illegible marks, labels, musical or drafting marks, route lines, game nodes, flags, generic decorative symbols or people. Single asset, high native resolution. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/lowerSeam/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [281, 3384, 188, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "42669a3edcc39853d18a732eb414320842b7596e80d7f8e4d762a33b1db620b4",
+      "size": [1081, 1288]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "14e88153e553a7cc5ba1092a4318a85f11b4d6e71324348f9409a7395e2b2b1c"
+    },
+    {
+      "name": "map-style.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "d1553f7ab2d3a45aab046743fb8be52e7b55f8ab84fc3d32cea0fd6356faf317"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/lowerSeam/fight.webp",
+      "role": "District identity crop",
+      "sha256": "4dad9b1fc8a872902420825064d399e670f82ae1fcb8268ed8f506ff8b969888"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "a97d20e555a33b68924a8b5efc75a95210f3d33dab460947b7a51614eed77bfc"
+    }
+  ]
+}

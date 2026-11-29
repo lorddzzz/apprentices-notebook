@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-cartographers",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-cartographers",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [200, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-cartographers.master.png",
+    "sha256": "33f9446bfc0f26beef9fa3fc4430305ee12a7891e9ff7654789ff3ae6156d36e",
+    "origSize": [1350, 1512],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "623f8b4d408fa73cdf9b8ae0f07a1b0c348d7335e50c0a34fce3245f8206192b"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#28323A", "#768890", "#D5D7CC", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Isolated watercolor landmark for an antique paper canal city survey. Draw a small open-sided academy workshop in steep bird's-eye survey view. A simple asymmetrical stone portico adjoins one outdoor worktable with slanted drawing boards and large clean, entirely blank cream pages. Show one slanted workbench clearly, with one or two rolls of blank paper. The small architectural grouping should read as a drafting school. Floor of matte weathered blue-gray flagstone with irregular joints and zero floor designs, absolutely no circles, rings, compasses, patterns, maps, decorative outlines, markings on the tables, lines on the paper, or symbols. Swatches #28323A #768890 #D5D7CC. Image 1 is the exact blank reserve cropped for placement. Image 2 shows the approved brushwork on the survey. Image 3 is the district's material identity and image 4 the palette. Match the approved muted tones. Center the art, leaving generous empty transparent clearance on every side, with an irregular edge that fades naturally to transparent wash. No sheet, plinth, thick border, signs, lettering, pseudo-writing, margin details, people, route lines, paths connecting districts, graphic icons or game nodes. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/cartographers/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [463, 724, 200, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "33f9446bfc0f26beef9fa3fc4430305ee12a7891e9ff7654789ff3ae6156d36e",
+      "size": [1350, 1512]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide-inside.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "edac58c5932c2335b6096419ff51e2a2fe4e7f2d8a0ba470a7af6cec062cef4e"
+    },
+    {
+      "name": "map-roofs.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "e8a5a3ab41faf85cc14c07cab26681e79b2f7cd424445ba78b0671ebbd61323c"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/cartographers/fight.webp",
+      "role": "District identity crop",
+      "sha256": "170620ad8c59d60ab006ed6d504331600a0fead41d4d1f24162dc1838572e172"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "6afac6cb6460ce16524e579f98eeff7dc0b009023188e1eed22c27a192407acc"
+    }
+  ]
+}

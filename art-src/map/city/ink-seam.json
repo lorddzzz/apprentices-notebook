@@ -1,0 +1,69 @@
+{
+  "id": "map/city/ink-seam",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-seam",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [176, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-seam.master.png",
+    "sha256": "6255cb1bde98391186fa2cf7491127c09331c16a771cf00b7841966d40a5cadb",
+    "origSize": [1023, 1302],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "2e1b81580f3dfac109004e02ab5792b07f12f693ba02ef8d50e9a2db714eca80"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#253235", "#55625E", "#BC9273", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. One small district landmark on a transparent canvas for an antique canal city survey. Draw a compact, roofless, weathered brick stair court, looking down from far above like a survey painting. Its key feature is the contact between two different adjoining brick courses: interrupted warm russet larger masonry against tighter gray-green bricks, with a jagged meeting beside four broad worn steps leading down into it. The brick course and steps should be clear at a 75-pixel display size. A little diffuse amber upper-left light on the step noses. The main body is a simple irregular mass centered with empty transparent space around it. Outer edges dissolve gently into transparent feathered ink pigment; no opaque backing and no outline. Swatches #253235 #55625E #BC9273 with very muted paper blue-gray. Image 1 is placement only: put all new art inside its empty central land and omit every canal, edge crossing and bank from the output. Image 2 is the approved survey paint reference. Image 3 is the masonry material reference. Image 4 is palette only. No roof, no water, no bridge, no signs, margin writing, pseudo-writing, nodes, routes, people or symbols. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": ["art-src/anchors/map/halvemeer-v1.webp", "src/assets/art/scenes/seam/fight.webp"],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [287, 2624, 176, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "6255cb1bde98391186fa2cf7491127c09331c16a771cf00b7841966d40a5cadb",
+      "size": [1023, 1302]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "2728804f184d390ffe99af953974706b58ca0a622de384ab3ad59aa57a2f20a7"
+    },
+    {
+      "name": "map-style.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "d1553f7ab2d3a45aab046743fb8be52e7b55f8ab84fc3d32cea0fd6356faf317"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/seam/fight.webp",
+      "role": "District identity crop",
+      "sha256": "17f474815e679f98cbea215668dd7029cc9bcbc3542ff4ac47b932ab62bc2e92"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "d912e830fda96b15ce510999ac84213c2d208f6ecff956a577dca2189c3fec13"
+    }
+  ]
+}
