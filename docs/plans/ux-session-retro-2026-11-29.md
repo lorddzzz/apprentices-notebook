@@ -1,4 +1,9 @@
-# Session retrospective 2026-11-29 (routine orchestrator, Sonnet 5.5; draft by the orchestrator, to be reviewed)
+# Session retrospective 2026-11-29 (routine orchestrator, Sonnet 5.5)
+
+Status: orchestrator draft, then reviewed by a Codex Sol 6.2 high agent (section at the end). **Corrections from the review, adopted:** (1) CI was read green only for `36f84ce`; the later pushes were unread at close; (2) the "zero returns for 12 packs" claim covers review messages only; quality is judged by evidence and outstanding checks; (3) the nine floors shipped after a recipe change AND a model change AND an orchestrator-run processing/upload step, so the effect of the model (Sol high vs Terra medium) is not isolated: the design doc is the likelier cause; (4) the "Codex only for art" rule was not shown too strict, only the status text was stale; route within it by capability (network, image, browser, autofixer); (5) the Sonnet medium cost range 4-10 % is not reliable (Pack A ~16 %); (6) MASTERS.json conflicts hit most art imports, not an exact count; (7) "7 of 8 Claude packs on trimmed autofixer" needs a defined scope: UE A/B/C, Z2a and fixtext all reported trimmed copies.
+
+**Lessons added after the first draft:** the orchestrator cannot fetch from Whiteboard worker clones (permission denied) and cannot message subagents, so a worker that does not write `/tmp/<pack>.mbox` loses its work (the tiles experiment's flatten script and ghost detector stayed in their clone). Every Codex brief now demands the mbox (templates.md Codex addendum, art briefs section 0 item 5).
+
 
 Session: resumed UX program at 14:32 (Claude 5h 1%, Codex 0%), closed 16:40 (Claude 78%, Codex 53%). Merged: UE Packs A/B/C, UE-Z2a home loop + fix pack; art Q 15, floors 9, finds 7, ending 5, map 9. CI green on the one push read. Returns to workers: 0 of 12 packs.
 

@@ -44,4 +44,4 @@ If the orchestrator messages you about scope or usage, follow it at your next st
 
 ## Report
 
-Once, under 250 words, then stop. Per task: the commit and the passing test names (paste the summary line of the test run). Screenshot paths for UI. What is not done and the exact next step. **Proposals:** each rule you decided that the plan did not, one line with the reason.
+Once, under 200 words, then stop. First: what you could not verify. Per task: the commit and the passing test names (paste the summary line of the test run). Screenshot paths for UI. What is not done and the exact next step. **Proposals:** each rule you decided that the plan did not, one line with the reason.
