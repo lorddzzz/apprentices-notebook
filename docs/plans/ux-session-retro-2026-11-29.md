@@ -39,3 +39,55 @@ Session: resumed UX program at 14:32 (Claude 5h 1%, Codex 0%), closed 16:40 (Cla
 - Floors via sharp layout + image-tool grain; never `--tile` on stone with joints.
 - Verify upload by `rclone cat | shasum` against the local master.
 - Evidence folders per loop (`docs/plans/ux-program-evidence/close/`) with a findings table; the fix pack reads that table.
+
+## Review (Codex Sol 6.2 high)
+
+- **Counts and CI.** Git shows five UE/fix merges, five art merges (45 assets), and the floor design merge.
+  Twelve is the worker-run count if it includes the raw-only Q retry, its separate Claude processing run, and
+  the Opus design run. The ledger ends at floors and cannot substantiate zero returns for all twelve. Status
+  snapshots record green CI on `36f84ce` and a later push of `89a1b88` still awaiting a read at close
+  (`d1bc8eee`). `bc1e9e27` confirms the finds formatting fix. “Every art merge” conflicts with “3 of 4,” and
+  there were five art merges overall. Record the affected imports if that count matters.
+- **There were two successful art handoffs.** Q's Terra retry explicitly excluded floors and returned 11 raws.
+  Claude processed them and made four procedural floors (`c6125582`, merged in `15962387`). For the nine later
+  floors, Sol generated raws and a `ship.sh` handoff under `floors-design.md` §8. The orchestrator processed,
+  uploaded, and verified them (`f76637ee` and the program log). Finds, ending, and map are the worker-commit
+  pattern. The difference is whether the worker can process locally and commit binaries and metadata. Both
+  paths need a runner that can reach the archive.
+- **Floor diagnosis and acceptance.** The design identifies several causes (§2): downsampling loses grain,
+  offset blending ghosts joints, edge sharing can frame mismatched variants, and baked light repeats. The
+  numeric test missed visible failures. Say the first *pack* shipped 9/9, including the optional border.
+  `f76637ee` records rejected drafts during that run. Asset checks passed. Variant selection and border
+  rotation are still owed, and the inkedPage palette still needs a look on the live board.
+- **Codex art-only.** Low weekly use exposed a stale status entry. It does not demonstrate that the player’s
+  routing rule was too strict or that reviews or processing would have saved time. The 45 shipped assets
+  include Claude-processed work. Honor the player’s boundary, then route within it by network, image, browser,
+  and autofixer access. Whiteboard worker clones are inaccessible for fetch and workers cannot receive
+  messages, so even the retro status’s fetch instruction is unusable. Require a binary `/tmp` mbox in the
+  spawn brief. `git format-patch` needs `--stdout` when redirecting into it.
+- **Model rules.** Sonnet medium reached merge on the recorded UE work with verification still owed. Pack A
+  alone is logged at ~16%, so 4–10% is not a reliable range. There is no demonstrated Haiku comparison. The
+  approved Opus/Sol high exception changed the design, the inputs, and the pipeline together. Terra medium
+  shipped finds, and Sol medium shipped ending and map with retries on map. These are outcomes by task, with
+  too many variables to rank models or to credit the brief alone.
+- **80% rule.** The reported 78% close is consistent with the player’s cap on new Claude starts. The cap
+  applies to starts, while usage can keep rising for work already running. The log estimates ~25 points for
+  Opus, while the draft's 17→54 readings span a window with other work. Project the new strong agent’s cost
+  and concurrent burn before dispatch, using the session cap and leaving room for lag.
+- **200-word reports.** Keep the player’s cap. Put verification gaps near the top and name whole files omitted
+  or trimmed. The generic implement and art preambles both still say 250 words, and the art preamble has no
+  explicit unverified field. The record supports trimmed copies on UE A/B and whole-file reruns owed for
+  `LatticeEditor` and `AtticHeader`. The twelve reconstructed runs yield seven Claude runs, including the
+  design and art processing runs, so “7 of 8 Claude packs” needs a different scope and evidence. Zero returns
+  measures review messages. Assess quality from the evidence and outstanding checks.
+- **Home verification and close.** Z2a fixed two touch-target defects (`85f862a4`) and logged six text
+  findings grouped into five fix commits. Papers was unchecked. The close commit refreshed Next, but
+  historical Running paragraphs, stale rule/reset lines, and superseded work remained. The status is about 22
+  KB against the old 6 KB guidance. The reported 9k-token cost lacks a measurement in the repo.
+
+**Suggestions for follow-up:** Reconcile the art preamble’s generic `--tile`/anchor guidance and report format
+with the session’s practices. Add remote read-back verification to `import-art.sh`. It currently hashes local
+candidates, skips keys that already exist, and performs no remote SHA check. Trial whole-file autofixer input
+and native-size contact-sheet crops. Evaluate append handling before adopting a merge driver or per-asset
+records. Finish the ledger with exact commits and usage readings, and resume the pending browser evidence for
+map, finds, and floors.
