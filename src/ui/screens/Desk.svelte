@@ -115,6 +115,7 @@
   }
   .filters button {
     flex: none;
+    min-width: var(--tap);
     min-height: var(--tap);
     padding: 0 2px;
     border: 0;
