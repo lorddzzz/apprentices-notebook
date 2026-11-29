@@ -38,6 +38,7 @@ import { knockAtDoor, someoneJoined } from '$engine/recruits';
 import { termTallies } from '../ui/districts/inkQuarter/terms';
 import { namedTitle } from './describe';
 import { allMasks } from './faircopy';
+import { isDevEnabled } from './prefs';
 import type { Route } from './routes';
 import { parseSaveText, type SaveBackend, writeSave } from './save';
 import { editProfile, type ShelfTool, type SocketDecision } from './study';
@@ -82,10 +83,21 @@ const TRIP_SCREEN: Record<Trip['status'], Screen> = {
   doorway: 'study',
 };
 
+/** The Gallery is a dev page; every other screen (the Lab included) is open in a release build. */
+export function isDevScreenAllowed(screen: Screen, dev: boolean): boolean {
+  return screen !== 'gallery' || dev;
+}
+
+/** The default `dev` input: a dev build or `?dev` in the URL (UF-11). */
+function devFromEnvironment(): boolean {
+  return isDevEnabled(import.meta.env.DEV, typeof location === 'undefined' ? '' : location.search);
+}
+
 /**
  * Which screen a route shows. The trip (or a pending wipe) decides, not the URL: out in the city
  * there is no study, and a closed tab reopens where the save says you are. `redirect` is the route
- * the URL should be rewritten to, or null when it already fits.
+ * the URL should be rewritten to, or null when it already fits. A `gallery` request without `dev`
+ * follows the normal resolution below.
  */
 export function resolveScreen(
   route: Route,
@@ -93,8 +105,13 @@ export function resolveScreen(
   wipe: WipeSummary | null,
   lastTrip: TripRecap | null = null,
   profile: Profile | null = null,
+  dev: boolean = devFromEnvironment(),
 ): { screen: Screen; redirect: Route | null } {
-  if (route === 'codex' || route === 'lab' || route === 'gallery') {
+  if (
+    route === 'codex' ||
+    route === 'lab' ||
+    (route === 'gallery' && isDevScreenAllowed('gallery', dev))
+  ) {
     return { screen: route, redirect: null };
   }
   // The trip page reads the last finished trip; with none (or a trip under way) it is not a place to be.
