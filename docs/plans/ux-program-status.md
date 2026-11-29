@@ -9,6 +9,8 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 ## Running
 - Codex Sol 6.2 high `art/exp-figures` (matte-finish recipe, gloss metric, foot-contact experiment), sid 12e701e0409a, started 16:55; its brief did not demand a /tmp mbox: if it ends without one, only its report text survives (its clone is not fetchable).
 
+- Codex Sol 6.2 high `art/exp-tiles` RERUN (sid 044500de1a02, started ~17:25) must write /tmp/exp-tiles.mbox (flattenLight, ghostCheck + tests, tiles-light.md); apply with `git am --3way`.
+
 ## Partial
 - Codex experiment `art/exp-tiles` (flatten baked light, ghost-square detector) finished but its branch is only in its worker clone (no /tmp mbox). Findings: region-aware flatten partly repairs cartographers border/outline; detector flags 10 of 11 suspect floors with 0 false positives of 17 controls (thresholds: frame 0.42 luma / 2.30x projection RMS, half-offset 1.80 luma / 0.45x fine RMS, colour spots 7.0; misses canals floor-a). Re-run as a mbox-exporting job when the detector is wanted.
 
