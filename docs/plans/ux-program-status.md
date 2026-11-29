@@ -7,7 +7,6 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 **Usage at 2026-11-29 close:** Claude 5h 80 %, week 73 %; Codex 5h about 55 %, week 26 %.
 
 ## Running
-- Codex Sol 6.2 high `art/exp-figures` RERUN (sid 4fc6d48dc3c6, started ~17:40; gloss.mjs, contact.mjs, figures-matte.md, recipes/figure.md) must write /tmp/exp-figures.mbox; apply with `git am --3way`. First run's key result: finish-only references (Seam dummy + Draughtsman) + matte wording cut tracer gloss 59.9 to 26.9; contact estimator median error 2 px.
 
 - Codex Sol 6.2 high `art/exp-tiles` RERUN (sid 044500de1a02, started ~17:25) must write /tmp/exp-tiles.mbox (flattenLight, ghostCheck + tests, tiles-light.md); apply with `git am --3way`.
 
@@ -21,7 +20,7 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
    - **UE-Z2c** Lab/Gallery/real route loop.
 3. Code pack: wire the new floors (variant a-d selection, border rotation; only Thermae floor-a shows in play; floors-design.md open question 1), with tests.
 4. Open Claude items: FT-18/19/25/FT-Z, UF-15g, UH-V, UT-Z; UE Pack C re-measure (mouse lattice drag, credits last line at 1000 px, about-sheet scrim); autofixer on WHOLE LatticeEditor/AtticHeader/Lab/Gallery/App; Codex Papers tab unchecked.
-5. Art drift to fix (Codex, with the recipes from the experiments): cartographers border warm corner, outline amber spots, inkQuarter floor-b ghost square, inkedPage floors taupe vs green scene; rain-light still owed. Art review open: UD-G3 readability on painted bridges, Thermae dark figures greyscale, inkQuarter border cooler than palette, trip scenes alike.
+5. Art drift to fix (Codex; MERGED recipe docs/art/recipes/figure.md + docs/art/experiments/figures-matte.md: finish-only references, matte wording, gloss.mjs index, contact.mjs prefill; apply to the glossy cartographers figures first): cartographers border warm corner, outline amber spots, inkQuarter floor-b ghost square, inkedPage floors taupe vs green scene; rain-light still owed. Art review open: UD-G3 readability on painted bridges, Thermae dark figures greyscale, inkQuarter border cooler than palette, trip scenes alike.
 6. Close UE-Z1..Z6 (full `pnpm check`, installed offline production reload, code review per subsystem, legacy token audit, records), then UE-G1 (player playtest).
 7. Process: Codex briefs must demand `/tmp/<pack>.mbox` (the orchestrator cannot fetch from worker clones or message workers). See the Codex addendum in `.claude/skills/implement/templates.md`.
 
