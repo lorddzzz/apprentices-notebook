@@ -41,6 +41,9 @@
 | UA-23 Klokhof 16 of 16 | 10 commits (merge art/foundry) | Codex Terra / medium | 0 | Codex ~6% | full set incl. floors; one painted bell (tone variants are vector); import script /tmp/import-art.sh (see status) |
 | UA-22 Fog Arches 19 of 19 | 21 commits (merge art/bridges) | Codex Terra / medium | 0 | Codex ~6% | span states differ by fracture; real-camera 7x9 review + UD-G3 readability gate still open (sheet has only a manual composite); lighting repeats on spans |
 | UE-1, UE-2, UE-3 (Pack A) | f69284d (merge) | Sonnet / medium | 0 | ~16% | drawing table, handover, credits; profile write-through and history-back not browser-checked; autofixer on trimmed copies |
+| Floors design (Opus high) | 43e17b4 | Opus / high | 0 | ~25% | docs/art/floors-design.md; 9 floor assets missing |
+| UA-24 art Q retry (Codex Terra medium) then processing (Sonnet medium) | 1596238 | Terra medium → Sonnet medium | 0 (Codex gave raws only) | ~5% Codex, ~10% Claude | 15/15 shipped; floors procedural; border/outline have amber spots |
+| UE-4, UE-5, UE-6 (Pack B) | merge of build/pack-ueb | Sonnet / medium | 0 | ~4% | dev gate (flow.ts), Lab, Gallery 14 parts; autofixer on trimmed copies; grey filter on district board unchecked |
 
 ## Usage readings
 

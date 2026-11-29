@@ -2,31 +2,6 @@
 
 Plan: [ux-ending-plan.md](ux-ending-plan.md). Spawn format: [templates.md](../../.claude/skills/implement/templates.md). Paste a brief's text into the prompt; delete it when its pack merges. All Claude, Default role (Sonnet 5.5 high, `pack-worker`). Pack Z is the orchestrator's. Review 3 resolutions are copied into the briefs. Dev ports for UE: **5195–5196** (UH 5191–5192, UT 5193–5194). Fixture ids are UF's only. Vitest is node-only: test pure logic in Vitest and exercise actual taps and navigation in a browser sequence; reload checks use a persisted test save in an isolated browser (fixtures lose their memory backend on refresh). Grant and merge order is recorded in the status file: App.svelte UF-13 → UH-13 → UE-8; flow.ts UT-2 → UE-4; Gallery UF-6/UF-7 → UD-3 → UE-6.
 
-## Pack B: Lab, Gallery, dev gate
-
-```
-Pack B of docs/plans/ux-ending-plan.md: tasks UE-4 → UE-5 → UE-6.
-Base commit: <main at spawn>. Budget: 90 min pack, 30 min per command.
-
-Depends on: UF-6, UF-7, UF-8…UF-12, UF-15e, FT-8, UD-3 (Gallery order UF-6/UF-7 → UD-3 → UE-6); UT-2 merged first (it also edits flow.ts, R1: UT-2 → UE-4). The Lab placeholder-board API is pinned with FT before UE-5 (see Contract). Read: plan §2 (4, 6), §3; board "OUTSIDE THE FICTION" (snapshot lines 362–390); pattern: src/ui/screens/Lab.svelte (as is).
-Own: src/ui/screens/Lab.svelte, Gallery.svelte, galleryFixtures.ts, galleryTricks.ts; src/ui/components/lab/*; src/app/flow.ts (the resolveScreen guard only); tests/app/dev-gate.test.ts (new).
-Contract (on main):
-- C1: roots carry `data-world="system"`: no scene, no art, vector icons only.
-- C7: `AppHeader` (system, 56: back, title, ⋯), `ActionButton`, `Sheet`, `MenuSheet` rows from UF-12 (Lab row always; Gallery row only when UF-11's `isDevEnabled` is true).
-- Gate (program R4; Redefines the board's "dev builds only" for the Lab): the Lab is visible in release builds (reachable by direct hash and by the ⋯ row); the Gallery is dev only = `isDevEnabled` (UF-11: `import.meta.env.DEV` or `?dev`). Add `isDevScreenAllowed(screen, dev): boolean` and give `resolveScreen` an optional explicit `dev` input whose default is an adapter that reads `isDevEnabled(import.meta.env.DEV, search)` (so the App.svelte caller needs no change and tests pass `dev` directly; you own this edit). When `dev` is false, a `gallery` request **follows the normal resolution** (an active trip or wipe screen, else the Study), it is not an unconditional redirect to the Study; `lab` always resolves to the Lab. Lab-internal dev tools stay behind `?dev` as `Lab.svelte`'s `devTools` reads today. Keep the lazy `import()` of both screens in App.svelte (do not edit App.svelte).
-- Lab uses the real `BattleBoard` / `BattleView` in the zero-art placeholder rendering. FT-8's brief promises markers and beats, not an explicit placeholder mode: read FT's props on main first; if no mode exists, use the plain zero-art board and report an Owed item to FT (never edit components/board/*). An ordinary Lab session never writes the save or a trip (the existing dev-only open-all action intentionally writes the profile and is excluded).
-- Gallery: section chips (40 px visible, 44 px hit boxes), 3-column fixture grid, UF-6's tokens page and UF-7's art page kept (restyle chrome only), shared pieces, a Districts section iterating `DISTRICT_REVIEW_BOARDS` (UD-3), an index linking every fixture in UF's fixture list (C8), the greyscale toggle (UF-6) kept, "Open the Lab" primary.
-Owed by this pack: Gallery gate, Lab and Gallery in the system look.
-
-Done when:
-- UE-4 (tests first): dev-gate.test.ts passes for dev on/off × gallery (denied when off, resolving to the active trip/wipe screen or else the Study), lab (opens in both) and study, other screens unaffected; then on a **production build** with and without the supported dev flag, direct `#/gallery` and `#/lab` hashes and the menu rows are checked in a browser.
-- UE-5: fixtures `lab-play`, `lab-board`, `lab-lattices` at 375×812 (colour and greyscale pair, intent/target outlines inspected over figures, zero-art check, no tint or dim filter on a parent of the overlay); End turn is the one primary; an ordinary Lab play session leaves `game.save` byte-identical; `tests/app/lab*.test.ts` and `tests/scenarios` unchanged and green.
-- UE-6: each Gallery section opens at 375×812; greyscale toggle works on district boards; `tests/ui/fixtures.test.ts` green.
-
-Verify: `pnpm exec vitest run tests/app tests/ui --reporter=dot && pnpm exec tsc --noEmit`; Svelte autofixer on changed components.
-Phone check: no (the orchestrator checks these screens at wave end, at 5196 if a server is needed).
-```
-
 ## Pack C: Larger screens (BL-73)
 
 ```
