@@ -26,7 +26,7 @@
   import { EMPTY_OVERLAY } from '../../app/overlay';
   import { buildSteps } from '../../app/playback';
   import { Playback } from '../../app/playback.svelte';
-  import { router } from '../../app/router.svelte';
+  import { go, router } from '../../app/router.svelte';
   import { href } from '../../app/routes';
   import { editSocket, NO_TOOL, type ShelfTool, shelfSlots } from '../../app/study';
   import { toast } from '../../app/toasts.svelte';
@@ -35,8 +35,9 @@
   import BattleBoard from '../components/board/BattleBoard.svelte';
   import { boardViewBox } from '../components/board/geometry';
   import { cellLabel } from '../components/board/label';
+  import ActionButton from '../components/common/ActionButton.svelte';
+  import AppHeader from '../components/common/AppHeader.svelte';
   import ApprenticeToken from '../components/common/ApprenticeToken.svelte';
-  import BackLink from '../components/common/BackLink.svelte';
   import Button from '../components/common/Button.svelte';
   import Pips from '../components/common/Pips.svelte';
   import Sheet from '../components/common/Sheet.svelte';
@@ -51,10 +52,13 @@
   import HallSheet from '../districts/cartographers/HallSheet.svelte';
   import ToneSheet from '../districts/foundry/ToneSheet.svelte';
   import { METHOD_ART } from '../runeArt';
+  import { districtReviewRows, extraReviewRows } from './galleryDistricts';
   import {
     drawingFixtures,
+    type FixtureIndexRow,
     FX_DEMOS,
     type FxDemo,
+    fixtureIndex,
     GLYPH_SAMPLES,
     ROOM_SAMPLES,
     roomOverlay,
@@ -69,7 +73,16 @@
 
   let sheetOpen = $state(false);
 
-  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'crests', 'art'] as const;
+  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'crests', 'art', 'districts', 'index'] as const;
+  const districtRows = districtReviewRows();
+  const extraRows = extraReviewRows();
+  let fixtureRows = $state.raw<FixtureIndexRow[]>([]);
+  $effect(() => {
+    if (part === 'index') void fixtureIndex().then((rows) => (fixtureRows = rows));
+  });
+  const grey = $derived(router.params.get('grey') === '1');
+  const partHref = (p: string): string =>
+    href('gallery', grey ? { part: p, grey: '1' } : { part: p });
 
   // board part
   const showcase = showcaseView();
@@ -164,18 +177,15 @@
   }
 </script>
 
-<section data-testid="gallery">
-  <header>
-    <BackLink to="lab" label="Lab" />
-    <h1>Gallery</h1>
-    <GreyToggle />
-  </header>
+<section data-testid="gallery" data-world="system">
+  <AppHeader variant="system" title="Gallery" back={{ label: 'Lab', to: 'lab' }}>
+    {#snippet right()}<GreyToggle />{/snippet}
+  </AppHeader>
   <nav aria-label="Gallery parts">
     {#each PARTS as p (p)}
-      <a href={href('gallery', { part: p })} aria-current={part === p ? 'page' : undefined}>{p}</a>
+      <a href={partHref(p)} aria-current={part === p ? 'page' : undefined}><span class="chip">{p}</span></a>
     {/each}
   </nav>
-
   <div class="body" class:fill={part === 'lattice'}>
   {#if part === 'glyphs'}
     <h2>Runes ({RUNE_IDS.length})</h2>
@@ -378,11 +388,49 @@
     </div>
   {:else if part === 'art'}
     <ArtPage />
+  {:else if part === 'districts'}
+    <h2>Districts ({districtRows.length})</h2>
+    <ul class="grid" data-testid="gallery-districts">
+      {#each districtRows as r (r.id)}
+        <li class="cell">
+          <span class="cell-title">{r.title}</span>
+          <a class="tap" href={r.href}>Colour</a>
+          <a class="tap" href={r.hrefGrey}>Greyscale</a>
+          <a class="tap" href={r.hrefZeroArt}>Zero art</a>
+        </li>
+      {/each}
+    </ul>
+    <h2>Extra boards ({extraRows.length})</h2>
+    <ul class="grid" data-testid="gallery-extras">
+      {#each extraRows as r (r.title)}
+        <li class="cell">
+          <span class="cell-title">{r.title}</span>
+          <a class="tap" href={r.href}>Colour</a>
+          <a class="tap" href={r.hrefGrey}>Greyscale</a>
+          <a class="tap" href={r.hrefZeroArt}>Zero art</a>
+        </li>
+      {/each}
+    </ul>
+  {:else if part === 'index'}
+    <h2>Fixtures ({fixtureRows.length})</h2>
+    {#if fixtureRows.length === 0}
+      <p>The fixtures are in dev builds only.</p>
+    {/if}
+    <ul class="grid" data-testid="gallery-index">
+      {#each fixtureRows as f (f.id)}
+        <li class="cell">
+          <a class="tap" href={f.href} title={f.note}>{f.id}</a>
+        </li>
+      {/each}
+    </ul>
   {:else}
     <p>No gallery part "{part}" yet.</p>
   {/if}
   </div>
 
+  <footer>
+    <ActionButton kind="primary" label="Open the Lab" onclick={() => go('lab')} testid="open-lab" />
+  </footer>
   <Sheet open={sheetOpen} title="A sheet" onclose={() => (sheetOpen = false)}>
     <p>Bottom sheets hold menus and the copy fallback.</p>
     <Button variant="danger" label="Close it" onclick={() => (sheetOpen = false)} />
@@ -422,8 +470,9 @@
     flex-direction: column;
     height: 100%;
     padding: 0 var(--space-3);
+    background: var(--world-bg);
+    color: var(--world-fg);
   }
-  header,
   nav {
     flex: none;
   }
@@ -437,29 +486,68 @@
     overflow: hidden;
     padding-bottom: calc(var(--space-3) + 8px);
   }
-  header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
   nav {
     display: flex;
     gap: var(--space-1);
     overflow-x: auto;
   }
+  /* the chip is 40 px tall; the link around it is the 44 px hit box */
   nav a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap);
+    flex: none;
+    min-height: 44px;
+    text-decoration: none;
+    text-transform: capitalize;
+    color: inherit;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
     padding: 0 var(--space-2);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    text-decoration: none;
-    text-transform: capitalize;
   }
-  nav a[aria-current='page'] {
+  nav a[aria-current='page'] .chip {
     background: var(--ink);
     color: var(--parchment);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    padding: var(--space-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .cell-title {
+    padding: var(--space-1) 0;
+  }
+  .cell .tap {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  footer {
+    flex: none;
+    display: flex;
+    padding: var(--space-2) 0;
+  }
+  footer :global(.action) {
+    flex: 1;
   }
   .readout {
     margin: var(--space-2) 0;
@@ -468,10 +556,6 @@
   }
   .boardbox {
     margin: 0;
-  }
-  h1 {
-    margin: 0;
-    font-weight: normal;
   }
   h2 {
     margin: var(--space-3) 0 var(--space-2);

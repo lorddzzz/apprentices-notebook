@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ScenarioDef } from '$data';
   import type { LabMode } from '../../../app/lab.svelte';
+  import AppHeader from '../common/AppHeader.svelte';
 
   interface Props {
     scenarios: readonly ScenarioDef[];
@@ -21,9 +22,15 @@
   ];
 </script>
 
-<header class="lab-bar">
-  <div class="row">
-    <a class="back tap" href="#/study" aria-label="Back to the study">&larr;</a>
+<div class="lab-bar" data-world="system">
+  <AppHeader variant="system" title="The Lab" back={{ label: 'Study', to: 'study' }}>
+    {#snippet right()}
+      <button type="button" class="menu tap" aria-label="Lab menu" data-testid="lab-menu" onclick={onmenu}>
+        Tools
+      </button>
+    {/snippet}
+  </AppHeader>
+  <div class="row picker-row">
     <label class="picker">
       <span class="sr">Scenario</span>
       <select
@@ -36,7 +43,6 @@
         {/each}
       </select>
     </label>
-    <button type="button" class="menu tap" aria-label="Lab menu" data-testid="lab-menu" onclick={onmenu}>⋯</button>
   </div>
   <div class="row modes">
     <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
@@ -57,7 +63,7 @@
     <span class="round">Round {round}</span>
   </div>
   <p class="note">{current.note}</p>
-</header>
+</div>
 
 <style>
   .lab-bar {
@@ -71,18 +77,20 @@
     gap: var(--space-1);
     min-height: 44px;
   }
-  .back,
   .menu {
     display: inline-grid;
     place-items: center;
-    width: 44px;
+    min-width: 44px;
     height: 44px;
+    padding: 0 var(--space-1);
     border: 0;
     background: none;
-    color: var(--ink);
-    font-size: 22px;
-    text-decoration: none;
+    color: inherit;
+    font: 14px var(--font-serif, Georgia, serif);
     cursor: pointer;
+  }
+  .picker-row {
+    padding: 0 var(--space-1);
   }
   .picker {
     flex: 1;

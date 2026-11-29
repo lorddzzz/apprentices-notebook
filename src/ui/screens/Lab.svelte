@@ -103,7 +103,7 @@
   );
 </script>
 
-<div class="lab" data-testid="lab">
+<div class="lab" data-world="system" data-testid="lab">
   {#if lab.session && lab.scenario}
     {@const session = lab.session}
     {@const scenario = lab.scenario}
@@ -230,7 +230,9 @@
             testid="open-all"
           />
         {/if}
-        <a class="link" href={href('gallery', { part: 'board' })}>Gallery</a>
+        {#if devTools}
+          <a class="link" href={href('gallery', { part: 'board' })}>Gallery</a>
+        {/if}
         <a class="link" href={href('study')}>Study</a>
       </div>
       {#each Object.entries(DISTRICT_UI) as [id, ui] (id)}
@@ -281,6 +283,8 @@
 <style>
   .lab {
     height: 100%;
+    background: var(--world-bg);
+    color: var(--world-fg);
   }
   .lab :global(.swatch[data-item^='{'] .g) {
     font-size: 9px;
