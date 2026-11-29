@@ -1,0 +1,87 @@
+{
+  "id": "scenes/home/handover",
+  "screen": "ending",
+  "district": "home",
+  "subject": "handover",
+  "state": null,
+  "role": "scene",
+  "size": [750, 1624],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/handover.master.png",
+    "sha256": "cb00c0e98302701925524d3b9b3df6d256ffdef2532b32595f843c42210d324a",
+    "origSize": [852, 1846],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7",
+      "c4c08a31e348386bfa0f957fec8fea4f674cafd271fb6ee2f87e30b294cc257a",
+      "0e93497e00f73696471d11ceebb0cff6bbb74cb49f48535574bc2b0590dc1f86",
+      "82ca2b25bf13667542bf30210494ef0c39a9fe2dcb50de973d9a5821756cae50",
+      "298f1fe2e1aa73451661e5200575e8507917d4af7ba365c3ec057a487c299662"
+    ]
+  },
+  "crop": "Centered tall cover crop, preserving the low lamp and back-facing silhouette at the edges.",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left; low amber wick against blue night",
+  "palette": [
+    "#FAD48E",
+    "#FBA731",
+    "#8C4C1D",
+    "#2B63A2",
+    "#346489",
+    "#283549",
+    "#6B351D",
+    "#553530",
+    "#432824",
+    "#E7BA8D",
+    "#29232E"
+  ],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case: illustration-story. Paint the ending handover background for The Apprentice's Notebook: one quiet full-screen matte gouache illustration, tall portrait 750:1624 (1:2.165), native output at least 750×1624 after crop, request tall format around 1024×2208. Recognizably the same rain-blue attic Study as the references, now seen across worn walnut boards toward its open side door. The old sloped rafters, blue rain panes at the extreme upper left, and lowered brass oil lamp at the lower left tell where we are. Amber wick turned extremely low and soft, lighting a small piece of timber only. A single small human figure stands on the right edge in the doorway, completely back-facing and half in the doorway's blue shadow, face fully occluded with no profile or reflection. Image 1 gives costume identity only: echo the silver braid loop and long split dark apron faintly from the back; show no identifying facial features, front of face, or pen. Keep the doorway and silhouette close to the right edge with enough crop safety for a slightly narrower phone crop. Keep the entire central 60% width, especially the middle height of the canvas, calm, dim and low contrast for an overlay: relatively flat uninterrupted wood and warm-black wall with few seams; put all bright or high-frequency details well out at the edges. Quiet grounded perspective, matte gouache and slightly soft background edges, deep timber #432824 #553530, cool window #283549 #346489, muted brass #8C4C1D with a small amber #FAD48E wick. Image 2 is the existing processed full-room Study anchor for room materials, image 3 the Study header angle and detail, image 4 the shipped homecoming scene for paint and warm/cool values, image 5 the swatches. Borrow scenery and finish from those references, excluding notebook, page, boxes, trim and every UI element. No writing, paper overlay, pseudo-text, borders, gilt UI, or additional characters. The face and pen stay hidden. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/units/shared/owner.master.png",
+    "art-src/anchors/study/room-v1.webp",
+    "src/assets/art/scenes/home/homecoming.webp",
+    "art-src/anchors/study/header-v1.webp",
+    "docs/art/style-sheet.md#33-home-attic-swatches"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "ending",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "cb00c0e98302701925524d3b9b3df6d256ffdef2532b32595f843c42210d324a",
+      "size": [852, 1846]
+    }
+  },
+  "referencePreparation": [
+    {
+      "file": "owner-01.png",
+      "sha256": "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7"
+    },
+    {
+      "file": "study-room.png",
+      "sha256": "c4c08a31e348386bfa0f957fec8fea4f674cafd271fb6ee2f87e30b294cc257a"
+    },
+    {
+      "file": "study-header.png",
+      "sha256": "0e93497e00f73696471d11ceebb0cff6bbb74cb49f48535574bc2b0590dc1f86"
+    },
+    {
+      "file": "homecoming.png",
+      "sha256": "82ca2b25bf13667542bf30210494ef0c39a9fe2dcb50de973d9a5821756cae50"
+    },
+    {
+      "file": "study-palette.png",
+      "sha256": "298f1fe2e1aa73451661e5200575e8507917d4af7ba365c3ec057a487c299662"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "scenes/home/drawing-table-strip",
+  "screen": "drawing table",
+  "district": "home",
+  "subject": "drawing-table-strip",
+  "state": null,
+  "role": "strip",
+  "size": [750, 128],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/drawing-table-strip.master.png",
+    "sha256": "e598c2e318e1e9a2bd21743519804cdac5e4061a5406ff7c2900028eb877d6fb",
+    "origSize": [2146, 733],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "7bd8f701b01b7159179a328417f22b73d4bee3fea0b04899a31036cdc21b292e",
+      "0e93497e00f73696471d11ceebb0cff6bbb74cb49f48535574bc2b0590dc1f86",
+      "298f1fe2e1aa73451661e5200575e8507917d4af7ba365c3ec057a487c299662"
+    ]
+  },
+  "crop": "Centered 2146×366 native crop preserves the full shallow still life and transparent top and bottom edges.",
+  "focal": [0.5, 0.5],
+  "angle": "flat",
+  "light": "top-left; low warm lamplight over dark timber",
+  "palette": [
+    "#FAD48E",
+    "#FBA731",
+    "#8C4C1D",
+    "#2B63A2",
+    "#346489",
+    "#283549",
+    "#6B351D",
+    "#553530",
+    "#432824",
+    "#E7BA8D",
+    "#29232E"
+  ],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case: illustration-story. One ultra-wide, very shallow transparent tabletop still-life strip for the Study drawing table. Final game mask 750×128 (5.86:1); generate the widest high-resolution landscape canvas available and place all of the painted shapes inside a 5.86:1 horizontal band through the exact vertical middle, leaving generous genuinely transparent overhead and below. Small squat amber oil lamp cropped only at the right edge, low dark ceramic pen pot with one short dip pen at the left, cream blank paper edge low in the foreground near the left. A narrow run of softly painted worn timber joins the objects near the bottom of that band. Central 60% is calm dark broad timber or open alpha, with no busy grain, no papers running through its middle. Objects should be recognizable at half scale. The plank can extend to both side edges. True clean alpha outside the painted shapes; any lamp glow stays within painted objects and wood. Do not paint a backdrop, fake checkerboard, text, ink marks, border, UI or ornamental divider. Image 1 is the existing Study desk strip for scale and room identity, image 2 is the Study header for the lamp and timber's opaque brush texture, image 3 is the swatch strip. Match the material and finish of the attached approved anchors. Flat slightly elevated view, restrained top-left key, warm amber #FAD48E #8C4C1D on timber #6B351D #553530 #432824 and blank paper #E7BA8D. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "src/assets/art/scenes/home/desk-strip.webp",
+    "art-src/anchors/study/header-v1.webp",
+    "docs/art/style-sheet.md#33-home-attic-swatches"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "ending",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "e598c2e318e1e9a2bd21743519804cdac5e4061a5406ff7c2900028eb877d6fb",
+      "size": [2146, 733]
+    },
+    "notes": ["defringed 6917 partial-alpha pixels"]
+  },
+  "referencePreparation": [
+    {
+      "file": "desk-strip.png",
+      "sha256": "7bd8f701b01b7159179a328417f22b73d4bee3fea0b04899a31036cdc21b292e"
+    },
+    {
+      "file": "study-header.png",
+      "sha256": "0e93497e00f73696471d11ceebb0cff6bbb74cb49f48535574bc2b0590dc1f86"
+    },
+    {
+      "file": "study-palette.png",
+      "sha256": "298f1fe2e1aa73451661e5200575e8507917d4af7ba365c3ec057a487c299662"
+    }
+  ]
+}

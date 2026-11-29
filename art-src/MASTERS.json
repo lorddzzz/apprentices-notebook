@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -1957,6 +1957,46 @@
       "bytes": 1471004,
       "sha256": "317835bdc3922ffd56934af53e5aba956a996d0b317b9feb72b97286c3778a26",
       "archiveKey": "r2:apprentices-notebook-art/finds/shared/recruit-a.master.png"
+    },
+    {
+      "file": "portraits/shared/owner-card.master.png",
+      "width": 629,
+      "height": 935,
+      "bytes": 1211754,
+      "sha256": "2dcd68efb48533ef32d75c67e5cbd46bef4e15693dd1fbf2199971f19fd42463",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/shared/owner-card.master.png"
+    },
+    {
+      "file": "portraits/shared/owner.master.png",
+      "width": 480,
+      "height": 480,
+      "bytes": 493473,
+      "sha256": "facb3b3ad921983f6df083d1cdb80983dfdf82a80700df0b1eb7f888773a5b19",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/shared/owner.master.png"
+    },
+    {
+      "file": "scenes/home/drawing-table-strip.master.png",
+      "width": 2146,
+      "height": 733,
+      "bytes": 1048038,
+      "sha256": "e598c2e318e1e9a2bd21743519804cdac5e4061a5406ff7c2900028eb877d6fb",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/drawing-table-strip.master.png"
+    },
+    {
+      "file": "scenes/home/handover.master.png",
+      "width": 852,
+      "height": 1846,
+      "bytes": 1848008,
+      "sha256": "cb00c0e98302701925524d3b9b3df6d256ffdef2532b32595f843c42210d324a",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/handover.master.png"
+    },
+    {
+      "file": "units/shared/owner.master.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1745897,
+      "sha256": "29df7ea1599dde8a4408a98008415ead832eb66c02755fc5a9ba76f468f76ce7",
+      "archiveKey": "r2:apprentices-notebook-art/units/shared/owner.master.png"
     }
   ]
 }
