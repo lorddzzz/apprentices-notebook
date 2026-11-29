@@ -40,6 +40,7 @@
 | UA-21 Thermae 10 of 14 | 4 commits (merge art/bathhouses) | Codex Terra / medium | 0 | Codex ~6% | floor-b..d and border rejected twice (floor variants as edits of floor-a is the new recipe); bath-steward foe/portrait master name collision fixed |
 | UA-23 Klokhof 16 of 16 | 10 commits (merge art/foundry) | Codex Terra / medium | 0 | Codex ~6% | full set incl. floors; one painted bell (tone variants are vector); import script /tmp/import-art.sh (see status) |
 | UA-22 Fog Arches 19 of 19 | 21 commits (merge art/bridges) | Codex Terra / medium | 0 | Codex ~6% | span states differ by fracture; real-camera 7x9 review + UD-G3 readability gate still open (sheet has only a manual composite); lighting repeats on spans |
+| UE-1, UE-2, UE-3 (Pack A) | f69284d (merge) | Sonnet / medium | 0 | ~16% | drawing table, handover, credits; profile write-through and history-back not browser-checked; autofixer on trimmed copies |
 
 ## Usage readings
 
@@ -51,3 +52,5 @@
 | 2026-11-28 16:40 | 1% / 54% | 0% / 0% | resumed; spawned Codex H, I (Terra medium), Sonnet FT-C2 |
 | 2026-11-28 ~18:10 | 65% / 59% | 24% / 4% | Sol probe done (recipe in art briefs §0); D3 merged; spawned UD Pack 0, Codex owed-cutouts retry |
 | 2026-11-28 18:25 | 81% / 61% | 83% / 13% | both tools Narrow: no new packs until reset (Claude 21:29, Codex 21:40 Belgrade); art M, N, P, trip scenes, owed cutouts merged |
+
+| 2026-11-29 14:50 | 17% / 68% | 5% / 18% | resumed; UE Pack A merged (check:fast green on main); Codex art Q retry gave raws only, Claude processing pack running |

@@ -2,31 +2,6 @@
 
 Plan: [ux-ending-plan.md](ux-ending-plan.md). Spawn format: [templates.md](../../.claude/skills/implement/templates.md). Paste a brief's text into the prompt; delete it when its pack merges. All Claude, Default role (Sonnet 5.5 high, `pack-worker`). Pack Z is the orchestrator's. Review 3 resolutions are copied into the briefs. Dev ports for UE: **5195–5196** (UH 5191–5192, UT 5193–5194). Fixture ids are UF's only. Vitest is node-only: test pure logic in Vitest and exercise actual taps and navigation in a browser sequence; reload checks use a persisted test save in an isolated browser (fixtures lose their memory backend on refresh). Grant and merge order is recorded in the status file: App.svelte UF-13 → UH-13 → UE-8; flow.ts UT-2 → UE-4; Gallery UF-6/UF-7 → UD-3 → UE-6.
 
-## Pack A: Ending screens
-
-```
-Pack A of docs/plans/ux-ending-plan.md: tasks UE-1 → UE-2 → UE-3.
-Base commit: <main at spawn>. Budget: 90 min pack, 30 min per command.
-
-Depends on: UF-8…UF-10, UF-14c, UH-0, FT-4 (crestFor); may start on these providers without waiting for all districts. Read: plan §1, §2 (1–7 as they touch these screens), §3; board frames "Ending 1–3" (docs/plans/ux-board-snapshot.txt lines 198–218); pattern: src/ui/screens/Study.svelte.
-Own: src/ui/screens/DrawingTable.svelte, Handover.svelte, Credits.svelte; src/ui/components/drawing/*; src/ui/components/ending/* (new); tests/ui/handover-profile.test.ts and tests/ui/credits-seen.test.ts (new, granted).
-Contract (on main):
-- C1: root of each screen has `data-world="home"`; tokens only, no new hex literals; `--overlay-*` untouched.
-- C7: use `AppHeader` (Drawing table: via UH-0's `HomeStrip`, `AppHeader` `variant='subroom'` (64), back to Desk, title, strip `scenes/home/drawing-table-strip`; Handover: no header, only the ⋯; Credits: none until the end), `ActionButton` (one primary per screen), `Card` (letter card), `Sheet` as is. Never hand-roll these.
-- C2: `<ArtImage id="scenes/home/drawing-table-strip" …>` (UA-27, 750×128) and `scenes/home/handover` (UA-27, 750×1624) with fallbacks (a night wash and lamp glow); Credits reuses the Handover scene with `filter: brightness(.45)`. Zero art must render correctly. Household chips use `portraits/shared/<id>` and `portraits/shared/owner` (R14: 9 + the owner).
-- District crests in Credits: `crestFor(id)` from `$ui/districts` (FT-4; UD-5…UD-15 supply the crests), 96×96; a plain disc until UD has merged.
-- Behaviour frozen: copy, drawing rules, `saveDraft`, `handover`, `seeCredits` timing, `lastPageAction`, route flow. Credits: tap pauses and resumes the roll (a swipe is distinguished from a tap and never toggles it), swipe scrolls, reduced motion = static scrollable list; "seen" fires exactly once on end, on Skip **and on unmount** (including reduced motion and history back); Skip returns to the opener (Study or Codex, wherever it was opened from); the last line and Skip stay inside the 1000 px column cap (Credits uses viewport-relative padding/translation today). Handover fires once, on the last action only.
-Owed by this pack: Drawing table, Handover, Credits restyled to the system.
-
-Done when:
-- UE-1: fixtures `drawing-blank` and `drawing-two-inked` (UF-14; create your own saves only if absent) at 375×812: header 64, page ~420, tabs 44 (inked vs pencilled), pen pot + groups on one row, rooms strip, every target ≥ 44; `tests/app/drawing*.test.ts` unchanged and passing.
-- UE-2: fixture `handover-ready`, first and last page; no art = readable; test `tests/ui/handover-profile.test.ts` (node-only, over the pure page-action and profile functions, plus the existing `tests/ending/*`) shows the profile after the same actions equals main's; a browser sequence on the phone covers the real taps and that Handover fires once on the last action.
-- UE-3: fixture `credits-full`: roll runs, tap pauses/resumes, swipe scrolls, end shows "Back to the study"; test `tests/ui/credits-seen.test.ts` (pure logic): seen fires on end, on skip and on unmount; browser sequence: reduced motion, history back, Skip back to the opener (also from Codex), last line and Skip visible inside the height cap.
-
-Verify: `pnpm exec vitest run tests/ui tests/app/drawing tests/ending --reporter=dot && pnpm exec tsc --noEmit`; run the Svelte autofixer on every changed component.
-Phone check: yes, port 5195, for UE-3 (tap-pause); screenshots in docs/plans/ux-ending-evidence/.
-```
-
 ## Pack B: Lab, Gallery, dev gate
 
 ```
