@@ -1,6 +1,6 @@
 # Floor lighting and ghost checks
 
-Both tools are standalone and advisory. The experiment used the current opaque 128×128
+Both tools can run standalone. The experiment used the current opaque 128×128
 WebPs, the sheet's seeded 7×9 boards at 51 px per cell, and 3×3 repeats in colour and
 greyscale. The style target is even, low-contrast ground with light supplied by the scene
 or code. [Style sheet §10](../style-sheet.md#10-known-drift-and-study-conflicts)
@@ -66,18 +66,17 @@ a–d, seam a–e). Nine other floors were unlabelled. All nine sets passed the 
 Canals a's repeated coursing escaped it (half-offset motif 1.47 luma / 0.57×).
 These thresholds were fitted on this set. Keep visual review of the full board.
 
-## Pipeline and future wiring
+## Art pipeline
 
-1. Crop and resize to 128×128. Compare a scratch flatten against the original and keep
-   the correction only where it improves the repeat. Use wrap for periodic floors and
-   choose material masks for bordered or inked tiles.
+1. Crop and resize to 128×128. With `--role tile-opaque --flatten-light`, `art:process`
+   applies the wrapped baseline correction (σ = 12 px) after resize and before seam
+   blending. Compare a scratch flatten against the original and keep the correction
+   only where it improves the repeat. Use the standalone tool for material masks on
+   bordered or inked tiles.
 2. Make nonperiodic candidates seamless where needed, then share the approved set edges
    and encode. `--edge-from` currently also runs the half-offset blend, so a periodic
    source that only needs edge matching requires those steps to be invoked independently.
    [Floors design §2](../floors-design.md#2-why-codex-floors-failed-q-s-thermae-and-what-passed)
-3. Run the ghost check on the final decoded variants, followed by the sheet's mixed
-   joints, seeded board repeats and visual review in colour and greyscale.
-
-To wire this later, call `flattenLight` as an opt-in in the processor's opaque-tile branch,
-after resize and before `makeSeamless` and `matchEdges`. Call `ghostReport` on each floor
-variant before the sheet's 51 px resize and show its warnings alongside the lattice score.
+3. Run `art:sheet` on the final WebPs. It checks each decoded floor at native size and
+   prints warnings for any ghost signals before the 51 px board repeats. Ghost warnings
+   are advisory. Review the mixed joints and the board repeats in colour and greyscale.

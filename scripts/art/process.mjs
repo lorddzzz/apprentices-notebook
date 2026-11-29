@@ -34,6 +34,7 @@ import {
   sha256,
   sharp,
 } from './common.mjs';
+import { flattenLight } from './flattenLight.mjs';
 
 const HELP = `Usage: pnpm art:process <raw.png> <ArtId> --ship|--scratch --role <role> --size WxH [options]
 
@@ -50,6 +51,7 @@ const HELP = `Usage: pnpm art:process <raw.png> <ArtId> --ship|--scratch --role 
   --draw-height h        figures: drawn body height on the canvas (default 150; boss 220)
   --no-shadow            figures: skip the standard shadow
   --slice t,r,b,l        nine-slice insets   --bbox x,y,w,h   map patch position in 750x3800 master pixels
+  --flatten-light        tile-opaque: reduce baked lighting after resize, before seam blending
   --tile                 tile-opaque: make seamless (offset-wrap blend)
   --edge-from <img>      tile-opaque: share edge pixels with this tile (floor variants A-D)
   --edge-band <px>       edge blend width for --edge-from (default 8)
@@ -80,6 +82,7 @@ const { values: o, positionals } = parseArgs({
     'no-shadow': { type: 'boolean' },
     slice: { type: 'string' },
     bbox: { type: 'string' },
+    'flatten-light': { type: 'boolean' },
     tile: { type: 'boolean' },
     'edge-from': { type: 'string' },
     'edge-band': { type: 'string' },
@@ -149,6 +152,8 @@ if (rule.ground && (!contact || !bodyH)) {
 if (rule.needsBbox && !bbox)
   early.push(`role ${role} needs --bbox x,y,w,h (750x3800 master pixels)`);
 if (rule.needsSlice && !slice) early.push(`role ${role} needs --slice t,r,b,l`);
+if (o['flatten-light'] && role !== 'tile-opaque')
+  early.push('--flatten-light is for role tile-opaque');
 if (o.tile && role !== 'tile-opaque') early.push('--tile is for role tile-opaque');
 if (o['edge-from'] && role !== 'tile-opaque') early.push('--edge-from is for role tile-opaque');
 if (early.length) fail(`role-rule failure:\n  - ${early.join('\n  - ')}`);
@@ -232,6 +237,18 @@ if (rule.ground) {
     .removeAlpha()
     .raw()
     .toBuffer();
+  if (o['flatten-light']) {
+    const data = await sharp(rgb, { raw: { width: W, height: H, channels: 3 } })
+      .ensureAlpha()
+      .raw()
+      .toBuffer();
+    const lit = flattenLight({ data, w: W, h: H });
+    rgb = await sharp(lit.data, { raw: { width: W, height: H, channels: 4 } })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    notes.push('flattened baked lighting');
+  }
   let f = Float32Array.from(rgb);
   if (o.tile || o['edge-from']) f = makeSeamless(f, W);
   if (o['edge-from']) {
@@ -378,6 +395,7 @@ const sidecar = {
     mode: o.ship ? 'ship' : 'scratch',
     source: { sha256: rawSha, size: [src.w, src.h] },
     ...(sourceNote ? { figure: sourceNote } : {}),
+    ...(o['flatten-light'] ? { flattenLight: true } : {}),
     ...(o.tile ? { tile: true } : {}),
     ...(notes.length ? { notes } : {}),
   },

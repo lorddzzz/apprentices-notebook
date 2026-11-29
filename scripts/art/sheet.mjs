@@ -4,12 +4,14 @@
  * asset of the pack (sidecars whose `pack` equals the name, or `--ids a,b`) on light and dark
  * grounds, in greyscale, at 24 px (figures, portraits), at the real cell size on a light and a dark
  * tile, 3x3 self-tiling and two full-board repeats for floor sets, and a 375 px board crop for
- * scenes. Exits 1 when a floor set fails the mixed-neighbour or repeat check.
+ * scenes. Exits 1 when a floor set fails the mixed-neighbour or repeat check. Ghost warnings
+ * are advisory.
  */
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { fail, listSidecars, loadRgba, mixedSeamReport, sharp } from './common.mjs';
+import { ghostReport } from './ghostCheck.mjs';
 import {
   BOARD_COLS,
   BOARD_ROWS,
@@ -287,6 +289,18 @@ if (tiles.length) {
   }
   for (const [name, variants] of sets) {
     variants.sort((a, b) => a.letter.localeCompare(b.letter));
+    for (const a of variants) {
+      try {
+        const { frame, motif, spot } = ghostReport(a.rgba);
+        const flags = [];
+        if (frame.flagged) flags.push('frame');
+        if (motif.flagged) flags.push('half-offset motif');
+        if (spot.flagged) flags.push('colour spot');
+        if (flags.length) console.warn(`WARN ghost check ${a.id}: ${flags.join(', ')}`);
+      } catch (error) {
+        console.warn(`WARN ghost check ${a.id}: skipped (${error.message})`);
+      }
+    }
     const scaled = await Promise.all(variants.map((a) => resizeTile(a.rgba)));
     for (const rows of BOARD_ROWS) {
       const picks = boardPicks(BOARD_COLS, rows, scaled.length);
