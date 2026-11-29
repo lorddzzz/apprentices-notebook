@@ -1829,6 +1829,78 @@
       "bytes": 12749,
       "sha256": "2826b0482271ca341ac551beb4e02891540c726b8966a0f61b502121ff29be51",
       "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/floor-d.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/floor-b.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 33649,
+      "sha256": "eb9877daaf32659128305af7f0dc736ebfdd676fb79e37577fa96bec20f4bab2",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-b.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/floor-c.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 32705,
+      "sha256": "78305ae59a7f55dc45cbdfecec654940d92a431c21e1c5b272a3fca599dfc4f5",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-c.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/floor-d.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 32276,
+      "sha256": "6c9cd35692a59f067ba46b9da017952afa3e33b4880cc8b02b77532099f3d39e",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/floor-d.master.png"
+    },
+    {
+      "file": "tiles/bathhouses/border.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 29884,
+      "sha256": "858b855ad30dfd1002a5876d82bd74430fbfd9767def8992c8ff81aa25145ec5",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/bathhouses/border.master.png"
+    },
+    {
+      "file": "tiles/inkedPage/floor-a.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 18088,
+      "sha256": "121572e26424189010395e884e06397cfec8a85a9311843f0a90de68a1441744",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkedPage/floor-a.master.png"
+    },
+    {
+      "file": "tiles/inkedPage/floor-b.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 18095,
+      "sha256": "d39a1074ac6f6d4a1ebb3c371c548d0dd07f4951464a4a3414a46374f7caa9b6",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkedPage/floor-b.master.png"
+    },
+    {
+      "file": "tiles/inkedPage/floor-c.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 18161,
+      "sha256": "efc0ef5f58cdd329937c183899e7d6053f5be71b77b6d7f4be615a50f8975412",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkedPage/floor-c.master.png"
+    },
+    {
+      "file": "tiles/inkedPage/floor-d.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 18101,
+      "sha256": "d4c822f57b46e4e8a6cb987aeb30c8f6fd73ab3249d07a16de0ccabf7efe4c19",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkedPage/floor-d.master.png"
+    },
+    {
+      "file": "tiles/inkedPage/border.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 17872,
+      "sha256": "f4015561c24908e33731dd2f71492626759d4a984364401b2ef6b54eea38d92a",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/inkedPage/border.master.png"
     }
   ]
 }
