@@ -44,6 +44,7 @@
 | Floors design (Opus high) | 43e17b4 | Opus / high | 0 | ~25% | docs/art/floors-design.md; 9 floor assets missing |
 | UA-24 art Q retry (Codex Terra medium) then processing (Sonnet medium) | 1596238 | Terra medium → Sonnet medium | 0 (Codex gave raws only) | ~5% Codex, ~10% Claude | 15/15 shipped; floors procedural; border/outline have amber spots |
 | UE-4, UE-5, UE-6 (Pack B) | merge of build/pack-ueb | Sonnet / medium | 0 | ~4% | dev gate (flow.ts), Lab, Gallery 14 parts; autofixer on trimmed copies; grey filter on district board unchecked |
+| UA-21/26 floors (Codex Sol high, orchestrator shipped) | art/floors merge | Sol 6.2 high | 0 | ~7% Codex | 9/9; sharp layout + image-tool grain, no --tile; Codex sandbox has no network so orchestrator ran ship.sh + upload |
 
 ## Usage readings
 
