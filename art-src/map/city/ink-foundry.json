@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-foundry",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-foundry",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [192, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-foundry.master.png",
+    "sha256": "d236d85d8da489cd8c8758e8d1b31b7b936d6b4b5388efe5f13f7b703ada919a",
+    "origSize": [1092, 1274],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "e61fc04de7c75f6b3b167156c86f56325b72c30ebbf2c283f21ad6d5cfed4031"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#292A2A", "#6F6956", "#B19060", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Asset: one softly painted district reveal for an antique canal city survey. Image 1 is the approved map plate cropped at this exact district position, used for placement: maintain its framing and its flat survey perspective. Put a squat tall foundry bell tower with one unmistakable bronze bell under its belfry arch, clustered low roofs and subtle warm glints in its middle, so the landmark takes up about 64% of the width and 68% of the height, with at least 16% empty safe space all around. Image 2 is a clean approved map style crop. Image 3 is the district identity and material reference. Borrow materials only. Image 4 is the district and paper palette strip. Match the approved map's fine graphite and subtly broken engraved edges, ultra-muted watercolor survey markings on paper. Directly overhead with small high-oblique roof forms, no horizon. Upper-left light. District wash #6F6956 with dark #292A2A and light #B19060. The silhouette at map display size must read clearly as a squat tall foundry bell tower with one unmistakable bronze bell under its belfry arch, clustered low roofs and subtle warm glints. Keep landscape detail small and values softly grouped. For use on this plate, isolate the painted buildings and wisps of softly fading cool ink wash on true transparency, including transparent spaces between details. Edge pigment should peter out irregularly with clean transparent edges and no neutral matte or white paper rim. No backing sheet, plaque, outer border, margin writing, illegible marks, labels, musical or drafting marks, route lines, game nodes, flags, generic decorative symbols or people. Single asset, high native resolution. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/foundry/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [92, 724, 192, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "d236d85d8da489cd8c8758e8d1b31b7b936d6b4b5388efe5f13f7b703ada919a",
+      "size": [1092, 1274]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "2da41e5b5032ae8cd8cf6dddfcc335de265c61c7d2620ce5db2079636de1cf93"
+    },
+    {
+      "name": "map-style.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "d1553f7ab2d3a45aab046743fb8be52e7b55f8ab84fc3d32cea0fd6356faf317"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/foundry/fight.webp",
+      "role": "District identity crop",
+      "sha256": "312b85fbc1bcc666d21ac1b1eb8113b207e42518cc4be16d929e30deb800e2d7"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "83795e568ef0045c618450ded87702ce726b729f8d8f1a19a6ab709d00858a3f"
+    }
+  ]
+}

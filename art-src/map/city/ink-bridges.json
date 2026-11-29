@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-bridges",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-bridges",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [194, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-bridges.master.png",
+    "sha256": "965345517238a217cf243f2aa65cba7f27e922ce8edc52df0f8d7704348d92dd",
+    "origSize": [1552, 1792],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "c1cfc4de6d092373bc07be454f60d6727ae16dc583d1ef96418cc681623b475e"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#252F39", "#596D79", "#ADBBBC", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Isolated watercolor landmark for an antique paper canal city survey. Draw a compact section of two adjacent heavy, old stone bridge arches, one graceful structure crossing one narrow gray-blue waterway, with soft fog drifting in front of and between the arches. Use a steep bird's-eye view to show that unmistakable pair of arch openings, with weathered stone and sparing masonry accents. Keep the main focal point bridges and fog, with no houses, minor boats, embankments or secondary waterways. Blank paper is the surrounding field in the final product. The single little mist-veiled river segment should dissolve into transparent fog at both ends. Swatches #252F39 #596D79 #ADBBBC. Image 1 is the exact blank reserve cropped for placement. Image 2 shows the approved brushwork on the survey. Image 3 is the district's material identity and image 4 the palette. Match the approved muted tones. Center the art, leaving generous empty transparent clearance on every side, with an irregular edge that fades naturally to transparent wash. No sheet, plinth, thick border, signs, lettering, pseudo-writing, margin details, people, route lines, paths connecting districts, graphic icons or game nodes. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/bridges/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [466, 1522, 194, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "965345517238a217cf243f2aa65cba7f27e922ce8edc52df0f8d7704348d92dd",
+      "size": [1552, 1792]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide-inside.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "cb7a2b86ec02c7152a5bab38d6b7d93ddc946fdc8899d4bc30e254b27f1f8c32"
+    },
+    {
+      "name": "map-roofs.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "e8a5a3ab41faf85cc14c07cab26681e79b2f7cd424445ba78b0671ebbd61323c"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/bridges/fight.webp",
+      "role": "District identity crop",
+      "sha256": "ec1b436d462dafecee47039a67b2b9441a97123765f83459e86e686e6b3091c0"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "5c05d097dcafe026730dc20b8c39d8229b0297747f32b0b5a99b4fab0a700cc4"
+    }
+  ]
+}

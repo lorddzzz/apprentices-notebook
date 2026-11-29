@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-canals",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-canals",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [192, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-canals.master.png",
+    "sha256": "9af2ccf8b1b2c8f57375d856ac7a72bf41b9f31cab914010460a4288554b7949",
+    "origSize": [1284, 1498],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "41105954f6fd47fa6da0b7757f79c3687bdd70edf0428b9904fa3001d633b27e"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#172C39", "#456675", "#BC8A57", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Isolated watercolor landmark for an antique parchment survey. Seen from steep bird's-eye view, a SINGLE tiny S-bend of blue-black canal running diagonally from lower left to upper right, with slick stone landing steps, three muted amber quay lamps with tapered reflections, and a small moored barge. Amber lamps against subdued gray-teal water are the recognizable motif. The canal silhouette stays narrow and fades in ink wash to transparency as it nears both ends. Just one canal channel, no branching water, bridge, crossings, buildings on both banks or additional architectural complexes. District palette #172C39 #456675 #BC8A57. Image 1 marks the exact blank center of the reserve. Image 2 supplies the approved brush texture. Image 3 is the Lamplighter material reference. Image 4 is the palette. Put the vignette inside the reserve with broad fully transparent clearance on each side. Keep upper-left lighting and match approved brushwork scale, muted value and proportions. No background paper, lettering, labels, nodes, route lines, border, signs, flags, people, symbols or writing. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/canals/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [92, 2548, 192, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "9af2ccf8b1b2c8f57375d856ac7a72bf41b9f31cab914010460a4288554b7949",
+      "size": [1284, 1498]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide-inside.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "27d46fc884063c7bfdfc240cb4ddac42b41364ed2e71dfb8a6accae92a7db1dc"
+    },
+    {
+      "name": "map-roofs.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "e8a5a3ab41faf85cc14c07cab26681e79b2f7cd424445ba78b0671ebbd61323c"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/canals/fight.webp",
+      "role": "District identity crop",
+      "sha256": "35f459868ebfbe2c8bd4de9f3ffc69b78c60a935a62be3ff5e369b510547f400"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "2ae6efebca5bc6d34f21f1c8e35c252f2e1347ca1fb9aa9e51e686911b3e8015"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-bathhouses",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-bathhouses",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [192, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-bathhouses.master.png",
+    "sha256": "efaae82a9ed48e99409313dc8c543d84180e9412e183bae361270cef31765efc",
+    "origSize": [984, 1148],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "014a8e56559a61c281590bb14c7d290fd91c0ed96a295788aa9f31aad0b114e3"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#25373B", "#5F8482", "#ACC7BE", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Asset: one softly painted district reveal for an antique canal city survey. Image 1 is the approved map plate cropped at this exact district position, used for placement: maintain its framing and its flat survey perspective. Put a cluster of three squat bathhouse domes in matte gray-green masonry, a small roof vent and soft pale steam trailing downwind in its middle, so the landmark takes up about 64% of the width and 68% of the height, with at least 16% empty safe space all around. Image 2 is a clean approved map style crop. Image 3 is the district identity and material reference. Borrow materials only. Image 4 is the district and paper palette strip. Match the approved map's fine graphite and subtly broken engraved edges, ultra-muted watercolor survey markings on paper. Directly overhead with small high-oblique roof forms, no horizon. Upper-left light. District wash #5F8482 with dark #25373B and light #ACC7BE. The silhouette at map display size must read clearly as a cluster of three squat bathhouse domes in matte gray-green masonry, a small roof vent and soft pale steam trailing downwind. Keep landscape detail small and values softly grouped. For use on this plate, isolate the painted buildings and wisps of softly fading cool ink wash on true transparency, including transparent spaces between details. Edge pigment should peter out irregularly with clean transparent edges and no neutral matte or white paper rim. No backing sheet, plaque, outer border, margin writing, illegible marks, labels, musical or drafting marks, route lines, game nodes, flags, generic decorative symbols or people. Single asset, high native resolution. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/bathhouses/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [467, 2548, 192, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "efaae82a9ed48e99409313dc8c543d84180e9412e183bae361270cef31765efc",
+      "size": [984, 1148]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "3a509a48ffb82e79641df151ef7407276cdc1271fce974073699b5b205cf7d75"
+    },
+    {
+      "name": "map-style.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "d1553f7ab2d3a45aab046743fb8be52e7b55f8ab84fc3d32cea0fd6356faf317"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/bathhouses/fight.webp",
+      "role": "District identity crop",
+      "sha256": "06df721850524879dc2fcbc1c54e31cd0711d672f7778fcffe2983ef1917c7f1"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "486377983114c47a253d5e320e9a3f9b0c20ce621b6f10488e71a39fc6580146"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "map/city/ink-inkQuarter",
+  "screen": "map",
+  "district": "city",
+  "subject": "ink-inkQuarter",
+  "state": null,
+  "role": "map-patch-with-bbox",
+  "size": [192, 224],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/map/city/ink-inkQuarter.master.png",
+    "sha256": "3a9ccbf04403845c378b888ce86abc96b8015493529dc84f081ef759afcc10b1",
+    "origSize": [1086, 1267],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "616dd54b41c175f6fff11f36993c1b6914359fd22f7af172fa1f1f62e7e147c3",
+      "f56d3a12cf89d44ddc5f63bd2eb2350f77da25f834cce3e05a19268dd35f7fde"
+    ]
+  },
+  "crop": "Preserved the generated district alpha, softened its outer edge and registered the centered crop to the approved plate reserve.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "diffuse upper-left; district ink wash",
+  "palette": ["#272632", "#656475", "#A28D6D", "#ECE3D1", "#DEC8A7", "#647675"],
+  "model": "unexposed",
+  "prompt": "Use case: illustration-story. Transparent top-down miniature watercolor landmark to add to a parchment city map. Draw a compact rear courtyard at a notary guild, from very high above like a survey painting. The defining silhouette is two substantial wooden drying racks carrying plain blank rectangles of parchment, with a muted clay-red wax pan or two on a workbench and a tiny suggestion of purple-gray masonry. The paper sheets are clean and unwritten. Make the racks prominent and keep distant details sparse. Purple-slate wash #656475, shadows #272632, parchment and wax #A28D6D. Upper-left soft light, flattened details. Center on image 1, the exact existing blank land reserve and placement guide. The second image shows the approved style and scale of brushwork, and the third is the district's materials. The fourth is the working palette. Borrow surface treatment only. Draw only the compact dry courtyard vignette, with irregular pigment dissolving to clean transparent margins. Leave at least 17% empty on every side. No waterways, bridges, banks, water, roads, letters, pseudo-text, signage, symbols, maps on the papers, UI, nodes or routes. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/map/halvemeer-v1.webp",
+    "src/assets/art/scenes/inkQuarter/fight.webp"
+  ],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "map",
+  "slice": null,
+  "bbox": [92, 1522, 192, 224],
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "3a9ccbf04403845c378b888ce86abc96b8015493529dc84f081ef759afcc10b1",
+      "size": [1086, 1267]
+    }
+  },
+  "generationInputs": [
+    {
+      "name": "guide-inside.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Registered reserve crop",
+      "sha256": "54d4fa8ce62d18f7b089975ae70139653e36eea99f5e8104a1516ea14abcbb22"
+    },
+    {
+      "name": "map-roofs.png",
+      "source": "art-src/anchors/map/halvemeer-v1.webp",
+      "role": "Style crop",
+      "sha256": "e8a5a3ab41faf85cc14c07cab26681e79b2f7cd424445ba78b0671ebbd61323c"
+    },
+    {
+      "name": "identity.png",
+      "source": "src/assets/art/scenes/inkQuarter/fight.webp",
+      "role": "District identity crop",
+      "sha256": "1ab2bf13489ab22d2a41870e2c48ccf17b482e99502f422cec650678d924dba8"
+    },
+    {
+      "name": "palette.png",
+      "role": "Palette swatches from docs/art/style-sheet.md",
+      "sha256": "ba2859ec031eecf9d8f8668cf13d8dc115b4ff0cdac56ce73cfce1a82d9a987c"
+    }
+  ]
+}
