@@ -42,8 +42,7 @@
     flex-direction: column;
     justify-content: center;
     min-height: var(--tap);
-    height: var(--tap);
-    padding: 0 var(--space-2);
+    padding: var(--space-1) var(--space-2);
     border: 2px solid var(--ink);
     border-radius: var(--radius);
     background: var(--parchment-dark);
@@ -62,20 +61,25 @@
     box-shadow: inset 0 -3px 0 var(--lamp);
   }
   .which {
-    font-size: 10px;
-    letter-spacing: 0.06em;
+    font-size: var(--type-xs);
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--ink-soft);
   }
   .what {
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 12px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    font-size: var(--type-xs);
+    line-height: 1.15;
   }
+  /* The script face is for 20 px and up, so the pencilled hint sits in italic serif. */
   .empty .what {
-    font-family: var(--hand);
-    font-size: 13px;
+    font-family: var(--font-serif);
+    font-size: var(--type-sm);
     font-style: italic;
     color: var(--ink-soft);
   }

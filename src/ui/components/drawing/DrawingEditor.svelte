@@ -262,7 +262,7 @@
   .depth {
     margin: 0;
     font-family: var(--hand);
-    font-size: 16px;
+    font-size: var(--type-lg);
   }
   .pen-line,
   .note-issue {

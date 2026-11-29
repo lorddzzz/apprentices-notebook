@@ -13,7 +13,7 @@
    * It also paints the zero-art fallback of the 24 px bleed that hangs under the header, behind
    * the seat tabs (with art, AppHeader's strip layer carries the painted bleed). A quiet doorway
    * uses the same header with its own title and a Codex object only.
-   * `note` is one line of paper under the title (the rumour, or the doorway's rule), ellipsised;
+   * `note` is up to two lines of paper under the title (the rumour, or the doorway's rule), ellipsised after that;
    * a tap opens its full text.
    */
   interface Props {
@@ -119,6 +119,10 @@
   .attic.doorway {
     --note-w: 250px;
   }
+  /* The doorway's rule takes two lines of paper, so the title rides up to clear it. */
+  .attic.doorway :global(.title) {
+    transform: translateY(-14px);
+  }
   /* The notebook icon takes the room the note had: the note is narrower beside it. */
   .attic.pocketed {
     --note-w: 190px;
@@ -169,7 +173,6 @@
     outline-offset: -3px;
   }
   .paper {
-    display: block;
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -180,8 +183,10 @@
     font-size: var(--type-sm);
     font-style: italic;
     line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     transform: rotate(-1deg);
   }
   .full {

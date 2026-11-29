@@ -538,7 +538,7 @@
     gap: 3px;
   }
   .notebook .mark {
-    flex: 1 1 0;
+    flex: 1 1 auto;
     min-width: 0;
     justify-content: flex-start;
     padding: 0 6px;
