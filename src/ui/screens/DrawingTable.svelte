@@ -11,8 +11,8 @@
   } from '../../app/drawing';
   import { game } from '../../app/instance';
   import { toast } from '../../app/toasts.svelte';
-  import HomeStrip from '../components/home/HomeStrip.svelte';
   import DrawingEditor from '../components/drawing/DrawingEditor.svelte';
+  import HomeStrip from '../components/home/HomeStrip.svelte';
 
   let slot = $state<0 | 1 | 2>(0);
   let draft = $state.raw<Drawing | null>(null);
