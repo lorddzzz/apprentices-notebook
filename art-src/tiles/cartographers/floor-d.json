@@ -1,0 +1,43 @@
+{
+  "id": "tiles/cartographers/floor-d",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "floor",
+  "state": "d",
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/cartographers/floor-d.master.png",
+    "sha256": "2826b0482271ca341ac551beb4e02891540c726b8966a0f61b502121ff29be51",
+    "origSize": [128, 128],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "procedural (sharp script)",
+  "prompt": "// periodic flagstone value noise, 4 patterns, shared edge row/col handled by --edge-from\nconst sharp=require('/Users/olivera/Repos/apprentices-notebook/.claude/worktrees/art-cartographers/node_modules/sharp');\nconst N=128;\nfunction rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;}}\n// periodic voronoi flagstones: jittered grid cells, wrapped distance\nfunction stone(seed,cells,mortar){\n const r=rng(seed),pts=[];\n for(let j=0;j<cells;j++)for(let i=0;i<cells;i++)pts.push([(i+0.15+0.7*r())*N/cells,(j+0.15+0.7*r())*N/cells,r()]);\n // periodic smooth noise\n const G=8,g=[];for(let i=0;i<G*G;i++)g.push(r());\n const sm=(x,y)=>{const fx=x/N*G,fy=y/N*G,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;\n  const f=t=>t*t*(3-2*t),a=(i,j)=>g[((j%G+G)%G)*G+((i%G+G)%G)];\n  return (a(x0,y0)*(1-f(tx))+a(x0+1,y0)*f(tx))*(1-f(ty))+(a(x0,y0+1)*(1-f(tx))+a(x0+1,y0+1)*f(tx))*f(ty);};\n const px=new Float32Array(N*N);\n for(let y=0;y<N;y++)for(let x=0;x<N;x++){\n  let d1=1e9,d2=1e9,v=0;\n  for(const p of pts)for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){\n   const dx=x-(p[0]+ox*N),dy=y-(p[1]+oy*N),d=Math.hypot(dx,dy);\n   if(d<d1){d2=d1;d1=d;v=p[2];}else if(d<d2)d2=d;}\n  const edge=Math.min(1,(d2-d1)/mortar);\n  const grain=(r()-0.5)*0.05;\n  px[y*N+x]=0.5+(v-0.5)*0.28+(sm(x,y)-0.5)*0.22+grain-(1-edge)*0.22;\n }\n return px;\n}\nconst lo=[0x28,0x32,0x3A],hi=[0x76,0x88,0x90];\n(async()=>{\n const cfg=[[11,4,3],[23,5,2.5],[37,3,4],[53,6,2]];\n for(let k=0;k<4;k++){\n  const px=stone(cfg[k][0],cfg[k][1],cfg[k][2]),buf=Buffer.alloc(N*N*3);\n  for(let i=0;i<N*N;i++){const t=Math.max(0,Math.min(1,px[i]))*0.55+0.15; // keep within lower-mid palette\n   for(let c=0;c<3;c++)buf[i*3+c]=Math.round(lo[c]+(hi[c]-lo[c])*t);}\n  await sharp(buf,{raw:{width:N,height:N,channels:3}}).png().toFile(`/tmp/cg/floor-${'abcd'[k]}.png`);\n }})()",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "2826b0482271ca341ac551beb4e02891540c726b8966a0f61b502121ff29be51",
+      "size": [128, 128]
+    },
+    "tile": true,
+    "notes": ["edges shared with src/assets/art/tiles/cartographers/floor-a.webp"]
+  }
+}

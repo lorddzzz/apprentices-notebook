@@ -1,0 +1,41 @@
+{
+  "id": "portraits/cartographers/registrar",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "registrar",
+  "state": null,
+  "role": "portrait",
+  "size": [192, 192],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/portraits/cartographers/registrar.master.png",
+    "sha256": "dc0b91307a3cf73f1b8c1bb40bc1bdc258f50134ea9fa0c9fcf47ad7b14b4527",
+    "origSize": [700, 700],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool); derived crop",
+  "prompt": "Derived (no new generation): head-and-shoulders crop (left 215, top 20, 700x700) of registrar-retry1.png over a procedural backdrop (radial gradient #6a7c84 to #46555c, around the district mid swatch #768890 darkened). Source figure prompt:\n\nFaceless Registrar, office made human: broad squared shoulders, blank paper head, filing cabinet torso, split coat, boots level on baseline. Isolated full body high 3/4 figure, no ground plane, no shadow, no glossy or metallic highlights, no 3D rendering, distinctly hand-painted flat dry opaque gouache, simplified graphic shapes. Transparent background. Palette #28323A #768890 #D5D7CC. Match the attached anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "dc0b91307a3cf73f1b8c1bb40bc1bdc258f50134ea9fa0c9fcf47ad7b14b4527",
+      "size": [700, 700]
+    }
+  }
+}

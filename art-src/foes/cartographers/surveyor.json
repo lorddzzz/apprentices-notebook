@@ -1,0 +1,47 @@
+{
+  "id": "foes/cartographers/surveyor",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "surveyor",
+  "state": null,
+  "role": "figure",
+  "size": [128, 176],
+  "alpha": true,
+  "groundContact": [64, 160],
+  "master": {
+    "path": "art-src/foes/cartographers/surveyor.master.png",
+    "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
+    "origSize": [1024, 1536],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Tall slim surveyor in a wide triangular folded-paper hat and long work coat, holding one vertical staff; visible boots level on baseline. Isolated full body high 3/4 figure, no ground plane, no shadow, no glossy or metallic highlights, no 3D rendering, distinctly hand-painted flat dry opaque gouache, simplified graphic shapes. Transparent background. Palette #28323A #768890 #D5D7CC. Match the attached anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
+      "size": [1024, 1536]
+    },
+    "figure": {
+      "groundContact": [440, 1485],
+      "bodyHeight": 1421,
+      "drawHeight": 150,
+      "scale": 0.10556
+    }
+  }
+}
