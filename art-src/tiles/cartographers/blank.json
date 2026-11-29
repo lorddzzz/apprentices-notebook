@@ -1,0 +1,41 @@
+{
+  "id": "tiles/cartographers/blank",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "blank",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/cartographers/blank.master.png",
+    "sha256": "890850abd2dae2df2dd2af1bf2910748a15ffeda9368d4a66a76ceec66323044",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "One overhead square opaque tile: completely empty erased matte pale cool paper-grey, subtle rubbed pigment texture, uniform flat ground only, no marks, no objects, no scenery, no shadows, no edges, no grid. Empty in greyscale. District palette #28323A #768890 #D5D7CC. Match style, proportions and finish of attached references. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "890850abd2dae2df2dd2af1bf2910748a15ffeda9368d4a66a76ceec66323044",
+      "size": [1254, 1254]
+    }
+  }
+}

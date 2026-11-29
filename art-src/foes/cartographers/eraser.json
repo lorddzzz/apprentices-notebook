@@ -1,0 +1,47 @@
+{
+  "id": "foes/cartographers/eraser",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "eraser",
+  "state": null,
+  "role": "figure",
+  "size": [128, 176],
+  "alpha": true,
+  "groundContact": [64, 160],
+  "master": {
+    "path": "art-src/foes/cartographers/eraser.master.png",
+    "sha256": "6fd41adbe018db86715aa2f0de26b131d595780fe53a962f0651d5a53fdfd75c",
+    "origSize": [1312, 1199],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Short stocky eraser with a large rectangular eraser block on back, square gloves, wide silhouette, boots level on baseline. Isolated full body high 3/4 figure, no ground plane, no shadow, no glossy or metallic highlights, no 3D rendering, distinctly hand-painted flat dry opaque gouache, simplified graphic shapes. Transparent background. Palette #28323A #768890 #D5D7CC. Match the attached anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "6fd41adbe018db86715aa2f0de26b131d595780fe53a962f0651d5a53fdfd75c",
+      "size": [1312, 1199]
+    },
+    "figure": {
+      "groundContact": [632, 1150],
+      "bodyHeight": 1105,
+      "drawHeight": 150,
+      "scale": 0.13575
+    }
+  }
+}

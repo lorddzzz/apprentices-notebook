@@ -1709,6 +1709,126 @@
       "bytes": 1786260,
       "sha256": "6cb05df523995da0f0e82918846183bf76203893a857232e5371f2b7299f3e72",
       "archiveKey": "r2:apprentices-notebook-art/scenes/inkedPage/fight.master.png"
+    },
+    {
+      "file": "foes/cartographers/eraser.master.png",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 1394969,
+      "sha256": "6fd41adbe018db86715aa2f0de26b131d595780fe53a962f0651d5a53fdfd75c",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/eraser.master.png"
+    },
+    {
+      "file": "tiles/cartographers/border.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2017780,
+      "sha256": "0b35e25c063c46a409027a51860ac91748ab54c37ce062475fc83face3fcd049",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/border.master.png"
+    },
+    {
+      "file": "tiles/cartographers/pencil.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2037484,
+      "sha256": "776bd0b91904e546583c4ad8d8d653e9a19ab7eb32ee8fcfc462c1bbf1074183",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/pencil.master.png"
+    },
+    {
+      "file": "tiles/cartographers/outline.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2129991,
+      "sha256": "afb4d2c1fc382a1ee82220a26d80c2f8880bea1341329a18473dc8fae1c6f45a",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/outline.master.png"
+    },
+    {
+      "file": "tiles/cartographers/blank.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2068986,
+      "sha256": "890850abd2dae2df2dd2af1bf2910748a15ffeda9368d4a66a76ceec66323044",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/blank.master.png"
+    },
+    {
+      "file": "foes/cartographers/surveyor.master.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1807013,
+      "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/surveyor.master.png"
+    },
+    {
+      "file": "foes/cartographers/registrar.master.png",
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1418887,
+      "sha256": "1829d20ae5557bcb89fe54dca12bc8a70ea22a8599cc5454f7a5bc709c17e660",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/registrar.master.png"
+    },
+    {
+      "file": "foes/cartographers/tracer.master.png",
+      "width": 1161,
+      "height": 1355,
+      "bytes": 1265718,
+      "sha256": "a48812612763c907abbb4da1981c8868e1ba61f8f8f2276b17a4ec91e2d915c1",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/tracer.master.png"
+    },
+    {
+      "file": "scenes/cartographers/fight.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 1953206,
+      "sha256": "3dfa537c3e187fdf591af1cd5ac1800547957b19fe85df1056bfc09334d46fc9",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/cartographers/fight.master.png"
+    },
+    {
+      "file": "scenes/cartographers/arena.master.png",
+      "width": 1214,
+      "height": 1295,
+      "bytes": 1910674,
+      "sha256": "25751070e5dfeafc32a823a914767c59422200fa941ebee4f828bbe38aba15d1",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/cartographers/arena.master.png"
+    },
+    {
+      "file": "portraits/cartographers/registrar.master.png",
+      "width": 700,
+      "height": 700,
+      "bytes": 801756,
+      "sha256": "dc0b91307a3cf73f1b8c1bb40bc1bdc258f50134ea9fa0c9fcf47ad7b14b4527",
+      "archiveKey": "r2:apprentices-notebook-art/portraits/cartographers/registrar.master.png"
+    },
+    {
+      "file": "tiles/cartographers/floor-a.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 12399,
+      "sha256": "b02936939372de49dc1909178129c9755895c33f555e37689a8507c2236a3a61",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/floor-a.master.png"
+    },
+    {
+      "file": "tiles/cartographers/floor-b.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 12791,
+      "sha256": "6e98f0c2b40991607dabebb1d682a2e810f06faae9d18e13c7c6e36395b1091d",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/floor-b.master.png"
+    },
+    {
+      "file": "tiles/cartographers/floor-c.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 12104,
+      "sha256": "a3607b0419514235269ccff98d4a4c3f21b715fde134193ab0af727476501a09",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/floor-c.master.png"
+    },
+    {
+      "file": "tiles/cartographers/floor-d.master.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 12749,
+      "sha256": "2826b0482271ca341ac551beb4e02891540c726b8966a0f61b502121ff29be51",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/cartographers/floor-d.master.png"
     }
   ]
 }

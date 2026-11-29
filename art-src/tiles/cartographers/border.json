@@ -1,0 +1,41 @@
+{
+  "id": "tiles/cartographers/border",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "border",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/cartographers/border.master.png",
+    "sha256": "0b35e25c063c46a409027a51860ac91748ab54c37ce062475fc83face3fcd049",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "One overhead square opaque tile of flat dark slate graphite ground, one simple narrow pale worn stone edge along one side only. Entire content inside square cell, no scenery, no objects, no benches, plain flat ground. District palette #28323A #768890 #D5D7CC. Match style, proportions and finish of attached references. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "0b35e25c063c46a409027a51860ac91748ab54c37ce062475fc83face3fcd049",
+      "size": [1254, 1254]
+    }
+  }
+}

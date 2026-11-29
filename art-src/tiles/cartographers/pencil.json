@@ -1,0 +1,41 @@
+{
+  "id": "tiles/cartographers/pencil",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "pencil",
+  "state": null,
+  "role": "tile-opaque",
+  "size": [128, 128],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/cartographers/pencil.master.png",
+    "sha256": "776bd0b91904e546583c4ad8d8d653e9a19ab7eb32ee8fcfc462c1bbf1074183",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "A square overhead game cell: a single translucent grey softly ghosted square patch of pencil shading in the center of a flat pale cool grey ground. The centered ghost must be clearly visible at 51 pixels; feathered edges, low contrast, no symbols, no lines, no scenery, no objects, no border. Ground uniform and matte. Palette #28323A #768890 #D5D7CC. Match the attached approved anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "776bd0b91904e546583c4ad8d8d653e9a19ab7eb32ee8fcfc462c1bbf1074183",
+      "size": [1254, 1254]
+    }
+  }
+}

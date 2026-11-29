@@ -1,0 +1,41 @@
+{
+  "id": "scenes/cartographers/fight",
+  "screen": "",
+  "district": "cartographers",
+  "subject": "fight",
+  "state": null,
+  "role": "scene",
+  "size": [750, 800],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/cartographers/fight.master.png",
+    "sha256": "3dfa537c3e187fdf591af1cd5ac1800547957b19fe85df1056bfc09334d46fc9",
+    "origSize": [1214, 1295],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": []
+  },
+  "crop": "",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Create a new quiet battle background for The Sestante academy: overhead flat portrait scene of cool graphite drafting benches at the perimeter, central 60 percent a calm empty dark slate ground. The room is a workshop with diagonal benches and scattered blank paper, distinct architectural layout; no figures. Palette #28323A #768890 #D5D7CC. Match the attached approved academy style and palette. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [],
+  "generationId": null,
+  "seed": null,
+  "date": "2026-11-29",
+  "pack": "cartographers",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "3dfa537c3e187fdf591af1cd5ac1800547957b19fe85df1056bfc09334d46fc9",
+      "size": [1214, 1295]
+    }
+  }
+}
