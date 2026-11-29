@@ -21,3 +21,7 @@ Column measured: 480 × min(100%, 1000), centred (x 144 / 272 / 480; y 12 at 768
 | Long-press (mouse hold 900 ms) on a placed rune | Inconclusive | Rune detail did not appear for the selector used (`.socket.filled`); I did not confirm which element the hold handler is on |
 
 Headline: the column holds sheets, toasts and plates; **the household drag ghost breaks** (offset by the column origin). Fix applied in UE-8 by centring without a containing-block-creating `transform`/`contain` (see that commit); HouseholdShelf is not edited. Lattice drag and long-press need a follow-up probe with the real handler elements.
+
+## Follow-up (UE-8)
+
+After removing `transform`/`contain` from the column (centred with `position: absolute; inset: 0; margin: auto`), the household drag ghost centre equals the pointer at all three sizes (e.g. pointer 233,476 → ghost centre 233; screenshots `ue8-ghost-*.png`). Sheets stay inside the column because `Sheet` overlays are `position: absolute` in `main`, not fixed. Caveat: the first probe loaded fixtures with a reload, which drops the fixture's memory save, so its Study-based lattice/long-press/About-tile rows ran on the real (fresh) save and stay inconclusive.

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import OrientationHint from '../ui/components/shell/OrientationHint.svelte';
   import Toasts from '../ui/components/common/Toasts.svelte';
   import TransitionLayer from '../ui/components/home/TransitionLayer.svelte';
+  import OrientationHint from '../ui/components/shell/OrientationHint.svelte';
   import Bench from '../ui/screens/Bench.svelte';
   import Cleared from '../ui/screens/Cleared.svelte';
   import Codex from '../ui/screens/Codex.svelte';
@@ -119,16 +119,14 @@
     position: relative;
     height: 100%;
   }
+  /* No transform or contain here: either would turn the household drag ghost's position: fixed into column-relative (UE-9). */
   .shell.column {
+    position: absolute;
+    inset: 0;
     width: min(100%, 480px);
     height: min(100%, 1000px);
-    margin: 0 auto;
-    /* A column wider than the phone is a page on the ink desk: centred vertically too. */
-    position: relative;
-    top: 50%;
-    transform: translateY(-50%);
+    margin: auto;
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.45);
-    contain: layout;
   }
   main {
     position: relative;
