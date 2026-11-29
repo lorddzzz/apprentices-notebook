@@ -523,3 +523,24 @@ export function drawingFixtures(): DrawingFixture[] {
 
 /** UD-3: the district review recipes, handed to the Gallery adapter (`galleryDistricts.ts`). */
 export { districtReviewRows } from './galleryDistricts';
+
+/** UE-6 / C8: one row per fixture of UF's list, linking `#/fixture?name=<id>` (dev only, like the loader). */
+export interface FixtureIndexRow {
+  id: string;
+  note: string;
+  href: string;
+}
+
+/**
+ * Loaded on demand and only in a dev build: the fixtures never ship (the production bundle test
+ * checks it), so a release build, even with `?dev`, gets an empty index.
+ */
+export async function fixtureIndex(): Promise<FixtureIndexRow[]> {
+  if (!import.meta.env.DEV) return [];
+  const { FIXTURES, fixtureIds } = await import('../../app/dev/fixtures');
+  return fixtureIds().map((id) => ({
+    id,
+    note: FIXTURES[id].note,
+    href: `#/fixture?name=${encodeURIComponent(id)}`,
+  }));
+}
