@@ -102,7 +102,7 @@
   }
   .letter {
     flex: none;
-    height: 260px;
+    height: 280px;
     display: flex;
   }
   .letter :global(.card) {
@@ -132,8 +132,8 @@
     display: block;
     margin: 0;
     font-family: var(--hand);
-    font-size: 19px;
-    line-height: 25px;
+    font-size: var(--type-lg);
+    line-height: 26px;
   }
   .gifts {
     margin: var(--space-3) 0 0;
