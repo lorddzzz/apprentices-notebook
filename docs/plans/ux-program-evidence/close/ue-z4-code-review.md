@@ -9,11 +9,11 @@ Base: `235d837a` (pre-program, last commit before the UX build program landed) �
 | `src/app` presentation (App shell, flow, transition, prefs, shell, instance, tripUx, endSummary, homecoming, battle/playback session) | **Reviewed** |
 | UE ending (Credits, Handover), shell column, OrientationHint, TransitionLayer, dev gate | **Reviewed** (Gallery/Lab only via `resolveScreen`) |
 | Common a11y sweep (grep over all 169 changed `.svelte`: outline removal, svelte-ignore, non-button click handlers, positive tabindex, zoom lock) | **Reviewed**, clean apart from the notes below |
-| UF tokens / common components | **Pending** (tokens CSS, `Sheet`, `MenuSheet`, `AppHeader` not read) |
-| FT board / battle components (`EndOverlay`, `LogSheet`, `BattleBoard` beyond focus styles) | **Pending** |
+| UF tokens / common components | **Reviewed** in pass 2: `Sheet`, `MenuSheet`, `AppHeader` read; `theme.css` motion block and reduced-motion coverage grepped (the 239-line diff was not read line by line) |
+| FT board / battle components | **Reviewed** in pass 2: `EndOverlay`, `LogSheet`, `BattleView` end wiring, `TileLayer`. `RivalSheet`, `SpellSheet`, step layers, `UnitFigure` not read |
 | UH Study / lattice | **Pending** |
 | UT Map / trip screens (`Map`, `Threshold`, `Crossroads`, `Loot`, `Wiped` beyond `markNavigation` wiring) | **Pending** (`tripUx.ts` logic reviewed) |
-| UD districts (`src/ui/districts/*`) | **Pending** |
+| UD districts (`src/ui/districts/*`) | **Partly reviewed** in pass 2: reduced-motion guard grep across all district keyframes only; no per-district rendering read |
 | Gallery / Lab screens and `galleryDistricts` | **Pending** |
 
 ## Findings
@@ -40,6 +40,25 @@ No blocking route, state or persistence bug found in the reviewed scope.
 - `outline: none` appears only on `.act:focus` (with a `:focus-visible` replacement) and on SVG `.hit` (with `:focus-visible`): `ActionBar.svelte:179`, `BattleBoard.svelte:337`. One `svelte-ignore`, justified (`GlyphProfiler.svelte:96`).
 - The shell column avoids `transform`/`contain` on purpose, so the `position: fixed` drag ghost is not re-parented (`App.svelte` style comment).
 
+## Pass 2 findings (UF/common, FT battle, UD)
+
+### Important
+
+6. **`Sheet` declares `aria-modal="true"` but manages no focus** — `src/ui/components/common/Sheet.svelte:57-63`. Nothing moves focus into the dialog, traps Tab, or restores focus to the trigger on close (a repo-wide grep finds no `.focus()` outside `DrawingEditor.svelte:36`). Keyboard and screen-reader users stay on the page behind the scrim, and `aria-modal` hides that page from AT while focus sits in it. About 20 screens mount a Sheet, so a fix in the one component covers them all. Phone touch use is unaffected.
+7. **Escape closes every open Sheet** — `Sheet.svelte:50` is a window-level `keydown` guarded only by its own `open`. `HouseholdShelf.svelte:75,98–121` opens an apprentice detail Sheet while the household Sheet remains open. Both listeners handle the same Escape. Only the active modal should close, and its trigger in the household Sheet should regain focus. Confirm with the household flow in Preview.
+
+### Minor
+
+8. **`EndOverlay` takes `inspection` but never uses it** — `EndOverlay.svelte:23,28` (destructured away), passed from `BattleView.svelte:231` and `Combat.svelte:24`. The doc comment says the overlay obeys the RV-8 witnessed mask, and nothing masks `summary.decided` or `firsts`. Today the names come from the just-finished fight so a leak is unlikely, but the contract is dead code. Either apply the mask or drop the prop.
+9. **`EndOverlay` is `role="dialog"` with no focus move and no `aria-modal`** — `EndOverlay.svelte:44-50`. It is an inline panel replacing the action stack, so `role="region"` or `status` with an announcement of the result would fit better. A screen-reader user gets no cue that the fight ended. It also still imports the legacy `Button` (`:14`), which is UE-Z5's audit.
+10. **Fixed-duration, unguarded animation** — `src/ui/components/board/TileLayer.svelte:266` (`flare 320ms`). It is the only keyframe file under districts, board, battle or home with no reduced-motion or `--dur-*` reference, so it ignores both the Quick pref and reduced motion. It is a short scale-and-fade.
+
+### Verified OK
+
+- `MenuSheet`: always resets to the list on open; clipboard failure falls back to a select-by-hand view; `resetAll` clears the save, routes, then reloads (`MenuSheet.svelte:56-90`). The Gallery entry uses the same dev predicate as `resolveScreen`.
+- `Sheet` swipe starts only on the grip, ignores buttons, uses pointer capture, and has a reduced-motion fade.
+- Every other district and board animation file references reduced motion, `--dur-*` or prefs.
+
 ## Pending list (for a follow-up pass)
 
-UF tokens + common; FT board/battle (`EndOverlay`, `LogSheet`, `RivalSheet`, `SpellSheet`, step markers); UH Study and lattice; UT Map/Threshold/Crossroads/Loot/Wiped screens; UD districts; Gallery/Lab screens.
+`theme.css` line-by-line (contrast of the new tokens, safe areas); FT `RivalSheet`, `SpellSheet`, step layers, `UnitFigure`; UD per-district rendering. UH Study/lattice, UT Map/trip screens and Lab/Gallery belong to the other reviewer.
