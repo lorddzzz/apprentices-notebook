@@ -49,6 +49,7 @@
 | UA-21/26 floors (Codex Sol high, orchestrator shipped) | art/floors merge | Sol 6.2 high | 0 | ~7% Codex | 9/9; sharp layout + image-tool grain, no --tile; Codex sandbox has no network so orchestrator ran ship.sh + upload |
 | UX-N3 | see git log for UX-N3 | Codex | 0 | — | Shipped A–D selection, outward border rotation and shared/vector fallbacks. Added selection and rendered SVG tests. |
 | Credits controls (UE-Z4 follow-up) | `529f5c1`, `d9ca511` (worker) | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
+| Shared Sheet focus (UE-Z4 follow-up) | `2a71ce9` (worker) | Sonnet / medium | 0 | — | Keyboard focus wraps in the active panel. Phone Set out and desktop household stack restore focus and dismiss correctly. Fast gate and targeted component tests passed. |
 
 ## Usage readings
 

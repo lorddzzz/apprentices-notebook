@@ -1,5 +1,12 @@
+<script module lang="ts">
+  /** Open sheets, oldest first: only the last one (topmost) answers Escape and traps Tab. */
+  const stack: symbol[] = [];
+  const FOCUSABLE =
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+</script>
+
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { type Snippet, tick } from 'svelte';
   import { prefs } from '../../../app/prefs.svelte';
   import { swipeCloses } from './sheetSwipe';
 
@@ -18,6 +25,47 @@
   }
 
   let { open, title, onclose, children, size = 'auto' }: Props = $props();
+
+  const token = Symbol('sheet');
+  let panel = $state<HTMLElement>();
+
+  // Modal focus: move focus in on open, keep it in while topmost, give it back to the opener on close.
+  $effect(() => {
+    if (!open || !panel) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    stack.push(token);
+    void tick().then(() => {
+      if (panel && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true });
+    });
+    return () => {
+      const i = stack.indexOf(token);
+      if (i >= 0) stack.splice(i, 1);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  });
+
+  function keydown(e: KeyboardEvent) {
+    if (!open || stack[stack.length - 1] !== token) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onclose();
+    } else if (e.key === 'Tab' && panel) {
+      const items = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (!first || !last || !panel.contains(at)) {
+        e.preventDefault();
+        (e.shiftKey ? (last ?? panel) : (first ?? panel)).focus();
+      } else if (e.shiftKey && (at === first || at === panel)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && at === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
 
   let dragY = $state(0);
   let drag: { id: number; startY: number; startT: number } | null = null;
@@ -48,7 +96,7 @@
   }
 </script>
 
-<svelte:window onkeydown={(e) => open && e.key === 'Escape' && onclose()} />
+<svelte:window onkeydown={keydown} />
 
 {#if open}
   <div class="overlay" class:reduced={prefs.reduced}>
@@ -57,6 +105,8 @@
       class="sheet panel {size}"
       class:dragging={dragY > 0}
       style:transform={dragY > 0 ? `translateY(${dragY}px)` : undefined}
+      bind:this={panel}
+      tabindex="-1"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -114,6 +164,9 @@
     color: var(--ink);
     font-family: var(--font-serif);
     animation: rise var(--dur-quick) ease-out;
+  }
+  .panel:focus {
+    outline: none;
   }
   .panel.tall {
     max-height: 86%;

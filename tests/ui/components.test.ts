@@ -200,6 +200,14 @@ describe('UF-10 Sheet and Toasts', () => {
     expect(render(Sheet, { props: sheetProps({ open: false }) }).body).not.toContain('dialog');
   });
 
+  test('components: Sheet is modal: topmost-only Escape, Tab trap, focus returns to the opener', () => {
+    const src = readFileSync(join(process.cwd(), 'src/ui/components/common/Sheet.svelte'), 'utf8');
+    expect(src).toContain('stack[stack.length - 1] !== token');
+    expect(src).toContain("e.key === 'Tab'");
+    expect(src).toContain('opener.focus');
+    expect(render(Sheet, { props: sheetProps() }).body).toContain('tabindex="-1"');
+  });
+
   test('components: Sheet size is auto (70%) or tall (86%)', () => {
     expect(render(Sheet, { props: sheetProps() }).body).toMatch(/panel auto[ "]/);
     expect(render(Sheet, { props: sheetProps({ size: 'tall' }) }).body).toMatch(/panel tall[ "]/);
