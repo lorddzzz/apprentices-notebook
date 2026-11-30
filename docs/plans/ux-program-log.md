@@ -1,5 +1,7 @@
 # UX program build log
 
+## Tasks
+
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
 | UF-1, UF-3 | 5ad3cf5, 32bfbb2 | Opus / high | 0 | ~7% | tokens (C1, aliases kept), six C7 stubs, header.ts helpers, prefs stub; proposals accepted (.label under [data-world], --overlay-preview = --m-oil, --gold #c9a227) |
@@ -59,3 +61,45 @@
 | 2026-11-28 18:25 | 81% / 61% | 83% / 13% | both tools Narrow: no new packs until reset (Claude 21:29, Codex 21:40 Belgrade); art M, N, P, trip scenes, owed cutouts merged |
 
 | 2026-11-29 14:50 | 17% / 68% | 5% / 18% | resumed; UE Pack A merged (check:fast green on main); Codex art Q retry gave raws only, Claude processing pack running |
+| 2026-11-30 18:09 Belgrade | 0% / 83% | 1% / 17% | started UE-Z2b and UE-Z2c; player set this session's Claude weekly threshold to 97% |
+| 2026-11-30 18:21 Belgrade | 10% / 83% | 7% / 18% | both phone runs awaiting Preview approval; initial UE-Z4 findings received and full gate started |
+
+## Legacy usage audit (UE-Z5)
+
+Inventory at `dbbdbdc`. Counts are literal `var()` references and files containing them under `src`, `tests` and `index.html`. The spacing tokens also appear as names in the Gallery token inventory. Every token has active references, so retain all of them for this close.
+
+| Token | References | Files |
+|---|---:|---:|
+| `--parchment` | 336 | 130 |
+| `--parchment-dark` | 75 | 56 |
+| `--parchment-deep` | 17 | 14 |
+| `--ink` | 431 | 163 |
+| `--ink-soft` | 253 | 119 |
+| `--ink-faint` | 55 | 31 |
+| `--line` | 110 | 70 |
+| `--accent` | 31 | 14 |
+| `--lamp` | 49 | 25 |
+| `--night` | 5 | 5 |
+| `--wall` | 2 | 2 |
+| `--wood` | 13 | 8 |
+| `--wood-dark` | 15 | 9 |
+| `--wood-deep` | 12 | 7 |
+| `--hand` | 31 | 22 |
+| `--mono` | 53 | 39 |
+| `--space-1` | 168 | 63 |
+| `--space-2` | 311 | 107 |
+| `--space-3` | 133 | 63 |
+| `--space-4` | 21 | 13 |
+| `--space-5` | 1 | 1 |
+
+`Button.svelte` has 21 importers. Retain it for Study, Bench, Gallery, TripPage, Lab, WelcomeSheet, GlyphSheet, ApprenticeFull, FairCopySheet, HouseholdShelf, ArgPicker, RevisionEditor, GlyphProfiler, EndOverlay, WriteSheet, LabInvention, LabKits, PocketSheet, CopySheet, LabLineup and DoorLine.
+
+`BackLink.svelte` is still imported by `BeingRewritten.svelte`. Retain it for that screen.
+
+## Close build measurements (UE-Z1)
+
+Local production build at `dbbdbdc` passed. `pnpm art:check` accepted 254 shipped files. All nine district scopes were within 1.5 MB each. The map scope, including its Underjoin ink patch, was 0.315 MB of 0.800 MB. Shared and home art used 1.070 MB of 4.500 MB. Total shipped art used 2.655 MB of 15.000 MB.
+
+Workbox reported 185 precache entries and 4,968.29 KiB. The generated service worker lists every emitted WebP (154) and WOFF2 (4). The bundle contains 100 inline WebP references. Vite warned that the `TrickBanner` chunk is 1,425.48 kB minified (562.73 kB gzip). Installed offline reload remains open.
+
+`pnpm check` at `dbbdbdc` passed type checks, lint and art validation. Vitest completed in 666.57 s with 9,868 passing, 6 skipped, 17 todos and 9 failures (timeouts only). The timeouts occurred in `bathhouse-rooms12-play`, `bridges-calibration`, `bridges-rooms34-play`, `calibration-tables`, `canal-rooms-play`, `household-sweep` (D and D+S), `ink-rooms34-play` and `seam-rooms-play`. A one-worker retry of those nine tests is in progress.
