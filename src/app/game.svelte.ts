@@ -108,6 +108,8 @@ export class GameStore {
    */
   private draft = $state.raw<Profile | null>(null);
   private editorSession = $state(++nextEditorSession);
+  /** Bumped when a pasted save replaces the notebook, so screens holding a session built from the old one can drop it. */
+  saveGeneration = $state(0);
   private readonly latticeViews = new Set<string>();
   /** Rooms being inked (`seed:room`), and the inker (the worker, made on first use). */
   private readonly inking_ = new Set<string>();
@@ -276,6 +278,7 @@ export class GameStore {
     this.refusal = null;
     this.retainedText = null;
     this.commit(next);
+    this.saveGeneration++;
     this.member = openMemberFor(this.save.profile, this.member);
     this.resetLatticeSession();
     this.wipe = null;

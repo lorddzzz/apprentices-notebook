@@ -6,7 +6,9 @@ import { planThreshold, type ThresholdPlan, thresholdOutcome, thresholdStart } f
 
 /** The threshold screen's state: one room battle at a time. Rules live in threshold.ts. */
 export class ThresholdStore {
-  constructor(private readonly game: GameStore) {}
+  constructor(private readonly game: GameStore) {
+    this.seenGeneration = game.saveGeneration;
+  }
 
   session = $state.raw<BattleSession | null>(null);
   /** The district whose room `session` is playing. */
@@ -16,9 +18,16 @@ export class ThresholdStore {
   /** The success moment is showing (the player moved on from the win overlay). */
   solved = $state(false);
 
+  private seenGeneration: number;
+
   /** Looks at the URL's district and (re)starts its battle when it is a room worth trying. */
   load(d: string | null): ThresholdPlan {
     const plan = planThreshold(this.game.profile, d);
+    if (this.seenGeneration !== this.game.saveGeneration) {
+      // A pasted save replaced the notebook: the old room, win and success moment are void.
+      this.seenGeneration = this.game.saveGeneration;
+      this.leave();
+    }
     if ((this.won || this.solved) && plan.ok === false) return plan;
     if (plan.ok && this.district !== plan.district) {
       this.won = false;

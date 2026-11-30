@@ -51,6 +51,7 @@
 | Credits controls (UE-Z4 follow-up) | `529f5c1`, `d9ca511` (worker) | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
 | Shared Sheet focus (UE-Z4 follow-up) | `2a71ce9` (worker) | Sonnet / medium | 0 | — | Keyboard focus wraps in the active panel. Phone Set out and desktop household stack restore focus and dismiss correctly. Fast gate and targeted component tests passed. |
 | Underjoin map ink (UE-Z2b follow-up) | `e8a05a6` (worker) | Sonnet / medium | 0 | — | Registered the artwork against stair state; first Seam heart adds one fresh marker without adding a node. Kept original golden formatting. Phone first visit, revisit and zero-art fallback checked. Whole-file Svelte autofixer unavailable in parent. |
+| Threshold save import (UE-Z4 follow-up) | `1522d1c`, `e9823e3` (worker) | Sonnet / medium | 1 | — | Rebuilds the live lock room and intro after a successful paste. Invalid paste preserves the session. App regression and phone replay cover stale party and normal Retry. Whole-file Svelte autofixer not run. |
 
 ## Usage readings
 
@@ -66,6 +67,9 @@
 | 2026-11-29 14:50 | 17% / 68% | 5% / 18% | resumed; UE Pack A merged (check:fast green on main); Codex art Q retry gave raws only, Claude processing pack running |
 | 2026-11-30 18:09 Belgrade | 0% / 83% | 1% / 17% | started UE-Z2b and UE-Z2c; player set this session's Claude weekly threshold to 97% |
 | 2026-11-30 18:21 Belgrade | 10% / 83% | 7% / 18% | both phone runs awaiting Preview approval; initial UE-Z4 findings received and full gate started |
+| 2026-11-30 19:40 Belgrade | 33% / 85% | 92% / 32% | player requested wrap; finished the Threshold phone replay and retained the current batch locally |
+
+The combined local fast gate passed at session close (481 files, 9,239 tests, 17 todos). Deployment and the full gate on final code remain open.
 
 ## Legacy usage audit (UE-Z5)
 

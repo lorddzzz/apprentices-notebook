@@ -21,7 +21,7 @@
   // UT-D1: the intro shows first, again for another route or room; Retry keeps the live room.
   // The intro is "entered" only for the route and room it was entered on.
   let enteredKey = $state<string | null>(null);
-  const roomKey = $derived(`${d}|${threshold.district}`);
+  const roomKey = $derived(`${d}|${threshold.district}|${game.saveGeneration}`);
   const entered = $derived(enteredKey === roomKey);
   $effect(() => {
     threshold.load(d);

@@ -146,6 +146,36 @@ describe('threshold screen logic', () => {
     expect(game.profile).toBe(before);
   });
 
+  test('a pasted save replaces the live room, even a won one; a refused paste leaves it', () => {
+    const game = new GameStore(memoryBackend(), () => 0);
+    game.setProfile(heardCanals());
+    const store = new ThresholdStore(game);
+    store.load('canals');
+    const old = store.session;
+    store.won = true;
+    store.solved = true;
+    expect(game.importText('not a save')).not.toBeNull();
+    store.load('canals');
+    expect(store.session).toBe(old);
+    expect(store.won).toBe(true);
+
+    const other = new GameStore(memoryBackend(), () => 0);
+    const p = heardCanals();
+    other.setProfile({ ...p, household: { ...p.household, slots: ['draughtsman', null, null] } });
+    expect(game.importText(other.exportText())).toBeNull();
+    expect(store.load('canals').ok).toBe(true);
+    expect(store.session).not.toBe(old);
+    expect(store.won).toBe(false);
+    expect(store.solved).toBe(false);
+    const ids = store.session?.state.units.map((u) => u.id) ?? [];
+    expect(ids).toContain('draughtsman');
+    expect(ids).not.toContain('stoker');
+    // ordinary reloads and retries keep the live room
+    const fresh = store.session;
+    store.load('canals');
+    expect(store.session).toBe(fresh);
+  });
+
   test('no one slotted: the room is blocked with a message', () => {
     const p = heardCanals();
     const empty: Profile = { ...p, household: { ...p.household, slots: [null, null, null] } };

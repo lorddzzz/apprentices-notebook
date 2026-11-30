@@ -15,6 +15,7 @@ Crossroads push and home wiring (`CrossroadsChoices`, `CrossroadsActions`). Thre
 ## Orchestrator follow-up
 
 - Reproduced finding 1. Open `threshold-canals`, enter the room, and paste a synthetic v9 save based on `seam-returned.json` with the canals heard but still barred and only Pell slotted. The app showed “Save loaded” and kept Joost in the battle. Retry rebuilt the room with Pell alone.
+- Retested after `1522d1c` and `e9823e3`. At 375 × 812, invalid JSON showed “Not a valid save,” left Paste save open, and kept the entered room with Joost. The valid Pell-only save closed the sheet and returned to the canal lock intro. Enter opened a room with Pell alone. Retry kept it entered with Pell alone. [Post-import intro](ue-threshold-import-intro-phone.png)
 - Findings 2 and 3 match the trip plan's UT-9 and UT-10 decisions. The pocket replaces the Codex fallback on the trip headers, and Home is primary on Wiped. The retained paste field after cancel is a separate low-priority input concern.
 - The Gallery guard was checked against the deployed build. Direct `#/gallery` returned to Study. Explicit `?dev` opened Gallery with an empty fixture index and its explanatory line. [Release verification](z2-main-preview.md)
 
