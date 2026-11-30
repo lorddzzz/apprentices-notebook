@@ -24,6 +24,8 @@
 
   // New ink shows once: remember what was fresh on arrival, then mark the map seen.
   const freshOnArrival = new Set<DistrictId>(game.profile.city.fresh);
+  // Dev check only: `window.__lowerFloors = [...]` draws fixture floors under the Seam.
+  const fixtureFloors = import.meta.env.DEV && typeof window !== 'undefined' ? (window as { __lowerFloors?: DistrictId[] }).__lowerFloors : undefined;
   const nodes = $derived(mapNodes(game.profile).map((n) => ({ ...n, fresh: freshOnArrival.has(n.id) })));
   const paths = $derived(mapPaths(nodes));
   const marks = $derived(frontierMarks(game.profile));
@@ -41,29 +43,32 @@
     height: number;
     fresh: boolean;
   }
-  const crops = $derived(
-    nodes.flatMap((n): Crop[] => {
-      if (n.state !== 'open') return [];
-      const art: ArtId = `map/city/ink-${n.id}`;
-      const box = artUrl(art) ? artMeta(art)?.bbox : undefined;
-      if (!box) return [];
-      return [
-        {
-          id: n.id,
-          art,
-          left: (box.x / PLATE_W) * 100,
-          top: (box.y / PLATE_H) * 100,
-          width: (box.w / PLATE_W) * 100,
-          height: (box.h / PLATE_H) * 100,
-          fresh: n.fresh,
-        },
-      ];
-    }),
-  );
+  function cropOf(id: DistrictId, fresh: boolean): Crop[] {
+    const art: ArtId = `map/city/ink-${id}`;
+    const box = artUrl(art) ? artMeta(art)?.bbox : undefined;
+    if (!box) return [];
+    return [
+      {
+        id,
+        art,
+        left: (box.x / PLATE_W) * 100,
+        top: (box.y / PLATE_H) * 100,
+        width: (box.w / PLATE_W) * 100,
+        height: (box.h / PLATE_H) * 100,
+        fresh,
+      },
+    ];
+  }
+  // The lower Seam is no node (it hears as the Seam): its stair patch is inked whenever the stair
+  // shows, new on the first return, known after.
+  const crops = $derived([
+    ...nodes.flatMap((n) => (n.state === 'open' ? cropOf(n.id, n.fresh) : [])),
+    ...(underSeam(game.profile, undefined, fixtureFloors).stair
+      ? cropOf('lowerSeam', freshOnArrival.has('lowerSeam'))
+      : []),
+  ]);
   const UnderNode = DISTRICT_UI.lowerSeam?.underNode;
   const UnderPages = DISTRICT_UI.inkedPage?.underPages;
-  // Dev check only: `window.__lowerFloors = [...]` draws fixture floors under the Seam.
-  const fixtureFloors = import.meta.env.DEV && typeof window !== 'undefined' ? (window as { __lowerFloors?: DistrictId[] }).__lowerFloors : undefined;
   // The page grows with what hangs under the Seam (pages, the door row); the nodes keep their layer.
   const pageHeight = $derived(mapPageHeight(pagesExtra(underSeam(game.profile, undefined, fixtureFloors))));
   // The pocket notebook (UT-10): read-only, over the party the save holds.
@@ -90,7 +95,7 @@
       el.scrollTop = el.scrollHeight;
       // The frontier: new ink, else a genuine frontier mark; the highest of them.
       const topFresh = [
-        ...[...freshOnArrival].map((id) => `[data-testid="node-${id}"]`),
+        ...[...freshOnArrival].map((id) => `[data-testid="${id === 'lowerSeam' ? 'ink' : 'node'}-${id}"]`),
         ...marks.map((m) => `[data-testid="frontier-${m.id}"]`),
       ]
         .map((q) => el.querySelector<HTMLElement>(q))

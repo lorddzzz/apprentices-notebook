@@ -6544,7 +6544,7 @@
       "hearts": ["seam"],
       "solved": [],
       "trips": 1,
-      "fresh": []
+      "fresh": ["lowerSeam"]
     }
   },
   "trip": {
@@ -6788,7 +6788,7 @@
         "hearts": ["seam"],
         "solved": [],
         "trips": 1,
-        "fresh": []
+        "fresh": ["lowerSeam"]
       }
     },
     "trip": {

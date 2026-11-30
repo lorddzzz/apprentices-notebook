@@ -17,6 +17,7 @@ import {
   objectiveMet,
   openAll,
   type Profile,
+  parseSaveData,
   placeOf,
   returnHome,
   seeMap,
@@ -164,12 +165,29 @@ describe('rumours and trips (K-20)', () => {
     holds(r.profile);
   });
 
+  test('the Seam heart inks the lower Seam patch fresh once, never heard or open', () => {
+    const p = newProfile();
+    const t: Trip = { ...startTrip(p, 1), status: 'cleared' };
+    const first = hearAfterTrip(p, t, 'returned').profile;
+    expect(first.city.fresh).toEqual(['lowerSeam']);
+    expect(first.city.heard).not.toContain('lowerSeam');
+    expect(first.city.open).not.toContain('lowerSeam');
+    expect(
+      parseSaveData({ profile: first, trip: null, seedCounter: 0, lastTrip: null }).profile.city
+        .fresh,
+    ).toEqual(['lowerSeam']);
+    expect(seeMap(first).city.fresh).toEqual([]);
+    const repeat = hearAfterTrip(seeMap(first), t, 'returned').profile;
+    expect(repeat.city.fresh).toEqual([]);
+  });
+
   test('the heart rumour is heard when the heart is cleared', () => {
     const p = newProfile();
     const t: Trip = { ...startTrip(p, 1), status: 'cleared' };
     const r = hearAfterTrip(p, t, 'returned', rumours);
     expect(r.heard).toEqual(['canals']);
-    expect(r.profile.city.fresh).toEqual(['canals']);
+    // the lower Seam's stair ink rides along on the Seam's first heart (display only)
+    expect(r.profile.city.fresh).toEqual(['lowerSeam', 'canals']);
     expect(hearAfterTrip(p, { ...t, status: 'crossroads' }, 'returned', rumours).heard).toEqual([]);
   });
 

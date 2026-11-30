@@ -50,6 +50,7 @@
 | UX-N3 | see git log for UX-N3 | Codex | 0 | — | Shipped A–D selection, outward border rotation and shared/vector fallbacks. Added selection and rendered SVG tests. |
 | Credits controls (UE-Z4 follow-up) | `529f5c1`, `d9ca511` (worker) | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
 | Shared Sheet focus (UE-Z4 follow-up) | `2a71ce9` (worker) | Sonnet / medium | 0 | — | Keyboard focus wraps in the active panel. Phone Set out and desktop household stack restore focus and dismiss correctly. Fast gate and targeted component tests passed. |
+| Underjoin map ink (UE-Z2b follow-up) | `e8a05a6` (worker) | Sonnet / medium | 0 | — | Registered the artwork against stair state; first Seam heart adds one fresh marker without adding a node. Kept original golden formatting. Phone first visit, revisit and zero-art fallback checked. Whole-file Svelte autofixer unavailable in parent. |
 
 ## Usage readings
 

@@ -9,6 +9,7 @@ import {
   type CodexEntryDef,
   type CompoundId,
   DISTRICT_IDS,
+  type DistrictId,
   ENEMY_IDS,
   type FootnoteSubject,
   type InventionDef,
@@ -747,7 +748,10 @@ function parseCity(v: unknown): Profile['city'] {
   if (!city.open.includes('seam')) bad();
   if (city.open.some((d) => !heard.has(d)) || city.hearts.some((d) => !city.open.includes(d)))
     bad();
-  if (city.solved.some((d) => !heard.has(d)) || city.fresh.some((d) => !heard.has(d))) bad();
+  // `fresh` may also hold 'lowerSeam' (its display-only stair ink) once the Seam's heart is cleared.
+  const freshOk = (d: DistrictId) =>
+    heard.has(d) || (d === 'lowerSeam' && city.hearts.includes('seam'));
+  if (city.solved.some((d) => !heard.has(d)) || !city.fresh.every(freshOk)) bad();
   // The lower Seam opens on the Seam's heart, so a door seen without it is not a real save.
   if (city.doorSeen && !city.hearts.includes('seam')) bad();
   return city;

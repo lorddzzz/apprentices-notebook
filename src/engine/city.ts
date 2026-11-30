@@ -104,6 +104,10 @@ export function hearAfterTrip(
     DISTRICTS[t.district].marksHeart !== false &&
     !isSandbox(t.district)
   ) {
+    // The Seam's first heart inks the lower Seam's stair patch once (display only: never heard/open).
+    if (t.district === 'seam' && !city.hearts.includes('seam')) {
+      city.fresh = add(city.fresh, 'lowerSeam');
+    }
     city.hearts = add(city.hearts, t.district);
     city.heard = add(city.heard, t.district);
     city.open = add(city.open, t.district);

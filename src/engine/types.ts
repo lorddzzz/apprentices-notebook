@@ -724,7 +724,7 @@ export interface CityState {
   hearts: DistrictId[]; // heart cleared at least once
   solved: DistrictId[]; // threshold room solved
   trips: number; // finished trips (returned or wiped)
-  fresh: DistrictId[]; // heard since the map was last opened (drawn in new ink)
+  fresh: DistrictId[]; // heard since the map was last opened (drawn in new ink); also 'lowerSeam' (display-only) on the Seam's first heart
   /** Checkpoints reached, by district (P5, DK-5a): later trips may start there. Absent = none. */
   checkpoints?: CityCheckpoints;
   /**
