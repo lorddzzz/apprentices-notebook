@@ -67,7 +67,7 @@
 <style>
   .opening {
     margin: 0 0 var(--space-2);
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
     font-style: italic;
     font-size: 17px;
   }

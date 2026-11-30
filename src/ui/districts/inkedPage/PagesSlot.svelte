@@ -87,7 +87,7 @@
     padding: 8px 12px;
     width: 170px;
     box-sizing: border-box;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
     font-size: 15px;
     font-style: italic;
     text-align: center;
