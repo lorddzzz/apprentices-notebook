@@ -17,12 +17,12 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 3. Open Claude items: FT-18/19/25/FT-Z, UF-15g, UH-V, UT-Z; UE Pack C re-measure (mouse lattice drag, credits last line at 1000 px, about-sheet scrim); autofixer on WHOLE LatticeEditor/AtticHeader/Lab/Gallery/App; Codex Papers tab unchecked.
 4. Art drift to fix (Codex; MERGED recipe docs/art/recipes/figure.md + docs/art/experiments/figures-matte.md: finish-only references, matte wording, gloss.mjs index, contact.mjs prefill; apply to the glossy cartographers figures first): cartographers border warm corner, outline amber spots, inkQuarter floor-b ghost square, inkedPage floors taupe vs green scene; rain-light still owed. Art review open: UD-G3 readability on painted bridges, Thermae dark figures greyscale, inkQuarter border cooler than palette, trip scenes alike.
 5. Close UE-Z1..Z6 (full `pnpm check`, installed offline production reload, code review per subsystem, legacy token audit, records), then UE-G1 (player playtest).
-6. Process: Codex briefs must demand `/tmp/<pack>.mbox` (the orchestrator cannot fetch from worker clones or message workers). See the Codex addendum in `.claude/skills/implement/templates.md`.
+6. Process: Tandem update 2026-11-30 fixed worker branch import (`tandem/<sid>/<branch>`), `message_subagent`, `get_usage`, Codex model list. No mbox needed; verified with FT-3b and font-hand packs.
 
 ## Owed (declared by a contract, not yet built)
-- `--font-hand` below 20 px: alias in theme.css (UF-owned); ~35 `var(--hand)` uses below 20 px unaudited.
+- `--font-hand-small` alias added (theme.css); 17 of 19 below-20 px uses still to switch, list in docs/plans/ux-hand-audit.md.
 - Gallery `glyphs` part 20 px row; first `ArtImage` consumer for precache; `.label` small caps only under `[data-world]`; AppHeader needs a positioned screen root for MenuSheet.
-- FT-3b matrix test (speed x Quick x reduced); pilot items (clean-checkout binary handoff, offline install/precache measurement, phone-size look at pilot assets).
+- Pilot items (clean-checkout binary handoff, offline install/precache measurement, phone-size look at pilot assets).
 - art:process CLI omits focal/edge-band in sidecars; style-sheet section 10 pronoun conflict (names-and-voice.md he/they; party.md "she"): player question, art uses no gendered terms.
 - Study menu entry "The Lab" once MenuSheet replaces it; Playwright not a repo dev dependency (workers borrow ~/Repos/ai-tandem's; player-owned decision, default leave).
 - UT-D follow-ups: span screens have no filled primary (tell the player); `it.todo` threshold-canals in fixtures.test.ts; fixtures checked at 375x812 only (430/480 at phase end).
