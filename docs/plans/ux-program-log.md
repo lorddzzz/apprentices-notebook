@@ -48,6 +48,7 @@
 | UE-4, UE-5, UE-6 (Pack B) | merge of build/pack-ueb | Sonnet / medium | 0 | ~4% | dev gate (flow.ts), Lab, Gallery 14 parts; autofixer on trimmed copies; grey filter on district board unchecked |
 | UA-21/26 floors (Codex Sol high, orchestrator shipped) | art/floors merge | Sol 6.2 high | 0 | ~7% Codex | 9/9; sharp layout + image-tool grain, no --tile; Codex sandbox has no network so orchestrator ran ship.sh + upload |
 | UX-N3 | see git log for UX-N3 | Codex | 0 | — | Shipped A–D selection, outward border rotation and shared/vector fallbacks. Added selection and rendered SVG tests. |
+| Credits controls (UE-Z4 follow-up) | `529f5c1`, `d9ca511` (worker) | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
 
 ## Usage readings
 

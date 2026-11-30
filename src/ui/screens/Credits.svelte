@@ -73,15 +73,29 @@
     return () => cancelAnimationFrame(raf);
   });
 
+  // `touching` follows the one pointer that pressed the window itself. Any end of that pointer
+  // (up, cancel, or capture lost after a mouse release outside) clears it; presses on nested
+  // controls (Back to the study) are theirs and never hold or toggle the roll.
   let touching = false;
+  let activePointer: number | null = null;
   let down = { x: 0, y: 0, t: 0 };
   function press(e: PointerEvent): void {
+    if ((e.target as Element).closest('button, a, input, select, textarea')) return;
+    if (activePointer !== null) return;
+    activePointer = e.pointerId;
     touching = true;
     down = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    if (e.pointerType === 'mouse') win?.setPointerCapture(e.pointerId);
+  }
+  function endPointer(e: PointerEvent): boolean {
+    if (e.pointerId !== activePointer) return false;
+    activePointer = null;
+    touching = false;
+    return true;
   }
   function release(e: PointerEvent): void {
-    touching = false;
-    if (isTap(e.clientX - down.x, e.clientY - down.y, e.timeStamp - down.t)) paused = !paused;
+    if (endPointer(e) && isTap(e.clientX - down.x, e.clientY - down.y, e.timeStamp - down.t))
+      paused = !paused;
   }
   function onscroll(): void {
     if (win && win.scrollTop >= win.scrollHeight - win.clientHeight - 1) finish();
@@ -94,14 +108,32 @@
 
 <section class="credits" data-world="home" data-testid="credits">
   <EndingScene dim>
+    <!-- Controls come first in DOM order so Tab reaches them before the scroller and its end button. -->
+    <div class="skip">
+      {#if !reduced}
+        <ActionButton
+          kind="secondary"
+          onclick={() => (paused = !paused)}
+          testid="credits-pause">{paused ? 'Resume' : 'Pause'}</ActionButton
+        >
+      {/if}
+      <ActionButton kind="secondary" onclick={skip} testid="credits-skip">Skip</ActionButton>
+    </div>
+    <!-- A scrollable region is focusable so the keyboard can scroll it (WCAG 2.1.1). The pointer
+         handlers only add tap-to-pause; the Pause button is the keyboard path (WCAG 2.2.2). -->
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+    <!-- biome-ignore lint/a11y/useSemanticElements: a section here trips noNoninteractiveTabindex -->
     <div
       class="window"
       bind:this={win}
       onpointerdown={press}
       onpointerup={release}
-      onpointercancel={() => (touching = false)}
+      onpointercancel={endPointer}
+      onlostpointercapture={endPointer}
       {onscroll}
-      role="presentation"
+      role="region"
+      aria-label="Credits"
+      tabindex={0}
       data-testid="credits-window"
     >
       <div class="reel" data-testid="credits-reel">
@@ -142,10 +174,9 @@
         </div>
       </div>
     </div>
-    {#if paused}<p class="paused" role="status" data-testid="credits-paused">Paused. Tap to go on.</p>{/if}
-    <div class="skip">
-      <ActionButton kind="secondary" onclick={skip} testid="credits-skip">Skip</ActionButton>
-    </div>
+    <p class="paused" role="status" data-testid="credits-paused">
+      {#if paused}Paused. Tap or press Resume to go on.{/if}
+    </p>
   </EndingScene>
 </section>
 
@@ -257,6 +288,13 @@
     position: absolute;
     top: calc(var(--space-1) + var(--safe-top));
     right: var(--space-1);
+    z-index: 1;
+    display: flex;
+    gap: var(--space-1);
+  }
+  .window:focus-visible {
+    outline: 2px solid var(--home-lamp);
+    outline-offset: -4px;
   }
   .skip :global(.action) {
     color: var(--home-paper);
