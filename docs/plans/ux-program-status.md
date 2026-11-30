@@ -8,8 +8,9 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 
 ## Running
 - UE-Z2b/c phone verification continues in the parent chat on the player's approved `dev-alt` and `dev-alt2` previews. Both worker sessions asked for fresh approvals when resumed, so keep using the functioning parent previews. See [the checkpoint](ux-program-evidence/close/z2-main-preview.md).
-- UE-Z4 review of UH Study/lattice, UT trip and Lab/Gallery (worker `bd2151f00417`). The UF/common, FT board/battle and UD districts pass reported partial coverage at `45e1b7a`.
+- UE-Z4 Threshold session after successful save import (worker `630a8079f9f0`, base `3991fa8`).
 - Shared Sheet focus and stacked Escape fix (worker `e934ea3e005d`, base `edf8b20`).
+- Underjoin map ink and fresh reveal (worker `41dc1933264b`, base `3991fa8`).
 
 ## Next
 1. CI confirmed: `gh run list -R lorddzzz/apprentices-notebook --limit 5` from the UE-Z2c worker showed `dbbdbdc` passed Check and deploy in 11m03s. Later local commits still await push and deployment.
@@ -20,6 +21,7 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 4. Art drift to fix (Codex; MERGED recipe docs/art/recipes/figure.md + docs/art/experiments/figures-matte.md: finish-only references, matte wording, gloss.mjs index, contact.mjs prefill; apply to the glossy cartographers figures first): cartographers border warm corner, outline amber spots, inkQuarter floor-b ghost square, inkedPage floors taupe vs green scene; rain-light still owed. Art review open: UD-G3 readability on painted bridges, Thermae dark figures greyscale, inkQuarter border cooler than palette, trip scenes alike.
 5. Close UE-Z1..Z6, then UE-G1 (player playtest). Art validation, production build and static precache inspection passed. Legacy token and component inventory recorded, with active aliases and components retained. `pnpm check` on `dbbdbdc` passed type checks, lint and art validation. Vitest reported 9,868 passed and nine simulation timeouts, with no assertion failures. All nine passed when rerun with one worker. Repeat the full gate on the final merged code. Still open: installed offline production reload, subsystem review follow-through and close records.
    - UE-Z4: app presentation, ending and shell reviewed (`d4ea711`). Credits pause, keyboard order and pointer handling integrated and checked at phone and desktop sizes. The shared Sheet needs focus on open, focus restoration on close and Escape scoped to the topmost Sheet. Confirmed on phone Preview: Tab from the Set out sheet reaches the owner's margin control behind the scrim. Use the household → apprentice detail flow to verify the stacked case. The review report lists other findings and remaining coverage.
+   - UE-Z4 routes review at `4f66ebd` and UF/common, FT board/battle and UD pass at `45e1b7a` have remaining component coverage. The parent reproduced the Threshold paste defect: a Pell-only save is accepted while Joost remains in the current lock room until Retry. References and reproduction in the [routes review](ux-program-evidence/close/ue-z4-routes-review.md).
 6. Process: Tandem update 2026-11-30 fixed worker branch import (`tandem/<sid>/<branch>`), `message_subagent`, `get_usage`, Codex model list. No mbox needed; verified with FT-3b and font-hand packs.
 7. Ledger follow-through: UA-P clean-checkout binary handoff and offline measurements as noted below; UD-Z greyscale contact grid and distinct interaction loops; UT-11 browser transition acceptance (all three handlers already call `markNavigation` in `a4a7498`). FT-G2 remains an optional player playtest.
 
@@ -40,6 +42,7 @@ Program: [ux-program](ux-program.md). Log: [ux-program-log.md](ux-program-log.md
 - Decisions in ux-decisions-review.md (UX-G1 anchors, Pell's hat, handwriting face, forward-to-map plate, rotate prompt).
 
 ## Rough edges
+- Credits paused status text can overlay a crest at the bottom of the phone viewport. Pointer release outside the roll and reduced-motion emulation still need a browser with those controls.
 - Subagents spawned through `spawn_subagent` have no worktree isolation: Claude packs use prepared worktrees `.claude/worktrees/pack-<x>`; Tandem Git workers (`git: true`, any runner) use clones and arrive as `tandem/<sid>/<branch>` (no mbox needed; the mbox is only the CLI fallback). Message workers with `message_subagent`; check `get_usage` before fanning out.
 - Codex has no network unless spawned with `network: true` (Tandem setting defaults to Never): the orchestrator uploads masters (`rclone copyto --s3-no-check-bucket`, sha-verify with `rclone cat | shasum -a 256`). `MASTERS.json` merges: union on `file`, keep order, append only; run `pnpm exec biome format --write art-src` before the gate.
 - Heavy tests (lab-variants, generator EN-2, boardLayout, ink-sentence, inkedPage districtMarks) time out under load: run the gate alone, rerun the named failures with `--testTimeout=400000`.
