@@ -109,7 +109,7 @@ function enter(f: Fixture, req: FixtureRequest, deps: LoaderDeps): void {
   f.setup?.(game, { threshold, step: req.step });
 }
 
-/** Loads one fixture: save, setup, route via `go(…, {replace:true})`, then `expect` and `taps`. */
+/** Loads a fixture's save and setup, enters its route and waits for the requested visible state. */
 export async function runFixture(req: FixtureRequest, deps: LoaderDeps): Promise<FixtureResult> {
   const root = deps.doc.documentElement;
   root.style.filter = req.grey ? 'grayscale(1)' : '';
@@ -126,13 +126,19 @@ export async function runFixture(req: FixtureRequest, deps: LoaderDeps): Promise
   const f = FIXTURES[req.name];
   try {
     enter(f, req, deps);
+    const params = { ...f.params, ...(req.step === null ? {} : { step: String(req.step) }) };
+    go(f.route, Object.keys(params).length ? params : undefined, { replace: true });
+    const why = await settle(deps.doc, f.expect, f.taps ?? [], deps.timeoutMs);
+    if (why !== null) return fail(why);
+    if (f.afterTaps) {
+      f.afterTaps.setup(deps.game, { threshold: deps.threshold, step: req.step });
+      if (!(await waitForTestid(deps.doc, f.afterTaps.expect, deps.timeoutMs))) {
+        return fail(`"${f.afterTaps.expect}" never mounted after taps`);
+      }
+    }
   } catch (e) {
     return fail(e instanceof Error ? e.message : String(e));
   }
-  const params = { ...f.params, ...(req.step === null ? {} : { step: String(req.step) }) };
-  go(f.route, Object.keys(params).length ? params : undefined, { replace: true });
-  const why = await settle(deps.doc, f.expect, f.taps ?? [], deps.timeoutMs);
-  if (why !== null) return fail(why);
   root.dataset.fixtureState = 'ready';
   return { ok: true, id: f.id };
 }

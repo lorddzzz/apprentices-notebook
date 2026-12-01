@@ -1,17 +1,32 @@
 import { newSave } from '$engine';
 import type { Fixture } from '../fixtures';
 import { RECIPE_SEED } from '../recipes';
+import { idleFight, pellRightCast, seamFightSave } from './fightFixtures';
 
 /**
- * FT-17/19 fixtures: a chain frozen part-way through its playback, in the Lab (the Lab plays a
- * scenario's authored demo through the real animation; `step` is FT-3's `freezeAt` ordinal).
- * Own file; registered in `fixtures.ts` with one spread. The Lab hands the session the
- * profile's `named` list, so a fresh save sees these results as firsts.
+ * FT-17–19 fixtures: chains frozen part-way through playback, from a Lab demo or a real trip
+ * cast. `step` is the one-based visible ordinal. A fresh Lab save sees these results as firsts.
  */
 
-export type PlaybackFixtureId = 'fight-chain' | 'fight-burst-beat' | 'fight-first-beat';
+export type PlaybackFixtureId =
+  | 'fight-chain'
+  | 'fight-burst-beat'
+  | 'fight-first-beat'
+  | 'fight-busy'
+  | 'fight-log-sheet';
 
 const lab = (scenario: string, step: number) => ({ scenario, demo: '1', step: String(step) });
+
+const frozenCast: NonNullable<Fixture['setup']> = (game, { step }) => {
+  const session = idleFight(game);
+  const ordinal = step ?? 3;
+  void session.dispatch(pellRightCast(session.state));
+  session.playback.freezeAt(ordinal);
+  if (session.readout?.n !== ordinal) {
+    session.skip();
+    throw new Error(`Pell's cast has no playback step ${ordinal}`);
+  }
+};
 
 export const PLAYBACK_FIXTURES: Record<PlaybackFixtureId, Fixture> = {
   'fight-chain': {
@@ -37,5 +52,24 @@ export const PLAYBACK_FIXTURES: Record<PlaybackFixtureId, Fixture> = {
     save: () => newSave(RECIPE_SEED),
     expect: 'beat-card',
     note: 'Oil then Spark frozen at shown step 6: the beat card for the Fire result; it is gold only when the save has not named it yet.',
+  },
+  'fight-busy': {
+    id: 'fight-busy',
+    route: 'trip',
+    save: seamFightSave,
+    setup: frozenCast,
+    expect: 'readout',
+    note: 'The Seam first fight during Pell’s cast, frozen at step 3 by default. The fight controls are inert, with the readout and Skip available.',
+  },
+  'fight-log-sheet': {
+    id: 'fight-log-sheet',
+    route: 'trip',
+    save: seamFightSave,
+    setup: idleFight,
+    expect: 'end-turn',
+    taps: ['log', 'log-sheet'],
+    // The Field notes button is disabled once the cast starts.
+    afterTaps: { setup: frozenCast, expect: 'readout' },
+    note: 'Field notes open over Pell’s frozen cast. The log contains the same event as the readout and board marker.',
   },
 };

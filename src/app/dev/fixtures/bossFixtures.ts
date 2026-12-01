@@ -2,6 +2,7 @@ import { DISTRICT_IDS, type DistrictId } from '$data';
 import { pushOn, type SaveData } from '$engine';
 import type { Fixture } from '../fixtures';
 import { fightSave, openProfile, tripAfter } from '../recipes';
+import { idleFight } from './fightFixtures';
 
 /**
  * Pack D fixtures (FT-21..FT-23): a boss room, two rival rooms, and the fight's two endings. Own
@@ -25,18 +26,12 @@ function roomSave(district: DistrictId, index: number): SaveData {
   return { ...base, trip };
 }
 
-/** The room's intro would still be playing when the fixture mounts: skip it, so the fight is idle. */
-const idle: Fixture['setup'] = (game) => {
-  game.ensureBattle();
-  game.battle?.skip();
-};
-
 export const BOSS_FIXTURES: Record<BossFixtureId, Fixture> = {
   'fight-boss': {
     id: 'fight-boss',
     route: 'trip',
     save: () => roomSave('seam', 3),
-    setup: idle,
+    setup: idleFight,
     expect: 'boss-header',
     note: "The Seam heart (room 4, the arena): the marginalia, a true boss. Its name and HP in the header's second line, the large figure on its one outlined cell, headroom above the top row.",
   },
@@ -44,7 +39,7 @@ export const BOSS_FIXTURES: Record<BossFixtureId, Fixture> = {
     id: 'fight-rival',
     route: 'trip',
     save: () => roomSave('canals', 3),
-    setup: idle,
+    setup: idleFight,
     expect: 'boss-header',
     note: "Lampwater room 4: Lamplighter, a rival that is not boss-flagged. The rival header (tap opens the rival sheet) and its tricks over the board's top edge.",
   },
@@ -52,7 +47,7 @@ export const BOSS_FIXTURES: Record<BossFixtureId, Fixture> = {
     id: 'fight-rival-boss',
     route: 'trip',
     save: () => roomSave('inkQuarter', 4),
-    setup: idle,
+    setup: idleFight,
     expect: 'boss-header',
     note: 'Verloren Corner heart: the Postmaster, a boss-flagged rival. It gets the rival header, not the boss one, on the normal 128×176 figure.',
   },

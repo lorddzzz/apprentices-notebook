@@ -62,7 +62,8 @@ import {
  * UF-4 / C8: dev-only state fixtures, opened at `#/fixture?name=<id>[&step=n][&grey=1]`. Each
  * builds its save from engine calls (never from recorded JSON or `tests/`), so a save-version bump
  * cannot rot it. The loader (`loader.ts`) puts the save in a memory backend, runs `setup` for
- * state a save cannot hold, enters `route` and waits for `expect` before tapping `taps`.
+ * state a save cannot hold, enters `route` and waits for `expect` before tapping `taps`. A fixture
+ * can then set up and wait for a final state with `afterTaps`.
  */
 
 export type FixtureId =
@@ -107,6 +108,8 @@ export interface Fixture {
   expect: string;
   /** Testids clicked in order once `expect` has mounted. */
   taps?: string[];
+  /** Optional second setup and visible-state check once the taps have run. */
+  afterTaps?: { setup: NonNullable<Fixture['setup']>; expect: string };
   note: string;
 }
 

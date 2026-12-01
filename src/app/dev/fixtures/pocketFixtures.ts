@@ -1,6 +1,6 @@
-import { memberById } from '$engine';
 import type { Fixture } from '../fixtures';
-import { doorwaySave, fightSave, midProfile } from '../recipes';
+import { doorwaySave } from '../recipes';
+import { idleFight, pellRightCast, seamFightSave } from './fightFixtures';
 
 /**
  * Pack E fixtures (FT-24..FT-27): the pocket notebook open over the Seam's first fight (one
@@ -15,20 +15,10 @@ export const POCKET_FIXTURES: Record<PocketFixtureId, Fixture> = {
   'pocket-sheet': {
     id: 'pocket-sheet',
     route: 'trip',
-    save: () => fightSave('seam', midProfile()),
+    save: seamFightSave,
     setup: (game) => {
-      game.ensureBattle();
-      const session = game.battle;
-      if (!session) throw new Error('The fight did not start');
-      session.skip();
-      const spell = memberById(session.state, 'draughtsman').spells[0];
-      if (!spell) throw new Error('Pell has no spell to cast');
-      void session.dispatch({
-        type: 'cast',
-        unit: 'draughtsman',
-        spell: spell.key,
-        aim: { kind: 'dir', dir: 'right' },
-      });
+      const session = idleFight(game);
+      void session.dispatch(pellRightCast(session.state));
       session.skip();
     },
     expect: 'end-turn',
