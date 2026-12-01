@@ -17,11 +17,13 @@ Reference crops are reproducible from `docs/design/art-studies/`. Coordinates ar
 | Lampwater paint | `lampwater-v2.png` | 30, 252, 398, 350 | `df73b53bdb77908df7227852925f93d4c1476a59bc3a69f736723c4606c47c65` |
 | Seam paint and architecture | `seam-v2.png` | 21, 230, 810, 1025 | `0c22314c709cbb855a353571ac5a5b3be1d00eb03d2fb68e03baf90f77cb6e16` |
 
+Processed pilot assets are preserved in the local tag `ref/ua-pilot` (commit `d24182b`). The original observations below precede the processing results.
+
 ## Source inspection
 
 - All four PNGs decode. Pell contains 1,097,745 fully transparent pixels and 444,171 pixels with alpha at least 250. Its maximum alpha is 254. The tile and scene PNGs are opaque.
-- Floor A and B differ by a mean of 3.36 out of 255 per RGB channel at corresponding perimeter pixels. Only 18 of 5,012 perimeter pixels match exactly. The 128×128 self-tiling and mixed-neighbor checks are pending.
-- Processing depends on UA-2 and UF Pack 0b. Ground-contact placement, alpha edge review on light and dark tiles, shared tile edges, role-sized WebPs, sidecars and lossless masters, the contact sheet, clean-checkout binary handoff, phone-size review, Git growth and offline install measurements are pending. The table reports native PNG sizes only.
+- Floor A and B differ by a mean of 3.36 out of 255 per RGB channel at corresponding perimeter pixels. Only 18 of 5,012 perimeter pixels match exactly. The processed A/B pairing is described below.
+- The table above reports native PNG sizes. See Processing results below for ground contact, edges, decoded roles and shipped bytes. Remaining display, clean-checkout and offline checks are tracked in the [UX handoff](../../docs/plans/ux-program-status.md).
 
 ## Generation prompts
 

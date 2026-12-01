@@ -1,12 +1,12 @@
-# Floors design: the owed ground tiles (Thermae, drawn page)
+# Painted ground tiles for Thermae and drawn pages
 
-For the art worker (Codex Sol high, `image_gen.imagegen`, no network, host sharp via `NODE_PATH`). Work through §6 top to bottom and keep going until the queue in §5 is done. Written 2026-11-29 at main `1596238`.
+The nine tiles from this study shipped in `f76637e`. The measurements and recipe below document the design at its starting commit, `1596238`.
 
-Read first: [style-sheet §3 and §10](style-sheet.md), [recipes/floor-set.md](recipes/floor-set.md), [codex-probe-2026-11-28.md](codex-probe-2026-11-28.md), [ux-art-briefs.md](../plans/ux-art-briefs.md) §0 (Codex recipe) and §1 (preamble). Where this doc and the floor-set recipe disagree on `--tile`/`--edge-from`, this doc wins (§2 explains why).
+Use the [style sheet](style-sheet.md), [floor recipe](recipes/floor-set.md) and [worker handoff](../plans/ux-art-briefs.md) for future edits. For jointed stone, §2 explains the chosen edge treatment.
 
-## 1. What is missing
+## 1. Initial inventory at 1596238
 
-`src/assets/art/tiles/*` on main, compared with the M–T briefs, the UA plan and the program status:
+The original `src/assets/art/tiles/*` inventory, compared with the M–T briefs, the UA plan and the program status:
 
 | ArtId | District | Exists | Missing and why |
 |---|---|---|---|
@@ -161,21 +161,9 @@ Square material sample for a game texture, strict overhead orthographic view, fi
 5. No text, pseudo-lettering, marks or grid at native size.
 6. Thermae only: b–d sit with the existing `floor-a` without `floor-a` standing out. Do not replace `floor-a`: it is wired and shipped.
 
-## 8. Hand-off, commit, report
+## 8. Handoff
 
-- **Raws** go to `/tmp/floors-raw/` (the Codex sandbox cannot write `~/art-raw-staging`; the orchestrator copies them there):
-  - skins, prompts, the per-tile PNGs (these are the **masters**, 128 px as in cartographers);
-  - `floors.cjs`, `ship.sh`, `sheets/`;
-  - `MANIFEST.md`: one line per asset with its verdict, numbers, run count, and whether it is skin or procedural.
-- **No `MASTERS.json` record is committed unless its master upload succeeded.** The Codex sandbox has no network, so a Codex worker commits **no** `src/assets/art`, `art-src` or contact-sheet files: it hands off raws only, with `ship.sh`. A runner with network (orchestrator or a Claude pack) does the shipping:
-  1. creates a worktree on branch `art/floors`;
-  2. runs `ship.sh`;
-  3. uploads each master with the `rclone copyto` line `process.mjs` prints, and checks the sha256 against `MASTERS.json`;
-  4. runs `pnpm art:check && pnpm art:sheet bathhouses && pnpm art:sheet inkedPage`, then repeats the visual check in §7;
-  5. commits explicit paths per ux-art-briefs §1 COMMIT: `art(floors): UA-21 UA-26 <n> floors`. Paths: `src/assets/art/tiles/{bathhouses,inkedPage}/…`, `art-src/tiles/…`, `art-src/MASTERS.json`, `docs/art/contact/{bathhouses,inkedPage}.png`;
-  6. writes `/tmp/floors.mbox` with `git format-patch --binary`.
-- **Keep going** (§0 point 4): do not stop while queue items are unfinished. Save each step's output to `/tmp/floors-raw` immediately.
-- **Report** once, per §1 REPORT, under 250 words. Give ArtIds done against the 9 (8 required plus 1 optional), skin or procedural per set, the §7 results with lattice and within numbers, rejects, and the exit reason if you stopped early.
+The accepted set comprised nine ground assets. For later corrections, use the [current art handoff](../plans/ux-art-briefs.md).
 
 ## 9. `floors.cjs` (tested 2026-11-29; save outside the repo)
 

@@ -1,6 +1,6 @@
 # Art review checklist
 
-The one list the orchestrator and the Gallery art page (UF-7) use to accept an art pack. Source: [ux-art-plan.md](../plans/ux-art-plan.md) §7. Rules: [style-sheet.md](style-sheet.md).
+The one list the orchestrator and the Gallery art page (UF-7) use to accept an art pack. Source: [UX art plan](../plans/ux-art-plan.md). Rules: [style-sheet.md](style-sheet.md).
 
 ## Per pack (before merge)
 

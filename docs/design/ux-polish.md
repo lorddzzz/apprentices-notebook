@@ -1,6 +1,6 @@
 # UX and UI polish (the visual pass)
 
-> **Status: In progress** (started 2026-11-24). Step 1 done: the starting state is documented here and on the *UX-and-UI-polish* whiteboard. Step 2 (direction, art route, fight camera, map) decided 2026-11-25, see §0 and §5; art bible v1.0 and screen studies on the board (§7–§8). Step 3 (system round and screen families) is planned as one build program, 2026-11-26: [ux-program.md](../plans/ux-program.md), with the decisions to review in [ux-decisions-review.md](../plans/ux-decisions-review.md). Next: UF Pack 0a and the UA art pilot. Roadmap: BL-135. Builds on [study-layout.md](study-layout.md) (BL-134, the first piece of this work).
+> **In progress · BL-135.** The seven screen and art plans are in close. Sections 1–3 preserve the pre-redesign baseline. See the [current handoff](../plans/ux-program-status.md) for remaining work and verified builds.
 
 ## Why now
 
@@ -25,7 +25,7 @@ The main feature set is built (every plan in [ROADMAP.md](../ROADMAP.md) §2.3 i
 | Fight camera | **High 3/4 on a square grid**: ground from above, square cells; units and props drawn standing at a high 3/4 angle with a short shadow (Claude's call at the player's request; tune by playing) | ~58 px cells at 375 px stay tappable (isometric would be ~29 px tall); intents stay on rows and columns; square tiles generate consistently |
 | Map | **The owner's hand-drawn map** of Halvemeer as a generated illustration, with a vector layer for nodes, paths and state (player) | Fits the found-notebook story; progress needs no new art |
 
-Tokens, motion details and the art route are **open** and go through design rounds (`design-round` skill).
+The shipped token, motion and art contracts are summarized in the [program](../plans/ux-program.md).
 
 ## 1. Starting state: screens
 
@@ -77,17 +77,9 @@ Judged from the captures. These are starting hypotheses for design rounds, not d
 9. **Rune art** is uneven: BL-100 lists runes still to redraw.
 10. **Dev and late screens** (Lab, Gallery, Threshold without state) should be styled as intentional or kept out of the player's path.
 
-## 4. Process
+## 4. Implementation
 
-1. **Baseline** (done): this doc, the board, the roadmap row.
-2. **Direction round:** one overall look (what carries across screens: the notebook, the study, the city), with 2–3 mood options on the board.
-3. **System round:** tokens (type, colour, spacing, elevation), header and navigation pattern, buttons, cards, sheets, empty states, motion rules.
-4. **Screen families**, in order of how often the player sees them: Fight (board, bottom stack), Study leftovers, Loot / Crossroads / end-of-trip, Map, Codex / Bench / Desk, ending screens, Lab / Gallery.
-5. Each family: sketch on the board, a plan in `docs/plans/`, build with the `implement` skill, a 375×812 check with screenshots (`verify` skill).
-
-**Planned 2026-11-26:** steps 3–5 became one program of seven plans (foundations, art, fight, home, trip, districts, ending) in [ux-program.md](../plans/ux-program.md). The system round's choices (tokens, header variants, buttons, sheets, motion, fonts) are Proposals in [ux-foundations-plan.md](../plans/ux-foundations-plan.md); the player reviews them in [ux-decisions-review.md](../plans/ux-decisions-review.md).
-
-Capture more states as the work needs them (crossroads, wiped, drawing table, handover, credits, dark mode if any).
+The program covers foundations, art, fight, home, trip, districts and ending. The subsystem index and shared acceptance rules are in the [program](../plans/ux-program.md).
 
 ## 5. Direction (decided 2026-11-25)
 
@@ -112,21 +104,13 @@ Drawn on the whiteboard, section 5, as five levels from the top down. Options no
 
 **L5 Whole-game structure** (*Proposal*):
 - Home is hub and spoke: Study, with Bench, Desk and Codex as places in the room; the homecoming page and the ending happen at the desk.
-- A trip is one way: Map and set out → Fight ⇄ Loot → Crossroads → Cleared / Wiped → homecoming page. A pocket notebook sheet opens from any trip screen (lattices, log, codex lookup; editing only in quiet rooms).
+- A trip is one way: Map and set out → Fight ⇄ Loot → Crossroads → Cleared / Wiped → homecoming page. A pocket notebook sheet opens from any trip screen (lattices, log, codex lookup; a link to the Study editor in legal quiet doorways).
 - Fight readability in five layers, bottom to top: district scene (muted), tiles and materials (told apart by shape, not colour alone), units (silhouettes, side shown by a rim), tactical overlay (never themed), brief FX. Each district passes a greyscale and squint check.
 - Every screen has one job and one primary action (table on the board).
 - Lab, Gallery and settings sit outside the fiction behind the ⋯ menu.
 
 **L5b Art, camera, map** (board, section 5): the decisions above, plus a *Proposal* for keeping generated art one game: a style sheet in `docs/art/` (palettes per world and district, light from top left, anchor images), the prompt and seed kept beside every asset, fixed sizes (tile 128 px, units about 1.3 cells tall, scenes 750×1624), WebP precached with a per-district budget, placeholder art first, and a greyscale and squint check per district.
 
-## 6. Open questions
+## 6. Screen decisions
 
-- Font faces (OFL, self-hosted): serif EB Garamond or Alegreya; script Pinyon Script for titles and the owner's hand; a plainer hand for notes. Pick from a rendered sample in the system round.
-- Screen layouts: a first draft of every screen is on the board, section 6 (2026-11-25, subagent proposal: 375×812 frames with layout, art and build notes). Refined per screen family. Open points from it:
-  - Where the pocket notebook opens (proposal: an icon in the city header next to ⋯).
-  - Codex, Bench and Desk as objects in the attic strip, or kept as icons.
-  - The crossroads primary: Push on (proposal) or Go home.
-  - "See the last turn" on Wiped needs the last turn kept in the save.
-  - A Motion setting (Normal / Quick) in the ⋯ menu; Lab and Gallery in dev builds only.
-  - One homecoming scene per district, or one shared.
-  - Capture Threshold, Crossroads, Cleared, Wiped, Drawing table, Handover and Credits from a late save before polishing them.
+The pocket opens from the city header. It shows read-only lattices and links to the field Study in a legal quiet doorway. The Study strip exposes room objects as the corresponding rooms unlock. Wiped’s final board lives in memory. Motion lives in device preferences. Lab is available in release and Gallery is available in dev mode. The shared homecoming scene takes a district tint. [Decision record](../plans/ux-decisions-review.md)

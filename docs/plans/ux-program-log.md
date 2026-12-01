@@ -8,7 +8,7 @@
 | UA-1, UA-2 | 89b1f39, bcae482 | Sonnet / high | 0 | ~8% | style sheet + review checklist + recipes; process.mjs/sheet.mjs/selftest (figure ground point, halo, role fail, A–D check); sharp 0.35.5 |
 | UF-11, UF-12, UF-13 | 5554332..259f986 | Sonnet / high | 0 | ~9% | device prefs, MenuSheet (R4), stamp out of App.svelte; main.ts import added by orchestrator |
 | FT-4 (FT Pack 0b) | 6f76e9e | Codex Sol / high | 0 | ~3% Codex | fightArt.ts, fightTheme, crestFor; 7 tests; crestSnippet got optional props (accepted) |
-| UA-P (processing) | see git log art(pilot) | Codex Sol / high (CLI) | 0 | ~25% Codex 5h | processed 4 pilot sources; tooling worked, sidecar gaps noted; generation half was done earlier by the player |
+| UA-P (processing) | `ref/ua-pilot` / `d24182b` | Codex Sol / high (CLI) | 0 | ~25% Codex 5h | processed 4 pilot sources; tooling worked, sidecar gaps noted; generation half was done earlier by the player |
 | FT-1, FT-2, FT-3, FT-3b | 2912ae1..7a955df (+FT-3b) | Codex Sol / high | 0 | ~25% Codex | projectBatch/firsts, hold table, input routing; 35 tests; FT-3b done by orchestrator (prefs guard for fake document) |
 | UA-7, UA-8 (B2) | see git log art(anchors-2) | Codex Sol / high | 0 | ~10% Codex | map plate + Sestante anchors; 237 KB accepted; orchestrator looked at the sheet, looks right |
 | UA-3..UA-6, UX-G1 (B1) | see git log art(anchors-1) | Codex Sol / high | 0 | ~25% Codex | 28 scratch anchors, 453 KB; two generation retries (Hanneke shadow/hook, vent brackets); 10 UX-G1 views |
@@ -48,10 +48,15 @@
 | UE-4, UE-5, UE-6 (Pack B) | merge of build/pack-ueb | Sonnet / medium | 0 | ~4% | dev gate (flow.ts), Lab, Gallery 14 parts; autofixer on trimmed copies; grey filter on district board unchecked |
 | UA-21/26 floors (Codex Sol high, orchestrator shipped) | art/floors merge | Sol 6.2 high | 0 | ~7% Codex | 9/9; sharp layout + image-tool grain, no --tile; Codex sandbox has no network so orchestrator ran ship.sh + upload |
 | UX-N3 | see git log for UX-N3 | Codex | 0 | — | Shipped A–D selection, outward border rotation and shared/vector fallbacks. Added selection and rendered SVG tests. |
-| Credits controls (UE-Z4 follow-up) | `529f5c1`, `d9ca511` (worker) | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
-| Shared Sheet focus (UE-Z4 follow-up) | `2a71ce9` (worker) | Sonnet / medium | 0 | — | Keyboard focus wraps in the active panel. Phone Set out and desktop household stack restore focus and dismiss correctly. Fast gate and targeted component tests passed. |
-| Underjoin map ink (UE-Z2b follow-up) | `e8a05a6` (worker) | Sonnet / medium | 0 | — | Registered the artwork against stair state; first Seam heart adds one fresh marker without adding a node. Kept original golden formatting. Phone first visit, revisit and zero-art fallback checked. Whole-file Svelte autofixer unavailable in parent. |
-| Threshold save import (UE-Z4 follow-up) | `1522d1c`, `e9823e3` (worker) | Sonnet / medium | 1 | — | Rebuilds the live lock room and intro after a successful paste. Invalid paste preserves the session. App regression and phone replay cover stale party and normal Retry. Whole-file Svelte autofixer not run. |
+| Credits controls (UE-Z4 follow-up) | `3991fa8` | Sonnet / medium | 1 | — | Keyboard Pause/Resume and scroll, pointer cleanup. Fast gate and both Credits test files passed. Phone and desktop Preview evidence in the close folder. |
+| Shared Sheet focus (UE-Z4 follow-up) | `2feb625` | Sonnet / medium | 0 | — | Keyboard focus wraps in the active panel. Phone Set out and desktop household stack restore focus and dismiss correctly. Fast gate and targeted component tests passed. |
+| Underjoin map ink (UE-Z2b follow-up) | `db917c2` | Sonnet / medium | 0 | — | Registered the artwork against stair state; first Seam heart adds one fresh marker without adding a node. Kept original golden formatting. Phone first visit, revisit and zero-art fallback checked. Whole-file Svelte autofixer unavailable in parent. |
+| Threshold save import (UE-Z4 follow-up) | `42d0f9e` | Sonnet / medium | 1 | — | Rebuilds the live lock room and intro after a successful paste. Invalid paste preserves the session. App regression and phone replay cover stale party and normal Retry. Whole-file Svelte autofixer not run. |
+| UE-Z5 | `fffc006` | Parent | 0 | — | Usage inventory below. Keep live aliases and both components. |
+
+The 2026-11-26 plan reviews, retired pack briefs and 2026-11-29 retrospective are available in Git at `42d0f9e:docs/plans/`.
+
+UA-P’s original pilot-only clean-checkout and phone checks were outstanding at replanning. Their delivery criteria now use production assets in the final clean-checkout, phone and installed-offline passes.
 
 ## Usage readings
 

@@ -1,6 +1,6 @@
 # Handwriting below 20 px
 
-The [UX program default](ux-program-status.md) is EB Garamond Italic for small notes. In `src/ui/theme.css`, `--font-hand-small` aliases the existing serif stack. Pair it with `font-style: italic` to select the shipped italic face. The two switches below already had that style.
+The [UX program default](ux-decisions-review.md) is EB Garamond Italic for small notes. In `src/ui/theme.css`, `--font-hand-small` aliases the existing serif stack. Pair it with `font-style: italic` to select the shipped italic face. The two switches below already had that style.
 
 The baseline had 33 uses of `var(--hand)` in `src/`. This audit lists the 19 below 20 px, including inherited sizes and SVG text. Sizes come from the current source and the browser's usual 16 px default where noted. Paths are relative to `src/ui/`.
 

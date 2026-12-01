@@ -15,7 +15,7 @@ Art tooling (UA-2, UA-D9). Plain Node >= 24 ESM on `sharp` (a direct devDependen
 - `--root <dir>` changes the repo root (used by the selftest and for a proof in a temp root).
 - Masters (UA-D15, D4 ruling): the raw source is **not copied into Git**. The processor appends its path, size, SHA-256 and archive key to `art-src/MASTERS.json` and the sidecar, then prints the `rclone copyto` command. **Upload it** (the record is not true until you do). `--masters git` is the switch back: a lossless `art-src/<ArtId>.master.webp` is committed instead.
 
-## Options (the shape in ux-art-briefs §1)
+## Processor options
 
 `--role` `--size WxH` `[--alpha]` `[--ground-contact x,y]` `[--height h]` `[--baseline 160]` `[--draw-height 150]` `[--slice t,r,b,l]` `[--bbox x,y,w,h]` `[--tile]` `[--edge-from tile.webp]` `[--focal fx,fy]` `[--defringe]` `[--allow-halo]` `[--quality n]` `[--pack p] [--screen s] [--model m] [--generation-id g] [--prompt-file f] [--ref path]… [--set key=value]…`. `art:process --help` lists all.
 

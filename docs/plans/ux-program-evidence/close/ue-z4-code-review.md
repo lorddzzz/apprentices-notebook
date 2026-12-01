@@ -2,6 +2,8 @@
 
 Base: `235d837a` (pre-program, last commit before the UX build program landed) → `dbbdbdc5`. Branch `build/ue-z4`. Read-only review: no production code changed, no sims, no browser runs (those stay with UE-Z2b/c). Findings are from reading the diff; none were reproduced in a browser.
 
+On main, `3991fa8` addresses Credits findings 1–3 and `2feb625` addresses Sheet findings 6–7. Browser coverage and remaining input gaps are recorded in the [Credits check](ue-credits-pause.md) and [Sheet check](ue-sheet-focus.md). The [routes follow-up](ue-z4-routes-review.md) adds coverage of the trip screens. The findings below describe the reviewed build.
+
 ## Coverage
 
 | Subsystem | Status |

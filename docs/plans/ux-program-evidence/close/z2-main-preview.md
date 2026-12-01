@@ -2,6 +2,8 @@
 
 Source `edf8b20` (same app code as `dbbdbdc`). Tandem Chromium phone preset, 375 × 812 CSS pixels, touch on. The player-approved `dev-alt` and `dev-alt2` instances were ready in the parent chat. The Claude worker sessions separately returned `approval_required`, and have no screenshots.
 
+The focus leak and double Escape below were reproduced before the shared Sheet fix. Both passed on main after `2feb625`. [Post-fix focus checks](ue-sheet-focus.md)
+
 | Check | Observed |
 |---|---|
 | Fresh Map → The Seam → Set out | Painted map visible. The Seam node opens a `Set out?` dialog, with three party members and their inscribed spells. Tapping Set out opens the Seam battle board. [Screenshot](z2b-main-set-out.png) |
