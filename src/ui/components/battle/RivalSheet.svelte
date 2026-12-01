@@ -77,7 +77,8 @@
   }
   .plan {
     margin: 0 0 var(--space-1);
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 18px;
     line-height: 1.3;
     color: var(--accent);

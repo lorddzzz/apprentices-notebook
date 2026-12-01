@@ -98,7 +98,8 @@
     line-height: 1.3;
   }
   .note {
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 16px;
   }
   .tag {

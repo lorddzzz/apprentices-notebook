@@ -52,7 +52,8 @@
   }
   .none {
     margin: 0;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     color: var(--ink-soft);
   }
 </style>

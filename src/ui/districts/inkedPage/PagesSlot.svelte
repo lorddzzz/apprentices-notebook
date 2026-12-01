@@ -64,7 +64,6 @@
     min-height: 44px;
     margin: 0;
     padding: 2px 4px;
-    font-family: var(--hand);
     color: var(--ink);
     background: none;
     border: 0;
@@ -72,6 +71,8 @@
     cursor: pointer;
   }
   .name {
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 17px;
     line-height: 20px;
   }

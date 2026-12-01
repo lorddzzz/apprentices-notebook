@@ -139,13 +139,15 @@
     margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 18px;
   }
   .gifts li {
     padding: var(--space-1) 0;
   }
   .gifts em {
+    font-style: normal;
     color: var(--ink-soft);
   }
   .actions {

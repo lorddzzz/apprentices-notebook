@@ -39,7 +39,8 @@
     list-style: none;
   }
   li {
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 19px;
     color: var(--ink);
   }
@@ -51,7 +52,8 @@
   }
   .quiet {
     margin: 0;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 19px;
     color: var(--ink-soft);
   }

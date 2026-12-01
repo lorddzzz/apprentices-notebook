@@ -86,7 +86,8 @@
     flex: none;
     max-width: 58%;
     overflow: hidden;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 15px;
     text-overflow: ellipsis;
     white-space: nowrap;

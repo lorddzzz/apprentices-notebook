@@ -122,10 +122,10 @@
     {#if notch !== null}
       <path d="M20 0.5 15.5 6.5h9z" fill={glyphFrame} transform="rotate({notch} 20 20)" />
     {/if}
-    <text x="20" y="27" text-anchor="middle" font-size="18" fill={glyphFrame} font-family="var(--hand)">{initial}</text>
+    <text class="tile-initial" x="20" y="27" text-anchor="middle" font-size="18" fill={glyphFrame}>{initial}</text>
   {:else if !rune}
     <circle cx="20" cy="20" r="16" fill="none" stroke={frameColor} stroke-width="2" stroke-dasharray="4 3" />
-    <text x="20" y="26.5" text-anchor="middle" font-size="18" fill={frameColor} font-family="var(--hand)">?</text>
+    <text x="20" y="26.5" text-anchor="middle" font-size="18" fill={frameColor}>?</text>
   {:else}
     {#if frameRole === 'source'}
       <circle cx="20" cy="20" r="16.5" fill="var(--parchment)" stroke={frameColor} stroke-width="2.5" />
@@ -160,7 +160,7 @@
         />
       </g>
     {:else}
-      <text x="20" y="26.5" text-anchor="middle" font-size="18" fill="currentColor" font-family="var(--hand)">{initial}</text>
+      <text x="20" y="26.5" text-anchor="middle" font-size="18" fill="currentColor">{initial}</text>
     {/if}
 
     {#if stacked && madeMethod}
@@ -189,5 +189,13 @@
   }
   .dim {
     opacity: 0.35;
+  }
+  text {
+    font-family: var(--font-hand-small);
+    font-style: italic;
+  }
+  .tile-initial {
+    /* Accented italic capitals can touch the folded corner. */
+    font-style: normal;
   }
 </style>

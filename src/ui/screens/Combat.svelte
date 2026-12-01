@@ -98,7 +98,8 @@
   .failed button {
     min-width: 96px;
     min-height: 44px;
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 18px;
     color: var(--ink);
     background: none;

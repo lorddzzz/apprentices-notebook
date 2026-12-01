@@ -98,7 +98,8 @@
     margin: 0;
     padding: 0 var(--space-1);
     min-height: var(--tap);
-    font-family: var(--hand);
+    font-family: var(--font-hand-small);
+    font-style: italic;
     font-size: 17px;
     color: var(--ink);
     background: none;
