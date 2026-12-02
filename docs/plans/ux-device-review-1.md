@@ -43,4 +43,23 @@ Packs A, B and D own disjoint files. Pack C owns only art. The strip's content (
 
 ## State
 
-Filled in as the packs report. Evidence goes in `docs/plans/ux-program-evidence/device-review-1/`.
+Evidence is in `docs/plans/ux-program-evidence/device-review-1/` (`a-`, `b-`, `c-`, `d-` prefixes).
+
+| Pack | Findings | Commit on `main` | Model / returns | Notes |
+|---|---|---|---|---|
+| C art | 10 | `c432a13`, then `DR1-C2` (strip text is ink) | Codex Sol 6.2 medium / 0 | Master re-uploaded, remote SHA-256 matched `c58cbda1…`. The old master at the same key is overwritten |
+| A bugs | 1, 2, 3, 4 | `ca2059c` | Sonnet high / 0 | `FIGHT_BUDGET.stack` 200 → 208; Study safe-area wood checked with an emulated 34 px inset only |
+| D fight, Bench, Set-out | 12, 13, 14 | `94c3881` | Sonnet high / 0 | Last Set-out tweak had no screenshot; greyscale check not run |
+| B Study and Pocket | 5, 6, 7, 8, 9, 11 | `e1a06c8` | Sonnet high / 0 | Headless Chrome (Preview approval did not register); autofixer only on two files; pocket seen with a 3-rune chain only |
+
+**Not verified on a device:** every item. Screenshots are browser captures at 375×812; the real iPhone (safe areas, touch, the bottom band) is the player's next check.
+
+## Follow-ups found while reviewing
+
+| # | Item | Pri |
+|---|---|---|
+| 20 | Loot status panel reads "CLEARED I / 4 · O FINDS": small-caps numerals make 0 look like the letter O and 1 like I | P1 |
+| 21 | Lampwater (5×9): the header strip hides columns A–C | P1 |
+| 22 | Pocket notebook: with three seats the tabs show icons only (names dropped) | P2 |
+| 23 | `page-frame` art has a bookmark ribbon that was stretched down the left edge (hidden in code now); redraw without it | P2 |
+| 24 | Fixtures wanted: a trip page with several firsts, a late-profile Bench, a two-spell Set-out party, a doorway Study | P2 |
