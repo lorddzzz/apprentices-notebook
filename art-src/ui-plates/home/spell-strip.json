@@ -10,23 +10,35 @@
   "groundContact": null,
   "master": {
     "path": "art-src/ui-plates/home/spell-strip.master.png",
-    "sha256": "4831dea1d9125febdd9ea7f397743cad7e8c44a10335f272f58b4e5f55241810",
-    "origSize": [2170, 725],
+    "sha256": "c58cbda12b51664facce2b398c5f6ed4b07ce81bb157a18bc7fc4536cfa5e60e",
+    "origSize": [2172, 724],
     "processor": "art-process@1",
     "quality": 80,
-    "refSha256": []
+    "refSha256": [
+      "28ebf1858f6cbc5dc7933859cd4ac03b8164c317f94153b93889a290912ad2e5",
+      "25c07b44661a79b26649939b464d4653ad191a972a3243232e1f1132697be585",
+      "dc1f7a73e9cb41d7b7e3a053f8589492c1eff8464712c7ceb20b716ded91e960",
+      "fb34a5e2650bb95357c6c6247b55e1e4222feeb65f9c6edc8b1bc4a05bb5bf19",
+      "057debc9d44c4c7bdd3904a62368b1a278ab8fcdea00ea214605ab27e195d70c"
+    ]
   },
-  "crop": "",
+  "crop": "Full native canvas fitted from 2172x724 to 2172x543 before art:process to preserve all four edges.",
   "focal": null,
   "angle": "",
   "light": "top-left",
   "palette": [],
   "model": "unexposed (Codex built-in image tool)",
-  "prompt": "Isolated wide purple ribbon plate with calm empty center and transparent background. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No lettering or pseudo-writing. Match the style, proportions and finish of the attached approved anchors. Palette: lamp #FAD48E, window #2B63A2, timber #553530, paper #F1E6CC, ink #29232E. Keep plate centers calm.",
-  "references": [],
-  "generationId": null,
+  "prompt": "Use case: stylized-concept. Isolated flat front-on game asset, a broad rectangular Study plaque cut from light honey parchment mounted flush on a thin lamp-gold timber lip. Use a 3:1 wide canvas. Make the plaque nearly fill its canvas in width and height with only a very narrow transparent margin, about 2% on each edge. Target object shape 3.2:1, comparable to a wide narrow index card, with substantial height. Strictly straight and parallel horizontal top and bottom and strictly vertical ends, four nearly square corners. Keep all surface area inside the rectangle. Use a consistently smooth, evenly lit, mid-light #DAB780 center; only barely-there matte paint grain. Restrict shading, highlights, texture details and tiny wear to the thin perimeter. Keep the long horizontal edges and the middle thirds of the vertical edges consistent in profile for nine-slice use. No shadows outside the shape. Genuine transparent surround. The first three attachments are the page frame, drawer top, and seat tab as finish references. The fourth is the retired asset for identity only, disregarding its purple hue, ribbon form, and proportions entirely. The last reference is the lamp, plaque, parchment, timber and ink palette strip in that order. Match the style, proportions and finish of the attached approved anchors as applicable. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. No glyphs, swirls, pseudo-writing, tails, curves, or scroll ends.",
+  "references": [
+    "/tmp/ux-dr1-c-raw/page-frame-ref.png",
+    "/tmp/ux-dr1-c-raw/drawer-top-ref.png",
+    "/tmp/ux-dr1-c-raw/seat-tab-ref.png",
+    "/tmp/ux-dr1-c-raw/spell-strip-ref.png",
+    "/tmp/ux-dr1-c-raw/palette-ref.png"
+  ],
+  "generationId": "exec-06ce0c19-97d6-4312-91c0-118a36f84362",
   "seed": null,
-  "date": "2026-11-27",
+  "date": "2026-12-02",
   "pack": "home",
   "slice": [32, 48, 32, 48],
   "bbox": null,
@@ -34,8 +46,9 @@
   "process": {
     "mode": "ship",
     "source": {
-      "sha256": "4831dea1d9125febdd9ea7f397743cad7e8c44a10335f272f58b4e5f55241810",
-      "size": [2170, 725]
-    }
+      "sha256": "962f7732fd83924405a61e40a9ec925339c0be0627c19a9686fc4b5ca5900389",
+      "size": [2172, 543]
+    },
+    "notes": ["defringed 8255 partial-alpha pixels"]
   }
 }
