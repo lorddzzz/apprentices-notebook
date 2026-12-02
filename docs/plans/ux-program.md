@@ -30,9 +30,9 @@ Use the handoff for the current fixture, review and Preview coverage. Run the di
 
 ### Fight fixtures and type
 
-**UF-15g, FT-18, FT-19, FT-25.** A code worker can fill the missing fixture entries `fight-aim`, `fight-confirm`, `fight-spell-sheet`, `fight-busy` and `fight-log-sheet` in `src/app/dev/fixtures/`, with visible-state assertions in the fixture tests. Reuse the existing playback, boss, rival, win/loss and pocket recipes. Readout, BeatCard, input speed/Skip and the read-only editor are implemented. Check the frozen step and log agree, first/burst beats, speed/Skip with inert controls, and seat switching without mutation. Use the quiet doorway route in the phone pass for draft preservation. Check the occupied jar/FX case. Playback and pocket implementations are in `9cdfba7` and `8c5a30c`.
+**UF-15g, FT-18, FT-19, FT-25.** All five UF-15g fixture entries are merged and reached their ready state at 375×812. The frozen Bolt step and log agreed by text, Skip restored controls, and a pocket seat switch preserved Pell’s sockets. Diagnose the Fire first-beat styling, verify live acceleration and the occupied jar/FX case, and check draft preservation through the persisted quiet-doorway route. [Phone evidence](ux-program-evidence/close/ux-20261202-fight-phone.md)
 
-The type pass can proceed independently. Apply the remaining 17 small-hand substitutions and verify glyph fit, truncation and emphasis, including the Gallery glyph row at 20 px. [Handwriting audit](ux-hand-audit.md)
+All 17 remaining small-hand substitutions are merged. The captured Gallery glyph row and The Seam boss header fit at phone size. Complete the remaining glyph fit, truncation and emphasis checks. [Handwriting audit](ux-hand-audit.md)
 
 ### Phone, routes and district readability
 

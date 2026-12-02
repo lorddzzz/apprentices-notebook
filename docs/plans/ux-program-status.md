@@ -4,6 +4,29 @@
 
 **Builds.** Local TypeScript and Svelte changes end at `467f9d0`, followed by the Cartographers matte pair art update. The last confirmed deployment in the handoff is `dbbdbdc`. GitHub CLI could not connect during the 2026-12-02 check. Confirm the remote and CI before publishing the verified batch.
 
+## Ready to start
+
+| Pack | First work |
+|---|---|
+| UE-Z4 code follow-up | Address reduced-motion flare, inline battle-result semantics, low-contrast text and Lab’s failed-chunk fallback. Continue the remaining static review in parallel where paths are disjoint. |
+| Parent phone and desktop Preview | Use the ready `dev` session for persisted Cleared, wipe, Threshold and quiet-doorway routes, draft preservation, UT-11 transitions, and the measurements Preview supports. |
+| Fight and Threshold fixtures | Resolve the Threshold intro test todo. Diagnose the Fire first-beat treatment, then verify live acceleration, the occupied jar/FX case and remaining type fit. |
+| District and art review | Build the nine-board greyscale grid, capture the missing interaction states and assess the remaining art corrections. Start the clean-checkout portion of UA-P on the integrated assets. The Cartographers pair’s R2 handoff is complete. |
+
+The 2026-12-02 dispatch check showed 8% used in Claude’s five-hour window and 25% in Codex’s. `dev` was ready with no pending approvals. Both review workers had reported. Check usage again at dispatch.
+
+## Blockers and dependencies
+
+| Affected work | What it needs |
+|---|---|
+| Publish and confirm deployment (UE-Z6) | GitHub connectivity. `git ls-remote` could not resolve `github.com` and `gh run list` could not connect. Once the local release gate passes, publish and verify CI from a session that can reach GitHub. |
+| Installed offline release and UA-P installed measurements (UE-Z3) | A confirmed deployed SHA and a browser or device that can install the PWA, inspect service-worker control and take the installed app offline. The connected Preview exposes none of these controls. |
+| Specific input and accessibility evidence (UE-Z2, UE-Z4, district gates) | A browser or device with pointer drag and cancel controls, OS reduced-motion emulation, real iOS safe areas where needed, or a screen reader for announcement checks. Run the other route and visual checks in `dev` now. |
+| Remaining whole-file Svelte autofixer runs (UE-Z4) | A Svelte MCP session that accepts the complete component source. The parent has no Svelte MCP and some worker runs used abbreviated inputs. Static review, fixes and the repository checks can proceed. |
+| Final gate and handover (UE-Z1, UE-Z6, UE-G1) | The integrated fixes and evidence, followed by a full `pnpm check` on an idle machine, release records and confirmed deployment. The fast gate is green on the matte pair. The player playtest follows release and is optional. |
+
+The style-sheet pronoun discrepancy can wait while prompts use neutral wording. Trip-scene similarity and floor liveliness are player feedback for BL-136 at handover.
+
 ## Next
 
 - **Fight fixtures and small-hand.** All five UF-15g fixtures are ready in the 375×812 Preview. The Bolt readout and Field notes match by text. Skip restored controls, and switching Pell → Joost → Pell in the pocket preserved Pell’s sockets. The Fire first-beat still uses the ordinary burst treatment. Live acceleration, remaining type and overlap checks, and the persisted quiet doorway are open. [Phone evidence](ux-program-evidence/close/ux-20261202-fight-phone.md)
