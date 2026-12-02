@@ -80,6 +80,8 @@
   const party = $derived(tripParty(profile));
   let householdOpen = $state(false);
   let drawerUp = $state(false);
+  // The door's slot stays in the layout while the drawer is up; the drawer reaches down into it.
+  let doorHeight = $state(0);
   // The field header's pocket notebook (FT-27): read-only, over the doorway's draft.
   const pocket = new PocketController();
   $effect(() => () => pocket.dispose());
@@ -255,6 +257,7 @@
         empty: emptySeats,
       }}
       bind:drawerUp
+      reach={doorHeight}
       fair={{
         available: !field && glow.size > 0,
         active: fairLive,
@@ -297,6 +300,7 @@
   </div>
 
   <!-- the slot is kept while the drawer is up, so the page above never moves -->
+  <div class="doorbox" bind:clientHeight={doorHeight}>
   {#if field}
     <Door
       done
@@ -320,6 +324,7 @@
       testid="door"
     />
   {/if}
+  </div>
 
   {#if field}
     <PocketSheet
@@ -397,6 +402,9 @@
   .rows > :global(:not(.overlay)) {
     position: relative;
     z-index: 1;
+  }
+  .doorbox {
+    flex: none;
   }
   .desk {
     flex: 1;

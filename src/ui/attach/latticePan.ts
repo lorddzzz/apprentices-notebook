@@ -7,6 +7,8 @@ export interface LatticePanOptions {
   onTap: (point: Coord) => void;
   onHold: (point: Coord) => void;
   onCancel?: () => void;
+  /** A drag finished (released or cancelled); the paper may settle. */
+  onEnd?: () => void;
   threshold?: number;
   holdDelay?: number;
 }
@@ -38,6 +40,7 @@ export function bindLatticePan(
     const old = active;
     active = null;
     clear();
+    if (old?.dragging) options.onEnd?.();
     if (old) {
       try {
         el.releasePointerCapture?.(old.id);

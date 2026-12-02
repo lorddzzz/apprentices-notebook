@@ -4,9 +4,10 @@
   import { PAPER } from '$data/tuning';
   import { type Coord, key, latticeLabel } from '$engine';
   import { type CellBounds, pageBounds } from '$engine/page';
-  import { cellTabStop, editAt, framePage, rememberView, renderedCells, resizeView, sessionView, type ViewTransform, visibleWindow, worldToScreen } from '../../../app/latticeViewport';
+  import { cellTabStop, editAt, framePage, rememberView, renderedCells, resizeView, sessionView, type ViewSize, type ViewTransform, visibleWindow, worldToScreen } from '../../../app/latticeViewport';
   import { latticePan } from '../../attach/latticePan';
   import { latticeGestures } from './latticeGestures';
+  import { alignView, inSnapWindow, snapClip, snapWindow } from './viewportSnap';
 
   interface Props {
     sessionKey: string;
@@ -15,13 +16,15 @@
     onCellTap: (at: Coord) => void;
     onCellHold: (at: Coord) => void;
     cell: Snippet<[Coord]>;
-    overlay?: Snippet<[CellBounds]>;
+    overlay?: Snippet<[CellBounds, number]>;
+    /** A page that has no remembered view opens at Fit (the pocket notebook shows the whole chain). */
+    fitOnLoad?: boolean;
     cellLabel?: (at: Coord) => string;
     /** The controls float over the page's top right corner instead of owning a row. */
     floating?: boolean;
     controls?: Snippet;
   }
-  let { sessionKey, readonly = false, occupied, onCellTap, onCellHold, cell, overlay, cellLabel = latticeLabel, floating = false, controls }: Props = $props();
+  let { sessionKey, readonly = false, occupied, onCellTap, onCellHold, cell, overlay, cellLabel = latticeLabel, floating = false, controls, fitOnLoad = false }: Props = $props();
   let surface = $state<HTMLDivElement>();
   let width = $state(0);
   let height = $state(0);
@@ -31,10 +34,23 @@
   const cells = $derived(renderedCells(view, size, occupied));
   const bounds = $derived(view.mode === 'fit' ? pageBounds(occupied) : visibleWindow(view, size));
   const origin = $derived(worldToScreen(view, bounds.origin));
-  function update(next: ViewTransform): void { view = next; rememberView(sessionKey, next, size); }
+  // Edit scale shows whole cells only: the clip sits on cell boundaries, never through a socket.
+  const snap = $derived(snapWindow(view, size));
+  const clip = $derived(snapClip(snap));
+  // Every settled view is aligned so cell edges meet the window; only a drag moves it freely.
+  function show(next: ViewTransform, to: ViewSize = size): void { view = next; rememberView(sessionKey, next, to); }
+  function update(next: ViewTransform): void { show(alignView(next, size)); }
+  let settling = $state(false);
+  let settleTimer: ReturnType<typeof setTimeout> | undefined;
+  function settle(): void {
+    const next = alignView(view, size);
+    if (next === view) return;
+    settling = true; clearTimeout(settleTimer); settleTimer = setTimeout(() => (settling = false), 160);
+    show(next);
+  }
   $effect(() => {
     if (width > 0 && height > 0 && loadedKey !== sessionKey) {
-      view = untrack(() => sessionView(sessionKey, occupied, size));
+      view = untrack(() => alignView(fitOnLoad ? framePage(occupied, size, true) : sessionView(sessionKey, occupied, size), size));
       loadedKey = sessionKey;
     }
   });
@@ -43,8 +59,10 @@
       if (!entry) return;
       const previous = { width, height };
       width = entry.contentRect.width; height = entry.contentRect.height;
-      if (previous.width > 0 && previous.height > 0 && loadedKey === sessionKey)
-        update(view.mode === 'fit' ? framePage(occupied, { width, height }, true) : resizeView(view, previous, { width, height }));
+      if (previous.width > 0 && previous.height > 0 && loadedKey === sessionKey) {
+        const to = { width, height };
+        show(alignView(view.mode === 'fit' ? framePage(occupied, to, true) : resizeView(view, previous, to), to), to);
+      }
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -59,6 +77,8 @@
     view: () => view,
     size: () => size,
     update,
+    pan: next => show(next),
+    inWindow: p => inSnapWindow(snap, size, p),
     point,
     hit: client => {
       const hit = surface?.ownerDocument.elementFromPoint(client.x, client.y)?.closest<HTMLElement>('[data-at]');
@@ -67,7 +87,7 @@
     onCellTap: at => onCellTap(at),
     onCellHold: at => onCellHold(at),
   });
-  const gestures = latticePan(panOptions);
+  const gestures = latticePan({ ...panOptions, onEnd: settle });
 </script>
 
 <div class="paper-viewport" class:floating data-testid="lattice-viewport" data-mode={view.mode}>
@@ -79,6 +99,7 @@
   </div>
   {#key sessionKey}
   <div class="paper-surface" bind:this={surface} {@attach measure} {@attach gestures}>
+    <div class="paper-window" class:settling style:clip-path={clip}>
     {#each cells as at (key(at))}
       {@const p = worldToScreen(view, at)}
       {@const marker = view.mode === 'fit' && view.pitch < PAPER.fitMarkerSize}
@@ -93,9 +114,10 @@
     {#if overlay}
       <div class="paper-overlay" style:left={`${origin.x}px`} style:top={`${origin.y}px`}
         style:width={`${bounds.width * view.pitch}px`} style:height={`${bounds.height * view.pitch}px`}>
-        {@render overlay(bounds)}
+        {@render overlay(bounds, view.pitch)}
       </div>
     {/if}
+    </div>
   </div>
   {/key}
 </div>
@@ -112,6 +134,8 @@
   .paper-viewport.floating .paper-surface { background: transparent; }
   .paper-controls span { font-size: 0.8rem; }
   .paper-surface { position: relative; width: 100%; height: var(--lattice-surface-height, min(52vh, 420px)); min-height: var(--lattice-surface-min-height, 240px); flex: var(--lattice-surface-flex, none); overflow: clip; touch-action: none; user-select: none; background: var(--paper, #f3ead6); }
+  .paper-window { position: absolute; inset: 0; }
+  .paper-window.settling .paper-cell { transition: left 0.15s ease-out, top 0.15s ease-out; }
   .paper-cell { position: absolute; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; overflow: hidden; }
   .overview-marker { background: currentColor; border-radius: 50%; }
 

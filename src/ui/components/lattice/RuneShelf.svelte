@@ -12,6 +12,7 @@
   import { ROLE_COLOR } from '../../runeArt';
   import RuneGlyph from '../RuneGlyph.svelte';
   import { plate } from './plate';
+  import { costLabel } from './shelfCount';
 
   interface Props {
     slots: ShelfSlot[];
@@ -37,6 +38,8 @@
     drawer?: boolean;
     /** The drawer is pulled up. */
     up?: boolean;
+    /** Pixels below the drawer that are free while it is up (the hidden Door's slot). */
+    reach?: number;
   }
 
   let {
@@ -51,6 +54,7 @@
     onranking,
     drawer = false,
     up = $bindable(false),
+    reach = 0,
   }: Props = $props();
 
   // Unknown runes are the Codex's business; the shelf shows what can be inscribed.
@@ -94,6 +98,9 @@
     if (drawer) up = false;
     onselect(next);
   }
+  // Open, the drawer also takes the room of the Door that hides behind it (`reach`), so the page
+  // stays in view above and no bare wood is left below.
+  const extend = $derived(open ? Math.max(0, Math.round(reach)) : 0);
   let swipeFrom: number | null = null;
   function swipeStart(e: PointerEvent): void {
     swipeFrom = e.clientY;
@@ -145,10 +152,8 @@
 {/snippet}
 
 {#snippet cost(slot: ShelfSlot)}
-  {#if slot.base !== undefined && slot.base > slot.cost}
-    <s class="was" title="Trained: one ink less">{slot.base}</s>
-  {/if}
-  <b>{slot.cost}</b>
+  {@const c = costLabel(slot)}
+  <b title={c.words}>{c.text}</b>{#if c.trained}<i class="trained" aria-hidden="true">▾</i>{/if}
 {/snippet}
 
 {#snippet tabsrow()}
@@ -265,7 +270,7 @@
         class:selected
         class:spent={!slot.usable}
         aria-pressed={selected}
-        aria-label={`${nameOf(slot.rune, inventions)}, invention, ${slot.cost} ink`}
+        aria-label={`${nameOf(slot.rune, inventions)}, invention, ${costLabel(slot).words}`}
         data-rune={slot.rune}
         onclick={() => tap(slot)}
         {@attach longpress(() => ondetail?.(slot.rune))}
@@ -341,7 +346,7 @@
         class:selected
         class:spent={!slot.usable}
         aria-pressed={selected}
-        aria-label={`${nameOf(slot.rune)}, ${slot.cost} ink`}
+        aria-label={`${nameOf(slot.rune)}, ${costLabel(slot).words}`}
         data-rune={slot.rune}
         onclick={() => tap(slot)}
         {@attach longpress(() => ondetail?.(slot.rune))}
@@ -365,7 +370,7 @@
 {#if drawer}
   <!-- The drawer keeps one reserved footprint in the layout; opening grows the panel upward over
        the strip and the page's lower edge, so nothing above it resizes (UH-D4). -->
-  <div class="dw" class:compact style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')}>
+  <div class="dw" class:compact style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')}>
     <div class="panel" class:open class:rested={resting} data-testid="drawer">
       {@render tabsrow()}
       <div class="mid">{@render body()}</div>
@@ -447,12 +452,11 @@
     background: var(--dot);
     border: 1px solid var(--parchment);
   }
-  .was {
-    margin-right: 3px;
-    font-size: 12px;
-    font-weight: 400;
+  .trained {
+    margin-left: 1px;
+    font-size: 9px;
+    font-style: normal;
     color: var(--ink-soft);
-    text-decoration-thickness: 1.5px;
   }
   .eraser {
     gap: 1px;
@@ -636,6 +640,7 @@
     font-family: var(--font-serif);
   }
   .panel.open {
+    bottom: calc(-1 * var(--extend, 0px));
     box-shadow: 0 -2px 0 rgba(232, 176, 74, 0.5), 0 -10px 24px rgba(0, 0, 0, 0.5);
   }
   .dw .tabs {
@@ -691,6 +696,10 @@
     padding: 4px var(--space-1) 0;
     overflow: hidden;
   }
+  /* At rest the tiles end above the lip (the cap), and the row's end has room to rest on. */
+  .panel.rested .mid {
+    padding-bottom: 6px;
+  }
   .panel.open .mid {
     height: auto;
     padding-bottom: 4px;
@@ -714,6 +723,22 @@
   .dw .rest {
     height: 100%;
     align-items: stretch;
+  }
+  .dw .rest::after {
+    content: '';
+    flex: none;
+    width: var(--space-3);
+  }
+  .dw .rest .slot,
+  .dw .rest .copy {
+    height: auto;
+  }
+  /* The card plate's torn lower edge is about 9px: counts and names sit above it. */
+  .dw .slot {
+    padding: 2px 0 9px;
+  }
+  .dw .copy {
+    padding-bottom: 7px;
   }
   .dw .shelf.open,
   .dw .copies.open {

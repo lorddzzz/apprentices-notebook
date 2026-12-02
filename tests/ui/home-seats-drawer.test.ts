@@ -57,9 +57,12 @@ describe('UH-4 seat tabs', () => {
 
   test('every seat control is at least 44 px tall (var(--tap))', () => {
     const styles = css('LatticeEditor.svelte');
-    expect(styles).toMatch(/\.editor\.notebook \.mark \{[^}]*min-height: var\(--tap\)/);
-    expect(styles).toMatch(/\.editor\.notebook \.mark\.on \{[^}]*min-height: var\(--tap\)/);
-    expect(styles).toMatch(/\.plus \{[^}]*min-height: var\(--tap\)/);
+    // DR1-6: the tab is 50 px (two lines and the plate's torn edge fit), never below the 44 px tap
+    const height = Number(/--tab-height: (\d+)px/.exec(styles)?.[1]);
+    expect(height).toBeGreaterThanOrEqual(44);
+    expect(styles).toMatch(/\.editor\.notebook \.mark \{[^}]*min-height: var\(--tab-height\)/);
+    expect(styles).toMatch(/\.editor\.notebook \.mark\.on \{[^}]*min-height: var\(--tab-height\)/);
+    expect(styles).toMatch(/\.plus \{[^}]*min-height: var\(--tab-height\)/);
   });
 
   test('no mono face and no hand face below 20 px in the notebook rules', () => {

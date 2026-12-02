@@ -95,6 +95,8 @@
     readonly?: boolean;
     /** The drawer is pulled up (the door hides meanwhile). */
     drawerUp?: boolean;
+    /** Room under the drawer that the hidden Door leaves free: the open drawer reaches down into it. */
+    reach?: number;
   }
 
   let {
@@ -123,6 +125,7 @@
     household,
     readonly = false,
     drawerUp = $bindable(false),
+    reach = 0,
   }: Props = $props();
 
   let focus = $state<SpellKey | null>(null);
@@ -170,6 +173,8 @@
   );
   const fairOn = $derived(!readonly && fair?.active === true);
   const notebook = $derived(household !== undefined);
+  // The pocket notebook reads the same page as the Study: round medallions, Fit and scale floating.
+  const pocketPage = $derived(readonly && !notebook);
   const showFair = $derived(!readonly && fair?.available === true);
 
   function tap(at: Coord, longPress: boolean): void {
@@ -239,10 +244,11 @@
   </button>
 {/snippet}
 
-<div class="editor" class:notebook data-testid="editor">
+<div class="editor" class:notebook class:pocketpage={pocketPage} data-testid="editor">
   <div
     class="bookmarks"
     class:notebook
+    class:plated={plate('seat-tab') !== undefined}
     role="tablist"
     aria-label="Party member"
     style:--plate-seat={plate('seat-tab')}
@@ -306,6 +312,7 @@
   <div
     class="page"
     class:notebook
+    class:pocketpage={pocketPage}
     class:framed={plate('page-frame') !== undefined}
     style:--lattice-controls-reserve={showFair && !household ? '110px' : '0px'}
     style:--plate-frame={plate('page-frame')}
@@ -332,8 +339,9 @@
       selection={fair?.selected}
       {deadCells}
       {readonly}
-      {notebook}
-      floating={household !== undefined}
+      notebook={notebook || pocketPage}
+      fitOnLoad={pocketPage}
+      floating={household !== undefined || pocketPage}
       controls={household && showFair ? faircontrol : undefined}
       ontap={(at) => tap(at, false)}
       onlongpress={(at) => tap(at, true)}
@@ -470,6 +478,7 @@
         {onranking}
         drawer={household !== undefined}
         bind:up={drawerUp}
+        {reach}
       />
     {/if}
   {/if}
@@ -754,9 +763,16 @@
     gap: 8px;
     font-family: var(--font-serif);
   }
+  /* Tabs get room for two lines and, with the painted plate, for its torn lower edge. */
+  .editor.notebook {
+    --tab-height: 50px;
+  }
   .bookmarks.notebook {
     align-items: stretch;
-    min-height: var(--tap);
+    min-height: var(--tab-height);
+  }
+  .bookmarks.notebook.plated {
+    --tab-lip: 10px;
   }
   .editor.notebook .mark {
     border: 1.5px solid #b9a679;
@@ -768,10 +784,11 @@
     color: var(--home-ink);
     font-family: var(--font-serif);
     margin-bottom: 0;
-    min-height: var(--tap);
+    min-height: var(--tab-height);
+    padding-bottom: var(--tab-lip, 0px);
   }
   .editor.notebook .mark.on {
-    min-height: var(--tap);
+    min-height: var(--tab-height);
     border-color: var(--select);
     border-width: 2px;
     background: var(--home-paper);
@@ -811,6 +828,8 @@
     font: 600 20px var(--font-serif);
     font-variant-numeric: lining-nums;
     min-width: var(--tap);
+    min-height: var(--tab-height);
+    padding-bottom: var(--tab-lip, 0px);
   }
   /* The page: a leaf with a binding edge on the left, its own frame when UA's plate ships. */
   .editor.notebook .page.notebook {
@@ -820,6 +839,9 @@
     background-color: var(--home-paper-dark);
     background-image: var(--plate-paper, radial-gradient(ellipse at 50% 35%, #f6ecd2 0%, #ecdcb6 70%, #dfcb9d 100%));
     background-size: var(--plate-paper-size, 100% 100%);
+    /* the paper tiles over the whole leaf, so no cell sits on a bare strip beside it */
+    background-repeat: repeat;
+    background-position: 0 0;
     box-shadow: inset 0 0 18px rgba(90, 60, 30, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
   }
   .editor.notebook .page.notebook.framed {
@@ -827,6 +849,21 @@
     border-left-width: 18px;
     border-image: var(--plate-frame) 64 64 64 96 fill / 12px 12px 12px 18px / 0 stretch;
     box-shadow: none;
+    overflow-clip-margin: 18px;
+  }
+  /* The frame art's bookmark ribbon is stretched down its left edge as a stray purple strip:
+     the leaf's binding is painted over it, leaving the ribbon's tab in the corner. */
+  .editor.notebook .page.notebook.framed::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 12px;
+    left: -18px;
+    width: 18px;
+    z-index: 3;
+    background: var(--plate-paper) 18px -16px / 256px 256px repeat;
+    box-shadow: inset 1.5px 0 0 rgba(120, 88, 48, 0.55);
+    pointer-events: none;
   }
   .editor.notebook .page.notebook .inkfloat {
     top: 6px;
@@ -908,6 +945,16 @@
   }
   .editor.notebook .fairpanel {
     border-radius: 10px;
+  }
+
+  /* The pocket notebook's page: the Study's leaf look without its plates; tabs of one height. */
+  .editor.pocketpage .mark.on {
+    min-height: var(--tap);
+    margin-bottom: 0;
+  }
+  .page.pocketpage {
+    border: 2px solid var(--line);
+    background: radial-gradient(ellipse at 50% 35%, #f6ecd2 0%, #ecdcb6 70%, #dfcb9d 100%);
   }
 
   /* Short phones (UH-D2): gaps 8 → 4, the strip is one line. The seat tabs never compress. */

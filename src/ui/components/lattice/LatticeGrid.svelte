@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { PAPER } from '$data/tuning';
   import {
     type CellKey,
     type CompiledLattice,
@@ -47,6 +48,8 @@
     readonly?: boolean;
     /** The Study's notebook look: round sockets and the rune's name under each rune. */
     notebook?: boolean;
+    /** A page with no remembered view opens at Fit. */
+    fitOnLoad?: boolean;
     ontap: (at: Coord) => void;
     onlongpress: (at: Coord) => void;
   }
@@ -67,10 +70,13 @@
     controls,
     readonly = false,
     notebook = false,
+    fitOnLoad = false,
     ontap,
     onlongpress,
   }: Props = $props();
 
+  /** Below this scale the names would not fit their sockets: Fit shows sockets only. */
+  const LABEL_MIN_PITCH = 30;
   const placements = $derived(new Map(lattice.runes.map(rune => [key(rune.at), rune])));
   const occupied = $derived(lattice.runes.map(rune => rune.at));
   const idle = $derived(idleCells(lattice, compiled));
@@ -83,7 +89,7 @@
 </script>
 
 <div class="lattice" class:notebook data-testid="lattice">
-  <LatticeViewport {sessionKey} {readonly} {occupied} {floating} {controls} onCellTap={ontap} onCellHold={onlongpress} {cellLabel}>
+  <LatticeViewport {sessionKey} {readonly} {fitOnLoad} {occupied} {floating} {controls} onCellTap={ontap} onCellHold={onlongpress} {cellLabel}>
     {#snippet cell(at)}
       {@const k = key(at)}
       {@const placed = placements.get(k)}
@@ -97,14 +103,24 @@
         {:else if placed}
           <RuneGlyph rune={placed.rune} {inventions} dir={placed.dir} dim={idle.has(k)} size={44} />
         {/if}
-        {#if notebook && placed}
-          <span class="rname" data-testid="rune-name">{placed && isGlyph(placed) ? (glyphs[placed.glyph]?.name ?? placed.glyph) : nameOf(placed.rune, inventions)}</span>
-        {/if}
         {#if numbers.has(k)}<span class="step" data-testid="step-{k}">{numbers.get(k)}</span>{/if}
       </span>
     {/snippet}
-    {#snippet overlay(bounds)}
+    {#snippet overlay(bounds, pitch)}
       <FlowOverlay {compiled} {focus} cols={bounds.width} rows={bounds.height} origin={bounds.origin} />
+      {#if notebook && pitch >= LABEL_MIN_PITCH}
+        <!-- the rune names sit above the arrows, so a connector never runs over a label -->
+        <div class="names" aria-hidden="true">
+          {#each lattice.runes as placed (key(placed.at))}
+            {#if placed.at.x >= bounds.origin.x && placed.at.x < bounds.origin.x + bounds.width && placed.at.y >= bounds.origin.y && placed.at.y < bounds.origin.y + bounds.height}
+              <span class="rname" data-testid="rune-name"
+                style:left={`${((placed.at.x - bounds.origin.x + 0.5) / bounds.width) * 100}%`}
+                style:top={`${((placed.at.y - bounds.origin.y + 0.5) / bounds.height) * 100}%`}
+                style:--s={pitch / PAPER.editPitch}>{isGlyph(placed) ? (glyphs[placed.glyph]?.name ?? placed.glyph) : nameOf(placed.rune, inventions)}</span>
+            {/if}
+          {/each}
+        </div>
+      {/if}
     {/snippet}
   </LatticeViewport>
 </div>
@@ -194,11 +210,18 @@
   .notebook .socket.dead::after {
     border-radius: 50%;
   }
+  .names {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* Centre of the tag: 22px under the socket's centre (its bottom edge 8px below the ring). */
   .rname {
     position: absolute;
-    left: 50%;
-    bottom: -8px;
-    transform: translateX(-50%);
+    translate: -50% -50%;
+    margin-top: calc(var(--s, 1) * 20px);
+    scale: var(--s, 1);
+    z-index: 1;
     max-width: 58px;
     padding: 0 4px;
     overflow: hidden;
