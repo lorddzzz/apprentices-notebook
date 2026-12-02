@@ -1,5 +1,6 @@
 <script lang="ts">
   import { artUrl } from '../../art/registry';
+  import MenuSheet from '../common/MenuSheet.svelte';
   import Sheet from '../common/Sheet.svelte';
   import HomeStrip from '../home/HomeStrip.svelte';
   import RoomObject from '../home/RoomObject.svelte';
@@ -42,10 +43,12 @@
   const painted = artUrl(STRIP) !== null;
 
   let reading = $state(false);
+  let menuOpen = $state(false);
+  const menu = $derived({ open: menuOpen, onopen: () => (menuOpen = true) });
 </script>
 
 <div class="attic" class:doorway class:pocketed={doorway && onpocket} data-testid={doorway ? 'field-header' : 'study-header'}>
-  <HomeStrip strip={STRIP} title={doorway ? 'A quiet doorway' : 'The Study'} variant="study">
+  <HomeStrip strip={STRIP} title={doorway ? 'A quiet doorway' : 'The Study'} variant="study" {menu}>
     {#snippet right()}
       <div class="objects">
         {#if doorway && onpocket}<PocketButton onclick={onpocket} />{/if}
@@ -103,6 +106,8 @@
     </button>
   {/if}
 </div>
+
+<MenuSheet open={menuOpen} onclose={() => (menuOpen = false)} />
 
 {#if note}
   <Sheet open={reading} title={note.title} onclose={() => (reading = false)}>

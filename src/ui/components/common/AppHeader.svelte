@@ -43,11 +43,19 @@
     stripFallback?: Snippet;
     /** Extra controls; the ⋯ menu always comes after them. Icon-only controls need an aria-label. */
     right?: Snippet;
+    /** A caller that mounts MenuSheet itself (outside a positioned wrapper) passes both: the header then only renders the trigger. */
+    menu?: { open: boolean; onopen: () => void };
   }
 
-  let { variant, title, subtitle, status, back, crest, strip, stripFallback, right }: Props = $props();
+  let { variant, title, subtitle, status, back, crest, strip, stripFallback, right, menu }: Props = $props();
 
-  let menuOpen = $state(false);
+  let ownOpen = $state(false);
+  const menuOpen = $derived(menu ? menu.open : ownOpen);
+
+  function openMenu(): void {
+    if (menu) menu.onopen();
+    else ownOpen = true;
+  }
 </script>
 
 <header
@@ -92,12 +100,12 @@
     aria-haspopup="dialog"
     aria-expanded={menuOpen}
     data-testid="header-menu"
-    onclick={() => (menuOpen = true)}
+    onclick={openMenu}
   >
     &hellip;
   </button>
 </header>
-<MenuSheet open={menuOpen} onclose={() => (menuOpen = false)} />
+{#if !menu}<MenuSheet open={ownOpen} onclose={() => (ownOpen = false)} />{/if}
 
 <style>
   /* The header is positioned only for the strip (z-index 0: a later positioned sibling, the seat

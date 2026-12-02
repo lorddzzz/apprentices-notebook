@@ -3,6 +3,7 @@
   import type { Route } from '../../../app/routes';
   import { artUrl } from '../../art/registry';
   import AppHeader, { type ArtId, type HeaderVariant } from '../common/AppHeader.svelte';
+  import MenuSheet from '../common/MenuSheet.svelte';
 
   /**
    * UH-0. The home rooms' header: an AppHeader (world home) carrying a painted strip. The height
@@ -17,9 +18,23 @@
     right?: Snippet;
     fallback?: Snippet;
     variant?: Extract<HeaderVariant, 'study' | 'subroom'>;
+    /** A caller that mounts MenuSheet itself (AtticHeader) passes this; otherwise HomeStrip does. */
+    menu?: { open: boolean; onopen: () => void };
   }
 
-  let { strip, title, back, right, fallback, variant = 'subroom' }: Props = $props();
+  let { strip, title, back, right, fallback, variant = 'subroom', menu }: Props = $props();
+
+  // The positioned wrapper below would become the sheet's containing block, so the sheet is its
+  // sibling: it then covers the screen like every other Sheet.
+  let ownOpen = $state(false);
+  const headerMenu = $derived(
+    menu ?? {
+      open: ownOpen,
+      onopen: () => {
+        ownOpen = true;
+      },
+    },
+  );
 
   const showFallback = $derived(fallback !== undefined && artUrl(strip) === null);
 </script>
@@ -28,8 +43,9 @@
   {#if showFallback && fallback}
     <div class="fallback" aria-hidden="true">{@render fallback()}</div>
   {/if}
-  <AppHeader {variant} {title} {back} {right} {strip} />
+  <AppHeader {variant} {title} {back} {right} {strip} menu={headerMenu} />
 </div>
+{#if !menu}<MenuSheet open={ownOpen} onclose={() => (ownOpen = false)} />{/if}
 
 <style>
   .home-strip {
