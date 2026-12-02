@@ -1,6 +1,6 @@
 # First-room greyscale comparison
 
-Tandem Chromium `dev` on `41cbac1`, with app and art through `0191797`. Each fixture loaded in a fresh 375×812 touch document with `grey=1`, reached ready, and showed the named district and End turn. The grid preserves each phone capture at its original size. [Nine-board greyscale grid](first-room-greyscale-grid.png)
+Tandem Chromium `dev`, 375×812 touch. The painted greyscale baseline is from `41cbac1`, with app and art through `0191797`. The zero-art follow-up used `2d3c5b6` with the home-menu update applied. Both sets used fresh documents with `grey=1`; the fallback set added `zeroArt=1`. Each fixture reached ready and showed its district and End turn. The grids preserve each phone capture at its original size. The blur grid applies a 3 px Gaussian blur to the painted captures. [Painted greyscale](first-room-greyscale-grid.png) · [Zero art](first-room-zero-art-grid.png) · [Painted blur](first-room-blur-grid.png)
 
 | District | Initial read |
 |---|---|
@@ -14,4 +14,4 @@ Tandem Chromium `dev` on `41cbac1`, with app and art through `0191797`. Each fix
 | Underjoin | The current column remains distinct from the surrounding floor. Dark hostiles and HP pips compete with the board texture. |
 | Inked page | The scalloped cloud and intent arrows separate from the light floor. Lent rule tells and terms need the lent-heart fixtures. |
 
-Preview reported no local page exceptions or failed app requests. This is the painted greyscale baseline. Finish the paired zero-art and blur comparisons, hit-target checks and distinct interactions before accepting the district gates.
+The vector tokens increase separation for the dark hostiles and party HP in Lampwater, Thermae and Underjoin. The Fog Arches’ repeated connectors compete with the Warden in both treatments. In the blurred painted grid, the broad Klokhof bell rings, Verloren stamp circles and Underjoin current line survive best. Thermae’s dark figures and Sestante’s inset pencil pattern are harder to locate. Hit-target and distinct interaction checks remain open before accepting the district gates.

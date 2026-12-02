@@ -11,7 +11,7 @@
 | UE-Z4 code follow-up | Continue the remaining static review and verify the accessibility and fallback cases where the browser supports them. |
 | Parent phone and desktop Preview | Check desktop lattice gestures and any remaining route targets. Study, drawer, home menu and sampled map results are linked below. |
 | Fight type and board checks | Finish the remaining type, overlap and input checks. First-time, burst, live acceleration, Skip and occupied jar now have phone evidence. |
-| District and art review | Capture the missing paired comparisons and interaction states. Assess the remaining art corrections and run the clean-checkout portion of UA-P on the integrated assets. |
+| District and art review | Check distinct interactions, hit targets and later-room boards. The nine first rooms now have painted greyscale, zero-art and blur grids. Assess the remaining art corrections and run the clean-checkout portion of UA-P on the integrated assets. |
 
 The 2026-12-02 dispatch check showed 8% used in Claude’s five-hour window and 25% in Codex’s. `dev` was ready with no pending approvals. Both review workers had reported. Check usage again at dispatch.
 
