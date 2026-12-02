@@ -73,6 +73,8 @@ UA-P’s original pilot-only clean-checkout and phone checks were outstanding at
 | 2026-11-30 18:09 Belgrade | 0% / 83% | 1% / 17% | started UE-Z2b and UE-Z2c; player set this session's Claude weekly threshold to 97% |
 | 2026-11-30 18:21 Belgrade | 10% / 83% | 7% / 18% | both phone runs awaiting Preview approval; initial UE-Z4 findings received and full gate started |
 | 2026-11-30 19:40 Belgrade | 33% / 85% | 92% / 32% | player requested wrap; finished the Threshold phone replay and retained the current batch locally |
+| 2026-12-02 07:10 Belgrade | 0% / — | 1% / — | used five-hour readings only at the player's request. Started the two UE-Z4 Sonnet medium review packs and approved parent Preview opened on dev. |
+| 2026-12-02 review reports | 8% / — | 14% / — | both review packs reported, with no returns. Each ran the fast gate on the same app code and passed 482 files and 9,245 tests. The two reports list partial coverage and remaining autofixer work. |
 
 The combined local fast gate passed at session close (481 files, 9,239 tests, 17 todos). Deployment and the full gate on final code remain open.
 
