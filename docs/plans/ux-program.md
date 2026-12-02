@@ -26,7 +26,7 @@ The phone target is 375×812. The Study is a lamplit notebook and the city is ra
 
 ## Remaining work
 
-Start with the fixture gaps. The parent can cover the independent route and desktop checks while a worker prepares fixtures. Run the district visual checks against the assets being accepted. Subsystem review can proceed while archive access is pending. Run the release checks on the integrated result.
+Use the handoff for the current fixture, review and Preview coverage. Run the district visual checks against the assets being accepted. Run the release checks on the integrated result.
 
 ### Fight fixtures and type
 
@@ -45,7 +45,7 @@ The type pass can proceed independently. Apply the remaining 17 small-hand subst
 
 ### Art corrections
 
-The [status](ux-program-status.md) identifies the staged Cartographers pair and its archive blocker. After authorized remote read-back, integrate the two staged WebPs, silhouettes, sidecars and master records. The previous Surveyor identity is pinned at `2feb625`. [Art handoff](ux-art-briefs.md)
+The Cartographers’ new Tracer and Surveyor assets are integrated after R2 read-back. The previous Surveyor identity is pinned at `2feb625`. [Phone evidence](ux-districts-evidence/cartographers-matte-room4.md)
 
 - Keep manual focal and edge-band metadata where the CLI omits it. Use neutral wording in art prompts pending the player’s resolution of the style-sheet pronoun discrepancy.
 - Review Eraser/Registrar against the matte pair, Cartographers border corner and amber outline spots, Ink Quarter floor B ghost square and cool border, drawn-page floor/scene palette, and the missing rain-light. Check the painted result in the phone pass after changes. Take trip-scene similarity and further floor liveliness to the player at handoff (BL-136).

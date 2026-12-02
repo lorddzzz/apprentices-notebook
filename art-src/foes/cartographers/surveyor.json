@@ -10,11 +10,15 @@
   "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/cartographers/surveyor.master.png",
-    "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
-    "origSize": [1024, 1536],
+    "sha256": "03d95f2f43cfa72509b8473115b00f42a9da51ff63beb28b47b04166bbc4bcb6",
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
-    "refSha256": []
+    "refSha256": [
+      "8a5eeeac861bd17b3c4e09708ea03db2c082df06f40f5c771b5b39ea2c0b6900",
+      "4ede70052bcc2937c544c04c2acb05f0437b8c89000175d1d759ecf09bfade73",
+      "042aa359eb272a4727a46d3b9887e51dc224d00b3871e7a018f32244f2c2bfb8"
+    ]
   },
   "crop": "",
   "focal": null,
@@ -22,11 +26,15 @@
   "light": "top-left",
   "palette": [],
   "model": "unexposed (Codex built-in image tool)",
-  "prompt": "Tall slim surveyor in a wide triangular folded-paper hat and long work coat, holding one vertical staff; visible boots level on baseline. Isolated full body high 3/4 figure, no ground plane, no shadow, no glossy or metallic highlights, no 3D rendering, distinctly hand-painted flat dry opaque gouache, simplified graphic shapes. Transparent background. Palette #28323A #768890 #D5D7CC. Match the attached anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
-  "references": [],
+  "prompt": "Style-transfer edit. Tall slim Surveyor with wide triangular folded-paper hat, long work coat, and one vertical staff; preserve the silhouette, staff and boots of the identity reference. Isolated full-body high three-quarter game figure, visible boots on baseline, true transparent background, no scenery, ground plane or baked shadow. Dry opaque matte gouache, two or three broad flat value masses per material, visible brush grain, sparse engraved ink at material edges, faint diffuse upper-left light. Palette graphite #28323A, slate #768890, chalk #D5D7CC. Image 1 is identity and silhouette reference; images 2 and 3 are finish-only references for paint grain, edge treatment and value grouping. Preserve identity and props of image 1. No specular highlights, rim light, glossy plastic, 3D render, airbrush gradients, text, letters, numbers, UI, frames, arrows, grid lines, reach dots, health bars, targeting rings or watermark.",
+  "references": [
+    "git:2feb625:src/assets/art/foes/cartographers/surveyor.webp",
+    "src/assets/art/foes/seam/dummy.webp",
+    "art-src/anchors/party/draughtsman.approved.webp"
+  ],
   "generationId": null,
   "seed": null,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "pack": "cartographers",
   "slice": null,
   "bbox": null,
@@ -34,14 +42,14 @@
   "process": {
     "mode": "ship",
     "source": {
-      "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
-      "size": [1024, 1536]
+      "sha256": "03d95f2f43cfa72509b8473115b00f42a9da51ff63beb28b47b04166bbc4bcb6",
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [440, 1485],
-      "bodyHeight": 1421,
+      "groundContact": [580, 1424],
+      "bodyHeight": 1380,
       "drawHeight": 150,
-      "scale": 0.10556
+      "scale": 0.1087
     }
   }
 }

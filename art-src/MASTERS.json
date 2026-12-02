@@ -1752,11 +1752,11 @@
     },
     {
       "file": "foes/cartographers/surveyor.master.png",
-      "width": 1024,
-      "height": 1536,
-      "bytes": 1807013,
-      "sha256": "eca26985812d7c8b882f87038260a96a1befaff7e62442a065cf634473c7a0a2",
-      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/surveyor.master.png"
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1172419,
+      "sha256": "03d95f2f43cfa72509b8473115b00f42a9da51ff63beb28b47b04166bbc4bcb6",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/surveyor.matte-03d95f2f43cf.master.png"
     },
     {
       "file": "foes/cartographers/registrar.master.png",
@@ -1768,11 +1768,11 @@
     },
     {
       "file": "foes/cartographers/tracer.master.png",
-      "width": 1161,
-      "height": 1355,
-      "bytes": 1265718,
-      "sha256": "a48812612763c907abbb4da1981c8868e1ba61f8f8f2276b17a4ec91e2d915c1",
-      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/tracer.master.png"
+      "width": 1070,
+      "height": 1470,
+      "bytes": 1060605,
+      "sha256": "9dd6432e929aa9209831ace2fb88d01b72f1806f09a394b5fc9fe513a2e84396",
+      "archiveKey": "r2:apprentices-notebook-art/foes/cartographers/tracer.matte-9dd6432e929a.master.png"
     },
     {
       "file": "scenes/cartographers/fight.master.png",

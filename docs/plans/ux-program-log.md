@@ -53,6 +53,7 @@
 | Underjoin map ink (UE-Z2b follow-up) | `db917c2` | Sonnet / medium | 0 | — | Registered the artwork against stair state; first Seam heart adds one fresh marker without adding a node. Kept original golden formatting. Phone first visit, revisit and zero-art fallback checked. Whole-file Svelte autofixer unavailable in parent. |
 | Threshold save import (UE-Z4 follow-up) | `42d0f9e` | Sonnet / medium | 1 | — | Rebuilds the live lock room and intro after a successful paste. Invalid paste preserves the session. App regression and phone replay cover stale party and normal Retry. Whole-file Svelte autofixer not run. |
 | UE-Z5 | `fffc006` | Parent | 0 | — | Usage inventory below. Keep live aliases and both components. |
+| UA-24 Cartographers matte pair | See the Cartographers integration commit | Codex built-in image tool, model unexposed | 0 | — | Player verified the two immutable R2 objects by SHA-256. Integrated the WebPs, silhouettes, sidecars and master records. Both figures rendered in colour and greyscale at phone size in room 4. [Evidence](ux-districts-evidence/cartographers-matte-room4.md) |
 
 The 2026-11-26 plan reviews, retired pack briefs and 2026-11-29 retrospective are available in Git at `42d0f9e:docs/plans/`.
 

@@ -10,11 +10,14 @@
   "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/cartographers/tracer.master.png",
-    "sha256": "a48812612763c907abbb4da1981c8868e1ba61f8f8f2276b17a4ec91e2d915c1",
-    "origSize": [1161, 1355],
+    "sha256": "9dd6432e929aa9209831ace2fb88d01b72f1806f09a394b5fc9fe513a2e84396",
+    "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
-    "refSha256": []
+    "refSha256": [
+      "4ede70052bcc2937c544c04c2acb05f0437b8c89000175d1d759ecf09bfade73",
+      "042aa359eb272a4727a46d3b9887e51dc224d00b3871e7a018f32244f2c2bfb8"
+    ]
   },
   "crop": "",
   "focal": null,
@@ -22,11 +25,14 @@
   "light": "top-left",
   "palette": [],
   "model": "unexposed (Codex built-in image tool)",
-  "prompt": "Narrow hunched tracer with pointed hood, carrying oversized diagonal drafting compass, boots level on baseline. Isolated full body high 3/4 figure, no ground plane, no shadow, no glossy or metallic highlights, no 3D rendering, distinctly hand-painted flat dry opaque gouache, simplified graphic shapes. Transparent background. Palette #28323A #768890 #D5D7CC. Match the attached anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
-  "references": [],
+  "prompt": "Narrow hunched Tracer with a pointed hood and one oversized diagonal drafting compass. Keep the lean, angular silhouette and two visible boots on the same baseline. Isolate a single full-body high three-quarter standing game figure on true transparency, without scenery, ground plane or baked shadow. Paint the figure in dry opaque matte gouache on toothy paper. Build each material in two or three broad, flat value masses with visible fine brush grain throughout the paint. Keep the compass a dark, dulled graphite shape with an open angle. Use sparse engraved ink lines at material edges and faint diffuse upper-left light. Use cool graphite #28323A, slate #768890 and restrained chalk #D5D7CC. Use the attached figures as finish samples for paint grain, edge treatment and value grouping only. Draw an ordinary two-armed Cartographer in a worn cloth coat and soft pointed hood, with an oversized open drafting compass as the only prop. Group the coat into broad slate masses with sparse seam strokes. Keep the brightest chalk accent small. No specular highlights, no rim light, no glossy plastic, not a 3D render. No airbrush gradients, text, pseudo-lettering, watermark, UI, or frame.",
+  "references": [
+    "src/assets/art/foes/seam/dummy.webp",
+    "art-src/anchors/party/draughtsman.approved.webp"
+  ],
   "generationId": null,
   "seed": null,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "pack": "cartographers",
   "slice": null,
   "bbox": null,
@@ -34,14 +40,14 @@
   "process": {
     "mode": "ship",
     "source": {
-      "sha256": "a48812612763c907abbb4da1981c8868e1ba61f8f8f2276b17a4ec91e2d915c1",
-      "size": [1161, 1355]
+      "sha256": "9dd6432e929aa9209831ace2fb88d01b72f1806f09a394b5fc9fe513a2e84396",
+      "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [490, 1318],
-      "bodyHeight": 1284,
+      "groundContact": [382, 1385],
+      "bodyHeight": 1307,
       "drawHeight": 128,
-      "scale": 0.09969
+      "scale": 0.09793
     }
   }
 }
