@@ -15,6 +15,8 @@
 
 The 2026-12-02 dispatch check showed 8% used in Claude’s five-hour window and 25% in Codex’s. `dev` was ready with no pending approvals. Both review workers had reported. Check usage again at dispatch.
 
+**Current dispatch.** The UE-Z4 fixes and FT-19/UT-6 fixture packs have disjoint ownership. The parent handles persisted Preview routes on `dev`. [Pack briefs](ux-program-briefs.md)
+
 ## Blockers and dependencies
 
 | Affected work | What it needs |
