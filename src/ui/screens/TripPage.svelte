@@ -158,6 +158,10 @@
     min-height: 0;
     overflow-y: auto;
   }
+  /* Cards keep their content height and the column scrolls; shrinking them lets lists overprint the next card. */
+  .mid > :global(*) {
+    flex-shrink: 0;
+  }
   .highlights {
     display: flex;
     flex-direction: column;

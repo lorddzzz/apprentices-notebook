@@ -161,6 +161,10 @@
     background: var(--parchment);
     overflow: hidden;
   }
+  /* The Study is wood to the glass: its safe-area padding shows the desk (top plank, bottom plank), not paper. */
+  main:has(> :global(.study)) {
+    background: linear-gradient(var(--wood-dark) 50%, #3a281c 50%);
+  }
   .refusal {
     height: 100%;
     overflow-y: auto;

@@ -28,7 +28,7 @@ const PHONES = [
 describe('FT-5 boardLayout', () => {
   test('7x9 at 375x812 is at least 44 px', () => {
     const rect = fightBoardRect({ w: 375, h: 812 }, { top: 44, bottom: 34 });
-    expect(rect).toEqual({ w: 359, h: 466 });
+    expect(rect).toEqual({ w: 359, h: 458 });
     const l = boardLayout(7, 9, rect.w, rect.h);
     // The spike measured 49.6 px in the browser.
     expect(l.cell).toBeGreaterThanOrEqual(44);

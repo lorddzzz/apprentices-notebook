@@ -4,7 +4,7 @@
   import { lootLine } from '../../../app/describe';
   import { cardPlan } from '../../../app/lootviews';
   import ArtImage from '../../art/ArtImage.svelte';
-  import type { ArtId } from '../../art/registry';
+  import { type ArtId, artUrl } from '../../art/registry';
   import { FALLBACK_CARD, offerCardFor } from '../../districts';
   import { METHOD_ART } from '../../runeArt';
   import RuneGlyph from '../RuneGlyph.svelte';
@@ -43,15 +43,23 @@
     'vellum',
     'doorway',
   ]);
-  // The two illustrations of a kind alternate by the item, so a row of the same kind varies.
-  const variant = $derived(
-    [...JSON.stringify(item)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 2 === 0 ? 'a' : 'b',
-  );
-  const artId = $derived(
-    ART_KINDS.has(item.kind) ? (`finds/shared/${item.kind}-${variant}` as ArtId) : null,
+  const artId = $derived(ART_KINDS.has(item.kind) ? (`finds/shared/${item.kind}-a` as ArtId) : null);
+  // A rune or method is told apart by its own mark, drawn on the painted page (the page alone says nothing).
+  const plated = $derived(
+    (item.kind === 'rune' || item.kind === 'method') && artId !== null && artUrl(artId) !== null,
   );
   const tint = 'var(--ink-faint)';
 </script>
+
+{#snippet mark()}
+  {#if item.kind === 'rune'}
+    <RuneGlyph rune={item.rune} dir={RUNES[item.rune].arrow ? 'right' : undefined} size={44} />
+  {:else if item.kind === 'method'}
+    <svg width="44" height="44" viewBox="0 0 24 24" role="img" aria-label="A method page">
+      <path d={METHOD_ART[item.method]} fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  {/if}
+{/snippet}
 
 {#snippet vector()}
   {#if item.kind === 'rune'}
@@ -108,6 +116,7 @@
     <span class="art">
       {#if artId}
         <ArtImage id={artId} fallback={vector} />
+        {#if plated}<span class="mark" data-testid="offer-mark">{@render mark()}</span>{/if}
       {:else}
         {@render vector()}
       {/if}
@@ -167,7 +176,8 @@
   .ribbon {
     position: absolute;
     top: -2px;
-    left: var(--space-3);
+    /* Clear of the art: starts where the words do (card padding, art 88, gap). */
+    left: calc(var(--space-3) * 2 + 88px);
     padding: 1px var(--space-2) 2px;
     border-radius: 0 0 var(--radius) var(--radius);
     background: var(--gold);
@@ -178,11 +188,20 @@
     line-height: 1.3;
   }
   .art {
+    position: relative;
     display: grid;
     place-items: center;
     flex: none;
     width: 88px;
     height: 88px;
+  }
+  /* The item's own glyph, centred on the painted page. */
+  .mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
   }
   .art :global(img) {
     width: 88px;

@@ -85,7 +85,7 @@
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     gap: 6px;
-    height: 56px;
+    height: 64px;
     flex: none;
   }
   .party.dim {
@@ -97,7 +97,7 @@
     justify-content: center;
     gap: 1px;
     min-width: 0;
-    height: 56px;
+    height: 64px;
     padding: 3px 6px;
     border: 2px solid var(--world-line, var(--line));
     border-left: 5px solid var(--c);
@@ -151,7 +151,7 @@
   .status {
     overflow: hidden;
     font-size: var(--type-xs);
-    line-height: 1.2;
+    line-height: 1.35;
     opacity: 0.85;
     text-overflow: ellipsis;
     white-space: nowrap;

@@ -24,7 +24,7 @@ export function boardViewBox(width: number, height: number, headroom = 0): strin
 export const LAP = CELL / 3;
 
 /** FT-D9's fight budget in CSS px: header, bottom stack, the gap between blocks, side padding. */
-export const FIGHT_BUDGET = { header: 56, stack: 200, gap: 6, padX: 8 } as const;
+export const FIGHT_BUDGET = { header: 56, stack: 208, gap: 6, padX: 8 } as const;
 
 export interface Size {
   w: number;
