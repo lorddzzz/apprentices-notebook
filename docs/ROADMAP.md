@@ -1,11 +1,11 @@
 # Roadmap and backlog
 
-> Updated 2026-12-01 for BL-135 program close. [UX handoff](plans/ux-program-status.md) · [game build status](plans/build-program-status.md) · [done log](ROADMAP-done.md).
+> Updated 2026-12-02: UE-Z4 review follow-up parked as BL-137. [UX handoff](plans/ux-program-status.md) · [game build status](plans/build-program-status.md) · [done log](ROADMAP-done.md).
 > Current references: [DESIGN.md](../DESIGN.md), [rune rules](design/rune-design-final.md), [party](design/party.md), [districts](design/city-and-districts.md), [rivals](design/rivals.md). Evidence and plan deviations: [rune audit](plans/rune-redesign-audit.md).
 
 ## How to use this doc
 
-- IDs are stable: move entries, never renumber. New IDs start after BL-136 (BL-127 district kit, BL-128 foundations, BL-129–131 the household split of BL-43).
+- IDs are stable: move entries, never renumber. New IDs start after BL-137 (BL-127 district kit, BL-128 foundations, BL-129–131 the household split of BL-43).
 - Sections: [1 Now](#1-now-correctness-and-plan-leftovers), [2 Build program](#2-build-program-order-of-execution), [3 Backlog](#3-backlog-ideas-ready-to-pick), [4 Tech](#4-tech-and-tooling), [5 Parked](#5-parked-cut-or-deferred), [6 Questions](#6-open-design-questions), [7 Done](#7-done-log).
 - An item gets a focused design round when needed, then an implementation plan. Items a plan absorbed point at it ("→ FD-6"); they leave this doc when that task merges. Update design/technical decisions with the build and move completed work to ROADMAP-done.md.
 - No standalone playtest tasks: the player supplies feedback when they choose; record resulting changes against the relevant item. `needs-feedback` means a decision depends on that feedback.
@@ -82,7 +82,7 @@ The "Needs before it starts" and "Unlocks" columns of §2.3 are the dependency m
 
 | ID | Work | Type / size | Area | Status | Scope |
 |---|---|---|---|---|---|
-| BL-135 | UX and UI polish | design + polish / XL | all screens | in progress · program close | Remaining fixture and phone coverage, art corrections, subsystem review and installed offline verification are in the [UX handoff](plans/ux-program-status.md). Rules, content and balance stay frozen. Includes the delivered portions of BL-100, BL-75 and BL-73. [Program](plans/ux-program.md) |
+| BL-135 | UX and UI polish | design + polish / XL | all screens | in progress · program close | Remaining device review, Fight type checks, district and art review, and installed offline verification are in the [UX handoff](plans/ux-program-status.md). The UE-Z4 review follow-up is parked as BL-137. Rules, content and balance stay frozen. Includes the delivered portions of BL-100, BL-75 and BL-73. [Program](plans/ux-program.md) |
 | BL-134 | Study layout: full-page notebook | feature / M | study | built, awaiting playtest | [study-layout.md](design/study-layout.md): seat tabs as page tabs with a household sheet ("At home"), title bar, floating ink/Fit/Fair copy, rune drawer resting at one row. Keeps the doorway mode. |
 | BL-100 | Rune art and editor polish | polish / M | runes, study | ready | Redraw margin, strike, coil, brink, bind, chalk, filings, quicksilver. Audit invention names/art in every shelf/caption and optional shelf metadata/duplicated flow geometry. Implementation leftovers now have their own IDs above and in §4. |
 | BL-50 | Diagonal aura reach | feature / M | lattice, mastery | **decided as an aura capstone 2026-10-23**; needs BL-54 and readable overlays **→ FN-11, FN-12** | One of each aura's two capstones (Afterglow, Steep, Coil: also acts through diagonally touching cells); design the overlay in the same build. [Footnotes](design/footnotes.md) §1. |
@@ -133,6 +133,7 @@ New possibilities arising from the shipped systems (all **proposals**):
 
 | ID / item | Reason / reopening condition |
 |---|---|
+| BL-137 · UX review follow-up (UE-Z4) | Parked 2026-12-02 by the player, out of the UX program. Open items: screen-reader announcements for playback and results, OS reduced motion, failed lazy-load recovery, tab keyboard order, EndOverlay masking, reduced-motion flare, live captions, the retained paste field, and Svelte autofixer runs for AppHeader, AtticHeader and the other components listed in the [program](plans/ux-program.md#parked-subsystem-review-follow-up-bl-137). Reopen when the player decides when and how to take it up. Type polish / M. |
 | BL-02 · Out-of-charges stalemate | Historically parked until a player reports being stranded. BL-56 covers measured attrition; reopen escape/refill rules if needed. |
 | BL-20 · Ninth aspect / retagging | Superseded: aspects are removed. No dependency on future content. |
 | BL-24 · Recipes for solvents | Superseded: methods plus one solvent rule replace authored recipes. |

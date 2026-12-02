@@ -26,24 +26,29 @@ The phone target is 375×812. The Study is a lamplit notebook and the city is ra
 
 ## Remaining work
 
-Use the handoff for the current fixture, review and Preview coverage. Run the district visual checks against the assets being accepted. Run the release checks on the integrated result.
+Order as set by the player on 2026-12-02:
 
-### Fight fixtures and type
+1. **Parked.** The UE-Z4 review follow-up leaves this program and becomes roadmap BL-137. The player decides when and how to take it up.
+2. **Manual device review (player).** One review on the phone and desktop, covering the Preview checks below.
+3. **Important.** Fight type and board checks stay in this program.
+4. **After the player's review and any fixes.** District and art review, then the final gate and release.
+
+### Fight fixtures and type (important)
 
 **UF-15g, FT-18, FT-19, FT-25.** All five UF-15g fixtures reached ready at 375×812. The corrected first-time fixture shows the gold Bolt line on a trip, where discoveries are recorded. Its normal-step override and Lab’s ordinary Conduct burst also passed. Phone evidence covers two live speed taps, Skip with the full Field notes, the occupied jar and preservation of the quiet-doorway draft. [Fight and Threshold evidence](ux-program-evidence/close/ux-ft-ut-fixtures-phone.md) · [Persisted routes](ux-program-evidence/close/ux-persisted-routes.md)
 
 All 17 remaining small-hand substitutions are merged. The captured Gallery glyph row and The Seam boss header fit at phone size. Complete the remaining glyph fit, truncation and emphasis checks. [Handwriting audit](ux-hand-audit.md)
 
-### Phone, routes and district readability
+### Manual device review: phone, routes and desktop
 
 **UE-Z2a, UE-Z2b, UE-Z2c, UT-11, UH-V, UT-Z, FT-Z.** The parent drives Preview. Reuse the banked-Brass return and reload, Handover write-through/back in memory, deployed Lab/Gallery guard, phone Underjoin reveal/revisit/fallback, and 27 first-room renders. Existing home text fixes and the Sheet keyboard checks have evidence. Capture only the missing states or a changed surface. [Phone checkpoint](ux-program-evidence/close/z2-main-preview.md) · [home findings](ux-program-evidence/close/home-findings.md) · [column probe](ux-ending-evidence/ue9-column-probe.md)
 
 - With a persisted test notebook, take the Cleared → home and wipe → See it → Read the trip branches, try and burn a threshold, and enter/return from a legal quiet doorway. Check that the draft survives. Check full/low lamp on the three UT-11 exits, Quick, Back and reload. The handlers already call `markNavigation` (`a4a7498`). Resolve the matching Threshold intro fixture todo.
 - Open Codex Papers with a held paper. In the unlocked Study, measure unobscured sockets and labels at edit scale with 44/34 px safe areas. Targets are 5×5 at 375×812 and 5×4 at 375×667 in painted and fallback modes. Check that a drawer open/pick/dismiss preserves the paper rectangle and view.
 - Measure both dimensions of 44 px trip targets, map patch/node registration at 430 px and in the 480 px column, desktop mouse lattice drag/long-press, About scrim dismissal and the final Credits line at 1000 px. Check the paused crest overlap, pointer release/cancel and reduced motion with a browser exposing those controls.
-- **Districts (UD-G1–G7, UD-Z).** Assemble a nine-board greyscale grid from existing evidence plus missing views. Compare painted/zero art and blur at real cell size, with overlap, stacked FX, hit targets, crests and district tells. Check each distinct interaction once, covering bridge fracture and busy load paths, steam/cloud and dark figures, bell pulse/brass conduction, erase, postal stamps and a lent heart with visible terms. Reuse the existing stamps, mid-size and lent 7×7/7×8/7×9 fixtures. Inspect the crest fallback and lent-terms behavior. Record each district’s verdict, Lab/Gallery grey filtering and the span screens’ unfilled primary. [District evidence](ux-districts-evidence/)
+### District and art review (after the player's review)
 
-### Art corrections
+- **Districts (UD-G1–G7, UD-Z).** Assemble a nine-board greyscale grid from existing evidence plus missing views. Compare painted/zero art and blur at real cell size, with overlap, stacked FX, hit targets, crests and district tells. Check each distinct interaction once, covering bridge fracture and busy load paths, steam/cloud and dark figures, bell pulse/brass conduction, erase, postal stamps and a lent heart with visible terms. Reuse the existing stamps, mid-size and lent 7×7/7×8/7×9 fixtures. Inspect the crest fallback and lent-terms behavior. Record each district’s verdict, Lab/Gallery grey filtering and the span screens’ unfilled primary. [District evidence](ux-districts-evidence/)
 
 The Cartographers’ new Tracer and Surveyor assets are integrated after R2 read-back. The previous Surveyor identity is pinned at `2feb625`. [Phone evidence](ux-districts-evidence/cartographers-matte-room4.md)
 
@@ -51,11 +56,13 @@ The Cartographers’ new Tracer and Surveyor assets are integrated after R2 read
 - Review Eraser/Registrar against the matte pair, Cartographers border corner and amber outline spots, Ink Quarter floor B ghost square and cool border, drawn-page floor/scene palette, and the missing rain-light. Check the painted result in the phone pass after changes. Take trip-scene similarity and further floor liveliness to the player at handoff (BL-136).
 - UA-P processing and size measurements are recorded. `ref/ua-pilot` preserves the processed pilot binaries. Retire the separate pilot-only checkout run. Validate the binary handoff on the integrated production assets from a clean checkout, inspect them at phone size during the district pass, and measure the installed build during UE-Z3. Record this substitution when closing UA-P. [Pilot record](../../art-src/pilot/README.md)
 
-### Subsystem review
+### Parked: subsystem review follow-up (BL-137)
 
-**UE-Z4.** Review only the unexamined parts of tokens/common, battle and pocket, Study/lattice, trip/home component internals, district renderers, and Lab/Gallery. Use the two reports’ coverage lists. Credits keyboard controls, Sheet focus/stack dismissal and Threshold import have merged fixes. Route findings about Home on Wiped, the pocket entry and release Gallery are resolved. Record the outcome of the other findings, including EndOverlay semantics/masking, reduced-motion flare, live captions and the retained paste field. Fix material issues and link smaller follow-ups. Run whole-file Svelte autofixer where available for the previously trimmed or unchecked components, including LatticeEditor, AtticHeader, Lab, Gallery, App and the four recent UI fixes. [Code review](ux-program-evidence/close/ue-z4-code-review.md) · [routes review](ux-program-evidence/close/ue-z4-routes-review.md)
+**UE-Z4 · parked 2026-12-02 and moved to roadmap BL-137.** Its open part is the review follow-up: screen-reader playback and result announcements, OS reduced motion, a failed lazy-load request, tab keyboard behaviour, EndOverlay semantics/masking, reduced-motion flare, live captions, the retained paste field, and whole-file Svelte autofixer runs for AppHeader, AtticHeader, LatticeEditor, Lab, Gallery, App and the four recent UI fixes. Merged fixes and the review reports stay as evidence. [Code review](ux-program-evidence/close/ue-z4-code-review.md) · [routes review](ux-program-evidence/close/ue-z4-routes-review.md) · [Combat follow-up](ux-program-evidence/close/ue-z4-combat-followup.md) · [Home follow-up](ux-program-evidence/close/ue-z4-home-followup.md)
 
-### Final gate and release
+The release ledger records UE-Z4's disposition as "parked, BL-137" rather than as closed.
+
+### Final gate and release (after district and art review)
 
 **UE-Z1, UE-Z3, UE-Z6, UE-G1.** Run the full `pnpm check` on merged main with the machine idle. The earlier parallel sim run timed out on nine cases. All nine passed in isolation. Keep the final build and budget measurements with the tested SHA. UE-Z5’s legacy audit identified live consumers for the aliases, Button and BackLink. [Measurements and audit](ux-program-log.md)
 
