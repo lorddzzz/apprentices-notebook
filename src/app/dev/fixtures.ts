@@ -459,7 +459,7 @@ const D1_FIXTURES: Record<D1FixtureId, Fixture> = {
     params: { d: 'canals' },
     save: () => saveOn(lockProfile()),
     expect: 'threshold-goal',
-    note: 'The canal lock as the party first finds it: heard, barred, the live room with its goal line. UT-6 puts an intro stage in front (tap `enter`): see the todo in the test.',
+    note: 'The canal lock as the party first finds it: heard, barred, the live room with its goal line. The intro stage shows first (its goal line carries the `threshold-goal` testid); tap `threshold-enter` to mount the fight.',
   },
   'threshold-nothing': {
     id: 'threshold-nothing',

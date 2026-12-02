@@ -5,7 +5,8 @@ import { idleFight, pellRightCast, seamFightSave } from './fightFixtures';
 
 /**
  * FT-17–19 fixtures: chains frozen part-way through playback, from a Lab demo or a real trip
- * cast. `step` is the one-based visible ordinal. A fresh Lab save sees these results as firsts.
+ * cast. `step` is the one-based visible ordinal. Lab sessions have no witnessed set, so only trip
+ * fixtures can show first-time cards.
  */
 
 export type PlaybackFixtureId =
@@ -14,6 +15,9 @@ export type PlaybackFixtureId =
   | 'fight-first-beat'
   | 'fight-busy'
   | 'fight-log-sheet';
+
+/** Shown step of Pell's first cast that the fresh save has not witnessed (bolt:empty). */
+const FIRST_BEAT_STEP = 3;
 
 const lab = (scenario: string, step: number) => ({ scenario, demo: '1', step: String(step) });
 
@@ -47,11 +51,13 @@ export const PLAYBACK_FIXTURES: Record<PlaybackFixtureId, Fixture> = {
   },
   'fight-first-beat': {
     id: 'fight-first-beat',
-    route: 'lab',
-    params: lab('oil-then-spark', 6),
-    save: () => newSave(RECIPE_SEED),
-    expect: 'beat-card',
-    note: 'Oil then Spark frozen at shown step 6: the beat card for the Fire result; it is gold only when the save has not named it yet.',
+    route: 'trip',
+    // Lab sessions never mark firsts (their knowledge is `witnessed: null`), so a Lab step shows a
+    // plain Burst or Fire card. A real trip fight does: Pell's golden Bolt cast has a first at step 3.
+    save: seamFightSave,
+    setup: (game, ctx) => frozenCast(game, { ...ctx, step: ctx.step ?? FIRST_BEAT_STEP }),
+    expect: 'readout',
+    note: 'Pell’s first Bolt in the Seam fight, frozen at shown step 3: the gold First Time card for “An unobstructed Bolt shot lands on the last tile its line reaches.” (Lab fixtures cannot show firsts.)',
   },
   'fight-busy': {
     id: 'fight-busy',

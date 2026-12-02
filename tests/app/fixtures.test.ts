@@ -1043,7 +1043,51 @@ describe('UF-14a: trip late states', () => {
     expect(b.root.dataset.fixtureError).toMatch(/"push" never mounted/);
   }, 20_000);
 
-  it.todo('threshold-canals: the intro stage and its `enter` tap (UT-6 builds the stage)');
+  test('threshold-canals: the intro and its Enter control render first, with no fight chrome', async () => {
+    const f = FIXTURES['threshold-canals'];
+    // Preview callers still get the same initial state: the goal line, no solved moment.
+    expect(f.expect).toBe('threshold-goal');
+    expect(f.taps).toBeUndefined();
+    const { game, threshold } = await openFixture('threshold-canals');
+    threshold.load('canals');
+    expect(threshold.session).not.toBeNull();
+
+    // The real screen, server-rendered before any tap: the intro with its Enter button, and none of
+    // the fight chrome (Retry, End turn).
+    const { render } = await import('svelte/server');
+    const { default: Threshold } = await import('../../src/ui/screens/Threshold.svelte');
+    const initial = render(Threshold).body;
+    expect(initial).toContain('data-testid="threshold-intro"');
+    expect(initial).toContain('data-testid="threshold-enter"');
+    expect(initial).toContain('data-testid="threshold-goal"');
+    expect(initial).not.toContain('data-testid="threshold-retry"');
+    expect(initial).toContain('data-testid="threshold-preview"');
+    expect(initial).not.toContain('data-testid="end-turn"');
+
+    expect(game.profile.city.open).not.toContain('canals');
+  });
+
+  test('fight-first-beat: a trip fight frozen on the first-time Bolt beat, not a Lab burst card', async () => {
+    const f = FIXTURES['fight-first-beat'];
+    expect(f.route).toBe('trip');
+    expect(f.expect).toBe('readout');
+    const { GameStore } = await import('../../src/app/game.svelte');
+    const { memoryBackend } = await import('../../src/app/save');
+    const game = new GameStore(memoryBackend(), () => 0);
+    expect(game.importText(saveText(f.save()))).toBeNull();
+    const { threshold } = await import('../../src/app/threshold.svelte');
+    f.setup?.(game, { threshold, step: null });
+    const session = game.battle;
+    if (!session) throw new Error('the fight did not start');
+    expect(session.readout?.n).toBe(3);
+    expect(session.beat).toEqual({
+      kind: 'first',
+      name: 'An unobstructed Bolt shot lands on the last tile its line reaches.',
+      first: true,
+    });
+    expect(session.markers.map((m) => m.first)).toContain(true);
+    session.skip();
+  });
 });
 
 describe('UF-14b: wipes', () => {

@@ -30,7 +30,7 @@ Use the handoff for the current fixture, review and Preview coverage. Run the di
 
 ### Fight fixtures and type
 
-**UF-15g, FT-18, FT-19, FT-25.** All five UF-15g fixture entries are merged and reached their ready state at 375×812. The frozen Bolt step and log agreed by text, Skip restored controls, and a pocket seat switch preserved Pell’s sockets. Diagnose the Fire first-beat styling, verify live acceleration and the occupied jar/FX case, and check draft preservation through the persisted quiet-doorway route. [Phone evidence](ux-program-evidence/close/ux-20261202-fight-phone.md)
+**UF-15g, FT-18, FT-19, FT-25.** All five UF-15g fixtures reached ready at 375×812. The corrected first-time fixture shows the gold Bolt line on a trip, where discoveries are recorded. Its normal-step override and Lab’s ordinary Conduct burst also passed. Phone evidence covers two live speed taps, Skip with the full Field notes, the occupied jar and preservation of the quiet-doorway draft. [Fight and Threshold evidence](ux-program-evidence/close/ux-ft-ut-fixtures-phone.md) · [Persisted routes](ux-program-evidence/close/ux-persisted-routes.md)
 
 All 17 remaining small-hand substitutions are merged. The captured Gallery glyph row and The Seam boss header fit at phone size. Complete the remaining glyph fit, truncation and emphasis checks. [Handwriting audit](ux-hand-audit.md)
 

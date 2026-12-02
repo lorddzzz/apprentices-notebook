@@ -134,7 +134,7 @@ test('rendered FX are cleared at rest: the layer is mounted only while a chain p
 });
 
 test('the playback fixtures are registered', () => {
-  for (const id of ['fight-chain', 'fight-burst-beat', 'fight-first-beat'] as const) {
+  for (const id of ['fight-chain', 'fight-burst-beat'] as const) {
     expect(FIXTURES[id].route).toBe('lab');
     expect(FIXTURES[id].params?.step).toMatch(/^\d+$/);
   }
