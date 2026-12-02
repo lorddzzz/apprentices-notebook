@@ -194,7 +194,7 @@
         {#if busy}
           <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
         {:else}
-          <Caption text={session.caption.text} tone={session.caption.tone} />
+          <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
         {/if}
         <TrickBanner tricks={session.overlay.tricks ?? []} />
       </div>
@@ -220,6 +220,8 @@
       {/if}
     </div>
 
+    <!-- One stable status region, mounted for the whole fight, so the result is announced once. -->
+    <p class="sr-only" role="status" data-testid="end-status">{ended ? (battle.phase === 'won' ? 'The party wins' : 'The party is wiped out') : ''}</p>
     {#if ended && (battle.phase === 'won' || battle.phase === 'lost')}
       <!-- FT-23: the end overlay takes the bottom stack's place; the board above stays whole. -->
       <EndOverlay
@@ -286,6 +288,15 @@
 {@render pocket?.(pocketOpen, () => (pocketOpen = false))}
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .battle {
     display: flex;
     flex-direction: column;

@@ -192,3 +192,25 @@ describe('FT-12 proving districts', () => {
     },
   );
 });
+
+describe('UE-Z4 review fixes', () => {
+  const read = (p: string) => readFileSync(p, 'utf8');
+  test('flame flare uses the motion token and stops under reduced motion', () => {
+    const s = read('src/ui/components/board/TileLayer.svelte');
+    expect(s).toContain('var(--dur-quick)');
+    expect(s).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*\.flames[\s\S]*animation: none/);
+  });
+  test('end result has a named region and one stable status region', () => {
+    expect(read('src/ui/components/battle/EndOverlay.svelte')).toContain('<section');
+    expect(read('src/ui/components/battle/BattleView.svelte')).toContain(
+      'data-testid="end-status"',
+    );
+  });
+  test('failed Gallery and Lab imports offer a way back to Study', () => {
+    const s = read('src/app/App.svelte');
+    expect(s.match(/\{:catch\}/g)?.length).toBe(2);
+    expect(s).toContain("go('study')");
+    expect(s).toContain('ActionButton');
+    expect(s).toContain('Back to the trip');
+  });
+});

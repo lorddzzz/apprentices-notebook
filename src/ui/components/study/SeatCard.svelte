@@ -144,7 +144,7 @@
   .blank {
     align-items: center;
     justify-content: center;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
   .info {
     position: absolute;

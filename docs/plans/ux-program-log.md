@@ -54,6 +54,7 @@
 | Threshold save import (UE-Z4 follow-up) | `42d0f9e` | Sonnet / medium | 1 | — | Rebuilds the live lock room and intro after a successful paste. Invalid paste preserves the session. App regression and phone replay cover stale party and normal Retry. Whole-file Svelte autofixer not run. |
 | UE-Z5 | `fffc006` | Parent | 0 | — | Usage inventory below. Keep live aliases and both components. |
 | UA-24 Cartographers matte pair | See the Cartographers integration commit | Codex built-in image tool, model unexposed | 0 | — | Player verified the two immutable R2 objects by SHA-256. Integrated the WebPs, silhouettes, sidecars and master records. Both figures rendered in colour and greyscale at phone size in room 4. [Evidence](ux-districts-evidence/cartographers-matte-room4.md) |
+| UE-Z4 review fixes | Worker tip `f525711a`, integrated with this record | Claude Sonnet 5.5 / medium | 1 | — | Reduced-motion flare, single result status, contrast and lazy-load recovery. Worker fast gate passed. Parent ran 20 targeted tests and checked the fight results, text and standard Lab/Gallery loads at phone size. [Evidence](ux-program-evidence/close/ux-z4-fixes-phone.md) |
 
 The 2026-11-26 plan reviews, retired pack briefs and 2026-11-29 retrospective are available in Git at `42d0f9e:docs/plans/`.
 

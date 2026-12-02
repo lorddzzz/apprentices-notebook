@@ -92,7 +92,7 @@
   .hp {
     font: 700 11px var(--mono);
     font-style: normal;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     white-space: nowrap;
   }
   .spell {
@@ -111,7 +111,7 @@
   .charges {
     font: 700 11px var(--mono);
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
   .lattice {
     display: grid;

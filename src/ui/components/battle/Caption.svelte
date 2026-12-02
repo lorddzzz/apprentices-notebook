@@ -2,14 +2,16 @@
   interface Props {
     text: string;
     tone: 'hint' | 'event' | 'warn';
+    /** False once the fight has ended: the result has its own status region, so this one stays silent. */
+    live?: boolean;
   }
 
-  let { text, tone }: Props = $props();
+  let { text, tone, live = true }: Props = $props();
 </script>
 
 <!-- Overlays the board's top edge (FT-D9): 24 px, one line; a warning may take a second. It is
      no control: taps reach the cells under it, and tap-faster is the board's (busy: any cell). -->
-<div class="caption {tone}" data-testid="caption" role="status" aria-live="polite">
+<div class="caption {tone}" data-testid="caption" role={live ? 'status' : undefined} aria-live={live ? 'polite' : undefined}>
   <span class="text">{text}</span>
 </div>
 

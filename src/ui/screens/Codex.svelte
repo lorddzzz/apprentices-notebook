@@ -271,7 +271,7 @@
     font-size: 13px;
     font-variant: small-caps;
     letter-spacing: 0.05em;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
   .replay {
     display: flex;
@@ -294,7 +294,7 @@
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 16px;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
   .page {
     flex: 1;

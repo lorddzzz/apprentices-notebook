@@ -2,16 +2,6 @@
 
 The phone target is 375×812. The parent owns the shared `dev` Preview and close evidence. Each pack runs on its own Tandem Git branch. Both have a 45-minute wall-clock budget and a 20-minute limit per command.
 
-## UE-Z4 · Review fixes
-
-Branch `build/ux-z4-fixes`. Owns `src/ui/components/board/TileLayer.svelte`, `src/ui/components/battle/{EndOverlay,BattleView,RivalSheet}.svelte`, `src/ui/components/study/SeatCard.svelte`, `src/ui/screens/Codex.svelte`, `src/app/App.svelte`, and targeted tests under `tests/ui/` for these behaviors.
-
-Read the two UE-Z4 follow-up reports and the adjacent components. Use the existing motion tokens and reduced-motion pattern. Keep the flame visible in its static state. Give the inline fight result an accessible name and announce the result once with a stable status region where feasible. Preserve the inspection/masking contract, action buttons and game state. Improve contrast on the cited informational text using existing tokens. Give failed Lab and Gallery lazy imports a visible recovery action to Study, with the route and notebook intact. Keep dev gating and lazy loading.
-
-Use [reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39), [status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html), [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [Svelte await blocks](https://svelte.dev/docs/svelte/await). The parent attempted Modern Web Guidance, and its package registry was unreachable. Run whole-file Svelte autofixer where the worker can send the whole file and report any gaps.
-
-Verify targeted tests and `pnpm check:fast` before committing. Provide selectors or fixtures for the parent’s phone pass. Keep assistive-technology, emulated-motion and failed-request claims open unless verified on a capable surface.
-
 ## FT-19 and UT-6 · Fixture fixes
 
 Branch `build/ux-fight-threshold-fixtures`. Owns `src/app/dev/fixtures.ts`, `src/app/dev/fixtures/playbackFixtures.ts` and `tests/app/fixtures.test.ts`.

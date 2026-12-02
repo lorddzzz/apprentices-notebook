@@ -263,7 +263,12 @@
   .flames {
     transform-box: fill-box;
     transform-origin: 50% 100%;
-    animation: flare 320ms ease-out both;
+    animation: flare calc(var(--dur-quick) * 1.28) ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flames {
+      animation: none;
+    }
   }
   @keyframes flare {
     from {

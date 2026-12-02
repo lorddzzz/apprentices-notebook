@@ -137,6 +137,24 @@ describe('BattleView hosts', () => {
     expect(typeof seen.end[0]?.onlog).toBe('function');
   });
 
+  test('one result live region: empty while fighting, the result once ended, caption silent', () => {
+    const live = (body: string) => body.match(/role="status"/g)?.length ?? 0;
+    const idle = render(BattleView, { props: combatProps(trip()) }).body;
+    expect(idle).toMatch(/data-testid="end-status"[^>]*><\/p>/);
+    expect(idle).toMatch(
+      /role="status"[^>]*data-testid="end-status"|data-testid="end-status"[^>]*role="status"/,
+    );
+    // idle: the caption is the fight's own live line, the result region is empty
+    expect(live(idle)).toBe(2);
+    const session = trip();
+    session.forceEnd('won');
+    const ended = render(BattleView, { props: combatProps(session) }).body;
+    expect(live(ended)).toBe(1);
+    expect(ended).toMatch(/data-testid="end-status"[^>]*>The party wins<\/p>/);
+    expect(ended).toContain('data-testid="caption"');
+    expect(ended).not.toMatch(/data-testid="caption"[^>]*aria-live/);
+  });
+
   test('the pocket slot gets the notebook state', () => {
     const calls: [boolean, unknown][] = [];
     const pocket = createRawSnippet((open: () => boolean, close: () => () => void) => {

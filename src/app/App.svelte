@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import ActionButton from '../ui/components/common/ActionButton.svelte';
   import Toasts from '../ui/components/common/Toasts.svelte';
   import TransitionLayer from '../ui/components/home/TransitionLayer.svelte';
   import OrientationHint from '../ui/components/shell/OrientationHint.svelte';
@@ -27,6 +28,9 @@
   let size = $state({ w: window.innerWidth, h: window.innerHeight });
   let hintDismissed = $state(false);
   const shell = $derived(shellMode(size.w, size.h));
+
+  // `go('study')` resolves into the trip (or the wipe) when one is active, so the label names that.
+  const backLabel = $derived(game.save.trip ? 'Back to the trip' : game.wipe ? 'Back to the wipe summary' : 'Back to the Study');
 
   const resolved = $derived(resolveScreen(router.route, game.save.trip, game.wipe, game.save.lastTrip, game.save.profile));
 
@@ -58,6 +62,13 @@
 
 <svelte:window onresize={() => (size = { w: window.innerWidth, h: window.innerHeight })} />
 
+{#snippet loadFailed()}
+  <div class="load-failed" role="alert" data-testid="load-failed">
+    <p>This page could not load. Your notebook is untouched.</p>
+    <ActionButton testid="load-failed-study" label={backLabel} onclick={() => go('study')} />
+  </div>
+{/snippet}
+
 <div class="shell" class:column={shell.mode === 'column'}>
 <main>
   {#if game.refusal}
@@ -80,10 +91,14 @@
   {:else if resolved.screen === 'gallery'}
     {#await import('../ui/screens/Gallery.svelte') then { default: Gallery }}
       <Gallery />
+    {:catch}
+      {@render loadFailed()}
     {/await}
   {:else if resolved.screen === 'lab'}
     {#await import('../ui/screens/Lab.svelte') then { default: Lab }}
       <Lab />
+    {:catch}
+      {@render loadFailed()}
     {/await}
   {:else if resolved.screen === 'battle'}
     <Combat />
@@ -115,6 +130,17 @@
 </div>
 
 <style>
+  .load-failed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-4);
+    text-align: center;
+    color: var(--ink);
+  }
   .shell {
     position: relative;
     height: 100%;

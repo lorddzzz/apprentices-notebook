@@ -32,12 +32,11 @@
   FT-23: replaces the bottom stack (party, actions, footer) so the final board stays fully visible
   above it. Its height is the stack's, so the board does not change size when the fight ends.
 -->
-<div
+<section
   class="end"
   class:lost={!won}
   data-testid="end-overlay"
   data-phase={phase}
-  role="dialog"
   aria-label={won ? 'Victory' : 'Defeat'}
 >
   <div class="text">
@@ -61,7 +60,7 @@
     <Button variant="quiet" label="Log" onclick={onlog} />
     <Button {label} onclick={oncontinue} testid="continue" />
   </div>
-</div>
+</section>
 
 <style>
   .end {
