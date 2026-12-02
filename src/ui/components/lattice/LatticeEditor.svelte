@@ -879,14 +879,15 @@
     border-radius: 10px;
     background: var(--plate-strip, linear-gradient(#5a3d6b, #45305a));
     background-size: 100% 100%;
-    color: var(--home-paper);
-    box-shadow: inset 0 0 0 1.5px rgba(241, 230, 204, 0.28);
+    /* DR1-C1: the plate is a light banner now, so its text is ink, not paper. */
+    color: var(--home-ink);
+    box-shadow: inset 0 0 0 1.5px rgba(41, 35, 46, 0.18);
     transform: none;
   }
   .strip .soft,
   .strip .rule,
   .strip .fine {
-    color: rgba(241, 230, 204, 0.82);
+    color: color-mix(in srgb, var(--home-ink) 86%, transparent);
   }
   .strip .fine {
     font: italic 12px var(--font-serif);
@@ -903,12 +904,12 @@
     line-clamp: 1;
   }
   .strip .peek {
-    border-color: rgba(241, 230, 204, 0.5);
-    background: rgba(241, 230, 204, 0.9);
+    border-color: rgba(41, 35, 46, 0.45);
+    background: rgba(241, 230, 204, 0.92);
     color: var(--home-ink);
   }
   .ribbon {
-    color: var(--home-paper);
+    color: var(--home-ink);
     font-family: var(--font-serif);
   }
   .steps {
@@ -935,7 +936,7 @@
   .arrow {
     flex: none;
     font-size: 18px;
-    color: var(--home-paper);
+    color: var(--home-ink);
   }
   .nth {
     flex: none;
