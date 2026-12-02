@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { APPRENTICE_IDS, APPRENTICES, ENEMIES, ENEMY_IDS } from '$data';
   import type { PaletteEntry, PaletteItem } from '../../../app/lab';
   import { pieceArtFor } from '../../districts';
@@ -43,12 +44,49 @@
     const id = STAMP[item] ?? (item.length === 2 && item.startsWith('w') ? 'water' : null);
     return id === null ? null : (TILE_STAMP[id] ?? null);
   };
+
+  // DR1-11: every row shows when the room below allows; otherwise the cap snaps to whole rows
+  // (never a half tile) and the palette scrolls. The room is measured from the palette's top to the
+  // bottom of its scrolling parent, so Trial (outside the scroller) keeps its place.
+  const ROW = 44;
+  const MIN_ROWS = 2;
+  const COLUMNS = 8;
+  let el = $state<HTMLDivElement>();
+  let room = $state<number | null>(null);
+  const rowsAll = $derived(Math.ceil(entries.length / COLUMNS));
+  const shownRows = $derived(
+    room === null ? rowsAll : Math.max(Math.min(MIN_ROWS, rowsAll), Math.min(rowsAll, Math.floor(room / ROW))),
+  );
+
+  function scroller(from: HTMLElement): HTMLElement | null {
+    for (let n = from.parentElement; n; n = n.parentElement) {
+      const o = getComputedStyle(n).overflowY;
+      if (o === 'auto' || o === 'scroll') return n;
+    }
+    return null;
+  }
+  function measure(box: HTMLElement, parent: HTMLElement): void {
+    const top = box.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
+    // Two px of border; the rest is whole rows.
+    room = parent.clientHeight - top - 2;
+  }
+  onMount(() => {
+    const box = el;
+    const parent = box ? scroller(box) : null;
+    if (!box || !parent || typeof ResizeObserver === 'undefined') return;
+    const run = () => measure(box, parent);
+    const observer = new ResizeObserver(run);
+    observer.observe(parent);
+    for (const child of parent.children) observer.observe(child);
+    run();
+    return () => observer.disconnect();
+  });
   const letterOf = (item: string, name: string): string =>
     (/^[A-Za-z]$/.test(item) ? item : name.trim().charAt(0)).toUpperCase();
 </script>
 
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-<div class="swatches" data-testid="palette" role="group" aria-label="Board palette">
+<div bind:this={el} class="swatches" style:max-height={room === null ? undefined : `${shownRows * ROW + 2}px`} data-testid="palette" role="group" aria-label="Board palette">
   {#each entries as { item, name, piece } (item)}
     {@const who = WHO.get(item)}
     {@const Art = piece ? pieceArtFor(piece.art) : undefined}
@@ -103,8 +141,7 @@
     grid-template-columns: repeat(8, minmax(0, 1fr));
     grid-auto-rows: 44px;
     flex: none;
-    /* Two rows and a half, then scroll: the grid and Trial keep the thumb's reach. */
-    max-height: 110px;
+    /* The cap is set from the room that is left (script): whole rows, then scroll. */
     overflow-y: auto;
     overscroll-behavior: contain;
     border: 1px solid var(--line);

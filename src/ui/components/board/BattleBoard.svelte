@@ -203,17 +203,8 @@
     <SceneLayer cols={view.width} rows={view.height} {kit} />
   </g>
 
-  <!-- 2 tiles: labels, floors and materials, district pieces and the districts' surface layers -->
+  <!-- 2 tiles: floors and materials, district pieces and the districts' surface layers -->
   <g data-layer="tiles">
-    <g class="labels" aria-hidden="true">
-      {#each columns as c, x (c)}
-        <text x={x * CELL + CELL / 2} y="-6" text-anchor="middle">{c}</text>
-      {/each}
-      {#each rows as r, y (r)}
-        <text x="-8" y={y * CELL + CELL / 2 + 6} text-anchor="middle">{r}</text>
-      {/each}
-    </g>
-
     {#each cells as { at, tile } (`${at.x},${at.y}`)}
       {#if tile}
         <TileLayer {tile} {at} board={view} {kit} />
@@ -233,6 +224,16 @@
     <JarLayer {view} />
     <SteamLayer {view} />
     {#each layers as Layer, i (i)}<Layer {view} layer="badges" />{/each}
+  </g>
+
+  <!-- DR1-10: A-F and 1-9 sit above the figures so a top-row head never covers a column letter; the outline keeps them legible on any floor. -->
+  <g class="labels" aria-hidden="true">
+    {#each columns as c, x (c)}
+      <text x={x * CELL + CELL / 2} y="-6" text-anchor="middle">{c}</text>
+    {/each}
+    {#each rows as r, y (r)}
+      <text x="-8" y={y * CELL + CELL / 2 + 6} text-anchor="middle">{r}</text>
+    {/each}
   </g>
 
   {#if beat}
@@ -327,9 +328,14 @@
     touch-action: manipulation;
     overflow: visible;
   }
+  /* DR1-10: a parchment outline painted under the glyph keeps A-F and 1-9 legible behind a figure's head or on a dark floor. */
   .labels text {
-    font: 18px var(--mono);
-    fill: var(--ink-soft);
+    font: bold 18px var(--mono);
+    fill: var(--ink);
+    stroke: var(--parchment);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
   }
   .hit {
     fill: transparent;

@@ -46,7 +46,9 @@
   {#each highlights as h, i (i)}
     {#if h.kind === 'reach'}
       {@const c = cellCenter(h.at)}
-      <circle cx={c.x} cy={c.y} r="15" fill="var(--overlay-reach)" stroke="var(--member-draughtsman)" stroke-width="3" />
+      <!-- DR1-10: a light halo ring under the slate stroke and a denser slate fill keep the dot readable on every floor, dark green included. The overlay stays flat; aim keeps the thin --overlay-reach wash. -->
+      <circle data-state="reach" cx={c.x} cy={c.y} r="15" fill="color-mix(in srgb, var(--member-draughtsman) 78%, transparent)" stroke="var(--parchment)" stroke-width="9" />
+      <circle cx={c.x} cy={c.y} r="15" fill="none" stroke="var(--member-draughtsman)" stroke-width="3" />
     {:else if h.kind === 'aim'}
       {@const o = cellOrigin(h.at)}
       <rect data-state={h.habit ? 'aim-habit' : 'aim'} x={o.x + 3} y={o.y + 3} width="94" height="94" rx="6" fill={h.habit ? 'var(--habit)' : 'var(--overlay-reach)'} opacity={h.habit ? 0.45 : 0.4} />

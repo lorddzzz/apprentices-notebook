@@ -40,7 +40,11 @@
   const carried = $derived(
     tripParty(profile).map((m) => ({
       def: APPRENTICES[m],
-      spells: compiledFor(profile, m).spells.map((s) => `${describeSpell(s)} (${s.charges} charges)`),
+      spells: compiledFor(profile, m).spells.map((s) => ({
+        // DR1-12: the chain as steps (wrapping only between them), the charges apart.
+        steps: describeSpell(s).split(' → '),
+        charges: s.charges,
+      })),
     })),
   );
   // One quiet line when some of the household stays home (not for a household that is all going).
@@ -85,7 +89,18 @@
       {#each carried as c (c.def.id)}
         <li class="chip">
           <strong><ApprenticeToken def={c.def} size="ledger" /> {c.def.name}</strong>
-          <span>{c.spells.join('; ') || 'no spells inscribed'}</span>
+          {#if c.spells.length === 0}
+            <span>no spells inscribed</span>
+          {:else}
+            <ul class="spells">
+              {#each c.spells as sp, i (i)}
+                <li class="spell" data-testid="spell">
+                  <span class="chain">{#each sp.steps as step, k (k)}<span class="step">{step}{#if k < sp.steps.length - 1}&nbsp;→{/if}</span>{/each}</span>
+                  <span class="charges">{sp.charges} charges</span>
+                </li>
+              {/each}
+            </ul>
+          {/if}
         </li>
       {/each}
     </ul>
@@ -189,9 +204,40 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .carry span {
+  .carry li.chip > span {
     font-size: 14px;
     color: var(--ink-soft);
+  }
+  .spells {
+    align-self: stretch;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .chain {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+    min-width: 0;
+  }
+  .step {
+    white-space: nowrap;
+  }
+  .charges {
+    flex: none;
+    white-space: nowrap;
+    font-size: 13px;
   }
   .staying {
     margin: var(--space-2) 0 0;

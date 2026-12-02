@@ -55,9 +55,21 @@
     transform: translateY(1px);
     filter: brightness(1.15);
   }
+  /* DR1-11: disabled is always lighter than enabled: a filled button gives up its dark fill (a faded
+     ink block read heavier than a live quiet button), and the edge goes dashed so it is not colour alone. */
   .btn:disabled {
-    opacity: 0.4;
+    border-style: dashed;
+    opacity: 0.55;
     cursor: default;
+  }
+  .primary:disabled,
+  .danger:disabled {
+    border-color: var(--ink-faint);
+    background: var(--parchment-dark);
+    color: var(--ink-soft);
+  }
+  .quiet:disabled {
+    color: var(--ink-soft);
   }
   .btn:focus-visible {
     outline: 3px solid var(--select);
