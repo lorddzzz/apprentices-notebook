@@ -4,6 +4,15 @@
 
 **Builds.** `main` includes the Cartographers matte pair (`0191797`), UE-Z4 review fixes (`78e8c97`), Fight/Threshold fixtures (`2d3c5b6`), the UH-V home menu fix (`08c9fa2`) and the first-room district comparisons (`826d918`). The merged fast gate passed on the home-menu integration checkout with 9,254 tests in 483 files and 16 todos.
 
+## Running (2026-12-03, Claude 5h 2% / week 9%, Codex 0%)
+
+Device review 2 is in [ux-device-review-2.md](ux-device-review-2.md). Running, all Sonnet high, Git workers at base `1f4449b`:
+- Pack E Study · `2e94de1cbef3` · `build/pack-e`
+- Pack F Codex and map · `05569fe88e46` · `build/pack-f`
+- Pack G Fight type, Loot, board (step 3) · `af0f2b72e473` · `build/pack-g`
+
+Next: review and merge each, run the fast gate once per batch, then the district and art review (step 4), then final gate (step 5).
+
 ## Order of remaining work
 
 Set by the player on 2026-12-02:
