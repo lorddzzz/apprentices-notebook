@@ -37,6 +37,8 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 27 | Fight · board grid | Some tiles are separated by a line and others are not. The player cannot tell why. | P1 | New | 8 |
 | 28 | Fight · imp | The imp is hard to read. It is distinguishable, but only just. | P2 | New | 8 |
 | 29 | Fight · enemies | Enemies have a black vertical line on their right side. The player cannot tell what it means. It is not health: enemy health is the squares below the figure. | P1 | New | 8 |
+| 30 | Fight · announcement pop-ups | In many pop-ups that announce something happened (here "FIRST TIME · Cashing In"), the blast image overlaps the text. | P1 | New | 9 |
+| 31 | Fight · announcement pop-ups | Announcements disappear too fast. The player never manages to read them fully. | P1 | New | 9 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
@@ -64,6 +66,8 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 - **Enemy black line (#29):** not health (enemy health is the squares below the figure). Meaning unknown to the player.
 
 ## Open questions
+
+- **Pop-ups (#30, #31):** which announcements do you mean? Only the "FIRST TIME" card and the "New in the notebook" toast in this image, or others too?
 
 - **Rune counts (image 3):** the tray counts now read "1 ▾" with a small arrow; they read "2" in image 1. Is the arrow new and intended?
 - **Entering areas (#16):** tapping the picture did nothing; the title is the live part. Found by trial.
