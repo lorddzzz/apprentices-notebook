@@ -1,0 +1,46 @@
+# UX device review 3 · running notes (player, iPhone 17 Pro, installed app)
+
+Working list kept across images. Each image adds rows; answers are recorded under the item they clarify. Not committed.
+
+Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city card).
+
+## Issues
+
+| # | Area | Issue | Priority (proposed) | Links to review 2 | Image |
+|---|---|---|---|---|---|
+| 1 | Study · opening | The yellow "The last tenant left the lamp lit" box pushes all content down. Shows on first visit only, for now; may return at special moments. | P1 | New | 1 |
+| 2 | Seat tabs | Every tab has a plain paper strip along its bottom. The custom texture covers the rest. | P1 | Related to #5 | 1 |
+| 3 | Seat tabs | After a fix round, text inside the tabs sits high and unbalanced. The selection line sits out of place and overlaps the stat line ("6 · 3" for Pell, "8 · 3" for Joost). Still present with Joost selected. | P1 | #5 | 1, 3 |
+| 4 | Study · Fit / Edit scale | The two buttons are too large and hide a big part of the board. They use words where symbols would do. | P1 | #1 | 1 |
+| 5 | Lattice board | The grid stops well short of the panel on all four edges, so the board looks cut inside its container. | P1 | #3 | 1 |
+| 6 | Lattice board | Every move triggers a fit-the-whole-grid step. Happens every time; the player finds it unnecessary. | P1 | New | 1 |
+| 7 | Rune flow strip (Bolt → Ink → Strike) | Regression from today: changed about two sessions ago. The new version is too plain; the previous one matched the remaining art better. | P1 | New | 1 |
+| 8 | Runes header | The "Runes" title tab looks visually out of place, like a leftover from the old plain design. | P1 | New | 1 |
+| 9 | Rune tiles | A plain paper strip shows at the top and bottom of every tile. The custom texture covers the middle. | P1 | New | 1 |
+| 10 | Section gaps | Dark gaps between the Study panel, flow strip, Runes panel and city card make the screen feel less like one whole. | P2 | New | 1 |
+| 11 | Bottom of screen | Too much empty space at the bottom: the dark area below the city card and the brown band above it. | P1 | New | 1 |
+| 12 | Seat tabs · selection line | Blue for the first seat, red for the second. Low priority; reference only. | Note | #5 | 1 |
+| 13 | Lattice board · Fit | With Joost selected, the board entered fit mode and the empty grid cells disappeared: only the placed runes (a vertical column) remain. The player does not like this. | P1 | New | 3 |
+| 14 | Lattice board · bottom edge | A thin brown strip sits at the bottom of the board, below the parchment. It should be the board's bottom edge but is not in the right position. | P1 | New | 3 |
+
+**Notices, not prioritised:**
+- A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
+- The "+" seat tab is cut at the right edge.
+- The "Ink 1" rune tile is cut at the right edge of the tray (image 1). In image 3 the rightmost tile is cut in the same place.
+
+## Questions and answers
+
+- **Yellow box (#1):** first visit only for now; may return at special moments.
+- **Seat tabs (#2):** every tab has the plain bottom strip.
+- **Selection line (#3, #12):** blue is the selection marker and changes colour with the selection. Blue and red for the first and second seat; low priority.
+- **Fit (#6):** happens on every move.
+- **Board edges (#5):** all four edges.
+- **Flow strip (#7):** changed about two sessions ago, during today; the previous version matched the art better.
+- **Gaps (#10):** the dark gaps between sections.
+- **Bottom of screen (#11):** both the dark area below the city card and the brown band above it.
+
+## Open questions
+
+- **#13:** should the empty grid cells stay visible at all times, whatever Fit does?
+- **#14:** is the brown strip the board's bottom border drawn below the parchment, or a separate piece?
+- **Rune counts (image 3):** the tray counts now read "1 ▾" with a small arrow; they read "2" in image 1. Is the arrow new and intended?
