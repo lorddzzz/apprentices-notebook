@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte';
   import { crestFor } from '../../districts';
   import AppHeader from '../common/AppHeader.svelte';
+  import { fightSubtitle } from './headerText';
 
   /** FT-14. The fight's header: the city bar (56) with the district's crest, no back control. */
   interface Props {
@@ -23,7 +24,7 @@
   let { district, title, round, room, rooms, onpocket, busy = false, status }: Props = $props();
 
   const crest = $derived(crestFor(district));
-  const subtitle = $derived(`Round ${round} · Room ${room}/${rooms}`);
+  const subtitle = $derived(fightSubtitle(round, room, rooms, status !== undefined));
 </script>
 
 {#snippet pocket()}
@@ -55,6 +56,16 @@
 <style>
   .fight-header {
     flex: none;
+  }
+  /* DR2-G11: with a status line the subtitle shares the title's row: it gives way first, so the
+     district's name is never cut to "Lampw…". */
+  .fight-header :global(.title-row .title) {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .fight-header :global(.title-row .subtitle) {
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .pocket {
     display: grid;
