@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Attachment } from 'svelte/attachments';
   import { type Role, type RuneRef, TIER_MARKS } from '$data';
   import { hasArrow, type InventionLibrary, nameOf } from '$engine';
   import {
@@ -8,7 +9,6 @@
     type ShelfTool,
     shelfGroups,
   } from '../../../app/study';
-  import type { Attachment } from 'svelte/attachments';
   import { longpress } from '../../attach/longpress';
   import { ROLE_COLOR } from '../../runeArt';
   import RuneGlyph from '../RuneGlyph.svelte';

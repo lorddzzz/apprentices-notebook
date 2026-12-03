@@ -666,6 +666,12 @@
   }
   /* in the toolbar row: beats the row's own button look (specificity), keeps the amber tint */
   :global(.paper-controls.floating) .fair {
+    /* the same box as Fit and Edit scale beside it (44px target, same type) */
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding: 0 var(--space-2);
+    border-width: 1.5px;
+    font: 600 15px var(--font-serif);
     border-color: var(--lamp);
     background: rgba(232, 176, 74, 0.35);
     color: var(--home-ink);
