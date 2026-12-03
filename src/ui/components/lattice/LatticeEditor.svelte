@@ -798,14 +798,14 @@
   }
   /* Tabs get room for two lines and, with the painted plate, for its torn lower edge. */
   .editor.notebook {
-    --tab-height: 50px;
+    --tab-height: 54px;
   }
   .bookmarks.notebook {
     align-items: stretch;
     min-height: var(--tab-height);
   }
   .bookmarks.notebook.plated {
-    --tab-lip: 10px;
+    --tab-lip: 12px;
   }
   .editor.notebook .mark {
     border: 1.5px solid #b9a679;
@@ -826,7 +826,19 @@
     border-width: 2px;
     background: var(--home-paper);
     color: var(--home-ink);
-    box-shadow: 0 0 10px rgba(232, 176, 74, 0.75), inset 0 -3px 0 var(--tint);
+    box-shadow: 0 0 10px rgba(232, 176, 74, 0.75);
+  }
+  /* DR2-E5: the seat's colour is a bar just above the plate's torn lower edge, never under it. */
+  .editor.notebook .mark.on::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: calc(var(--tab-lip, 0px) + 3px);
+    left: 10px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--tint);
+    pointer-events: none;
   }
   .editor.notebook .mark.visiting:not(.on),
   .editor.notebook .mark.empty {
@@ -839,6 +851,9 @@
     min-width: 0;
     font: italic 16px var(--font-serif);
     color: var(--home-ink-soft);
+  }
+  .editor.notebook .mtext {
+    gap: 2px;
   }
   .editor.notebook .mtext .mname {
     font-size: 16px;

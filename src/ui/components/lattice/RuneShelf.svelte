@@ -13,6 +13,7 @@
   import RuneGlyph from '../RuneGlyph.svelte';
   import { plate } from './plate';
   import { costLabel } from './shelfCount';
+  import { trayTiles } from './trayTiles';
 
   interface Props {
     slots: ShelfSlot[];
@@ -74,6 +75,12 @@
         : picked,
   );
   const tabbed = $derived(glyphs.length > 0 || made.length > 0);
+
+  // The resting tray shows whole tiles only: widths are chosen so a whole number fills it.
+  let restWidth = $state(0);
+  const REST_GAP = 4;
+  const tileW = $derived(trayTiles(restWidth, REST_GAP, 52).width);
+  const copyW = $derived(trayTiles(restWidth, REST_GAP, 150).width);
 
   // On short phones the drawer's closed ends shrink to the tabs row alone (UH-D2), so a tab opens it.
   let compact = $state(false);
@@ -260,7 +267,7 @@
 {#snippet body()}
 {#if tab === 'inventions'}
   <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Inventions">
+  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Inventions" bind:clientWidth={restWidth}>
     {@render eraser()}
     {#each made as slot (slot.rune)}
       {@const selected = tool.kind === 'rune' && tool.rune === slot.rune}
@@ -294,7 +301,7 @@
     </div>
   {/if}
   <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Fair copies">
+  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Fair copies" bind:clientWidth={restWidth}>
     {@render eraser()}
     {#each glyphs as slot (slot.glyph.id)}
       {@const selected = tool.kind === 'glyph' && tool.glyph === slot.glyph.id}
@@ -331,7 +338,7 @@
   </div>
 {:else}
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-<div class="shelf" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Rune shelf">
+<div class="shelf" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Rune shelf" bind:clientWidth={restWidth}>
   {#each groups as group, i (group.role)}
     <span class="role" style:--dot="var({ROLE_COLOR[group.role]})" data-role-head={group.role}>
       {roleName(group.role)}
@@ -370,7 +377,7 @@
 {#if drawer}
   <!-- The drawer keeps one reserved footprint in the layout; opening grows the panel upward over
        the strip and the page's lower edge, so nothing above it resizes (UH-D4). -->
-  <div class="dw" class:compact style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')}>
+  <div class="dw" class:compact style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')} style:--tile-w="{tileW}px" style:--copy-w="{copyW}px">
     <div class="panel" class:open class:rested={resting} data-testid="drawer">
       {@render tabsrow()}
       <div class="mid">{@render body()}</div>
@@ -400,7 +407,7 @@
     gap: 4px;
     max-height: none;
     overflow: auto hidden;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
   .rest .role {
@@ -408,13 +415,13 @@
   }
   .rest .slot {
     flex: none;
-    width: 52px;
+    width: var(--tile-w, 52px);
     border-top: 3px solid var(--dot);
     scroll-snap-align: start;
   }
   .rest .copy {
     flex: none;
-    width: 150px;
+    width: var(--copy-w, 150px);
   }
   .shelf.open,
   .copies.open {
@@ -693,7 +700,7 @@
   .mid {
     flex: none;
     height: 68px;
-    padding: 4px var(--space-1) 0;
+    padding: 4px 10px 0;
     overflow: hidden;
   }
   /* At rest the tiles end above the lip (the cap), and the row's end has room to rest on. */
@@ -723,11 +730,6 @@
   .dw .rest {
     height: 100%;
     align-items: stretch;
-  }
-  .dw .rest::after {
-    content: '';
-    flex: none;
-    width: var(--space-3);
   }
   .dw .rest .slot,
   .dw .rest .copy {

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { framePage, worldToScreen } from '../../src/app/latticeViewport';
 import { chainHidden } from '../../src/ui/components/lattice/chainScroll';
 import { OPEN_FIT_MIN_PITCH, openingView, sameView } from '../../src/ui/components/lattice/openingView';
+import { trayTiles } from '../../src/ui/components/lattice/trayTiles';
 import {
   FRAMED_EDGES,
   LEAF_EDGES,
@@ -103,5 +104,30 @@ describe('DR2-E3 a chain opens on its chain, not on its first rune', () => {
     const a = framePage(row(3), phone);
     expect(sameView(a, { ...a })).toBe(true);
     expect(sameView(a, { ...a, pitch: a.pitch + 1 })).toBe(false);
+  });
+});
+
+describe('DR2-E6 the resting rune tray shows whole tiles', () => {
+  test('a whole number of tiles and their gaps exactly fill the tray', () => {
+    for (const avail of [270, 300, 347, 360, 412]) {
+      const { count, width } = trayTiles(avail, 4, 52);
+      expect(count).toBeGreaterThanOrEqual(1);
+      expect(width).toBeGreaterThanOrEqual(52);
+      expect(count * width + (count - 1) * 4).toBeCloseTo(avail, 6);
+    }
+  });
+
+  test('at 375 wide the tray holds six tiles', () => {
+    expect(trayTiles(347, 4, 52).count).toBe(6);
+  });
+
+  test('wide cards (Fair copies) fill the tray the same way', () => {
+    const { count, width } = trayTiles(347, 4, 150);
+    expect(count).toBe(2);
+    expect(width).toBeCloseTo(171.5, 6);
+  });
+
+  test('no measurement yet falls back to one minimum tile', () => {
+    expect(trayTiles(0, 4, 52)).toEqual({ count: 1, width: 52 });
   });
 });
