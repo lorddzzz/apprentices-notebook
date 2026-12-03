@@ -9,5 +9,7 @@ export function fightSubtitle(
   rooms: number,
   sharesTitleRow: boolean,
 ): string {
-  return sharesTitleRow ? `R${round} · Room ${room}/${rooms}` : `Round ${round} · Room ${room}/${rooms}`;
+  return sharesTitleRow
+    ? `R${round} · Room ${room}/${rooms}`
+    : `Round ${round} · Room ${room}/${rooms}`;
 }
