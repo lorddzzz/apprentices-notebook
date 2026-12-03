@@ -2,12 +2,13 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach, describe, expect, it, test, vi } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import type { DistrictId } from '$data';
 import { DISTRICT_IDS, DISTRICTS } from '$data';
 import {
   applyAction,
   canBeOpen,
+  codexView,
   compiledFor,
   emptyRecord,
   type GameEvent,
@@ -20,7 +21,7 @@ import {
 import { drawingsOf } from '$engine/drawing';
 import { shapeOf } from '$engine/trip/shape';
 // Pack D2 (UF-15a/b/f) imports
-import { trialPage } from '../../src/app/bench';
+import { sceneEntries, trialPage } from '../../src/app/bench';
 import { mapNodes, underSeam } from '../../src/app/city';
 import { startCheckpoint } from '../../src/app/crossroads';
 import { deskRows, deskUnlocked } from '../../src/app/desk';
@@ -42,6 +43,7 @@ import { isFirstEvening } from '../../src/app/firstEvening';
 import type { Screen } from '../../src/app/flow';
 import { resolveScreen } from '../../src/app/flow';
 import type { GameStore } from '../../src/app/game.svelte';
+import { homecomingLines } from '../../src/app/homecoming';
 import { SAVE_KEY, saveText } from '../../src/app/save';
 import { benchUnlocked } from '../../src/app/study';
 import { thresholdStart } from '../../src/app/threshold';
@@ -541,12 +543,13 @@ function mountedModel(p: UiProbe, id: string): boolean {
     }
     return glyphMounted(p, id);
   }
-  // CodexEntry (the Runes tab, open by default) and the header count.
-  if (screen === 'codex') return ['codex', 'codex-entry', 'codex-count'].includes(id);
+  if (screen === 'codex') {
+    return ['codex', 'codex-entry', 'codex-count', 'codex-tab-solvents'].includes(id);
+  }
   if (screen === 'bench') {
     const page = p.params.get('page');
     if (id === 'bench') return true;
-    if (id === 'methods') return page === null;
+    if (id === 'methods' || id === 'palette') return page === null;
     if (id === 'page-trial') return page !== null && trialPage(profile, page) !== null;
     return false;
   }
@@ -563,6 +566,11 @@ function mountedModel(p: UiProbe, id: string): boolean {
     return false;
   }
   if (screen === 'map') return mapMounted(p, id);
+  if (screen === 'tripPage') {
+    const recap = game.save.lastTrip;
+    if (id === 'trip-page') return recap !== null;
+    if (id === 'homecoming-motif') return recap !== null && !!DISTRICTS[recap.district].line;
+  }
   return false;
 }
 
@@ -623,6 +631,10 @@ function mapMounted(p: UiProbe, id: string): boolean {
       return under.pages.length > 0 || under.blank;
     case 'carry':
       return sheet !== null && party > 0;
+    case 'spell':
+      return (
+        sheet !== null && tripParty(profile).some((m) => compiledFor(profile, m).spells.length > 0)
+      );
     case 'no-party':
       return sheet !== null && party === 0;
     case 'set-out':
@@ -709,11 +721,15 @@ const HOME_SCREEN: Record<string, Screen> = {
   'study-first-evening': 'study',
   'household-full': 'study',
   'codex-early': 'codex',
+  'codex-solvents': 'codex',
   'bench-mid': 'bench',
+  'bench-late': 'bench',
   'bench-trial': 'bench',
   'desk-empty': 'desk',
   'desk-open-row': 'desk',
   'desk-expanded': 'desk',
+  'homecoming-first': 'tripPage',
+  'homecoming-quiet': 'tripPage',
 };
 
 describe('UF-15a study and home fixtures', () => {
@@ -752,10 +768,36 @@ describe('UF-15a study and home fixtures', () => {
     ]);
   });
 
-  // Not stubbed as passing: their screens are built by later packs (new testids, new props).
+  test('device review: Codex, Bench and firsts fixtures exercise their review states', () => {
+    const codex = FIXTURES['codex-solvents'];
+    expect(codex.taps).toEqual(['codex-tab-solvents']);
+    const solvents = codexView(codex.save().profile).filter((r) => r.entry.kind === 'solvent');
+    expect(solvents.filter((r) => r.known).map((r) => r.entry.id)).toEqual(['solvent:cinder']);
+    expect(solvents.some((r) => !r.known)).toBe(true);
+    const late = sceneEntries(FIXTURES['bench-late'].save().profile);
+    const mid = sceneEntries(FIXTURES['bench-mid'].save().profile);
+    expect(late.length).toBeGreaterThan(mid.length);
+    expect(late.map((r) => r.item)).toEqual(expect.arrayContaining(['w>', '{wall}', '{kettle}']));
+
+    const first = FIXTURES['homecoming-first'].save().lastTrip;
+    const quiet = FIXTURES['homecoming-quiet'].save().lastTrip;
+    if (!first || !quiet) throw new Error('Homecoming fixtures need a recap');
+    expect(homecomingLines(first, []).firsts).toHaveLength(3);
+    expect(homecomingLines(quiet, []).firsts).toEqual([]);
+  });
+
+  test('device review: every district hero loads a recap of its own district', async () => {
+    const ids = DISTRICT_IDS.map((district) => `homecoming-${district}` as const);
+    const { out } = await loadAll(ids);
+    for (const r of out) {
+      expect(r.why, r.id).toBe('');
+      expect(r.screen, r.id).toBe('tripPage');
+      expect(r.redirect, r.id).toBeNull();
+      expect(r.id).toBe(`homecoming-${FIXTURES[r.id].save().lastTrip?.district}`);
+    }
+  });
+
   test.todo('fixtures: pocket-readonly (PENDING: the Study `readonly` prop, UH-3 / FT-25)');
-  test.todo('fixtures: homecoming-first (PENDING: the homecoming scene page, UH-14)');
-  test.todo('fixtures: homecoming-quiet (PENDING: the homecoming scene page, UH-14)');
 });
 
 const MAP_SCREEN: Record<string, Screen> = {
@@ -764,6 +806,7 @@ const MAP_SCREEN: Record<string, Screen> = {
   'map-lower-seam': 'map',
   'map-inked-pages': 'map',
   'setout-seam': 'map',
+  'setout-two-spells': 'map',
   'setout-startpoint': 'map',
   'setout-empty-party': 'map',
   'setout-drawn-page': 'map',
@@ -818,6 +861,9 @@ describe('UF-15b map fixtures', () => {
     const pages = underSeam(r.inkedPagesProfile());
     expect(pages.pages.map((x) => x.slot)).toEqual([0]);
     expect(tripParty(r.emptyPartyProfile())).toEqual([]);
+    const twoSpells = FIXTURES['setout-two-spells'].save().profile;
+    expect(tripParty(twoSpells)).toContain('draughtsman');
+    expect(compiledFor(twoSpells, 'draughtsman').spells).toHaveLength(2);
   });
 });
 

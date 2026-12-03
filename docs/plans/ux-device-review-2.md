@@ -88,9 +88,11 @@ Merged on `main` at `b07485f`; fast gate green on the merge (491 files, 9308 tes
 
 | Item | Pri |
 |---|---|
-| Fixtures in `src/app/dev/fixtures.ts` + `recipes.ts`: `codex-solvents`, late-profile Bench, two-spell Set-out, trip page with several firsts, `homecoming-<district>`; a seeded proven-chain Study for Fair copy. One small pack | P1 |
-| Then screenshot H3, the Codex solvents tab, every district hero | P1 |
-| Fight: gauge band above the party strip; 360×780, 5×5, beat card, end overlay checks | P2 |
+| Fight: gauge band above the party strip, browser evidence for a 5×5 Fight room, and Postmaster subtitle wording. At 360 and 375 the district title fits but the room count clips. | P2 |
 | Bench swatches with no meaning in existing data show the name only (Oil slick, Ink blot, Steam cloud, Fire, Brass plate, Lamp, Water and Grate, Lock gate, district pieces): the player decides whether to write copy | P2 |
 | Homecoming wash: districts may be too alike (raise `WASH_DARK` / `WASH_LIGHT`) | P2 |
 | Whole-file Svelte autofixer on `InkPot`, `RuneShelf`, `LatticeEditor`, `FightHeader`, `Loot`, `BattleView`, `SubjectSwatches` | P2 |
+
+### Fixture follow-up (2026-12-03)
+
+Added `codex-solvents`, `bench-late`, `setout-two-spells` and all nine `homecoming-<district>` fixtures. Verified the existing `faircopy-ready` and `homecoming-first` fixtures with the new ones. H3, Solvents, both Set out spells, the Bench legend, the three firsts and every hero have 375×812 screenshots. The Fight beat card, win and loss overlays have 360×780 screenshots. [Preview evidence](ux-program-evidence/device-review-2/dr3-fixture-preview.md)

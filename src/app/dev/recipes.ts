@@ -1,5 +1,6 @@
 import {
   APPRENTICE_IDS,
+  COMPOUND_IDS,
   DISTRICT_IDS,
   type DistrictId,
   type Drawing,
@@ -106,6 +107,19 @@ export function midProfile(): Profile {
   };
 }
 
+/** Pell carries two distinct spells, Bolt → Shove and Bolt → Strike. */
+export function twoSpellProfile(): Profile {
+  const p = midProfile();
+  const page = [
+    '.     .   .     . .',
+    'Bolt> Shove . . .',
+    '.     .   .     . .',
+    'Bolt> Strike . . .',
+    'x     .   .     . x',
+  ].join('\n');
+  return learnPages(setMemberLattice(p, 'draughtsman', parseLattice(page)));
+}
+
 /** The rumour the Study window shows: a district heard by rumour (only the Seam, lower Seam and drawn page are, `heardVoice`). */
 export function rumourRecap(heard: DistrictId = 'lowerSeam'): TripRecap {
   return {
@@ -187,6 +201,32 @@ export function benchProfile(): Profile {
     solvents: { ...p.solvents, [solvent]: 2 },
     solventsFound: [...new Set([...p.solventsFound, solvent])],
   };
+}
+
+/** A late notebook with methods, common materials and district pieces for the Bench. */
+export function benchLateProfile(): Profile {
+  const p = lateProfile();
+  const materials: Meets[] = [
+    'slick',
+    'blot',
+    'cloud',
+    'fire',
+    'plate',
+    'drop',
+    'mark',
+    'collar',
+    'water',
+    'vent',
+    'lamp',
+    ...COMPOUND_IDS,
+  ];
+  return { ...p, methods: [...METHOD_IDS], met: [...new Set([...p.met, ...materials])] };
+}
+
+/** Cinder is known and in hand. The rest of the Solvents tab still shows unknown entries. */
+export function codexSolventsProfile(): Profile {
+  const p = midProfile();
+  return { ...p, solvents: { ...p.solvents, cinder: 1 }, solventsFound: ['cinder'] };
 }
 
 /** A held rival page (the Lamplighter's lantern) for the Bench's page trial on its authored board. */

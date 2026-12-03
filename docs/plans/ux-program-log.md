@@ -57,6 +57,7 @@
 | UE-Z4 review fixes | Worker tip `f525711a`, integrated with this record | Claude Sonnet 5.5 / medium | 1 | — | Reduced-motion flare, single result status, contrast and lazy-load recovery. Worker fast gate passed. Parent ran 20 targeted tests and checked the fight results, text and standard Lab/Gallery loads at phone size. [Evidence](ux-program-evidence/close/ux-z4-fixes-phone.md) |
 | FT-19 and UT-6 fixture fixes | Worker tip `751ba4f5`, integrated with this record | Claude Sonnet 5.5 / medium | 1 | — | Gold Bolt first-time fixture and real Threshold intro SSR check. Parent adjusted readiness for ordinary step overrides and replayed the default and override, Threshold Enter, live speed taps and occupied jar at phone size. [Evidence](ux-program-evidence/close/ux-ft-ut-fixtures-phone.md) |
 | UH-V home menu | Worker tip `3780d637`, integrated with this record | Claude Sonnet 5.5 / medium | 0 | — | Mounts the shared menu outside the positioned home headers. Parent verified desktop and phone dismissal and focus return. Whole-file autofixer passed for HomeStrip. [Evidence](ux-program-evidence/close/ux-home-menu-fix.md) |
+| Device review 2 fixture follow-up | Integrated with this record | Codex parent | 0 | Codex ~10% | Added the missing review fixtures and captured all nine heroes and the 360×780 Fight overlays. The Postmaster's room count still clips. Fast gate passed with four workers (491 files, 9,310 passed, 14 todos). [Evidence](ux-program-evidence/device-review-2/dr3-fixture-preview.md) |
 
 The 2026-11-26 plan reviews, retired pack briefs and 2026-11-29 retrospective are available in Git at `42d0f9e:docs/plans/`.
 
@@ -72,13 +73,14 @@ UA-P’s original pilot-only clean-checkout and phone checks were outstanding at
 | 2026-11-28 16:40 | 1% / 54% | 0% / 0% | resumed; spawned Codex H, I (Terra medium), Sonnet FT-C2 |
 | 2026-11-28 ~18:10 | 65% / 59% | 24% / 4% | Sol probe done (recipe in art briefs §0); D3 merged; spawned UD Pack 0, Codex owed-cutouts retry |
 | 2026-11-28 18:25 | 81% / 61% | 83% / 13% | both tools Narrow: no new packs until reset (Claude 21:29, Codex 21:40 Belgrade); art M, N, P, trip scenes, owed cutouts merged |
-
 | 2026-11-29 14:50 | 17% / 68% | 5% / 18% | resumed; UE Pack A merged (check:fast green on main); Codex art Q retry gave raws only, Claude processing pack running |
 | 2026-11-30 18:09 Belgrade | 0% / 83% | 1% / 17% | started UE-Z2b and UE-Z2c; player set this session's Claude weekly threshold to 97% |
 | 2026-11-30 18:21 Belgrade | 10% / 83% | 7% / 18% | both phone runs awaiting Preview approval; initial UE-Z4 findings received and full gate started |
 | 2026-11-30 19:40 Belgrade | 33% / 85% | 92% / 32% | player requested wrap; finished the Threshold phone replay and retained the current batch locally |
 | 2026-12-02 07:10 Belgrade | 0% / — | 1% / — | used five-hour readings only at the player's request. Started the two UE-Z4 Sonnet medium review packs and approved parent Preview opened on dev. |
 | 2026-12-02 review reports | 8% / — | 14% / — | both review packs reported, with no returns. Each ran the fast gate on the same app code and passed 482 files and 9,245 tests. The two reports list partial coverage and remaining autofixer work. |
+| 2026-12-03 fixture follow-up start | 88% / 16% | 2% / 0% | Codex handled the unblocked fixture and browser work. |
+| 2026-12-03 fixture follow-up verification | 88% / 16% | 12% / 2% | Fixture and phone checks complete. |
 
 The combined local fast gate passed at session close (481 files, 9,239 tests, 17 todos). Deployment and the full gate on final code remain open.
 

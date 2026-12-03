@@ -2,6 +2,8 @@
 
 **State: close in progress, implementation paused.** Resume from the [current handoff](ux-program-status.md). The seven subsystem plans below index the original task IDs. The [build log](ux-program-log.md) holds measurements and past results.
 
+The second device review, its merged fixes, and the fixture follow-up are recorded in [Device review 2](ux-device-review-2.md).
+
 ## Scope and ownership
 
 The phone target is 375×812. The Study is a lamplit notebook and the city is rainy at night. Rules, content and balance stay frozen. The board snapshot and baseline describe the starting design. The approved paint, silhouettes, figure scale and ground-lighting rules are recorded in the [art style sheet](../art/style-sheet.md). See the [design](../design/ux-polish.md) and [decision record](ux-decisions-review.md).
@@ -37,7 +39,7 @@ Order as set by the player on 2026-12-02:
 
 **UF-15g, FT-18, FT-19, FT-25.** All five UF-15g fixtures reached ready at 375×812. The corrected first-time fixture shows the gold Bolt line on a trip, where discoveries are recorded. Its normal-step override and Lab’s ordinary Conduct burst also passed. Phone evidence covers two live speed taps, Skip with the full Field notes, the occupied jar and preservation of the quiet-doorway draft. [Fight and Threshold evidence](ux-program-evidence/close/ux-ft-ut-fixtures-phone.md) · [Persisted routes](ux-program-evidence/close/ux-persisted-routes.md)
 
-All 17 remaining small-hand substitutions are merged. The captured Gallery glyph row and The Seam boss header fit at phone size. Complete the remaining glyph fit, truncation and emphasis checks. [Handwriting audit](ux-hand-audit.md)
+All 17 remaining small-hand substitutions are merged. Pack G audited the handwriting surfaces, and the fixture follow-up checked the Fight beat and result overlays at 360×780. The Postmaster's room count still clips at 360 and 375. [Handwriting audit](ux-hand-audit.md) · [Preview evidence](ux-program-evidence/device-review-2/dr3-fixture-preview.md)
 
 ### Manual device review: phone, routes and desktop
 

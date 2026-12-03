@@ -1,3 +1,4 @@
+import { DISTRICT_IDS, DISTRICTS, type DistrictId } from '$data';
 import { newSave, type TripRecap } from '$engine';
 import { wipeFixture } from '../../tripUx';
 import type { Fixture } from '../fixtures';
@@ -10,10 +11,13 @@ import { midProfile, RECIPE_SEED, rumourRecap } from '../recipes';
  */
 
 export type HomecomingFixtureId =
+  | DistrictHomecomingId
   | 'homecoming-first'
   | 'homecoming-quiet'
   | 'homecoming-repeat'
   | 'wiped-read-trip';
+
+type DistrictHomecomingId = `homecoming-${DistrictId}`;
 
 const stats = (over: Partial<TripRecap['stats']>): TripRecap['stats'] => ({
   fights: 3,
@@ -41,7 +45,24 @@ const onTripPage = (lastTrip: TripRecap) => () => ({
   lastTrip,
 });
 
+const districtHomecomings = Object.fromEntries(
+  DISTRICT_IDS.map((district) => {
+    const id: DistrictHomecomingId = `homecoming-${district}`;
+    return [
+      id,
+      {
+        id,
+        route: 'trip-page',
+        save: onTripPage(recap({ district, place: DISTRICTS[district].name })),
+        expect: 'homecoming-motif',
+        note: `A return from ${DISTRICTS[district].name} showing its hero wash and motif.`,
+      } satisfies Fixture,
+    ];
+  }),
+) as Record<DistrictHomecomingId, Fixture>;
+
 export const HOMECOMING_FIXTURES: Record<HomecomingFixtureId, Fixture> = {
+  ...districtHomecomings,
   'homecoming-first': {
     id: 'homecoming-first',
     route: 'trip-page',

@@ -1,8 +1,8 @@
-import { aimPreview, type BattleState, memberById, parseLattice, step } from '$engine';
+import { aimPreview, type BattleState, memberById, step } from '$engine';
 import type { CastAction } from '$engine/cast';
 import type { GameStore } from '../../game.svelte';
 import type { Fixture } from '../fixtures';
-import { fightSave, midProfile } from '../recipes';
+import { fightSave, midProfile, twoSpellProfile } from '../recipes';
 
 export type FightExtraFixtureId =
   | 'fight-lampwater-trio'
@@ -11,22 +11,7 @@ export type FightExtraFixtureId =
   | 'fight-confirm'
   | 'fight-spell-sheet';
 
-/** Pell's page with two separate spells: Bolt, Shove on the middle row and Bolt, Strike below it. */
-const TWO_SPELLS = [
-  '.     .   .     . .',
-  'Bolt> Shove . . .',
-  '.     .   .     . .',
-  'Bolt> Strike . . .',
-  'x     .   .     . x',
-].join('\n');
-
-function multispellSave() {
-  const p = midProfile();
-  return fightSave('canals', {
-    ...p,
-    lattices: { ...p.lattices, draughtsman: [...parseLattice(TWO_SPELLS).runes] },
-  });
-}
+const multispellSave = () => fightSave('canals', twoSpellProfile());
 
 export const seamFightSave = () => fightSave('seam', midProfile());
 

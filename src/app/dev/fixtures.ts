@@ -25,7 +25,9 @@ import { LENT_FIXTURES, type LentFixtureId } from './fixtures/lentFixtures';
 import { PLAYBACK_FIXTURES, type PlaybackFixtureId } from './fixtures/playbackFixtures';
 import { POCKET_FIXTURES, type PocketFixtureId } from './fixtures/pocketFixtures';
 import {
+  benchLateProfile,
   benchProfile,
+  codexSolventsProfile,
   creditsProfile,
   deskProfile,
   doorwaySave,
@@ -53,6 +55,7 @@ import {
   threeSeats,
   tripAfter,
   tripCleared,
+  twoSpellProfile,
   unlockedSave,
   winRoom,
   wipeCrossedCheckpoint,
@@ -150,8 +153,7 @@ export function lockSolveAction(state: Parameters<typeof memberById>[0]): Action
 const FIXTURE_SEED = 1;
 
 // ══ UF-15a (Pack D2): study and home ══
-// Recipes live in `recipes.ts` (home section). Pending, not stubbed: `pocket-readonly`,
-// `homecoming-first`, `homecoming-quiet` (their screens come with FT-25 and UH-14).
+// Recipes live in `recipes.ts` (home section).
 
 export type HomeFixtureId =
   | 'study-mid'
@@ -162,7 +164,9 @@ export type HomeFixtureId =
   | 'study-first-evening'
   | 'household-full'
   | 'codex-early'
+  | 'codex-solvents'
   | 'bench-mid'
+  | 'bench-late'
   | 'bench-trial'
   | 'desk-empty'
   | 'desk-open-row'
@@ -241,12 +245,27 @@ const HOME_FIXTURES: Record<HomeFixtureId, Fixture> = {
     taps: ['codex-count'],
     note: 'The Codex of a new notebook: mostly unseen entries.',
   },
+  'codex-solvents': {
+    id: 'codex-solvents',
+    route: 'codex',
+    save: plain(codexSolventsProfile),
+    expect: 'codex-entry',
+    taps: ['codex-tab-solvents'],
+    note: 'The Solvents tab with a known Cinder beside unknown entries.',
+  },
   'bench-mid': {
     id: 'bench-mid',
     route: 'bench',
     save: plain(benchProfile),
     expect: 'methods',
     note: 'The Bench with two method pages and a solvent in hand.',
+  },
+  'bench-late': {
+    id: 'bench-late',
+    route: 'bench',
+    save: plain(benchLateProfile),
+    expect: 'palette',
+    note: 'The late Bench with methods, encountered foes and district pieces in the palette.',
   },
   'bench-trial': {
     id: 'bench-trial',
@@ -290,6 +309,7 @@ export type MapFixtureId =
   | 'map-lower-seam'
   | 'map-inked-pages'
   | 'setout-seam'
+  | 'setout-two-spells'
   | 'setout-startpoint'
   | 'setout-empty-party'
   | 'setout-drawn-page';
@@ -332,6 +352,14 @@ const MAP_FIXTURES: Record<MapFixtureId, Fixture> = {
     expect: 'open-seam',
     taps: ['open-seam', 'carry'],
     note: 'The Seam node tapped: the Set out sheet with the party and what it carries (the Seam has no checkpoint, so no start radios).',
+  },
+  'setout-two-spells': {
+    id: 'setout-two-spells',
+    route: 'map',
+    save: plain(twoSpellProfile),
+    expect: 'open-seam',
+    taps: ['open-seam', 'spell'],
+    note: 'The Seam Set out sheet with two spell rows and their separate charges under Pell.',
   },
   'setout-startpoint': {
     id: 'setout-startpoint',
