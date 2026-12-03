@@ -40,6 +40,7 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 30 | Fight · announcement pop-ups | In many pop-ups that announce something happened (here "FIRST TIME · Cashing In"), the blast image overlaps the text. | P1 | New | 9 |
 | 31 | Fight · announcement pop-ups | Announcements disappear too fast. The player never manages to read them fully. | P1 | New | 9 |
 | 32 | Home from the Seam · ledger | The ledger table (Spell, Casts, Damage, Kills) is too plain. | P2 | New | 10 |
+| 33 | The Bench · board and pieces | The board and the pieces (grid, subject tokens, rune swatches) look like the old design. | P2 | New | 11 |
 
 **Notices, image 10 (not prioritised):**
 - The quote card above "The ledger" starts cut off at the top ("sender, lies in the attic."). Could be scroll position; to confirm.
