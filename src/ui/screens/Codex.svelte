@@ -14,7 +14,7 @@
   import CodexHousehold from '../components/codex/CodexHousehold.svelte';
   import CodexIdiom from '../components/codex/CodexIdiom.svelte';
   import RivalPage from '../components/codex/RivalPage.svelte';
-  import { nextTab } from '../components/codex/tabs';
+  import { nextTab, tabScrollTarget } from '../components/codex/tabs';
   import HomeStrip from '../components/home/HomeStrip.svelte';
   import RuneGlyph from '../components/RuneGlyph.svelte';
 
@@ -63,6 +63,20 @@
   const back = $derived(game.save.trip ? 'trip' : 'study');
   const following = $derived(nextTab(tabs.map(([id]) => id), tab));
   let page_el = $state<HTMLElement>();
+  let tabs_el = $state<HTMLElement>();
+  // The row scrolls; the open tab is kept whole inside it, never cropped at an edge (DR2-8).
+  $effect(() => {
+    const row = tabs_el;
+    const on = row?.querySelector<HTMLElement>(`[data-testid="codex-tab-${tab}"]`);
+    if (!row || !on) return;
+    const left = tabScrollTarget(
+      { left: on.offsetLeft, width: on.offsetWidth },
+      { scroll: row.scrollLeft, width: row.clientWidth },
+    );
+    if (left === row.scrollLeft) return;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' });
+  });
   const turn = (to: Tab) => {
     tab = to;
     page_el?.scrollTo({ top: 0 });
@@ -91,7 +105,7 @@
     {/snippet}
   </HomeStrip>
 
-  <nav class="tabs" aria-label="Notebook sections">
+  <nav class="tabs" aria-label="Notebook sections" bind:this={tabs_el}>
     {#each tabs as [id, name] (id)}
       <button
         type="button"
@@ -193,10 +207,22 @@
     height: 100%;
     background: var(--parchment);
   }
+  /* The strip art is bright where the words sit: each gets a dark plate, so the pale ink reads on any crop (DR2-8). */
+  .codex :global(.app-header .title) {
+    padding: 0 var(--space-2);
+    border-radius: 4px;
+    background: rgba(28, 19, 12, 0.78);
+    color: var(--parchment);
+    text-shadow: none;
+  }
   .count {
+    padding: 2px var(--space-2);
+    border-radius: 4px;
+    background: rgba(28, 19, 12, 0.78);
     font-size: 14px;
     font-variant: small-caps;
     letter-spacing: 0.04em;
+    white-space: nowrap;
     color: var(--parchment);
   }
   /* One scroll row; the edges fade where more tabs wait. */
@@ -208,7 +234,7 @@
     overflow-x: auto;
     scrollbar-width: none;
     border-bottom: 1px solid var(--line);
-    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
   }
   .tabs::-webkit-scrollbar {
     display: none;

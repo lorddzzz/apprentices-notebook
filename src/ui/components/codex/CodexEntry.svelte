@@ -1,8 +1,16 @@
 <script lang="ts">
-  import { type CodexEntryDef, type LineDef, type LineId, type MethodId, RUNES, type RuneId } from '$data';
+  import {
+    type CodexEntryDef,
+    type LineDef,
+    type LineId,
+    type MethodId,
+    RUNES,
+    type RuneId,
+    type SolventId,
+  } from '$data';
   import type { NoteView } from '$engine/margins';
   import type { MarginView } from '../../../app/desk';
-  import { METHOD_ART } from '../../runeArt';
+  import { FILLED_SOLVENT_ART, METHOD_ART, SOLVENT_ART } from '../../runeArt';
   import Unseen from '../common/Unseen.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
   import CodexMargin from './CodexMargin.svelte';
@@ -23,6 +31,7 @@
 
   const rune = $derived(entry.kind === 'rune' ? (entry.ref as RuneId) : null);
   const method = $derived(entry.kind === 'method' ? (entry.ref as MethodId) : null);
+  const solvent = $derived(entry.kind === 'solvent' ? (entry.ref as SolventId) : null);
 </script>
 
 <article class="entry" class:unknown={!known} data-testid="codex-entry" data-known={known} data-id={entry.id}>
@@ -39,6 +48,18 @@
             <path
               d={METHOD_ART[method]}
               fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              color="var(--accent)"
+            />
+          </g>
+        {:else if solvent}
+          <g transform="translate(20 20) scale(0.68) translate(-12 -12)">
+            <path
+              d={SOLVENT_ART[solvent]}
+              fill={FILLED_SOLVENT_ART.has(solvent) ? 'currentColor' : 'none'}
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
