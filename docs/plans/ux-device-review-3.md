@@ -22,6 +22,9 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 12 | Seat tabs · selection line | Blue for the first seat, red for the second. Low priority; reference only. | Note | #5 | 1 |
 | 13 | Lattice board · Fit | With Joost selected, the board entered fit mode and the empty grid cells disappeared: only the placed runes (a vertical column) remain. The player does not like this. | P1 | New | 3 |
 | 14 | Lattice board · bottom edge | A thin brown strip sits at the bottom of the board, below the parchment. It should be the board's bottom edge but is not in the right position. | P1 | New | 3 |
+| 15 | Trip map · district detail | The detail for a selected district (here The Seam) appears as a boxed card over the middle of the map. The player finds it less immersive than the earlier version, where text was written on the map, even though that version had readability issues. | P1 | #10 (conflicting direction) | 4 |
+| 16 | Trip map · entering areas | The player cannot enter any area. The card shows no action that leads in (the bottom of the card is only a dashed line). | P0 (proposed, pending answers) | New | 4 |
+| 17 | Trip map · bottom edge | A cream band sits below the map, above the dark area. | P1 | #10 (cream band under the map, still present) | 4 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
@@ -45,3 +48,6 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 ## Open questions
 
 - **Rune counts (image 3):** the tray counts now read "1 ▾" with a small arrow; they read "2" in image 1. Is the arrow new and intended?
+- **Entering areas (#16):** what do you tap, and what happens? Does the card appear with no way in, or does nothing appear at all? Was there an action you expected on the card?
+- **Map text (#15):** do you want the district names back as writing on the map itself, with no box, or only the box removed?
+- **Pale rounded shapes on the map:** are these the areas you expected to enter?
