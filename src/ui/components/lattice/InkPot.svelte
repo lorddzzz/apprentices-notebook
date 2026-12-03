@@ -5,9 +5,11 @@
     capacity: number | null;
     /** Ink cost of the selected shelf rune, drawn as a dashed ghost. */
     pending?: number;
+    /** In a toolbar row beside other buttons: a tighter count so the row never overflows. */
+    compact?: boolean;
   }
 
-  let { used, capacity, pending = 0 }: Props = $props();
+  let { used, capacity, pending = 0, compact = false }: Props = $props();
 
   const BODY_TOP = 14;
   const BODY_H = 24;
@@ -22,6 +24,7 @@
 <div
   class="pot"
   class:over
+  class:compact
   data-testid="inkpot"
   role="img"
   aria-label={capacity === null ? `${used} ink used, unlimited` : `${used} of ${capacity} ink used`}
@@ -80,6 +83,11 @@
     margin-left: 2px;
     font-size: 12px;
     color: var(--m-ink);
+  }
+  .compact .count {
+    min-width: 0;
+    font-size: 15px;
+    white-space: nowrap;
   }
   .over .count {
     color: var(--danger);

@@ -244,6 +244,10 @@
   </button>
 {/snippet}
 
+{#snippet inkpot()}
+  <InkPot used={inkUsed(lattice, glyphs, inventions, lean)} {capacity} {pending} compact />
+{/snippet}
+
 <div class="editor" class:notebook class:pocketpage={pocketPage} data-testid="editor">
   <div
     class="bookmarks"
@@ -319,11 +323,6 @@
     style:--plate-paper={plate('paper-tile')}
     style:--plate-paper-size={plate('paper-tile') ? '256px 256px' : undefined}
   >
-    {#if household && !readonly}
-      <div class="inkfloat">
-        <InkPot used={inkUsed(lattice, glyphs, inventions, lean)} {capacity} {pending} />
-      </div>
-    {/if}
     {#if !household && showFair}
       {@render faircontrol()}
     {/if}
@@ -343,6 +342,7 @@
       fitOnLoad={pocketPage}
       floating={household !== undefined || pocketPage}
       controls={household && showFair ? faircontrol : undefined}
+      lead={household && !readonly ? inkpot : undefined}
       ontap={(at) => tap(at, false)}
       onlongpress={(at) => tap(at, true)}
     />
@@ -585,16 +585,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .inkfloat {
-    position: absolute;
-    top: 4px;
-    left: 6px;
-    z-index: 2;
-    padding: 0 6px;
-    border-radius: var(--radius);
-    background: rgba(241, 230, 204, 0.85);
-    pointer-events: none;
-  }
   /* The selected tab is the page's own tab: filled, taller, joined to the page below. */
   .mark.on {
     position: relative;
@@ -625,17 +615,30 @@
     flex: 1;
   }
   .fair {
-    position: absolute;
-    top: 0.4rem;
-    right: var(--space-1);
-    z-index: 1;
     min-height: var(--tap);
     padding: 0 var(--space-2);
-    border: 1px solid var(--lamp);
+    border: 1.5px solid var(--lamp);
     border-radius: var(--radius);
     background: rgba(232, 176, 74, 0.35);
     font-size: 14px;
     cursor: pointer;
+  }
+  /* The Lab's Fair copy floats over the page; in the notebook it is a toolbar button, in the row. */
+  .page > .fair {
+    position: absolute;
+    top: 0.4rem;
+    right: var(--space-1);
+    z-index: 1;
+  }
+  /* in the toolbar row: beats the row's own button look (specificity), keeps the amber tint */
+  :global(.paper-controls.floating) .fair {
+    border-color: var(--lamp);
+    background: rgba(232, 176, 74, 0.35);
+    color: var(--home-ink);
+  }
+  :global(.paper-controls.floating) .fair.on {
+    border-color: var(--ink);
+    background: var(--lamp);
   }
   .fair.on {
     background: var(--lamp);
@@ -864,12 +867,6 @@
     background: var(--plate-paper) 18px -16px / 256px 256px repeat;
     box-shadow: inset 1.5px 0 0 rgba(120, 88, 48, 0.55);
     pointer-events: none;
-  }
-  .editor.notebook .page.notebook .inkfloat {
-    top: 6px;
-    left: 8px;
-    background: none;
-    padding: 0;
   }
   .editor.notebook .info.strip {
     display: flex;

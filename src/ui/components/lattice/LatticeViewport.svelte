@@ -20,11 +20,13 @@
     /** A page that has no remembered view opens at Fit (the pocket notebook shows the whole chain). */
     fitOnLoad?: boolean;
     cellLabel?: (at: Coord) => string;
-    /** The controls float over the page's top right corner instead of owning a row. */
+    /** The controls sit in a slim toolbar row on the page (the notebook) instead of the Lab's roomier one. */
     floating?: boolean;
     controls?: Snippet;
+    /** Joins the toolbar row at its left (the Study's ink pot), so nothing floats over the grid. */
+    lead?: Snippet;
   }
-  let { sessionKey, readonly = false, occupied, onCellTap, onCellHold, cell, overlay, cellLabel = latticeLabel, floating = false, controls, fitOnLoad = false }: Props = $props();
+  let { sessionKey, readonly = false, occupied, onCellTap, onCellHold, cell, overlay, cellLabel = latticeLabel, floating = false, controls, lead, fitOnLoad = false }: Props = $props();
   let surface = $state<HTMLDivElement>();
   let width = $state(0);
   let height = $state(0);
@@ -91,7 +93,8 @@
 </script>
 
 <div class="paper-viewport" class:floating data-testid="lattice-viewport" data-mode={view.mode}>
-  <div class="paper-controls" class:floating>
+  <div class="paper-controls" class:floating data-testid="lattice-toolbar">
+    {#if lead}<div class="paper-lead">{@render lead()}</div>{/if}
     {@render controls?.()}
     <button type="button" onclick={() => update(framePage(occupied, size, true))}>Fit</button>
     <button type="button" onclick={() => update(editAt(view, { x: width / 2, y: height / 2 }, size))}>{readonly ? 'Read scale' : 'Edit scale'}</button>
@@ -129,8 +132,11 @@
   .paper-controls button:active { transform: translateY(1px); filter: brightness(1.15); }
   .paper-controls button:focus-visible { outline: 3px solid var(--select); outline-offset: 2px; }
   .paper-viewport { position: relative; }
-  .paper-controls.floating { position: absolute; top: 6px; right: 6px; z-index: 2; gap: 6px; padding: 0; flex-wrap: nowrap; }
-  .paper-controls.floating :global(button) { min-height: var(--tap, 44px); padding: 0 var(--space-2, 8px); border-width: 1.5px; border-color: var(--home-ink-soft, #5a4a3a); font: 600 15px var(--font-serif); background: rgba(241, 230, 204, 0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  /* DR2-E1/E2: one row above the grid. The pot leads on the left, the buttons follow on the right and
+     never overlap (a very narrow page wraps the pot onto its own line instead). */
+  .paper-controls.floating { position: relative; z-index: 2; gap: 2px 6px; padding: 4px 6px 2px; justify-content: flex-end; }
+  .paper-lead { display: flex; flex: none; align-items: center; margin-right: auto; }
+  .paper-controls.floating :global(button) { flex: none; min-height: var(--tap, 44px); padding: 0 var(--space-2, 8px); border-width: 1.5px; border-color: var(--home-ink-soft, #5a4a3a); font: 600 15px var(--font-serif); white-space: nowrap; background: rgba(241, 230, 204, 0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
   .paper-viewport.floating .paper-surface { background: transparent; }
   .paper-controls span { font-size: 0.8rem; }
   .paper-surface { position: relative; width: 100%; height: var(--lattice-surface-height, min(52vh, 420px)); min-height: var(--lattice-surface-min-height, 240px); flex: var(--lattice-surface-flex, none); overflow: clip; touch-action: none; user-select: none; background: var(--paper, #f3ead6); }
