@@ -26,9 +26,9 @@
   import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
+  import { chainHidden } from './chainScroll';
   import InkPot from './InkPot.svelte';
   import LatticeGrid from './LatticeGrid.svelte';
-  import { chainHidden } from './chainScroll';
   import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from './pageBalance';
   import { plate } from './plate';
   import RuneShelf from './RuneShelf.svelte';
@@ -237,8 +237,9 @@
   // A long chain scrolls inside the strip; a different spell starts at its first step again, and the
   // right edge fades only while steps remain beyond it.
   let stepsEl = $state<HTMLElement>();
+  let moreSteps = $state(false);
   function syncMore(el: HTMLElement): void {
-    el.dataset.more = String(chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth));
+    moreSteps = chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth);
   }
   const watchSteps: Attachment<HTMLElement> = (el) => {
     const sync = (): void => syncMore(el);
@@ -456,7 +457,7 @@
         aria-label={`${describeSpell(focusedSpell, inventions)}. Tap to read the spells on this page.`}
         onclick={() => (reading = true)}
       >
-        <span class="steps" aria-hidden="true" bind:this={stepsEl} {@attach watchSteps}>
+        <span class="steps" class:more={moreSteps} aria-hidden="true" bind:this={stepsEl} {@attach watchSteps}>
           {#each describeSpell(focusedSpell, inventions).split(' → ') as step, i (i)}
             {#if i > 0}<span class="arrow">→</span>{/if}
             <span class="chip">{step}</span>
@@ -973,7 +974,7 @@
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
-  .steps[data-more='true'] {
+  .steps.more {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }

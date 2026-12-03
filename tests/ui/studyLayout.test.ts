@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import { framePage, worldToScreen } from '../../src/app/latticeViewport';
 import { chainHidden } from '../../src/ui/components/lattice/chainScroll';
-import { OPEN_FIT_MIN_PITCH, openingView, sameView } from '../../src/ui/components/lattice/openingView';
-import { trayTiles } from '../../src/ui/components/lattice/trayTiles';
 import {
-  FRAMED_EDGES,
-  LEAF_EDGES,
-  pageBalance,
-} from '../../src/ui/components/lattice/pageBalance';
+  OPEN_FIT_MIN_PITCH,
+  openingView,
+  sameView,
+} from '../../src/ui/components/lattice/openingView';
+import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from '../../src/ui/components/lattice/pageBalance';
+import { trayTiles } from '../../src/ui/components/lattice/trayTiles';
 import { snapWindow } from '../../src/ui/components/lattice/viewportSnap';
 
 /** The surface's centre in page coordinates, given the borders and the balancing padding. */
@@ -35,7 +35,10 @@ describe('DR2-E3 the grid centres on the page, not on the paper between its bord
 
   test('the whole-cell window has equal gutters on both sides of the page at 375 wide', () => {
     const pad = pageBalance(FRAMED_EDGES);
-    const surface = { width: 367 - FRAMED_EDGES.left - FRAMED_EDGES.right - pad.right, height: 262 };
+    const surface = {
+      width: 367 - FRAMED_EDGES.left - FRAMED_EDGES.right - pad.right,
+      height: 262,
+    };
     const view = {
       anchor: { x: 0, y: 0 },
       offset: { x: 0, y: 0 },
