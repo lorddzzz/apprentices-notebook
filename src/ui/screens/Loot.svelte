@@ -181,6 +181,15 @@
     flex-direction: column;
     gap: var(--space-2);
   }
+  /* DR2-G20: the strip's all-small-caps swaps 0 and 1 for letter-like small-cap figures
+     ("CLEARED I / 4 · O FINDS"), and lining-nums cannot undo that (smcp wins on digits). Here
+     the line is plain-cased with lining digits; TripStrip's own markup fix (digits outside the
+     small-caps run) is a Proposal, after which this override can go. */
+  .body :global([data-testid='trip-status'] .depth) {
+    font-variant-caps: normal;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.02em;
+  }
   footer {
     display: flex;
     flex: none;
