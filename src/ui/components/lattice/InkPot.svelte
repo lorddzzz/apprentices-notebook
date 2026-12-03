@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { inkLabel } from './inkLabel';
+
   interface Props {
     used: number;
     /** null = unlimited (Lab). */
@@ -13,8 +15,7 @@
 
   const BODY_TOP = 14;
   const BODY_H = 24;
-  // biome-ignore lint/correctness/noUnusedVariables: used in the template
-  const over = $derived(capacity !== null && used > capacity);
+  const label = $derived(inkLabel(used, capacity, pending));
   const frac = (n: number): number =>
     capacity === null || capacity <= 0 ? 0 : Math.min(1, Math.max(0, n / capacity));
   const fillH = $derived(frac(used) * BODY_H);
@@ -23,11 +24,11 @@
 
 <div
   class="pot"
-  class:over
+  class:over={label.over}
   class:compact
   data-testid="inkpot"
   role="img"
-  aria-label={capacity === null ? `${used} ink used, unlimited` : `${used} of ${capacity} ink used`}
+  aria-label={label.words}
 >
   <svg width="32" height="40" viewBox="0 0 32 40" aria-hidden="true">
     <clipPath id="pot-body">
@@ -57,11 +58,10 @@
     />
     <path d="M10 14v-4h12v4M13 10V6h6v4" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
   </svg>
-  <span class="count">
-    {used}{#if pending > 0}<span class="plus">+{pending}</span>{/if}<span class="cap"
-      >/{capacity === null ? '∞' : capacity}</span
-    >
-  </span>
+  <span class="count" data-testid="inkpot-count">{label.count}</span>
+  {#if label.chip}
+    <span class="chip" class:over={label.chipOver} data-testid="inkpot-pending" aria-hidden="true">{label.chip}</span>
+  {/if}
 </div>
 
 <style>
@@ -75,14 +75,18 @@
     font: 700 16px var(--mono);
     min-width: 3.4em;
   }
-  .cap {
-    font-weight: 400;
-    color: var(--ink-soft);
-  }
-  .plus {
-    margin-left: 2px;
-    font-size: 12px;
+  .chip {
+    flex: none;
+    padding: 1px 6px;
+    border: 1px dashed var(--m-ink);
+    border-radius: 999px;
+    font: 700 12px/1.3 var(--mono);
     color: var(--m-ink);
+    white-space: nowrap;
+  }
+  .chip.over {
+    border-color: var(--danger);
+    color: var(--danger);
   }
   .compact .count {
     min-width: 0;
