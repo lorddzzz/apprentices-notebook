@@ -26,6 +26,13 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 16 | Trip map · entering areas | Tapping the area's picture does nothing. The area responds only through its title, which is not obvious. The player found it by trial. | P1 (proposed; was P0 before the answer) | New | 4 |
 | 17 | Trip map · bottom edge | A cream band sits below the map, above the dark area. | P1 | #10 (cream band under the map, still present) | 4 |
 | 18 | Set out sheet | The whole "Set out?" sheet (The Seam, party cards, route lines, Not yet / Set out) uses the old plain design. Can be improved in many ways: textured background, images for the people brought, fonts, etc. Not visually broken. | P2 | New | 5 |
+| 19 | Fight · board top | An empty band sits between the header rule and the battle message line. | P2 | New | 6 |
+| 20 | Fight · rats | The rats look like they float: the black ring under each rat makes it look raised off the ground. | P1 | New | 6 |
+| 21 | Fight · field states | Oil, ink and plate states do not feel part of the environment. Oil is the weakest. | P1 | New | 6 |
+| 22 | Fight · black health pips | The black health pips are first too big, then unclear, especially when they wrap to two lines. | P1 | New | 6 |
+| 23 | Fight · cast arrows | Cast arrows are barely visible (e.g. the blue chevrons at D1 and B2). | P1 | New | 6 |
+| 24 | Fight · room background | A room background or environment image seems to exist, but is only visible at the edges of the board. | P1 | New | 6 |
+| 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
