@@ -34,6 +34,9 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 24 | Fight · room background | A room background or environment image seems to exist, but is only visible at the edges of the board. | P1 | New | 6 |
 | 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 |
 | 26 | Loot · party summary | The circled character part of the "A find" screen (CLEARED 1/4 · 0 FINDS, Pell and Joost with their HP and charge rows) is too plain. | P2 | New | 7 |
+| 27 | Fight · board grid | Some tiles are separated by a line and others are not. The player cannot tell why. | P1 | New | 8 |
+| 28 | Fight · imp | The imp is hard to read. It is distinguishable, but only just. | P2 | New | 8 |
+| 29 | Fight · enemies | Enemies have a black vertical line on their right side. The player cannot tell what it means. | P1 | New | 8 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
