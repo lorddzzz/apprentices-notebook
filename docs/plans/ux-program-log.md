@@ -58,10 +58,11 @@
 | FT-19 and UT-6 fixture fixes | Worker tip `751ba4f5`, integrated with this record | Claude Sonnet 5.5 / medium | 1 | — | Gold Bolt first-time fixture and real Threshold intro SSR check. Parent adjusted readiness for ordinary step overrides and replayed the default and override, Threshold Enter, live speed taps and occupied jar at phone size. [Evidence](ux-program-evidence/close/ux-ft-ut-fixtures-phone.md) |
 | UH-V home menu | Worker tip `3780d637`, integrated with this record | Claude Sonnet 5.5 / medium | 0 | — | Mounts the shared menu outside the positioned home headers. Parent verified desktop and phone dismissal and focus return. Whole-file autofixer passed for HomeStrip. [Evidence](ux-program-evidence/close/ux-home-menu-fix.md) |
 | Device review 2 fixture follow-up | Integrated with this record | Codex parent | 0 | Codex ~10% | Added the missing review fixtures and captured all nine heroes and the 360×780 Fight overlays. The Postmaster's room count still clips. Fast gate passed with four workers (491 files, 9,310 passed, 14 todos). [Evidence](ux-program-evidence/device-review-2/dr3-fixture-preview.md) |
+| UA-P production binary handoff and flagged art preflight | `86cd8a9` (tested) | Codex parent | 0 | — | Clean clone, art checker, production build, 39 targeted tests. All 254 WebPs matched the build, 2,647,256 shipped bytes, all scopes within budget. The district phone pass and installed check remain open. [Evidence](ux-districts-evidence/production-art-preflight.md) |
 
 The 2026-11-26 plan reviews, retired pack briefs and 2026-11-29 retrospective are available in Git at `42d0f9e:docs/plans/`.
 
-UA-P’s original pilot-only clean-checkout and phone checks were outstanding at replanning. Their delivery criteria now use production assets in the final clean-checkout, phone and installed-offline passes.
+UA-P's production clean-checkout check passed at `86cd8a9`. The remaining phone and installed-offline passes use the integrated production assets.
 
 ## Usage readings
 

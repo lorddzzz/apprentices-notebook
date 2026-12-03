@@ -56,7 +56,7 @@ The Cartographers’ new Tracer and Surveyor assets are integrated after R2 read
 
 - Keep manual focal and edge-band metadata where the CLI omits it. Use neutral wording in art prompts pending the player’s resolution of the style-sheet pronoun discrepancy.
 - Review Eraser/Registrar against the matte pair, Cartographers border corner and amber outline spots, Ink Quarter floor B ghost square and cool border, drawn-page floor/scene palette, and the missing rain-light. Check the painted result in the phone pass after changes. Take trip-scene similarity and further floor liveliness to the player at handoff (BL-136).
-- UA-P processing and size measurements are recorded. `ref/ua-pilot` preserves the processed pilot binaries. Retire the separate pilot-only checkout run. Validate the binary handoff on the integrated production assets from a clean checkout, inspect them at phone size during the district pass, and measure the installed build during UE-Z3. Record this substitution when closing UA-P. [Pilot record](../../art-src/pilot/README.md)
+- UA-P's clean-checkout binary handoff passed on the integrated production assets at `86cd8a9`, replacing the pilot-only checkout run. `ref/ua-pilot` preserves the processed pilot binaries. Inspect the art at phone size during the district pass and measure the installed build during UE-Z3. [Production art preflight](ux-districts-evidence/production-art-preflight.md) · [Pilot record](../../art-src/pilot/README.md)
 
 ### Parked: subsystem review follow-up (BL-137)
 
