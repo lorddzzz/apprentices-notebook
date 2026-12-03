@@ -10,8 +10,11 @@ import {
   boardViewBox,
   CELL,
   fightBoardRect,
+  fightStack,
   GUTTER,
   LAP,
+  REACH_H,
+  STRIP_H,
 } from '../../src/ui/components/board/geometry';
 
 /** FT-5: `boardLayout` from the FT-5s spike's numbers (docs/plans/ux-fight-evidence/FT-5s-measured.md). */
@@ -213,5 +216,89 @@ describe('FT-7 TileLayer', () => {
     const plain = html({ kit: { district: 'seam' } });
     expect(plain).toContain('data-state="slick"');
     expect(plain).toContain('data-stamp="slick"');
+  });
+});
+
+/** DR2-16: the Fight board is anchored to the party strip; spare height goes above it. */
+describe('DR2-16 fightStack', () => {
+  const SIZES: Array<[number, number]> = [
+    [5, 5],
+    [6, 6],
+    [6, 7],
+    [5, 9],
+    [7, 8],
+    [7, 9],
+  ];
+  // The wrap's height at 375x812 and 360x780 with no safe inset (header 56, stack 208, gaps 12).
+  const WRAPS = [
+    { w: 359, h: 812 - 56 - 208 - 12 },
+    { w: 344, h: 780 - 56 - 208 - 12 },
+  ];
+
+  test('never scales the cell: it is the cell boardLayout gives after the strips', () => {
+    for (const { w, h } of WRAPS) {
+      for (const [cols, rows] of SIZES) {
+        for (const needs of [false, true]) {
+          const s = fightStack(w, h, cols, rows, 0, needs);
+          const base = boardLayout(cols, rows, w, h - STRIP_H - s.reach);
+          expect(s.layout.cell, `${w}x${h} ${cols}x${rows}`).toBeCloseTo(base.cell, 9);
+        }
+      }
+    }
+  });
+
+  test('blocks never overlap: spare + strip + board + reach fills the wrap exactly (or the board is height-bound)', () => {
+    for (const { w, h } of WRAPS) {
+      for (const [cols, rows] of SIZES) {
+        for (const needs of [false, true]) {
+          const s = fightStack(w, h, cols, rows, 0, needs);
+          expect(s.stageH).toBeCloseTo(STRIP_H + s.layout.height, 9);
+          expect(s.spare + s.stageH + s.reach).toBeLessThanOrEqual(h + 1e-9);
+          expect(s.stageH + s.reach, `${w}x${h} ${cols}x${rows}`).toBeLessThanOrEqual(h + 1e-9);
+          expect(s.layout.width).toBeLessThanOrEqual(w + 1e-9);
+        }
+      }
+    }
+  });
+
+  test('rooms with height to spare share one bottom edge, whatever the room needs', () => {
+    const { w, h } = WRAPS[0] ?? { w: 0, h: 0 };
+    for (const [cols, rows] of [
+      [5, 5],
+      [6, 6],
+      [6, 7],
+    ] as Array<[number, number]>) {
+      const plain = fightStack(w, h, cols, rows, 0, false);
+      const gauged = fightStack(w, h, cols, rows, 0, true);
+      expect(plain.reach).toBe(REACH_H);
+      expect(gauged.reach).toBe(REACH_H);
+      expect(plain.layout.cell).toBeCloseTo(gauged.layout.cell, 9);
+      // The board's bottom sits REACH_H above the wrap's bottom in both rooms.
+      expect(h - plain.reach).toBeCloseTo(h - gauged.reach, 9);
+      expect(plain.spare).toBeGreaterThan(0);
+    }
+  });
+
+  test('a height-bound room reserves the gauge strip only when it needs it', () => {
+    const { w, h } = WRAPS[0] ?? { w: 0, h: 0 };
+    // 7x9 at 359 px wide has 54 px to spare in a 536 px wrap, so the strip is free there; shorter, it is not.
+    expect(fightStack(w, h, 7, 9, 0, false).reach).toBe(REACH_H);
+    expect(fightStack(w, 480, 7, 9, 0, false).reach).toBe(0);
+    expect(fightStack(w, h, 5, 9, 0, true).reach).toBe(REACH_H);
+    expect(fightStack(w, h, 5, 9, 0, true).spare).toBeCloseTo(0, 6);
+  });
+
+  test('large-foe headroom is part of the fit', () => {
+    const { w, h } = WRAPS[0] ?? { w: 0, h: 0 };
+    const plain = fightStack(w, h, 7, 8, 0, false);
+    const lifted = fightStack(w, h, 7, 8, 40, false);
+    expect(lifted.layout.cell).toBeLessThanOrEqual(plain.layout.cell);
+    expect(lifted.stageH + lifted.reach).toBeLessThanOrEqual(h + 1e-9);
+  });
+
+  test('an unmeasured wrap gives an empty stack, not a negative one', () => {
+    const s = fightStack(0, 0, 6, 6, 0, true);
+    expect(s.layout.cell).toBe(0);
+    expect(s.spare).toBe(0);
   });
 });

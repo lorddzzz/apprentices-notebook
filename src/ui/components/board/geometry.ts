@@ -84,6 +84,48 @@ export function boardLayout(
   };
 }
 
+/** The caption / playback readout strip above the board (DR2-G21), in CSS px. */
+export const STRIP_H = 24;
+/** The strip under the board that holds the gauges and the Next round toggle (44 px button + 2 px), in CSS px. */
+export const REACH_H = 46;
+
+export interface FightStack {
+  /** The board's fit: the same cell as `boardLayout` gives for the rectangle left after the strips. */
+  layout: BoardLayout;
+  /** The caption strip plus the board: the block that sits against the party strip. */
+  stageH: number;
+  /** The gauges / toggle strip under the board (0 when a room with no gauges is height-bound). */
+  reach: number;
+  /** Height left over, all of it above the stage (header side). */
+  spare: number;
+}
+
+/**
+ * DR2-16: the Fight board is anchored to the party strip. The wrap is `w` x `h` px; its bottom is the
+ * party strip's top. From the bottom up: the gauges strip, the board, the caption strip, then the
+ * spare height. The cell is the one `boardLayout` gives for the rectangle left after the strips; it
+ * never scales to fill the spare. The gauges strip is kept whenever it costs no cell (so the board's
+ * bottom edge is the same in every room that has height to spare), and otherwise only when the room
+ * needs it (`needsReach`: it has gauges or a Next round toggle).
+ */
+export function fightStack(
+  w: number,
+  h: number,
+  cols: number,
+  rows: number,
+  headroom: number,
+  needsReach: boolean,
+): FightStack {
+  const fit = (reach: number): BoardLayout =>
+    boardLayout(cols, rows, w, h - STRIP_H - reach, headroom);
+  const bare = fit(0);
+  const free = h - STRIP_H - bare.height >= REACH_H;
+  const reach = needsReach || free ? REACH_H : 0;
+  const layout = reach === 0 ? bare : fit(reach);
+  const stageH = STRIP_H + layout.height;
+  return { layout, stageH, reach, spare: Math.max(0, h - stageH - reach) };
+}
+
 export function pointsAttr(points: readonly Coord[]): string {
   return points.map((p) => `${round(p.x)},${round(p.y)}`).join(' ');
 }

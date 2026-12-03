@@ -19,8 +19,8 @@
   import { boardLayersFor } from '../../districts';
   import BadgeLayer from './BadgeLayer.svelte';
   import FxLayer from './FxLayer.svelte';
-  import { type FightArtContext, isLargeFoe } from './fightArt';
-  import { BOSS_HEADROOM, byRow } from './figure';
+  import { type FightArtContext, isLargeFoe, largeHeadroom } from './fightArt';
+  import { byRow } from './figure';
   import { boardLayout, boardViewBox, CELL, GUTTER } from './geometry';
   import HighlightLayer from './HighlightLayer.svelte';
   import HpPips from './HpPips.svelte';
@@ -90,9 +90,7 @@
   // The cell's size in px at the board's current box (the visual size; the hit rect is the same cell).
   // A large figure (true boss, mother, marginalia) rises two cells: room is kept above the top row
   // for as long as one is on the board, so the board does not resize as it moves or dies.
-  const headroom = $derived(
-    view.units.some((u) => u.kind === 'enemy' && isLargeFoe(u.def as EnemyId)) ? BOSS_HEADROOM : 0,
-  );
+  const headroom = $derived(largeHeadroom(view.units));
   const largeFoes = $derived(
     view.units.filter((u) => u.alive && u.kind === 'enemy' && isLargeFoe(u.def as EnemyId)),
   );
