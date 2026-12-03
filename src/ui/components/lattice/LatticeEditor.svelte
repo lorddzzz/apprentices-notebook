@@ -1,5 +1,6 @@
 <script lang="ts">
   import { type Snippet, tick } from 'svelte';
+  import type { Attachment } from 'svelte/attachments';
   import { APPRENTICES, type LineId, MEMBERS, type MemberId, type RuneRef } from '$data';
   import {
     type CellKey,
@@ -27,6 +28,8 @@
   import RuneGlyph from '../RuneGlyph.svelte';
   import InkPot from './InkPot.svelte';
   import LatticeGrid from './LatticeGrid.svelte';
+  import { chainHidden } from './chainScroll';
+  import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from './pageBalance';
   import { plate } from './plate';
   import RuneShelf from './RuneShelf.svelte';
   import SpellList from './SpellList.svelte';
@@ -176,6 +179,8 @@
   // The pocket notebook reads the same page as the Study: round medallions, Fit and scale floating.
   const pocketPage = $derived(readonly && !notebook);
   const showFair = $derived(!readonly && fair?.available === true);
+  // The grid centres on the whole page: the thicker binding edge is balanced by padding on the right.
+  const balance = $derived(pageBalance(plate('page-frame') ? FRAMED_EDGES : LEAF_EDGES));
 
   function tap(at: Coord, longPress: boolean): void {
     if (readonly) return;
@@ -226,6 +231,29 @@
   const infoBase = $derived(infoRune ? inkOf(infoRune, inventions) : 0);
   const infoCost = $derived(infoRune ? inkOf(infoRune, inventions, lean) : 0);
   const spellIndex = $derived(compiled.spells.findIndex((s) => s.key === liveFocus));
+  // A long chain scrolls inside the strip; a different spell starts at its first step again, and the
+  // right edge fades only while steps remain beyond it.
+  let stepsEl = $state<HTMLElement>();
+  function syncMore(el: HTMLElement): void {
+    el.dataset.more = String(chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth));
+  }
+  const watchSteps: Attachment<HTMLElement> = (el) => {
+    const sync = (): void => syncMore(el);
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    el.addEventListener('scroll', sync, { passive: true });
+    sync();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', sync);
+    };
+  };
+  $effect(() => {
+    void liveFocus;
+    if (!stepsEl) return;
+    stepsEl.scrollLeft = 0;
+    syncMore(stepsEl);
+  });
 </script>
 
 {#snippet faircontrol()}
@@ -319,6 +347,8 @@
     class:pocketpage={pocketPage}
     class:framed={plate('page-frame') !== undefined}
     style:--lattice-controls-reserve={showFair && !household ? '110px' : '0px'}
+    style:--page-pad-left="{balance.left}px"
+    style:--page-pad-right="{balance.right}px"
     style:--plate-frame={plate('page-frame')}
     style:--plate-paper={plate('paper-tile')}
     style:--plate-paper-size={plate('paper-tile') ? '256px 256px' : undefined}
@@ -423,7 +453,7 @@
         aria-label={`${describeSpell(focusedSpell, inventions)}. Tap to read the spells on this page.`}
         onclick={() => (reading = true)}
       >
-        <span class="steps" aria-hidden="true">
+        <span class="steps" aria-hidden="true" bind:this={stepsEl} {@attach watchSteps}>
           {#each describeSpell(focusedSpell, inventions).split(' → ') as step, i (i)}
             {#if i > 0}<span class="arrow">→</span>{/if}
             <span class="chip">{step}</span>
@@ -432,7 +462,7 @@
         {#if compiled.spells.length > 1}
           <span class="nth" aria-hidden="true">{spellIndex + 1}/{compiled.spells.length}</span>
         {/if}
-        <Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" />
+        <span class="charges"><Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" /></span>
       </button>
     {:else if focusedSpell}
       <button
@@ -846,6 +876,7 @@
     background-repeat: repeat;
     background-position: 0 0;
     box-shadow: inset 0 0 18px rgba(90, 60, 30, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
+    padding-inline: var(--page-pad-left, 0px) var(--page-pad-right, 0px);
   }
   .editor.notebook .page.notebook.framed {
     border: 12px solid transparent;
@@ -854,17 +885,18 @@
     box-shadow: none;
     overflow-clip-margin: 18px;
   }
-  /* The frame art's bookmark ribbon is stretched down its left edge as a stray purple strip:
-     the leaf's binding is painted over it, leaving the ribbon's tab in the corner. */
+  /* The frame art's bookmark ribbon is stretched down its left edge as a stray purple strip (and
+     its tab sits in the corner): the leaf's binding is painted over the whole edge, corner to corner. */
   .editor.notebook .page.notebook.framed::before {
     content: '';
     position: absolute;
-    top: 16px;
-    bottom: 12px;
+    top: -12px;
+    bottom: -12px;
     left: -18px;
     width: 18px;
     z-index: 3;
-    background: var(--plate-paper) 18px -16px / 256px 256px repeat;
+    border-radius: 6px 0 0 6px;
+    background: var(--plate-paper) 18px 12px / 256px 256px repeat;
     box-shadow: inset 1.5px 0 0 rgba(120, 88, 48, 0.55);
     pointer-events: none;
   }
@@ -909,26 +941,41 @@
     color: var(--home-ink);
     font-family: var(--font-serif);
   }
+  /* DR2-E4: the chain scrolls sideways inside the plate, so a chip's text is never cut and the
+     charge pips and "1/2" always stay inside it. The last 16px fade; the padding keeps a short
+     chain clear of the fade. */
   .steps {
     display: flex;
     flex: 1;
     align-items: center;
     gap: 6px;
     min-width: 0;
-    overflow: hidden;
+    padding-right: 2px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .steps[data-more='true'] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+  .steps::-webkit-scrollbar {
+    display: none;
   }
   .chip {
-    flex: 0 1 auto;
-    min-width: 0;
+    flex: none;
     padding: 2px 10px;
-    overflow: hidden;
     border: 1px solid #b9a679;
     border-radius: 6px;
     background: var(--home-paper);
     color: var(--home-ink);
     font: 17px/1.15 var(--font-serif);
-    text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .charges {
+    display: flex;
+    flex: none;
+    align-items: center;
   }
   .arrow {
     flex: none;

@@ -7,6 +7,7 @@
   import { cellTabStop, editAt, framePage, rememberView, renderedCells, resizeView, sessionView, type ViewSize, type ViewTransform, visibleWindow, worldToScreen } from '../../../app/latticeViewport';
   import { latticePan } from '../../attach/latticePan';
   import { latticeGestures } from './latticeGestures';
+  import { openingView, sameView } from './openingView';
   import { alignView, inSnapWindow, snapClip, snapWindow } from './viewportSnap';
 
   interface Props {
@@ -50,9 +51,14 @@
     settling = true; clearTimeout(settleTimer); settleTimer = setTimeout(() => (settling = false), 160);
     show(next);
   }
+  // A remembered view comes back as it was; a page with none opens on its chain (see `openingView`).
+  function openingFor(key: string): ViewTransform {
+    const saved = sessionView(key, occupied, size);
+    return sameView(saved, framePage(occupied, size)) ? openingView(occupied, size) : saved;
+  }
   $effect(() => {
     if (width > 0 && height > 0 && loadedKey !== sessionKey) {
-      view = untrack(() => alignView(fitOnLoad ? framePage(occupied, size, true) : sessionView(sessionKey, occupied, size), size));
+      view = untrack(() => alignView(fitOnLoad ? framePage(occupied, size, true) : openingFor(sessionKey), size));
       loadedKey = sessionKey;
     }
   });
