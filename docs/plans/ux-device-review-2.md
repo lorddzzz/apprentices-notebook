@@ -1,0 +1,48 @@
+# UX device review 2 (2026-12-03)
+
+Second real-device pass (iPhone, 3 annotated screenshots, not every issue is marked). Rules, content and balance stay frozen. Part of BL-135. Leftovers from [review 1](ux-device-review-1.md) are in the last section.
+
+Priority: **P0** visible bug, **P1** polish defect. Causes are from the screenshots only; the worker confirms each at 375×812.
+
+| # | Screen | Issue | Fix direction | Pri | Pack |
+|---|---|---|---|---|---|
+| 1 | Study lattice | "Fit", "Edit scale" and "Fair copy" overlap; Edit scale is hidden behind Fair copy | One toolbar row (or stacked) with no overlap, targets stay 44 px | P0 | E |
+| 2 | Study lattice | The ink pot ("8/10") sits on the grid's top-left cells | The pot gets its own space or sits clear of the first row/column | P0 | E |
+| 3 | Study lattice | Marked "?": the grid is off-centre (empty gutter at left, cells reach the right edge) and a purple strip still shows at the far left of the page | Centre the grid in the page; remove the strip (page-frame art) | P0 | E |
+| 4 | Study spell strip | Chip text is clipped ("Bol|t", "Spar|k"); the charge pips run off the right edge; the strip overflows | Chain scrolls or wraps inside the plate; pips and "1/2" stay inside, text never clipped | P0 | E |
+| 5 | Study seat tabs | Marked: tabs still look cramped, name/stat lines tight against the torn page edge | Re-check against review 1 #6: spacing, readable names, no overlap with the page | P1 | E |
+| 6 | Study rune tray | Marked: tiles cut at the right edge, counts on the lip | Re-check review 1 #9: right inset, counts inside the tile, tray scrolls cleanly | P1 | E |
+| 7 | Codex, locked/unknown entry | "Cinder" (a known entry) shows a bare empty ring in place of its glyph | Draw the entry's rune/solvent glyph; keep `???` only for unknown entries | P0 | F |
+| 8 | Codex header | Title and "16 / 84 known" are low-contrast on the parchment band; tab row starts cropped ("STS") | Contrast, and scroll the active tab into view | P1 | F |
+| 9 | Trip map header | Title "The owner's map of Halv…" is truncated; a tall dark band sits above it | Short title or wrap to two lines; remove the dead band (safe-area + header height) | P0 | F |
+| 10 | Trip map | District name, tagline and quote print over the river and are illegible; "Try the lock" overlaps the text; the dark dot sits on the art; cream band under the map | Legible text plates for labels, no overlaps, no stray bands | P0 | F |
+| 11 | Fight type and board | Remaining program check: handwriting glyph fit and clipping at 375 px (see [handwriting audit](ux-hand-audit.md)) | Check every substituted surface, fix clipped text | P1 | G |
+
+## Left over from review 1
+
+| Item | Status | Pack |
+|---|---|---|
+| 20 Loot "CLEARED I / 4 · O FINDS" numerals | open | G |
+| 21 Lampwater header hides columns A-C | open | G |
+| 22 Pocket tabs icon-only with three seats | open P2 | E |
+| 23 `page-frame` art bookmark ribbon | open P2, only if #3 needs the art | E |
+| 15, 16, 17, 18, 19 | 19 is now #9/#10. 15 to 18 stay parked (design questions) | none |
+
+## Packs
+
+All Sonnet 5.5 high, Tandem Git workers, phone check at 375×812 with the connected Preview tools (`preview_start`, `browser_*`), autofixer on every changed component, `pnpm check:fast` before the last commit.
+
+| Pack | Findings | Owns |
+|---|---|---|
+| E · Study | 1-6, 22, 23 | `src/ui/components/lattice/*`, `src/ui/screens/Study.svelte`, `src/ui/components/study/*`, `src/ui/components/pocket/*`, tests that pin them |
+| F · Codex and map | 7-10 | `src/ui/screens/Codex.svelte`, `src/ui/components/codex/*`, `src/ui/screens/Map.svelte`, `src/ui/components/map/DistrictNode.svelte`, the shared `AppHeader` (only F touches it), tests that pin them |
+| G · Fight type, Loot, board | 11, 20, 21 | `src/ui/components/battle/*`, `src/ui/components/board/*`, `src/ui/screens/Loot.svelte`, `src/ui/screens/Combat.svelte`, the tests that pin them |
+
+E, F, G own disjoint files.
+
+## State
+
+Evidence goes in `docs/plans/ux-program-evidence/device-review-2/` (`e-`, `f-`, `g-` prefixes).
+
+| Pack | Findings | Commit on `main` | Model / returns | Notes |
+|---|---|---|---|---|
