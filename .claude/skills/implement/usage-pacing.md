@@ -32,7 +32,7 @@ Before a spawn, read both tools and apply the player's session rules first.
 
 At Wrap in Claude, do cheap orchestration work (records, briefs, Close). Start small work only if the player allows it. In GPT, start only work that fits below 95 %.
 
-Before any step above 90 %, make sure the last checkpoint and Next are committed.
+Before any step above 90 %, make sure the last checkpoint and Next are committed. At Hold, finish cleanup for resolved packs and record the artifacts needed by paused packs. Cancel a wake-up owned by this run when it has been replaced, the work is done, or the player cancels it.
 
 ## Reset and weekly guard
 

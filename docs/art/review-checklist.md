@@ -4,7 +4,7 @@ The one list the orchestrator and the Gallery art page (UF-7) use to accept an a
 
 ## Per pack (before merge)
 
-1. **Handoff.** Apply the pack's `/tmp/<pack>.mbox` in a clean checkout (`git am`), confirm the binaries apply, and **re-open every image**.
+1. **Handoff.** Review the imported worker ref in a clean checkout. For a CLI handoff, apply its reported `checkpoint.mbox` with `git am --3way`. Confirm the binaries apply and **re-open every image**.
 2. **`pnpm art:check` passes**: sidecar present, sidecar-declared size equals the decoded file and the role rule, alpha present where the role needs it, master record present (`art-src/MASTERS.json` entry with archive key and hash), bbox/slice in bounds, scope within budget (shared + home ≤ 4.5 MB, district ≤ 1.5 MB, map ≤ 0.8 MB, total ≤ 15 MB).
 3. **Count.** Assets by ArtId match the brief's enumerated list (the count is derived from the list, not remembered). List the missing ArtIds if the pack timed out.
 4. **Bytes.** Shipped bytes vs the pack's estimate; record the per-scope totals.
@@ -20,6 +20,8 @@ The one list the orchestrator and the Gallery art page (UF-7) use to accept an a
 14. **Scenes.** Central 60 % calm; fight scenes show no figures; muted compared with tiles.
 15. **Palette.** Dominant colours sit in the district's triple (style-sheet §3.1).
 16. **Repo hygiene.** No rejects, no contact-sheet candidates, no regenerable full-size sheets, no masters in Git (D4: masters go to the external archive with hashes in `art-src/MASTERS.json`).
+
+After integration, remove the scratch checkout and consumed handoff according to [resource cleanup](../../.claude/skills/implement/SKILL.md#resource-cleanup). The next phase uses the integrated SHA, saved evidence and verified archive.
 
 ## At the end of a phase
 

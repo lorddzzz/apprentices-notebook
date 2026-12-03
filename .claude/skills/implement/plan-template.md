@@ -38,4 +38,4 @@ Rules for the table:
 - **No balance targets** (win rates, bands) in "Done when" unless the project allows tuning during the build. Use: the room or data validator passes, a scripted solve exists, fuzz finds no throw.
 - **Sizes:** S ≈ one focused change, M ≈ several related changes, L ≈ split it if you can. A pack should total no more than about one L.
 - **Gates** (a playtest, a go/no-go) get their own ID ending in `-G<n>` and a row saying who decides and on what evidence. A gate that could change the plan sits as early as its evidence allows.
-- **Close** is the last pack and belongs to the orchestrator: full gate, full-loop phone check, code review, design and tech log rows, ledger clean.
+- **Close** is the last pack and belongs to the orchestrator: full gate, full-loop phone check, code review, design and tech log rows, ledger clean, and a final reconciliation of task resources. Remove each resource at its last use during the plan.

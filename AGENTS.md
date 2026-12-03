@@ -41,6 +41,7 @@ Project skills live in `.claude/skills/`. At the start of each session, GPT/Code
 
 - Larger features follow a plan in `docs/plans/`, run by the `implement` skill (orchestrator + subagents).
 - Use short conventional-ish commit messages (`feat:`, `fix:`, `chore:`, `docs:`). The orchestrator integrates into `main`; implementation subagents commit on isolated task branches (Tandem Git workers arrive as `tandem/<sid>/<branch>`) as directed by `implement`. For direct work, commit to `main` unless the player requests a branch. A push to `main` deploys automatically after CI; a red CI run leaves the live site on the last good build.
+- Close task-owned resources when their last use ends. Stop previews and jobs you started, record lasting evidence and any needed checkpoint, and remove finished worktrees, clones, branches and scratch files as part of the task. Apply [resource cleanup](.claude/skills/implement/SKILL.md#resource-cleanup) to direct work too.
 - Design decisions go in DESIGN.md (§11 log), with details in the feature's doc in `docs/design/` when it has one; tech decisions go in TECH.md (§7 log). Update them in the same commit as the change.
 
 ## Collaboration

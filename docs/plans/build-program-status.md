@@ -1,6 +1,6 @@
 # Build program status (resume here)
 
-Plans: [build-program.md](build-program.md), [calibration-plan.md](calibration-plan.md) (the last plan). Briefs: [drawn-calibration-briefs.md](drawn-calibration-briefs.md) (CAL-5H, next), [calibration-briefs.md](calibration-briefs.md) (CAL-G1 Close), [build-program-briefs.md](build-program-briefs.md). Results and decisions: [calibration-results.md](calibration-results.md), [drawn-calibration.md](drawn-calibration.md). Log: [build-program-log.md](build-program-log.md) (not read on resume; `git log --grep '<ID>'`). Older Owed lists, checklists and rough edges: [build-program-status-archive.md](build-program-status-archive.md) (not read on resume).
+Plans: [build-program.md](build-program.md), [calibration-plan.md](calibration-plan.md) (the last plan). Results and decisions: [calibration-results.md](calibration-results.md), [drawn-calibration.md](drawn-calibration.md), [CAL-G1 verification](calibration-verification.md). Log: [build-program-log.md](build-program-log.md) (not read on resume; `git log --grep '<ID>'`). Older Owed lists, checklists and rough edges: [build-program-status-archive.md](build-program-status-archive.md) (not read on resume).
 
 **State:** 2026-11-22, calibration closed (CAL-5R, CAL-5H merged; CAL-G1 dispositions recorded; full gate green at 24c6af5; code review clean). Every plan is built. Nothing running. Open: the full drawn-trip phone loop at 375x812 (the closing session had no browser tools), a drawn-page set-out offline (generation worker precache), nightly rerun of unfinished sweep shards, player gates and questions below. **Next window: routine, only if the player wants more work.**
 
@@ -14,24 +14,20 @@ Plans: [build-program.md](build-program.md), [calibration-plan.md](calibration-p
 
 ## Next
 
-0. Merge `build/design-g1` (docs only; `pnpm check:fast` not needed). Read CI on the last push (sims run only there). A red run is a fix pack first.
-1. **CAL-5H** ([drawn-calibration-briefs.md](drawn-calibration-briefs.md), Codex Sol 6.2 high, 90 min): the drawn Steward's own HP (`DRAWN_STEWARD_HP`). It screens 38/30/24/14 on 10-seed Steward heart shards, applies by rule and reruns the three heart bands. Copy its approval row into calibration-results.md at merge.
-2. **CAL-G1 Close** ([calibration-briefs.md](calibration-briefs.md), routine orchestrator, Opus high) after CAL-5H: final tables using the G1 dispositions, one full `pnpm check`, the 375×812 drawn-trip loop (note the dev page's 404 URL, G1-12), one `code-review` of the calibration diff, TECH §7 rows for calibrated data, plan State, ledger, push, CI.
-3. Decided 2026-11-22 (no pack): EN-13 medium/heavy retained as misses, escorts by weight deferred (G1-1); EN-S2 gate = the fuzz, corpus shown by lineup (G1-2); authored misses retained (G1-5..G1-11); the CAL-5R light rerun closed by identity (G1-4). Unfinished sweep shards (canals, bridges, cartographers' trips, Seam-Canals fixed-spot) may rerun as a nightly job.
-4. Needs the player's phone (non-blocking): real-iPhone timing is DONE 2026-11-22 (median 144-152 ms direct, 206-221 ms worker; p95 349-537 ms; bar met; see calibration-results.md CAL-P). BL-111 offline check DONE 2026-11-22 on the live site on iPhone (home, a Seam trip with fight and loot, the Lab, all offline, fresh save; the drawn-page set-out offline was not tried). Nothing else open in that item.
+1. Verify the drawn-trip loop at 375×812 when browser tools are available. Check the drawn-page set-out offline on an installed build. The other iPhone checks are recorded in [CAL-P and BL-111 results](calibration-results.md).
+2. Rerun unfinished sweep shards (canals, bridges, cartographers' trips, Seam-Canals fixed-spot) if the player resumes calibration. The [G1 dispositions](calibration-results.md) hold the current decisions and residual misses.
 
 ## Running or partial
-none. (Reading usage: `node .claude/skills/implement/usage.mjs`. Codex: board `spawn_subagent` with `git: true`; the worker's patch comes back as `/tmp/<pack>.mbox`.)
+None.
 
 ## Needs design review
 none.
 
 ## Owed (declared by a contract, not yet built)
-- CAL-5H's approval row and final EN-13 table, for calibration-results.md and CAL-G1's tables (owed by CAL-5H).
 - TECH §7 rows for the calibrated data and bot changes (CAL-1..5R), owed by the CAL-G1 Close. The DESIGN §11 rows for CAL-5G/P and the G1 dispositions are written (2026-11-22), and so is P28's wording.
 
 ## Close checklist
-Cartographers, Foundry, Ending: done (CI deployed after each push; ending's player gates EN-G1/EN-G3 open and non-blocking). Calibration closes with CAL-G1 (after CAL-5H): full gate, one `code-review` of the plan's diff, TECH §7 rows and a DESIGN §11 line for CAL-5H's value, ledger (`node .claude/skills/implement/ledger.mjs docs/plans/build-program-log.md docs/plans/calibration-plan.md`), push and CI.
+Cartographers, Foundry and Ending are done. Calibration's full gate and code review are recorded in [CAL-G1 verification](calibration-verification.md). The remaining verification is under Next and the outstanding decision record is under Owed. Confirm the CI result separately when resuming release work.
 
 ## Open questions for the player (defaults held)
 - Do 40-round stalls count as heart misses? Default yes. May hung bells act directly on the Carillonneur? Default no. May the Lamplighter's kit get stronger? Default no. Should long trips refill charges, given worn pairs clear 0 % on bridges because they run out of charges (G1-10)? Default no.

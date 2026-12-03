@@ -18,8 +18,8 @@ Plan: [<plan>](<plan>.md). Log: [<plan>-log.md](<plan>-log.md) (not read on resu
 2. <what follows>
 
 ## Running or partial
-- Running <pack> · <agent/session ID, model and effort> · <branch @ base, or tandem/<sid>/<branch> once imported> · <worktree or /tmp mbox>
-- Partial <pack> · <checkpoint and next step>
+- Running <pack> · <agent/session ID, model and effort> · <branch @ base, or tandem/<sid>/<branch> once imported> · <worktree and scratch paths, if any>
+- Partial <pack> · <checkpoint ref or path, reason for keeping it, and next step>
 
 ## Needs design review (left unmerged by a routine window)
 - <pack> @ <branch> — <the question>
@@ -28,12 +28,12 @@ Plan: [<plan>](<plan>.md). Log: [<plan>-log.md](<plan>-log.md) (not read on resu
 - <what> — owed by <task>; needed by <task>
 
 ## Close checklist
-- [ ] full gate on main · [ ] full-loop phone check · [ ] code review · [ ] DESIGN §11 / TECH §7 · [ ] plan State + roadmap row · [ ] ledger clean · [ ] CI deployed
+- [ ] full gate on main · [ ] full-loop phone check · [ ] code review · [ ] DESIGN §11 / TECH §7 · [ ] plan State + roadmap row · [ ] ledger clean · [ ] worktrees, refs and handoffs reconciled · [ ] CI deployed
 
 ## Open questions for the player (defaults held)
 - <question and default>
 ## Rough edges
-- <current verification gap or blocker>
+- <current verification gap or blocker, including pending cleanup with exact resource, owner and next action>
 ## Continuation prompt
 `/implement by docs/plans/<plan>.md`
 ```
@@ -72,6 +72,7 @@ Done when:
 - <ID>: …
 
 Verify: `<the pack's test command>`
+<if needed> Scratch and handoff directory: <exact path>.
 <UI only> Phone check: yes, port <519x> | no (the orchestrator checks this wave's screens)
 <if it applies> Sims: run `<path>` for task <ID>. (Always, for a task that opens a district or changes the default party, habits or rules.)
 ```
@@ -94,19 +95,20 @@ START
 WORK
 - Tasks in order. <Worker commits:> One commit per task. <Orchestrator commits:> Finish each item with its tests green and list its changed files by task.
 - Edit only the files you OWN. An OPTIONAL field, parameter or registry entry in another file is allowed when the task needs it, behaviour without it is identical and existing tests pass unchanged: do it and list it under Proposals. Anything more (changed behaviour, a changed test) leaves THAT ITEM undone: say so, and carry on with the other items instead of stopping the pack.
-- Time budget: the brief gives a wall-clock budget (default 90 minutes for the pack, 30 per command). Shard longer runs by district with separate logs and `*_SEEDS=10`. <CLI fallback, orchestrator:> Replace `/tmp/<pack>.mbox` after each commit with `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`. At the budget or a checkpoint request, record your partial work and report which shards finished.
+- Time budget: the brief gives a wall-clock budget (default 90 minutes for the pack, 30 per command). Shard longer runs by district with separate logs and `*_SEEDS=10`. At the budget or a checkpoint request, record your partial work and report which shards finished.
 - For a red gate outside your files, describe the failure and record verified partial work.
 - Stopping early. <Worker commits:> Commit what you have as `wip(<area>): <ID> <what is missing>`. <Orchestrator commits:> Leave the files as they are and say what is missing.
 - No balance tuning. Don't edit DESIGN.md, TECH.md, docs/design/*, the roadmap or the status file. No refactors beyond the tasks.
 - src/engine is pure deterministic TypeScript (strict, no `any`, randomness only through engine/rng.ts). A behaviour change ships with a test that fails before the fix.
 
 VERIFY
-Before each commit (or item): the brief's Verify command with --reporter=dot and `pnpm exec tsc --noEmit`. Before your last commit (or the end): run `pnpm check:fast > check.log 2>&1` when other workloads are idle. Read the tail on success. On failure, inspect `FAIL` names first and rerun heavy timeouts individually. Keep check.log out of Git. Run tests/sim/ only by brief.
+Before each commit (or item): the brief's Verify command with --reporter=dot and `pnpm exec tsc --noEmit`. Before your last commit (or the end): run `pnpm check:fast` when other workloads are idle. If capturing output, write it to the pack's scratch directory. On failure, inspect `FAIL` names first and rerun heavy timeouts individually. Run tests/sim/ only by brief.
 
 COMMIT (worker commits only)
 Stage explicit paths, never `git add -A`: `<type>(<area>): <ID> <summary>` with a body of what you built and the test names, ending with the attribution line the session gives.
 
 REPORT
+Stop the jobs and previews you started once their checks finish. Save required evidence and checkpoints. Delete consumed scratch files and report exact paths for any handoff that still needs review, import or upload. Leave the worker checkout and exported commits to the orchestrator or runner.
 Once, under 200 words, unverified items first: the branch name for worker commits, per task the commit (or files changed) and the test summary line; what is not done and the exact next step; PROPOSALS (each rule you decided that the brief did not, one line with the reason).
 ```
 
@@ -115,9 +117,9 @@ Once, under 200 words, unverified items first: the branch name for worker commit
 Every Tandem Git worker brief names the starting SHA and the branch. Paste the applicable lines below, even for a task-specific preamble.
 
 - **Tandem Git worker:** Commit on the named branch (it need not be exported by hand). Tandem imports every committed branch as `tandem/<sid>/<branch>` when the run ends, including on failure, pause or stop, and the report lists each branch, its tip and its commit count. A worker that stops early still commits `wip(...)`. Report `0 commits` explicitly when there is nothing to import. The orchestrator reviews and merges from the main repository and never fetches from a clone folder. A Codex worker that needs the network is spawned with `network: true`; without it, hand the networked step to the orchestrator.
-- **CLI fallback:** The orchestrator commits the verified work in the prepared worktree and writes `/tmp/<pack>.mbox` (`git format-patch --binary --stdout <base>..HEAD`); import with `git am --3way`. The worker reports verified paths and any partial work.
+- **CLI fallback:** After each commit in the prepared worktree, the orchestrator exports `<base>..HEAD` with `git format-patch --binary --stdout` to `checkpoint.mbox` in the pack's scratch directory. Import with `git am --3way`. The worker reports verified paths and any partial work.
 - **Art anchors:** Before spawning, verify every reference exists at the base SHA. Name each exact path in the brief, such as `art-src/anchors/study/header-v1.webp`. Resolve paths in the worker's checkout for the image tool. Use the checked filenames in place of wildcard or assumed suffixes.
-- **Art worker:** Use offline dependencies as described in the [art handoff](../../../docs/plans/ux-art-briefs.md). Commit accepted assets, sidecars and their `art-src/MASTERS.json` records. Save native masters and the processor's exact `rclone copyto` lines in `/tmp/<pack>-raw` (one upload line per master in `MANIFEST.md`). Checkpoint assets and masters as they pass. Run `pnpm exec biome format --write art-src` before the gate. For a raw-only brief or failed offline processing, hand off raw paths and processing commands for the orchestrator to ship. Report explicitly when there are zero commits to export.
+- **Art worker:** Use offline dependencies as described in the [art handoff](../../../docs/plans/ux-art-briefs.md). Commit accepted assets, sidecars and their `art-src/MASTERS.json` records. Save accepted native masters and the processor's exact `rclone copyto` lines in the named raw handoff directory (one upload line per master in `MANIFEST.md`). Checkpoint assets and masters as they pass. Run `pnpm exec biome format --write art-src` before the gate. For a raw-only brief or failed offline processing, hand off raw paths and processing commands for the orchestrator to ship. Report explicitly when there are zero commits to export.
 - **Art orchestrator:** Upload the masters and compare each remote SHA-256 (`rclone cat` piped to `shasum -a 256`) with its record before integration. Review the imported Tandem branch. For a CLI fallback, apply its mbox in a fresh worktree. Union `MASTERS.json` by `file`, retaining order and appending only new records. Run `pnpm exec biome format --write art-src` before the gate. For a raw-only handoff, process the raws, commit the checked assets and records, and integrate that commit. Export a binary mbox for a CLI handoff.
 
 ## Messages to a worker (`message_subagent`)

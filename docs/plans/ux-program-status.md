@@ -1,6 +1,6 @@
 # UX program status
 
-**Updated 2026-12-03.** The UX program is in close verification. Round 3 is on `origin/main` as of `da49608`; the fixture follow-up is on local `main`. The final full gate, installed offline check and deployment record remain open. The last confirmed deployed SHA is `dbbdbdc`. [Program and Tandem routing](ux-program.md)
+**Updated 2026-12-03.** The UX program is in close verification. `origin/main` contains Round 3 (`da49608`), the fixture follow-up (`86cd8a9`) and the production art preflight record (`0ec63d7`). The final full gate, installed offline check and deployment record remain open. The last confirmed deployed SHA is `dbbdbdc`. [Program and Tandem routing](ux-program.md)
 
 **Builds.** `main` includes the Cartographers matte pair (`0191797`), UE-Z4 review fixes (`78e8c97`), Fight/Threshold fixtures (`2d3c5b6`), the UH-V home menu fix (`08c9fa2`) and the first-room district comparisons (`826d918`). The merged fast gate passed on the home-menu integration checkout with 9,254 tests in 483 files and 16 todos.
 
@@ -37,7 +37,6 @@ Player items that do not block release: trip-scene similarity and floor liveline
 | Installed offline release (UE-Z3) and installed UA-P measurements | A browser or device that can install the PWA, show service-worker control and run it offline. The connected Preview exposes none of these controls. The player's device review may cover this if it can. |
 | Pointer cancel, reduced motion and iOS safe areas (step 2) | The player's device. The connected Preview can't emulate these reliably. |
 | Deployment (UE-Z6) | CI to finish on the pushed `main` and the live build to match the tested SHA. |
-| Fixture follow-up push | GitHub Actions was unreachable from the current session. Check the last run before pushing local `main`. |
 
 ## Continuation prompt
 

@@ -17,7 +17,7 @@ You are the **orchestrator**. You own contracts, briefs, reviews, merges and rec
 
 ## Start or resume
 
-1. **Resume:** read the status file only (never the log), check `git status`, `git worktree list` and recent commits against it, then continue from **Next**. If the status file and Git disagree, Git is right: correct the file first.
+1. **Resume:** read the status file only (never the log) and check `git status`, `git worktree list` and recent commits against it. Correct stale entries, retry any pending [resource cleanup](#resource-cleanup), then continue from **Next**.
 2. **No plan:** project usage before spawning the strongest available model at high effort with [plan-template.md](plan-template.md). The plan states settled rules, open Proposals, contracts and tasks grouped into packs with ownership, dependencies and named acceptance tests. Summarize it and get the player's go unless already authorized.
 3. Design wins over the plan. Resolve conflicts with the player through `design-round`, or follow the autonomy log when they are away.
 4. Create the status file from [templates.md](templates.md) and commit it before spawning.
@@ -44,7 +44,7 @@ Spawn the `pack-worker` agent with the brief in [templates.md](templates.md). Th
 - **Done when:** a list of test names that must exist and pass, plus screenshots for UI. Never a win rate or other balance target unless the project's rules allow tuning in this phase.
 - **Verify:** the one command that runs the pack's own tests.
 
-Store briefs for packs that are not started yet in `docs/plans/<plan>-briefs.md` (delete each when its pack merges), so that any session, on any model, can spawn them as written.
+Store briefs for upcoming packs in `docs/plans/<plan>-briefs.md` so another session can spawn them as written. Remove a brief when its pack merges, is rejected or is superseded. Move any still-open work to its current brief or roadmap entry first.
 
 ### Model choice
 
@@ -104,18 +104,29 @@ Verification is the largest avoidable cost. Each tier runs once, at its own leve
 A calibration or sweep pack once sat three hours in one household-sweep process and was stopped with its work unmerged. So:
 - **Every brief states a wall-clock budget** (default: 90 minutes for a pack, 30 minutes for any single command). A command that would exceed it is **sharded**: one run per district or lineup, each in the background with its own log and its own cap, `HOUSEHOLD_SEEDS` (or the sim's seed variable) **at 10, not 50**, and the pack reports the shards that finished. A full-seed run is a nightly CI job, not a pack's gate.
 - At the measurement budget or after 20 minutes without sim log growth, request a checkpoint where messaging exists. After five minutes, stop the pack and review its imported branch (CLI fallback: use the exported patch). Record partial results in the log.
-- **Checkpoint in the worker branch.** Tandem imports committed checkpoints when the worker stops. For CLI fallback, the orchestrator exports the verified checkpoint with `git format-patch --binary --stdout <base>..HEAD > /tmp/<pack>.mbox`.
+- **Checkpoint in the worker branch.** Tandem imports committed checkpoints when the worker stops. For CLI fallback, the orchestrator exports the verified checkpoint with `git format-patch --binary --stdout <base>..HEAD > "$pack_scratch/checkpoint.mbox"`, where `pack_scratch` is the pack's dedicated scratch directory.
 
 ## Review, merge, record
 
 When a pack reports:
 
-1. **Import and review.** Read the report's imported branches (`tandem/<sid>/<branch>`, tip and commit count), which are already in the main repository: Tandem leaves the checked-out branch and working tree alone. Review them in a fresh worktree (`git worktree add .claude/worktrees/review-<x> tandem/<sid>/<branch>`), or squash-merge from the main checkout when it is clean. For a CLI-fallback pack, apply its `/tmp/<pack>.mbox` with `git am --3way`. Review tests, public contracts and UI screenshots against Done-when. Leave line-level review to Close.
-2. **Art import.** The worker commits accepted assets, sidecars and `art-src/MASTERS.json` records and stages masters and `rclone copyto` lines in `/tmp/<pack>-raw`. The orchestrator uploads, checks the SHA-256 of `rclone cat` output against each record, then integrates the reviewed worker branch (or the CLI fallback patch). Resolve `MASTERS.json` conflicts by union on `file`, keeping existing order and appending new records. Run `pnpm exec biome format --write art-src` before the gate. Follow the addendum for raw-only handoffs.
+1. **Import and review.** Read the report's imported branches (`tandem/<sid>/<branch>`, tip and commit count). Review in a detached worktree (`git worktree add --detach .claude/worktrees/review-<x> <tip>`), or review from the main checkout when it is clean. For a CLI-fallback pack, apply its reported `checkpoint.mbox` with `git am --3way`. Review tests, public contracts and UI screenshots against Done-when. Leave line-level review to Close.
+2. **Art import.** The worker commits accepted assets, sidecars and `art-src/MASTERS.json` records and stages masters and `rclone copyto` lines in the pack's raw handoff directory. The orchestrator uploads, checks the SHA-256 of `rclone cat` output against each record, then integrates the reviewed worker branch (or the CLI fallback patch). Resolve `MASTERS.json` conflicts by union on `file`, keeping existing order and appending new records. Run `pnpm exec biome format --write art-src` before the gate. Follow the addendum for raw-only handoffs.
 3. **One return per pack.** Widen ownership for additive edits that preserve behaviour and tests. Park changes to rules, contracts, tests or fixtures under Needs design review. Send all corrections in one `message_subagent` call (it reopens a finished worker's same session, so the worker keeps its context). If the worker cannot be reopened, fix small issues yourself or rebrief larger fixes from its imported branch at the escalation setting.
 4. **Squash-merge** one commit per task (in the log row, note the model, effort and how many times the work was sent back). Put the detail in the commit body (what was built, test names, accepted Proposals): `git log --grep '<ID>'` finds it later for free.
-5. **Record** in the same commit: fill the six-cell log row and update Next, Owed and Rough edges. Usage Δ is report minus spawn, shared for overlapping packs. Remove integrated pack worktrees and branches, including merged `tandem/<sid>/*` refs. Keep partial work and its checkpoint under Running or partial.
-6. Check usage (`get_usage`), then start the next pack.
+5. **Record** in the same commit: fill the six-cell log row and update Next, Running or partial, Owed and Rough edges. Usage Δ is report minus spawn, shared for overlapping packs. Record the result and any reusable evidence when a pack is rejected or superseded too.
+6. Run the [resource cleanup](#resource-cleanup) as soon as each pack is resolved. Check usage (`get_usage`) after the merge batch.
+
+## Resource cleanup
+
+The creator owns short-lived resources until handing them off. The orchestrator owns the pack's final disposition. Record exact paths, branch tips and any running job or preview the next person needs. Use one named scratch directory per run (for example `mktemp -d "${TMPDIR:-/tmp}/notebook-<pack>.XXXXXX"`, with the pack name filled in) for disposable prompts, reports, logs, patches and handoff copies. Keep required evidence in Git and accepted native masters in the verified archive. Share a handoff path only when the recipient can read it.
+
+- **After a check or handoff:** Save evidence and checkpoint any work needed by someone else. Stop servers, preview sessions, sim jobs and tabs started for the task when their last consumer finishes. Restore any shared settings you changed. Delete disposable logs, generated output and scratch checkouts once the result is recorded. A scratch clone used only to verify a committed SHA can go as soon as that check finishes. Check its status, refs, stashes and linked worktrees before removing its exact directory. Confirm that any history still needed has a ref in the source repository.
+- **After integration:** Once the integration is committed and its reviewed diff is accounted for, remove the finished pack's clean worktrees with `git worktree remove <path>`, then delete its exact local branches with `git branch -d -- <branch>`. For a squash or cherry-pick, compare the worker's changes against the integration, account for any deliberate edits or omissions in the record, and recheck the branch tip and checkout before using `git branch -D -- <branch>`. Delete consumed handoff patches, prompts and reports. Remove raw handoff copies once the archived bytes match their recorded hashes and the accepted assets and manifest are committed. CI, deployment and playtests can use the integrated SHA and recorded evidence.
+- **After rejection or replacement:** Record the disposition and preserve any material needed for follow-up. Close the run and remove its temporary resources once there is no pending return or consumer. For paused, blocked or undecided work, keep a verified checkpoint and the minimum artifacts needed to resume. Keep anything needed across sessions in a ref, archive or durable handoff path. Record the exact ref or path, why it is needed, and the event that releases it under Running or partial or Needs design review.
+- **At resume, Hold and Close:** Reconcile recorded resources with Git and the runtime. Remove finished items from active status and cancel obsolete wake-ups owned by the task. Inspect `git worktree prune --dry-run --verbose` for stale registrations before pruning and verify their paths are truly gone. Close with the current branch/worktree list and any retained or blocked cleanup recorded with its owner and next action. A cleanup failure need not stop independent packs.
+
+Inspect staged, unstaged, untracked and ignored files before removing a checkout. If generated dependencies or outputs block normal worktree removal, remove the known generated paths from that checkout and retry. Treat unexpected files, active work and protected references as reasons to preserve the resource until its disposition is clear. Use exact refs and paths. Tandem manages its worker clones. Confirm that its imported ref and needed handoffs exist, clean the local imported ref when eligible, and use runtime controls for any supported worker cleanup. Keep documented references such as `ref/sm-6`, the reserved SM-6 branch and `ref/ua-pilot` according to their retention rules. Remote ref deletion requires separate authorization.
 
 **Owed list.** Whenever a contract leaves something for later ("each district registers its frame when it runs", "BF-5 routes X before Y"), write it in the status file's **Owed** list with the task that must do it, and copy it into that task's brief. Fields that are declared and never filled are the commonest kind of hidden work.
 
@@ -147,8 +158,8 @@ These steps are tasks: list them in the status file when the plan starts, so the
 1. On merged `main`: the full gate, and the feature's full loop at 375×812 with screenshots (`verify`).
 2. One `code-review` of the plan's diff (or of each subsystem, for a program). Fix material findings; record the rest as follow-ups.
 3. Records: DESIGN.md §11 and the feature doc with the rules and accepted Proposals (marked *Proposal*), TECH.md §7, the plan's `State:` line, the roadmap row, and a short verification note. Run the ledger (`node .claude/skills/implement/ledger.mjs <log> <plan>…`): every task it lists as open or as "in the log's prose only" must be either done or in the status file's Next.
-4. Push, and confirm CI deployed that commit.
-5. Hand over: what can be played, what was verified and what was not, decisions, rough edges, usage, and two to four playtest questions about feel and direction.
+4. Reconcile remaining resources, briefs and status using [resource cleanup](#resource-cleanup). Push, and confirm CI deployed that commit.
+5. Hand over what can be played, verification results, decisions, rough edges, usage, any outstanding cleanup, and two to four playtest questions about feel and direction.
 
 At the start of every design window of a long program, run the ledger and read the Owed list. Drift is cheap to fix early.
 
