@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { DistrictId } from '$data';
   import ArtImage from '../../art/ArtImage.svelte';
+  import { homecomingWash } from './homecomingWash';
 
   /**
    * UH-14. The homecoming scene (750×380, UH-D8): one shared painting, the lamp warm again and the
@@ -13,6 +14,9 @@
   }
 
   let { district }: Props = $props();
+
+  // DR2-J2: a colour wash over the shared painting plus the district's own one-line motif.
+  const wash = $derived(homecomingWash(district));
 </script>
 
 <div class="plane" data-world="home" data-district={district} data-testid="homecoming-scene">
@@ -32,7 +36,10 @@
       </svg>
     {/snippet}
   </ArtImage>
-  <div class="tint"></div>
+  <div class="tint" style:background={wash.background} style:opacity={wash.opacity}></div>
+  {#if wash.motif}
+    <p class="motif" style:background={wash.scrim} data-testid="homecoming-motif">{wash.motif}</p>
+  {/if}
 </div>
 
 <style>
@@ -55,9 +62,19 @@
   .tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(var(--district-dark), var(--district-light));
     mix-blend-mode: soft-light;
-    opacity: 0.5;
+    pointer-events: none;
+  }
+  .motif {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 22px var(--space-3) 8px;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    color: #f1e6cc;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
     pointer-events: none;
   }
 </style>
