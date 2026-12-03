@@ -46,3 +46,18 @@ Evidence goes in `docs/plans/ux-program-evidence/device-review-2/` (`e-`, `f-`, 
 
 | Pack | Findings | Commit on `main` | Model / returns | Notes |
 |---|---|---|---|---|
+| E Study | 1-6, 22, 23 | `88318c0` (merge of `635aa4b3`..`4ed48c3b`) | Sonnet high / 0 | New `openingView`, `pageBalance`, `trayTiles`; whole-tile tray has no scroll peek (Proposal: edge fade); Fair copy button smaller |
+| F Codex and map | 7-10 | `2efaf45` | Sonnet high / 0 | `AppHeader` `wrapTitle`; dead band fix from code reading only (no notch in Preview). Proposal: a `codex-solvents` fixture |
+| G Fight type, Loot, board | 11, 20, 21 | `0bc54d4` | Sonnet high / 0 | 17 of 19 handwriting rows pass (`g-audit.md`); Loot strip is plain caps. Proposal: lining digits in `TripStrip.svelte` (also Crossroads, Cleared) |
+
+Fast gate on the merged `main` passed: 487 files, 9279 tests, 16 todo. **Not verified on a device:** all of it, in particular safe areas and the map dead band.
+
+## Open after round 2
+
+| Item | Pri |
+|---|---|
+| `TripStrip.svelte` lining digits (Crossroads, Cleared show "I / 4 · O finds" too), then drop the Loot override | P1 |
+| `codex-solvents` fixture | P2 |
+| Tray edge fade to hint at scrolling; Fair copy button size | P2 |
+| Fight header drops the subtitle to "R1 · Room 4/5" with a boss line at 360 px (wording is the player's call) | P2 |
+| Handwriting `DistrictNode .line` contrast (Pack F's plates probably cover it; recheck on device) | P2 |

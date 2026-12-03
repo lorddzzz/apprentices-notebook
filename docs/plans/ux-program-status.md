@@ -4,14 +4,9 @@
 
 **Builds.** `main` includes the Cartographers matte pair (`0191797`), UE-Z4 review fixes (`78e8c97`), Fight/Threshold fixtures (`2d3c5b6`), the UH-V home menu fix (`08c9fa2`) and the first-room district comparisons (`826d918`). The merged fast gate passed on the home-menu integration checkout with 9,254 tests in 483 files and 16 todos.
 
-## Running (2026-12-03, Claude 5h 2% / week 9%, Codex 0%)
+## Device review 2 (2026-12-03)
 
-Device review 2 is in [ux-device-review-2.md](ux-device-review-2.md). Running, all Sonnet high, Git workers at base `1f4449b`:
-- Pack E Study · `2e94de1cbef3` · `build/pack-e`
-- Pack F Codex and map · `05569fe88e46` · `build/pack-f`
-- Pack G Fight type, Loot, board (step 3) · `af0f2b72e473` · `build/pack-g`
-
-Next: review and merge each, run the fast gate once per batch, then the district and art review (step 4), then final gate (step 5).
+Packs E, F and G are merged on local `main` (`0bc54d4`); fast gate green. Findings, state and follow-ups: [ux-device-review-2.md](ux-device-review-2.md). Step 3 (Fight type and board) is done except the player's device check. Waiting for the player's next device pass on round 2, then step 4 (district and art review) and step 5.
 
 ## Order of remaining work
 
@@ -19,7 +14,7 @@ Set by the player on 2026-12-02:
 
 1. **Parked: UE-Z4 review follow-up.** Moved out of the program to roadmap BL-137. The player decides when and how to take it up.
 2. **Manual device review (player).** One review on the phone and desktop covering the Preview checks: routes, Study and Codex targets, the map, the home menu, desktop lattice and About/Credits. Its evidence is linked below.
-3. **Important: Fight type and board.** Stays in this program.
+3. ~~Fight type and board~~ done in Pack G (device check pending).
 4. **After the player's review and any fixes.** District and art review.
 5. **Final gate and release** (UE-Z1, UE-Z3, UE-Z6, UE-G1), after items 3 and 4.
 
