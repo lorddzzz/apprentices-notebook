@@ -33,6 +33,7 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 23 | Fight · cast arrows | Cast arrows are barely visible (e.g. the blue chevrons at D1 and B2). | P1 | New | 6 |
 | 24 | Fight · room background | A room background or environment image seems to exist, but is only visible at the edges of the board. | P1 | New | 6 |
 | 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 |
+| 26 | Loot · party summary | The circled character part of the "A find" screen (CLEARED 1/4 · 0 FINDS, Pell and Joost with their HP and charge rows) is too plain. | P2 | New | 7 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
