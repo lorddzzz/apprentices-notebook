@@ -1,17 +1,21 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import { APPRENTICE_IDS, APPRENTICES, ENEMIES, ENEMY_IDS } from '$data';
   import type { PaletteEntry, PaletteItem } from '../../../app/lab';
+  import { bindLongpress } from '../../attach/longpress';
   import { pieceArtFor } from '../../districts';
   import { TILE_STAMP } from '../board/art';
   import { CELL } from '../board/geometry';
   import PieceGlyph from '../board/PieceGlyph.svelte';
   import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import { swatchMeaning } from './swatchLegend';
 
   /**
    * UH-11. The Bench's swatches: every subject (a caster or a foe) shows a shape and a letter, so a
    * swatch reads without colour; terrain and states show their board stamp. The Lab keeps its own
    * Palette; the stamps are read from the board art, never edited.
+   * DR2-K1: the selected swatch is named under the palette; a long-press (touch), hover or keyboard
+   * focus shows a tooltip with its name and, where the data has one, its meaning.
    */
   interface Props {
     selected: PaletteItem;
@@ -49,6 +53,8 @@
   // (never a half tile) and the palette scrolls. The room is measured from the palette's top to the
   // bottom of its scrolling parent, so Trial (outside the scroller) keeps its place.
   const ROW = 44;
+  // The legend line under the palette and its gap are kept out of the room the rows may take.
+  const LEGEND = 24;
   const MIN_ROWS = 2;
   const COLUMNS = 8;
   let el = $state<HTMLDivElement>();
@@ -67,8 +73,8 @@
   }
   function measure(box: HTMLElement, parent: HTMLElement): void {
     const top = box.getBoundingClientRect().top - parent.getBoundingClientRect().top + parent.scrollTop;
-    // Two px of border; the rest is whole rows.
-    room = parent.clientHeight - top - 2;
+    // Two px of border and the legend line; the rest is whole rows.
+    room = parent.clientHeight - top - 2 - LEGEND;
   }
   onMount(() => {
     const box = el;
@@ -81,13 +87,63 @@
     run();
     return () => observer.disconnect();
   });
+
+  // The tooltip: one swatch at a time, shown above it across the palette's width with a caret at the
+  // swatch. It lives outside the scrolling palette so the scroll never clips it.
+  interface Tip {
+    item: string;
+    name: string;
+    meaning: string | null;
+    /** Distance from the legend box's top to the swatch's top, and the swatch's centre from the left. */
+    top: number;
+    caret: number;
+  }
+  const HOLD_MS = 1600;
+  let wrap = $state<HTMLDivElement>();
+  let tip = $state<Tip | null>(null);
+  let hideTimer: ReturnType<typeof setTimeout> | null = null;
+  const selectedName = $derived(entries.find((e) => e.item === selected)?.name ?? null);
+
+  function hide(): void {
+    if (hideTimer !== null) clearTimeout(hideTimer);
+    hideTimer = null;
+    tip = null;
+  }
+  function show(entry: PaletteEntry, from: HTMLElement): void {
+    if (!wrap) return;
+    if (hideTimer !== null) clearTimeout(hideTimer);
+    hideTimer = null;
+    const box = wrap.getBoundingClientRect();
+    const at = from.getBoundingClientRect();
+    tip = {
+      item: entry.item,
+      name: entry.name,
+      meaning: swatchMeaning(entry.item),
+      top: at.top - box.top,
+      caret: Math.min(Math.max(at.left + at.width / 2 - box.left, 12), box.width - 12),
+    };
+  }
+  // A touch hold keeps the tooltip up a moment after the finger lifts, so it can be read.
+  const lingerSoon = (): void => {
+    if (tip === null) return;
+    if (hideTimer !== null) clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, HOLD_MS);
+  };
+  onDestroy(hide);
+
   const letterOf = (item: string, name: string): string =>
     (/^[A-Za-z]$/.test(item) ? item : name.trim().charAt(0)).toUpperCase();
 </script>
 
+<svelte:window onpointerdown={() => hide()} onkeydown={(e) => e.key === 'Escape' && hide()} />
+
+<div bind:this={wrap} class="legend-wrap">
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
 <div bind:this={el} class="swatches" style:max-height={room === null ? undefined : `${shownRows * ROW + 2}px`} data-testid="palette" role="group" aria-label="Board palette">
-  {#each entries as { item, name, piece } (item)}
+  {#each entries as entry (entry.item)}
+    {@const item = entry.item}
+    {@const name = entry.name}
+    {@const piece = entry.piece}
     {@const who = WHO.get(item)}
     {@const Art = piece ? pieceArtFor(piece.art) : undefined}
     {@const stamp = stampOf(item)}
@@ -97,8 +153,15 @@
       class:on={selected === item}
       aria-pressed={selected === item}
       aria-label={name}
+      aria-describedby={tip?.item === item ? 'swatch-tip' : undefined}
       data-item={item}
       onclick={() => onselect(item)}
+      onpointerenter={(e) => e.pointerType === 'mouse' && show(entry, e.currentTarget)}
+      onpointerleave={(e) => e.pointerType === 'mouse' && hide()}
+      onpointerup={(e) => e.pointerType !== 'mouse' && lingerSoon()}
+      onfocus={(e) => e.currentTarget.matches(':focus-visible') && show(entry, e.currentTarget)}
+      onblur={() => hide()}
+      {@attach (button) => bindLongpress(button, () => show(entry, button))}
     >
       {#if who}
         <ApprenticeToken def={who} size={32} />
@@ -134,8 +197,66 @@
     </button>
   {/each}
 </div>
+  <p class="legend" data-testid="swatch-legend">
+    {#if selectedName !== null}<span class="legend-name">{selectedName}</span>{/if}
+  </p>
+  {#if tip}
+    <div
+      id="swatch-tip"
+      class="tip"
+      role="tooltip"
+      data-testid="swatch-tip"
+      style:bottom="calc(100% - {tip.top}px + 6px)"
+      style:--caret="{tip.caret}px"
+    >
+      <b>{tip.name}</b>{#if tip.meaning}: {tip.meaning}{/if}
+    </div>
+  {/if}
+</div>
 
 <style>
+  .legend-wrap {
+    position: relative;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .legend {
+    margin: 0;
+    min-height: 20px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--ink);
+  }
+  .legend-name {
+    font-family: Georgia, serif;
+    font-weight: bold;
+  }
+  .tip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: var(--parchment);
+    box-shadow: 0 2px 6px rgba(43, 33, 24, 0.35);
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .tip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: calc(var(--caret) - 6px);
+    border: 6px solid transparent;
+    border-top-color: var(--ink);
+  }
   .swatches {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -158,6 +279,9 @@
     background: var(--parchment-dark);
     color: var(--ink);
     cursor: pointer;
+    /* A long-press names the swatch: no iOS callout or text selection over it. */
+    -webkit-touch-callout: none;
+    user-select: none;
   }
   .g {
     font: bold 20px Georgia, serif;
