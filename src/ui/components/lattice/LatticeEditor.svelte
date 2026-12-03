@@ -131,6 +131,9 @@
     reach = 0,
   }: Props = $props();
 
+  /** DR2-E22: up to three bookmarks keep their names (a 375 px page gives each about 110 px). */
+  const CROWDED_AT = 3;
+
   let focus = $state<SpellKey | null>(null);
   let inspected = $state<Coord | null>(null);
   // A shelf item held down (or an inspected rune): its headline and fine print show in the strip.
@@ -291,7 +294,7 @@
         role="tab"
         class="mark"
         class:on={id === member}
-        class:crowded={!household && members.length > 2}
+        class:crowded={!household && members.length > CROWDED_AT}
         class:visiting={household?.visiting.has(id)}
         style:--tint="var(--hue-{APPRENTICES[id].look.hue})"
         aria-selected={id === member}
@@ -569,7 +572,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* With three or more bookmarks the idle ones show only their token; the open one keeps its name. */
+  /* With four or more bookmarks the idle ones show only their token; the open one keeps its name. */
   .mark.crowded:not(.on) .mname {
     display: none;
   }
