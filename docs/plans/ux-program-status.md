@@ -6,7 +6,7 @@
 
 ## Device review 2 (2026-12-03)
 
-Packs E, F and G are merged on local `main` (`0bc54d4`); fast gate green. Findings, state and follow-ups: [ux-device-review-2.md](ux-device-review-2.md). Step 3 (Fight type and board) is done except the player's device check. Waiting for the player's next device pass on round 2, then step 4 (district and art review) and step 5.
+Packs E, F, G (round 2) and H, I, J, K (round 3, after the design round) are merged and pushed (`b07485f`); fast gate green. Findings, state and follow-ups: [ux-device-review-2.md](ux-device-review-2.md). Step 3 (Fight type and board) is done except the player's device check. Next: one small fixtures pack (see "Open after round 3" in that doc) once the Claude 5h window has room; the player's device pass on rounds 2 and 3; then step 4 (district and art review) and step 5.
 
 ## Order of remaining work
 

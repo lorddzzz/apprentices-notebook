@@ -72,3 +72,25 @@ Decided: ink pot "8 / 8" plus a separate "−2" chip (15); Fight board anchored 
 | I · Fight | 16, header wording check | `src/ui/components/battle/*`, `src/ui/components/board/*`, `src/ui/screens/Combat.svelte`, tests |
 | J · Trip | 18, `TripStrip` lining digits then drop the Loot override | `src/ui/components/trip/*`, `src/ui/components/home/*`, `src/ui/screens/{TripPage,Loot,Crossroads,Cleared}.svelte`, tests |
 | K · Bench | 17, `codex-solvents` fixture | `src/ui/components/bench/*`, `src/ui/screens/Bench.svelte`, `src/ui/screens/galleryFixtures.ts`, tests |
+
+### Round 3 state (2026-12-03)
+
+Merged on `main` at `b07485f`; fast gate green on the merge (491 files, 9308 tests). The one failure each worker saw did not reproduce; likely load from four parallel gate runs.
+
+| Pack | Commit | Model / returns | Notes |
+|---|---|---|---|
+| H Study | merge of `e1a21d5c` | Sonnet high / 0 | H1 ink "8 / 8" + "−2" chip and H2 tray fade seen at 375. **H3 Fair copy button not seen** (no proven chain in a fresh save). `.fair.on` lost its bold. Autofixer not run |
+| I Fight | merge of `b3e7c974` | Sonnet high / 0 | `fightStack` anchors the board; rooms 1 and 2 share a bottom edge. Leaves a ~55 px gauge band above the party strip (Proposal: move toggle and gauges into the spare band). 360×780, 5×5 and the end overlay not checked; header wording check not done |
+| J Trip | merge of `5352cbb7` | Sonnet high / 0 | Lining digits fixed in `TripStrip`, Loot override gone. Hero wash + motif line; only Lampwater and Seam screenshotted, and their washes look close |
+| K Bench | merge of `4eaf0692` | Sonnet high / 0 | Selected swatch named, tooltip on long-press/hover/focus. **K2 fixtures not built**: fixtures live in `src/app/dev/` (outside Owns). Long-press and hover not tried on a device |
+
+## Open after round 3
+
+| Item | Pri |
+|---|---|
+| Fixtures in `src/app/dev/fixtures.ts` + `recipes.ts`: `codex-solvents`, late-profile Bench, two-spell Set-out, trip page with several firsts, `homecoming-<district>`; a seeded proven-chain Study for Fair copy. One small pack | P1 |
+| Then screenshot H3, the Codex solvents tab, every district hero | P1 |
+| Fight: gauge band above the party strip; 360×780, 5×5, beat card, end overlay checks | P2 |
+| Bench swatches with no meaning in existing data show the name only (Oil slick, Ink blot, Steam cloud, Fire, Brass plate, Lamp, Water and Grate, Lock gate, district pieces): the player decides whether to write copy | P2 |
+| Homecoming wash: districts may be too alike (raise `WASH_DARK` / `WASH_LIGHT`) | P2 |
+| Whole-file Svelte autofixer on `InkPot`, `RuneShelf`, `LatticeEditor`, `FightHeader`, `Loot`, `BattleView`, `SubjectSwatches` | P2 |
