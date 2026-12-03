@@ -67,7 +67,7 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 
 ## Open questions
 
-- **Pop-ups (#30, #31):** which announcements do you mean? Only the "FIRST TIME" card and the "New in the notebook" toast in this image, or others too?
+- **Pop-ups (#30, #31):** answered: all announcements need checking, not only the two in this image. Scope for the check: every announcement pop-up and toast in the game.
 
 - **Rune counts (image 3):** the tray counts now read "1 ▾" with a small arrow; they read "2" in image 1. Is the arrow new and intended?
 - **Entering areas (#16):** tapping the picture did nothing; the title is the live part. Found by trial.
