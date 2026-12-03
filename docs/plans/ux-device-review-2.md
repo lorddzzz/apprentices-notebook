@@ -61,3 +61,14 @@ Fast gate on the merged `main` passed: 487 files, 9279 tests, 16 todo. **Not ver
 | Tray edge fade to hint at scrolling; Fair copy button size | P2 |
 | Fight header drops the subtitle to "R1 · Room 4/5" with a boss line at 360 px (wording is the player's call) | P2 |
 | Handwriting `DistrictNode .line` contrast (Pack F's plates probably cover it; recheck on device) | P2 |
+
+## Round 3 packs (design round 2026-12-03, [DESIGN.md §11](../../DESIGN.md))
+
+Decided: ink pot "8 / 8" plus a separate "−2" chip (15); Fight board anchored to the party strip (16); Bench selected swatch named, long-press tooltip (17); homecoming hero tinted per district (18). Plus the open items above.
+
+| Pack | Work | Owns |
+|---|---|---|
+| H · Study | 15, tray edge fade, Fair copy button size | `src/ui/components/lattice/*`, `src/ui/screens/Study.svelte`, tests |
+| I · Fight | 16, header wording check | `src/ui/components/battle/*`, `src/ui/components/board/*`, `src/ui/screens/Combat.svelte`, tests |
+| J · Trip | 18, `TripStrip` lining digits then drop the Loot override | `src/ui/components/trip/*`, `src/ui/components/home/*`, `src/ui/screens/{TripPage,Loot,Crossroads,Cleared}.svelte`, tests |
+| K · Bench | 17, `codex-solvents` fixture | `src/ui/components/bench/*`, `src/ui/screens/Bench.svelte`, `src/ui/screens/galleryFixtures.ts`, tests |
