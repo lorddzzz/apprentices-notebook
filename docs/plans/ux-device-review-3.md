@@ -25,6 +25,7 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 15 | Trip map · district labels | The detail for a selected district (here The Seam) appears as a boxed card over the middle of the map. The player finds it less immersive than the earlier version, where text was written on the map. Wanted: close to that earlier look, with readability improvements. Several options to try before deciding. | P1 | #10 (conflicting direction) | 4 |
 | 16 | Trip map · entering areas | Tapping the area's picture does nothing. The area responds only through its title, which is not obvious. The player found it by trial. | P1 (proposed; was P0 before the answer) | New | 4 |
 | 17 | Trip map · bottom edge | A cream band sits below the map, above the dark area. | P1 | #10 (cream band under the map, still present) | 4 |
+| 18 | Set out sheet | The whole "Set out?" sheet (The Seam, party cards, route lines, Not yet / Set out) uses the old plain design. Can be improved in many ways: textured background, images for the people brought, fonts, etc. Not visually broken. | P2 | New | 5 |
 
 **Notices, not prioritised:**
 - A purple sliver at the top-left edge of the Study board panel (seen in images 1 and 3).
