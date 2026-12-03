@@ -40,8 +40,11 @@
 
 <div class="strip" class:large data-testid="trip-status">
   <p class="depth">
-    {trip.status === 'fight' ? 'Depth' : 'Cleared'} {trip.encounter + 1} / {roomsOf(trip).length}
-    <span class="finds">· {trip.loot.length} {trip.loot.length === 1 ? 'find' : 'finds'}</span>
+    {trip.status === 'fight' ? 'Depth' : 'Cleared'}
+    <span class="num-lining">{trip.encounter + 1} / {roomsOf(trip).length}</span>
+    <span class="finds"
+      >· <span class="num-lining">{trip.loot.length}</span> {trip.loot.length === 1 ? 'find' : 'finds'}</span
+    >
   </p>
   {#if Badge}<Badge {trip} {profile} />{/if}
   {#each terms as t, i (i)}
@@ -83,6 +86,14 @@
     font-variant-caps: all-small-caps;
     letter-spacing: 0.06em;
     color: var(--ink-soft);
+  }
+  /* DR2-J1: the strip's all-small-caps turns 0 and 1 into letter-like figures ("I / 4 · O finds").
+     Digits sit in their own run with caps reset (lining-nums alone does nothing under smcp);
+     the words around them keep their small caps. */
+  .num-lining {
+    font-variant-caps: normal;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.02em;
   }
   .term {
     margin: 0;
