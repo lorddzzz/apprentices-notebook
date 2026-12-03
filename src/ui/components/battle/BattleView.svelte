@@ -12,7 +12,8 @@
   import { inSlotOrder, type UnitView } from '../../../app/view';
   import DistrictBanners from '../../districts/DistrictBanners.svelte';
   import BattleBoard from '../board/BattleBoard.svelte';
-  import { foeHeaderKind } from '../board/fightArt';
+  import { foeHeaderKind, largeHeadroom } from '../board/fightArt';
+  import { fightStack } from '../board/geometry';
   import RuleMeter from '../board/RuleMeter.svelte';
   import ActionBar from './ActionBar.svelte';
   import BeatCard from './BeatCard.svelte';
@@ -113,6 +114,14 @@
   const hasBoss = $derived(
     view.units.some((u) => u.kind === 'enemy' && u.alive && foeHeaderKind(u.def as EnemyId)),
   );
+  // DR2-16: the board is anchored to the party strip; the wrap's spare height sits above it.
+  let wrapW = $state(0);
+  let wrapH = $state(0);
+  const needsReach = $derived(hasNext || meters.length > 0);
+  const stack = $derived(
+    fightStack(wrapW, wrapH, view.width, view.height, largeHeadroom(view.units), needsReach),
+  );
+  const measured = $derived(wrapW > 0 && wrapH > 0);
   const ended = $derived(session.over && (battle.phase === 'won' || battle.phase === 'lost'));
   // Reading a rival (a tap on his header) is the same as tapping his tile with nothing selected.
   function readRival(u: UnitView): void {
@@ -173,32 +182,44 @@
       {#if !chrome}<BossHeader units={view.units} {rule} />{/if}
     </div>
 
-    <div class="board-wrap" class:reserve={hasNext || meters.length > 0}>
-      <BattleBoard
-        view={session.view}
-        overlay={session.overlay}
-        fx={session.fx}
-        fxKey={session.fxKey}
-        playbackActive={busy}
-        minimal={busy}
-        showNext={showNext || danger}
-        {kit}
-        markers={session.markers}
-        beat={session.beat}
-        speed={session.playback.speed}
-        cellInputEpoch={() => session.cellInputEpoch}
-        ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
-        onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
-      />
-      <div class="board-top">
-        {#if busy}
-          <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
-        {:else}
-          <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
-        {/if}
-        <TrickBanner tricks={session.overlay.tricks ?? []} />
+    <div class="board-wrap" bind:clientWidth={wrapW} bind:clientHeight={wrapH}>
+      <!-- The stage (the 24 px caption strip, then the board) sits on the gauges strip, which sits on
+           the party strip; the spare height is above it. Unmeasured, it fills the wrap. -->
+      <div
+        class="stage"
+        class:fill={!measured}
+        style:height={measured ? `${stack.stageH}px` : undefined}
+        style:bottom={measured ? `${stack.reach}px` : undefined}
+        data-testid="board-stage"
+      >
+        <div class="board-box">
+          <BattleBoard
+            view={session.view}
+            overlay={session.overlay}
+            fx={session.fx}
+            fxKey={session.fxKey}
+            playbackActive={busy}
+            minimal={busy}
+            showNext={showNext || danger}
+            {kit}
+            markers={session.markers}
+            beat={session.beat}
+            speed={session.playback.speed}
+            cellInputEpoch={() => session.cellInputEpoch}
+            ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
+            onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
+          />
+        </div>
+        <div class="board-top">
+          {#if busy}
+            <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
+          {:else}
+            <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
+          {/if}
+          <TrickBanner tricks={session.overlay.tricks ?? []} />
+        </div>
+        <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
       </div>
-      <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
       {#if meters.length > 0}
         <div class="meters">
           {#each meters as m, i (i)}
@@ -376,16 +397,25 @@
     background: var(--shield);
     color: #fff;
   }
-  /* DR2-G21: the caption and the playback readout (24 px) get their own strip above the board, so
-     they never cover the column labels in its top gutter (a tall 5x9 board has no slack to hide it). */
+  /* DR2-16: the board is anchored to the party strip. `.stage` (the 24 px caption / readout strip,
+     then the board) is placed from the bottom by `fightStack`, on the strip for the floating gauges
+     and the Next round toggle (never over a tile); the spare height is above it. */
   .board-wrap {
     position: relative;
     flex: 1;
     min-height: 0;
-    padding-top: 24px;
   }
-  /* The floating gauges and the Next round toggle get their own strip: they never cover a tile. */
-  .board-wrap.reserve {
-    padding-bottom: 46px;
+  .stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+  .stage.fill {
+    top: 0;
+    bottom: 0;
+  }
+  .board-box {
+    position: absolute;
+    inset: 24px 0 0;
   }
 </style>

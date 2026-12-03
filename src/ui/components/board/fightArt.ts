@@ -8,6 +8,7 @@ import { foeArt, refArtId } from '$ui/art/inventory';
 import type { ArtId } from '$ui/art/registry';
 import { DISTRICT_UI } from '$ui/districts';
 import type { LayerId } from '../../../app/view';
+import { BOSS_HEADROOM } from './figure';
 
 export type TileKind = LayerId | 'floor' | 'water' | 'grate' | 'gate' | 'lamp' | 'drop' | 'vent';
 
@@ -108,6 +109,11 @@ export function foeHeaderKind(def: EnemyId): 'rival' | 'boss' | undefined {
 /** A true boss, the mother or the marginalia: drawn from the large canvas (FT-D8). Rivals are not. */
 export function isLargeFoe(def: EnemyId): boolean {
   return foeHeaderKind(def) === 'boss' || def === 'mother' || def === 'marginalia';
+}
+
+/** Drawing units kept above the top row while a large foe is on the board (FT-22). */
+export function largeHeadroom(units: readonly { kind: string; def: string }[]): number {
+  return units.some((u) => u.kind === 'enemy' && isLargeFoe(u.def as EnemyId)) ? BOSS_HEADROOM : 0;
 }
 
 const LARGE_FIGURES = new Set(
