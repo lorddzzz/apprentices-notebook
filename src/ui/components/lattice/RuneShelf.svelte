@@ -8,9 +8,11 @@
     type ShelfTool,
     shelfGroups,
   } from '../../../app/study';
+  import type { Attachment } from 'svelte/attachments';
   import { longpress } from '../../attach/longpress';
   import { ROLE_COLOR } from '../../runeArt';
   import RuneGlyph from '../RuneGlyph.svelte';
+  import { chainHidden } from './chainScroll';
   import { plate } from './plate';
   import { costLabel } from './shelfCount';
   import { trayTiles } from './trayTiles';
@@ -81,6 +83,24 @@
   const REST_GAP = 4;
   const tileW = $derived(trayTiles(restWidth, REST_GAP, 52).width);
   const copyW = $derived(trayTiles(restWidth, REST_GAP, 150).width);
+
+  // The resting tray's right edge fades only while tiles remain beyond it (the spell strip's rule).
+  let moreTiles = $state(false);
+  const watchTray: Attachment<HTMLElement> = (el) => {
+    // Re-run (and so re-measure) when the tray's tiles or mode change.
+    void [resting, tab, groups.length, made.length, glyphs.length];
+    const sync = (): void => {
+      moreTiles = chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth);
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    el.addEventListener('scroll', sync, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', sync);
+    };
+  };
 
   // On short phones the drawer's closed ends shrink to the tabs row alone (UH-D2), so a tab opens it.
   let compact = $state(false);
@@ -267,7 +287,7 @@
 {#snippet body()}
 {#if tab === 'inventions'}
   <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Inventions" bind:clientWidth={restWidth}>
+  <div class="copies" class:rest={resting} class:more={resting && moreTiles} class:open data-testid="shelf" role="group" aria-label="Inventions" bind:clientWidth={restWidth} {@attach watchTray}>
     {@render eraser()}
     {#each made as slot (slot.rune)}
       {@const selected = tool.kind === 'rune' && tool.rune === slot.rune}
@@ -301,7 +321,7 @@
     </div>
   {/if}
   <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-  <div class="copies" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Fair copies" bind:clientWidth={restWidth}>
+  <div class="copies" class:rest={resting} class:more={resting && moreTiles} class:open data-testid="shelf" role="group" aria-label="Fair copies" bind:clientWidth={restWidth} {@attach watchTray}>
     {@render eraser()}
     {#each glyphs as slot (slot.glyph.id)}
       {@const selected = tool.kind === 'glyph' && tool.glyph === slot.glyph.id}
@@ -338,7 +358,7 @@
   </div>
 {:else}
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset would drag in browser chrome -->
-<div class="shelf" class:rest={resting} class:open data-testid="shelf" role="group" aria-label="Rune shelf" bind:clientWidth={restWidth}>
+<div class="shelf" class:rest={resting} class:more={resting && moreTiles} class:open data-testid="shelf" role="group" aria-label="Rune shelf" bind:clientWidth={restWidth} {@attach watchTray}>
   {#each groups as group, i (group.role)}
     <span class="role" style:--dot="var({ROLE_COLOR[group.role]})" data-role-head={group.role}>
       {roleName(group.role)}
@@ -409,6 +429,10 @@
     overflow: auto hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+  }
+  .rest.more {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .rest .role {
     display: none;
