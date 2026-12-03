@@ -29,7 +29,7 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 | 19 | Fight · board top | An empty band sits between the header rule and the battle message line. | P2 | New | 6 |
 | 20 | Fight · rats | The rats look like they float: the black ring under each rat makes it look raised off the ground. | P1 | New | 6 |
 | 21 | Fight · field states | Oil, ink and plate states do not feel part of the environment. Oil is the weakest. | P1 | New | 6 |
-| 22 | Fight · black health pips | The black health pips are first too big, then unclear, especially when they wrap to two lines. | P1 | New | 6 |
+| 22 | Fight · black health pips | The black health pips are first too big, then unclear, especially when they wrap to two lines. Seen on Joost. | P1 | New | 6 |
 | 23 | Fight · cast arrows | Cast arrows are barely visible (e.g. the blue chevrons at D1 and B2). | P1 | New | 6 |
 | 24 | Fight · room background | A room background or environment image seems to exist, but is only visible at the edges of the board. | P1 | New | 6 |
 | 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 |
@@ -52,6 +52,11 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 
 - **#13 (Fit):** yes, the empty grid cells should stay visible at all times, whatever Fit does.
 - **#14 (bottom edge):** the brown strip sits on the parchment, almost at its bottom, not at the edge.
+
+## Answers (image 6)
+
+- **Pips (#22):** the two-line case is on Joost.
+- **Corner tags (#25):** the "//" marks and the small square marks are the corner tags.
 
 ## Open questions
 
