@@ -39,8 +39,9 @@ Screen so far: Study (seat tabs, lattice board, rune flow strip, rune tray, city
 - **Gaps (#10):** the dark gaps between sections.
 - **Bottom of screen (#11):** both the dark area below the city card and the brown band above it.
 
+- **#13 (Fit):** yes, the empty grid cells should stay visible at all times, whatever Fit does.
+- **#14 (bottom edge):** the brown strip sits on the parchment, almost at its bottom, not at the edge.
+
 ## Open questions
 
-- **#13:** should the empty grid cells stay visible at all times, whatever Fit does?
-- **#14:** is the brown strip the board's bottom border drawn below the parchment, or a separate piece?
 - **Rune counts (image 3):** the tray counts now read "1 ▾" with a small arrow; they read "2" in image 1. Is the arrow new and intended?
