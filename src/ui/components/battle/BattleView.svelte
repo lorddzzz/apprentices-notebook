@@ -376,10 +376,13 @@
     background: var(--shield);
     color: #fff;
   }
+  /* DR2-G21: the caption and the playback readout (24 px) get their own strip above the board, so
+     they never cover the column labels in its top gutter (a tall 5x9 board has no slack to hide it). */
   .board-wrap {
     position: relative;
     flex: 1;
     min-height: 0;
+    padding-top: 24px;
   }
   /* The floating gauges and the Next round toggle get their own strip: they never cover a tile. */
   .board-wrap.reserve {
