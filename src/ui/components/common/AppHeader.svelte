@@ -45,9 +45,12 @@
     right?: Snippet;
     /** A caller that mounts MenuSheet itself (outside a positioned wrapper) passes both: the header then only renders the trigger. */
     menu?: { open: boolean; onopen: () => void };
+    /** The title may wrap to two lines instead of cutting off with an ellipsis (a long place name). */
+    wrapTitle?: boolean;
   }
 
-  let { variant, title, subtitle, status, back, crest, strip, stripFallback, right, menu }: Props = $props();
+  let { variant, title, subtitle, status, back, crest, strip, stripFallback, right, menu, wrapTitle = false }: Props =
+    $props();
 
   let ownOpen = $state(false);
   const menuOpen = $derived(menu ? menu.open : ownOpen);
@@ -85,7 +88,7 @@
   {#if crest}<span class="crest">{@render crest()}</span>{/if}
   <div class="titles">
     <div class="title-row">
-      <h1 class={['title', { label: variant === 'system' }]}>{title}</h1>
+      <h1 class={['title', { label: variant === 'system', wrap: wrapTitle }]}>{title}</h1>
       <!-- two lines at most: with a status line the subtitle joins the title line -->
       {#if subtitle && status}<span class="subtitle">{subtitle}</span>{/if}
     </div>
@@ -233,6 +236,15 @@
     font-size: var(--type-lg);
     font-weight: normal;
     line-height: 1.2;
+  }
+  .title.wrap {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .has-strip .title,
   .has-strip .subtitle,

@@ -11,9 +11,11 @@
     onsheet?: () => void;
     /** Drawn below the caption: the Seam's slot for the lower Seam and the owner's door. */
     under?: Snippet;
+    /** The district's ink is drawn on the plate: the art is its mark, so no dot sits on it. */
+    inked?: boolean;
   }
 
-  let { node, onopen, onsheet, under }: Props = $props();
+  let { node, onopen, onsheet, under, inked = false }: Props = $props();
   const open = $derived(node.state === 'open');
   /** The district's own solved art (its UI module), if it has one. */
   const sheetLabel = $derived(DISTRICT_UI[node.id]?.mapSheet?.label);
@@ -26,6 +28,7 @@
   class:open
   class:heard={!open}
   class:fresh={node.fresh}
+  class:inked={inked && open}
   style:left="{node.x}%"
   style:top="{node.y}%"
   style:--caption-w="{MAP_CAPTION_WIDTH}px"
@@ -106,11 +109,18 @@
     transform: translate(-14px, -14px);
     flex-direction: row;
   }
+  /* A plate under the words: the river art never runs through the text (DR2-10). */
   .caption {
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 0;
+    box-sizing: border-box;
+    padding: var(--space-1) var(--space-2) var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--parchment) 94%, transparent);
+    box-shadow: 0 1px 4px rgba(43, 33, 24, 0.25);
     text-align: center;
   }
   .left .caption {
@@ -132,10 +142,15 @@
     stroke: var(--ink);
     stroke-width: 1.5;
   }
-  .heard .tag,
-  .heard .line,
-  .heard .smudge {
-    opacity: 0.75;
+  /* The ink art is drawn about the anchor: the plate steps clear of it. */
+  .inked.below .caption {
+    margin-top: 20px;
+  }
+  .inked.above .caption {
+    margin-bottom: 20px;
+  }
+  .inked .dot {
+    visibility: hidden;
   }
   .heard .dot {
     fill: var(--ink-faint);
@@ -172,7 +187,7 @@
   }
   .tag {
     margin: 0;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink-soft);
   }
   .margin-link {
@@ -215,7 +230,7 @@
   }
   .barred {
     margin: var(--space-1) 0 0;
-    font-size: 12px;
+    font-size: 13px;
     font-style: italic;
     color: var(--ink-soft);
   }
@@ -223,9 +238,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: var(--space-1);
-    padding: 0 var(--space-3);
+    margin-top: var(--space-2);
+    padding: 0 var(--space-2);
     min-height: var(--tap);
+    white-space: nowrap;
     border: 2px solid var(--accent);
     border-radius: var(--radius);
     color: var(--accent);

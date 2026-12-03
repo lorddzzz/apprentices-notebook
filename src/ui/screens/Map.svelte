@@ -67,6 +67,7 @@
       ? cropOf('lowerSeam', freshOnArrival.has('lowerSeam'))
       : []),
   ]);
+  const inkedIds = $derived(new Set(crops.map((c) => c.id)));
   const UnderNode = DISTRICT_UI.lowerSeam?.underNode;
   const UnderPages = DISTRICT_UI.inkedPage?.underPages;
   // The page grows with what hangs under the Seam (pages, the door row); the nodes keep their layer.
@@ -115,7 +116,7 @@
 </script>
 
 <div class="map" data-testid="map" data-world="city">
-  <AppHeader variant="city" title={MAP_HEADING}>
+  <AppHeader variant="city" title={MAP_HEADING} wrapTitle>
     {#snippet crest()}
       <a class="back" href={href('study')} data-testid="map-back">&larr; Study</a>
     {/snippet}
@@ -132,6 +133,12 @@
   />
   <div class="scroll" bind:this={scroller}>
     <div class="page" style:height="{pageHeight}px">
+      {#if pageHeight > MAP_PAGE_HEIGHT}
+        <!-- The page grows under the Seam: the plate's last rows, mirrored, so no bare paper shows (DR2-10). -->
+        <div class="plate-extra" style:top="{MAP_PAGE_HEIGHT}px" style:--plate-h="{MAP_PAGE_HEIGHT}px" aria-hidden="true" data-testid="map-plate-extra">
+          <ArtImage id="map/city/halvemeer" fit="cover" />
+        </div>
+      {/if}
       <div class="layer" style:height="{MAP_PAGE_HEIGHT}px">
         <div class="plate" aria-hidden="true" data-testid="map-plate">
           <ArtImage id="map/city/halvemeer" fit="cover" />
@@ -170,9 +177,20 @@
         {/each}
         {#each nodes as n (n.id)}
           {#if n.id === 'seam'}
-            <DistrictNode node={n} onopen={() => (target = n.id)} onsheet={() => (sheetOf = n.id)} under={underSeamSlot} />
+            <DistrictNode
+              node={n}
+              inked={inkedIds.has(n.id)}
+              onopen={() => (target = n.id)}
+              onsheet={() => (sheetOf = n.id)}
+              under={underSeamSlot}
+            />
           {:else}
-            <DistrictNode node={n} onopen={() => (target = n.id)} onsheet={() => (sheetOf = n.id)} />
+            <DistrictNode
+              node={n}
+              inked={inkedIds.has(n.id)}
+              onopen={() => (target = n.id)}
+              onsheet={() => (sheetOf = n.id)}
+            />
           {/if}
         {/each}
       </div>
@@ -216,7 +234,7 @@
     flex-direction: column;
     box-sizing: border-box;
     height: 100%;
-    padding-top: var(--safe-top);
+    /* No top padding: App.svelte already pads by the safe area and the header takes it back once. */
     background: var(--wall);
     overflow-x: hidden;
   }
@@ -253,9 +271,24 @@
   }
   /* Base plate: the node layer's real width x 1900 px, whatever the width (stretched, not cropped). */
   .plate,
+  .plate-extra,
   .ink {
     position: absolute;
     pointer-events: none;
+  }
+  .plate-extra {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+  }
+  .plate-extra :global(img) {
+    display: block;
+    width: 100%;
+    height: var(--plate-h);
+    object-fit: fill !important;
+    transform: scaleY(-1);
+    transform-origin: center;
   }
   .plate {
     inset: 0;
