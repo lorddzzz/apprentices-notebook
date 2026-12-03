@@ -44,6 +44,8 @@
     floating?: boolean;
     /** Extra buttons that join Fit and Edit scale. */
     controls?: Snippet;
+    /** Leads the toolbar row at its left (the ink pot). */
+    lead?: Snippet;
     /** The page can be read and moved but not edited: socket tap, hold and keyboard activation do nothing. */
     readonly?: boolean;
     /** The Study's notebook look: round sockets and the rune's name under each rune. */
@@ -68,6 +70,7 @@
     deadCells = new Set(),
     floating = false,
     controls,
+    lead,
     readonly = false,
     notebook = false,
     fitOnLoad = false,
@@ -89,7 +92,7 @@
 </script>
 
 <div class="lattice" class:notebook data-testid="lattice">
-  <LatticeViewport {sessionKey} {readonly} {fitOnLoad} {occupied} {floating} {controls} onCellTap={ontap} onCellHold={onlongpress} {cellLabel}>
+  <LatticeViewport {sessionKey} {readonly} {fitOnLoad} {occupied} {floating} {controls} {lead} onCellTap={ontap} onCellHold={onlongpress} {cellLabel}>
     {#snippet cell(at)}
       {@const k = key(at)}
       {@const placed = placements.get(k)}

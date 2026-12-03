@@ -1,5 +1,6 @@
 <script lang="ts">
   import { type Snippet, tick } from 'svelte';
+  import type { Attachment } from 'svelte/attachments';
   import { APPRENTICES, type LineId, MEMBERS, type MemberId, type RuneRef } from '$data';
   import {
     type CellKey,
@@ -25,8 +26,10 @@
   import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
+  import { chainHidden } from './chainScroll';
   import InkPot from './InkPot.svelte';
   import LatticeGrid from './LatticeGrid.svelte';
+  import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from './pageBalance';
   import { plate } from './plate';
   import RuneShelf from './RuneShelf.svelte';
   import SpellList from './SpellList.svelte';
@@ -128,6 +131,9 @@
     reach = 0,
   }: Props = $props();
 
+  /** DR2-E22: up to three bookmarks keep their names (a 375 px page gives each about 110 px). */
+  const CROWDED_AT = 3;
+
   let focus = $state<SpellKey | null>(null);
   let inspected = $state<Coord | null>(null);
   // A shelf item held down (or an inspected rune): its headline and fine print show in the strip.
@@ -176,6 +182,8 @@
   // The pocket notebook reads the same page as the Study: round medallions, Fit and scale floating.
   const pocketPage = $derived(readonly && !notebook);
   const showFair = $derived(!readonly && fair?.available === true);
+  // The grid centres on the whole page: the thicker binding edge is balanced by padding on the right.
+  const balance = $derived(pageBalance(plate('page-frame') ? FRAMED_EDGES : LEAF_EDGES));
 
   function tap(at: Coord, longPress: boolean): void {
     if (readonly) return;
@@ -226,6 +234,30 @@
   const infoBase = $derived(infoRune ? inkOf(infoRune, inventions) : 0);
   const infoCost = $derived(infoRune ? inkOf(infoRune, inventions, lean) : 0);
   const spellIndex = $derived(compiled.spells.findIndex((s) => s.key === liveFocus));
+  // A long chain scrolls inside the strip; a different spell starts at its first step again, and the
+  // right edge fades only while steps remain beyond it.
+  let stepsEl = $state<HTMLElement>();
+  let moreSteps = $state(false);
+  function syncMore(el: HTMLElement): void {
+    moreSteps = chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth);
+  }
+  const watchSteps: Attachment<HTMLElement> = (el) => {
+    const sync = (): void => syncMore(el);
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    el.addEventListener('scroll', sync, { passive: true });
+    sync();
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', sync);
+    };
+  };
+  $effect(() => {
+    void liveFocus;
+    if (!stepsEl) return;
+    stepsEl.scrollLeft = 0;
+    syncMore(stepsEl);
+  });
 </script>
 
 {#snippet faircontrol()}
@@ -244,6 +276,10 @@
   </button>
 {/snippet}
 
+{#snippet inkpot()}
+  <InkPot used={inkUsed(lattice, glyphs, inventions, lean)} {capacity} {pending} compact />
+{/snippet}
+
 <div class="editor" class:notebook class:pocketpage={pocketPage} data-testid="editor">
   <div
     class="bookmarks"
@@ -259,7 +295,7 @@
         role="tab"
         class="mark"
         class:on={id === member}
-        class:crowded={!household && members.length > 2}
+        class:crowded={!household && members.length > CROWDED_AT}
         class:visiting={household?.visiting.has(id)}
         style:--tint="var(--hue-{APPRENTICES[id].look.hue})"
         aria-selected={id === member}
@@ -315,15 +351,12 @@
     class:pocketpage={pocketPage}
     class:framed={plate('page-frame') !== undefined}
     style:--lattice-controls-reserve={showFair && !household ? '110px' : '0px'}
+    style:--page-pad-left="{balance.left}px"
+    style:--page-pad-right="{balance.right}px"
     style:--plate-frame={plate('page-frame')}
     style:--plate-paper={plate('paper-tile')}
     style:--plate-paper-size={plate('paper-tile') ? '256px 256px' : undefined}
   >
-    {#if household && !readonly}
-      <div class="inkfloat">
-        <InkPot used={inkUsed(lattice, glyphs, inventions, lean)} {capacity} {pending} />
-      </div>
-    {/if}
     {#if !household && showFair}
       {@render faircontrol()}
     {/if}
@@ -343,6 +376,7 @@
       fitOnLoad={pocketPage}
       floating={household !== undefined || pocketPage}
       controls={household && showFair ? faircontrol : undefined}
+      lead={household && !readonly ? inkpot : undefined}
       ontap={(at) => tap(at, false)}
       onlongpress={(at) => tap(at, true)}
     />
@@ -423,7 +457,7 @@
         aria-label={`${describeSpell(focusedSpell, inventions)}. Tap to read the spells on this page.`}
         onclick={() => (reading = true)}
       >
-        <span class="steps" aria-hidden="true">
+        <span class="steps" class:more={moreSteps} aria-hidden="true" bind:this={stepsEl} {@attach watchSteps}>
           {#each describeSpell(focusedSpell, inventions).split(' → ') as step, i (i)}
             {#if i > 0}<span class="arrow">→</span>{/if}
             <span class="chip">{step}</span>
@@ -432,7 +466,7 @@
         {#if compiled.spells.length > 1}
           <span class="nth" aria-hidden="true">{spellIndex + 1}/{compiled.spells.length}</span>
         {/if}
-        <Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" />
+        <span class="charges"><Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" /></span>
       </button>
     {:else if focusedSpell}
       <button
@@ -539,7 +573,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  /* With three or more bookmarks the idle ones show only their token; the open one keeps its name. */
+  /* With four or more bookmarks the idle ones show only their token; the open one keeps its name. */
   .mark.crowded:not(.on) .mname {
     display: none;
   }
@@ -585,16 +619,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .inkfloat {
-    position: absolute;
-    top: 4px;
-    left: 6px;
-    z-index: 2;
-    padding: 0 6px;
-    border-radius: var(--radius);
-    background: rgba(241, 230, 204, 0.85);
-    pointer-events: none;
-  }
   /* The selected tab is the page's own tab: filled, taller, joined to the page below. */
   .mark.on {
     position: relative;
@@ -625,17 +649,30 @@
     flex: 1;
   }
   .fair {
-    position: absolute;
-    top: 0.4rem;
-    right: var(--space-1);
-    z-index: 1;
     min-height: var(--tap);
     padding: 0 var(--space-2);
-    border: 1px solid var(--lamp);
+    border: 1.5px solid var(--lamp);
     border-radius: var(--radius);
     background: rgba(232, 176, 74, 0.35);
     font-size: 14px;
     cursor: pointer;
+  }
+  /* The Lab's Fair copy floats over the page; in the notebook it is a toolbar button, in the row. */
+  .page > .fair {
+    position: absolute;
+    top: 0.4rem;
+    right: var(--space-1);
+    z-index: 1;
+  }
+  /* in the toolbar row: beats the row's own button look (specificity), keeps the amber tint */
+  :global(.paper-controls.floating) .fair {
+    border-color: var(--lamp);
+    background: rgba(232, 176, 74, 0.35);
+    color: var(--home-ink);
+  }
+  :global(.paper-controls.floating) .fair.on {
+    border-color: var(--ink);
+    background: var(--lamp);
   }
   .fair.on {
     background: var(--lamp);
@@ -765,14 +802,14 @@
   }
   /* Tabs get room for two lines and, with the painted plate, for its torn lower edge. */
   .editor.notebook {
-    --tab-height: 50px;
+    --tab-height: 54px;
   }
   .bookmarks.notebook {
     align-items: stretch;
     min-height: var(--tab-height);
   }
   .bookmarks.notebook.plated {
-    --tab-lip: 10px;
+    --tab-lip: 12px;
   }
   .editor.notebook .mark {
     border: 1.5px solid #b9a679;
@@ -793,7 +830,19 @@
     border-width: 2px;
     background: var(--home-paper);
     color: var(--home-ink);
-    box-shadow: 0 0 10px rgba(232, 176, 74, 0.75), inset 0 -3px 0 var(--tint);
+    box-shadow: 0 0 10px rgba(232, 176, 74, 0.75);
+  }
+  /* DR2-E5: the seat's colour is a bar just above the plate's torn lower edge, never under it. */
+  .editor.notebook .mark.on::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: calc(var(--tab-lip, 0px) + 3px);
+    left: 10px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--tint);
+    pointer-events: none;
   }
   .editor.notebook .mark.visiting:not(.on),
   .editor.notebook .mark.empty {
@@ -806,6 +855,9 @@
     min-width: 0;
     font: italic 16px var(--font-serif);
     color: var(--home-ink-soft);
+  }
+  .editor.notebook .mtext {
+    gap: 2px;
   }
   .editor.notebook .mtext .mname {
     font-size: 16px;
@@ -843,6 +895,7 @@
     background-repeat: repeat;
     background-position: 0 0;
     box-shadow: inset 0 0 18px rgba(90, 60, 30, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
+    padding-inline: var(--page-pad-left, 0px) var(--page-pad-right, 0px);
   }
   .editor.notebook .page.notebook.framed {
     border: 12px solid transparent;
@@ -851,25 +904,20 @@
     box-shadow: none;
     overflow-clip-margin: 18px;
   }
-  /* The frame art's bookmark ribbon is stretched down its left edge as a stray purple strip:
-     the leaf's binding is painted over it, leaving the ribbon's tab in the corner. */
+  /* The frame art's bookmark ribbon is stretched down its left edge as a stray purple strip (and
+     its tab sits in the corner): the leaf's binding is painted over the whole edge, corner to corner. */
   .editor.notebook .page.notebook.framed::before {
     content: '';
     position: absolute;
-    top: 16px;
-    bottom: 12px;
+    top: -12px;
+    bottom: -12px;
     left: -18px;
     width: 18px;
     z-index: 3;
-    background: var(--plate-paper) 18px -16px / 256px 256px repeat;
+    border-radius: 6px 0 0 6px;
+    background: var(--plate-paper) 18px 12px / 256px 256px repeat;
     box-shadow: inset 1.5px 0 0 rgba(120, 88, 48, 0.55);
     pointer-events: none;
-  }
-  .editor.notebook .page.notebook .inkfloat {
-    top: 6px;
-    left: 8px;
-    background: none;
-    padding: 0;
   }
   .editor.notebook .info.strip {
     display: flex;
@@ -912,26 +960,41 @@
     color: var(--home-ink);
     font-family: var(--font-serif);
   }
+  /* DR2-E4: the chain scrolls sideways inside the plate, so a chip's text is never cut and the
+     charge pips and "1/2" always stay inside it. The last 16px fade; the padding keeps a short
+     chain clear of the fade. */
   .steps {
     display: flex;
     flex: 1;
     align-items: center;
     gap: 6px;
     min-width: 0;
-    overflow: hidden;
+    padding-right: 2px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .steps.more {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+  .steps::-webkit-scrollbar {
+    display: none;
   }
   .chip {
-    flex: 0 1 auto;
-    min-width: 0;
+    flex: none;
     padding: 2px 10px;
-    overflow: hidden;
     border: 1px solid #b9a679;
     border-radius: 6px;
     background: var(--home-paper);
     color: var(--home-ink);
     font: 17px/1.15 var(--font-serif);
-    text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .charges {
+    display: flex;
+    flex: none;
+    align-items: center;
   }
   .arrow {
     flex: none;
