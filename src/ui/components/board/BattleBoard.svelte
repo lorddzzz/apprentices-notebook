@@ -175,6 +175,13 @@
 
   const columns = $derived(Array.from({ length: view.width }, (_, x) => String.fromCharCode(65 + x)));
   const rows = $derived(Array.from({ length: view.height }, (_, y) => y + 1));
+  // Each real tile's outline in one path: a hole in the board stays without lines.
+  const gridPath = $derived(
+    cells
+      .filter(({ tile }) => tile)
+      .map(({ at }) => `M${at.x * CELL} ${at.y * CELL}h${CELL}v${CELL}h-${CELL}z`)
+      .join(''),
+  );
 </script>
 
 <!-- biome-ignore lint/a11y/useSemanticElements: an svg containing focusable cells is a group -->
@@ -208,6 +215,9 @@
         <TileLayer {tile} {at} board={view} {kit} />
       {/if}
     {/each}
+
+    <!-- DR3-27: one hairline grid over every floor, painted or drawn, so each tile is set off the same way. -->
+    <path d={gridPath} fill="none" stroke="var(--ink)" stroke-width="1.5" opacity="0.22" data-grid />
 
     <PieceLayer {cells} />
     {#each layers as Layer, i (i)}<Layer {view} layer="under" />{/each}

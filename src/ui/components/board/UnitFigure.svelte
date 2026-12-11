@@ -54,7 +54,7 @@
         }
       : null,
   );
-  // Side rim: the party in its apprentice hue, foes dark (never colour alone: foes sit right, party left).
+  // The party's rim in its apprentice hue; foes stand on a plain shadow (their HP squares set them apart).
   const rim = $derived(apprentice ? `var(--hue-${apprentice.look.hue})` : 'var(--ink)');
   const CY = 42;
   // A shackle is a chain of brass links round the token; a bound mark shows the action it holds.
@@ -83,25 +83,26 @@
 
   {#if art && fig}
     <g data-figure={art.id}>
-      <ellipse
-        cx="50"
-        cy={FEET}
-        rx="30"
-        ry="9"
-        fill="none"
-        stroke={rim}
-        stroke-width="4"
-        stroke-opacity="0.85"
-        data-rim={apprentice ? 'party' : 'foe'}
-      />
+      <!-- DR3-20: a soft contact shadow grounds every figure; a dark ring read as a raised disc. -->
+      <ellipse cx="50" cy={FEET} rx="28" ry="8" fill="var(--ink)" opacity="0.32" data-shadow />
+      {#if apprentice}
+        <ellipse
+          cx="50"
+          cy={FEET}
+          rx="30"
+          ry="9"
+          fill="none"
+          stroke={rim}
+          stroke-width="4"
+          stroke-opacity="0.85"
+          data-rim="party"
+        />
+      {/if}
       <image href={art.url} x={fig.x} y={fig.y} width={fig.w} height={fig.h} />
-      <path
-        d="M{apprentice ? 14 : 86} {FEET - 34}V{FEET - 4}"
-        stroke={rim}
-        stroke-width="5"
-        stroke-linecap="round"
-        data-rim-side={apprentice ? 'left' : 'right'}
-      />
+      {#if apprentice}
+        <!-- The party's hue tick on the left; foes carry none (DR3-29: a dark bar read as a meter). -->
+        <path d="M14 {FEET - 34}V{FEET - 4}" stroke={rim} stroke-width="5" stroke-linecap="round" data-rim-side="left" />
+      {/if}
     </g>
   {:else if apprentice}
     <ApprenticeToken def={apprentice} size="board" x={0} y={CY - 50} />
