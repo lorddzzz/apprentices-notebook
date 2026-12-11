@@ -3,7 +3,7 @@ import type { GameEvent } from '$engine';
 import type { Clock } from '../../src/app/playback';
 import { Playback } from '../../src/app/playback.svelte';
 import { prefs } from '../../src/app/prefs.svelte';
-import { motionScale, STEP_MS } from '../../src/app/timing';
+import { HOLD_MS, motionScale, STEP_MS } from '../../src/app/timing';
 import { at } from './battleFixtures';
 import { plainBoard } from './viewFixtures';
 
@@ -31,9 +31,9 @@ const move: GameEvent = {
 
 // The fight playback brief specifies these holds at Motion Normal.
 const timings = [
-  { speed: 1, hold: 800 },
-  { speed: 2, hold: 250 },
-  { speed: 4, hold: 100 },
+  { speed: 1, hold: HOLD_MS[1] },
+  { speed: 2, hold: HOLD_MS[2] },
+  { speed: 4, hold: HOLD_MS[4] },
 ] as const;
 const cases = timings.flatMap(({ speed, hold }) =>
   (['normal', 'quick'] as const).flatMap((motion) =>
@@ -43,7 +43,7 @@ const cases = timings.flatMap(({ speed, hold }) =>
         speed,
         motion,
         reduced,
-        holdMs: (reduced ? 300 : hold) * scale,
+        holdMs: (reduced ? HOLD_MS.reduced : hold) * scale,
         moveMs: (STEP_MS.normal * scale) / speed,
       };
     }),

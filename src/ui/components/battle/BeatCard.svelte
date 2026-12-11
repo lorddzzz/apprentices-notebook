@@ -42,6 +42,12 @@
     <!-- Tap anywhere on the card is tap-faster; Skip jumps to the result. Nothing else is live. -->
     <button type="button" class="card" data-testid="beat-tap" onclick={onspeedup}>
       <span class="flourish" aria-hidden="true">
+        <!-- DR3-30: the first-time flare glows in the flourish row, never under the words. -->
+        {#if beat.first}
+          <ArtImage id={FLARE} class="flare-art">
+            {#snippet fallback()}<span class="flare"></span>{/snippet}
+          </ArtImage>
+        {/if}
         {#if flourish}
           <ArtImage id={flourish} class="flourish-art">
             {#snippet fallback()}
@@ -56,14 +62,7 @@
         {/if}
       </span>
       <span class="kind">{kind}</span>
-      <span class="name">
-        {#if beat.first}
-          <ArtImage id={FLARE} class="flare-art">
-            {#snippet fallback()}<span class="flare" aria-hidden="true"></span>{/snippet}
-          </ArtImage>
-        {/if}
-        {beat.name}
-      </span>
+      <span class="name">{beat.name}</span>
     </button>
     <button type="button" class="skip" data-testid="beat-skip" onclick={onskip}>Skip ▸▸</button>
   </div>
@@ -108,10 +107,14 @@
     box-shadow: 0 0 0 3px var(--gold);
   }
   .flourish {
+    position: relative;
     display: block;
     width: 100%;
+    height: 40px;
+    overflow: hidden;
   }
   .flourish :global(.flourish-art) {
+    position: relative;
     display: block;
     width: 100%;
     height: 40px;
@@ -137,23 +140,21 @@
     color: var(--gold);
   }
   .name {
-    position: relative;
     font-size: var(--type-lg, 20px);
     font-style: italic;
     text-align: center;
     text-wrap: balance;
   }
-  .name :global(.flare-art) {
-    position: absolute;
-    inset: -8px -16px;
-    width: calc(100% + 32px);
-    height: calc(100% + 16px);
-    z-index: -1;
-  }
+  .flourish :global(.flare-art),
   .flare {
     position: absolute;
-    inset: -4px -12px;
-    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.7;
+  }
+  .flare {
     background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 35%, transparent), transparent);
   }
   .skip {

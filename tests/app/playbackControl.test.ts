@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { GameEvent } from '$engine';
 import { BattleSession } from '../../src/app/battle.svelte';
+import { holdMs } from '../../src/app/beats';
 import { type Clock, Sequencer } from '../../src/app/playback';
 import { Playback } from '../../src/app/playback.svelte';
 import { go } from '../../src/app/router.svelte';
-import { STEP_MS } from '../../src/app/timing';
+import { FIRST_HOLD_MS, HOLD_MS, STEP_MS } from '../../src/app/timing';
 import { at, battleOf, CAST_BOARD } from './battleFixtures';
 import { plainBoard } from './viewFixtures';
 
@@ -49,33 +50,33 @@ function expectHoldEndsAt(controller: Playback, ms: number): void {
   expect(controller.current?.event.type).toBe('moved');
 }
 
-test('burst holds 800 ms', () => {
+test('burst holds HOLD_MS[1]', () => {
   const controller = playback();
   void controller.play(start, [burst, move]);
   expect(controller.beat).toEqual({ kind: 'burst', name: 'Fire', first: false });
   expect(controller.dimmed).toBe(true);
-  expectHoldEndsAt(controller, 800);
+  expectHoldEndsAt(controller, HOLD_MS[1]);
   expect(controller.beat).toBeNull();
   expect(controller.dimmed).toBe(false);
 });
 
-test('×2 hold is 250 ms', () => {
+test('×2 hold is HOLD_MS[2]', () => {
   const controller = playback();
   void controller.play(start, [burst, move]);
   controller.speedUp();
-  expectHoldEndsAt(controller, 250);
+  expectHoldEndsAt(controller, HOLD_MS[2]);
   vi.advanceTimersByTime(STEP_MS.normal / 2 - 1);
   expect(controller.playing).toBe(true);
   vi.advanceTimersByTime(1);
   expect(controller.playing).toBe(false);
 });
 
-test('×4 hold is 100 ms', () => {
+test('×4 hold is HOLD_MS[4]', () => {
   const controller = playback();
   void controller.play(start, [burst, move]);
   controller.speedUp();
   controller.speedUp();
-  expectHoldEndsAt(controller, 100);
+  expectHoldEndsAt(controller, HOLD_MS[4]);
   vi.advanceTimersByTime(STEP_MS.normal / 4 - 1);
   expect(controller.playing).toBe(true);
   vi.advanceTimersByTime(1);
@@ -85,7 +86,7 @@ test('×4 hold is 100 ms', () => {
 test('mid-hold remaining never lengthens', () => {
   const controller = playback();
   void controller.play(start, [burst, move]);
-  vi.advanceTimersByTime(780);
+  vi.advanceTimersByTime(HOLD_MS[1] - 20);
   controller.speedUp();
   controller.speedUp();
   expectHoldEndsAt(controller, 20);
@@ -102,19 +103,19 @@ test('speed resets on next action', () => {
   session.dispose();
 });
 
-test('reduced motion holds 300 ms cross-fade', () => {
+test('reduced motion holds HOLD_MS.reduced as a cross-fade', () => {
   const controller = playback(1, true);
   void controller.play(start, [burst, move]);
   vi.advanceTimersByTime(20);
   controller.speedUp();
   controller.speedUp();
-  expectHoldEndsAt(controller, 280);
+  expectHoldEndsAt(controller, HOLD_MS.reduced - 20);
 });
 
 test.each([
-  { scale: 0.5, reduced: false, hold: 400, trails: true },
-  { scale: 1, reduced: true, hold: 300, trails: false },
-  { scale: 0.5, reduced: true, hold: 150, trails: false },
+  { scale: 0.5, reduced: false, hold: HOLD_MS[1] / 2, trails: true },
+  { scale: 1, reduced: true, hold: HOLD_MS.reduced, trails: false },
+  { scale: 0.5, reduced: true, hold: HOLD_MS.reduced / 2, trails: false },
 ])(
   'Quick halves time and reduced motion removes trails independently ($scale, $reduced)',
   ({ scale, reduced, hold, trails }) => {
@@ -242,4 +243,10 @@ test('dev step freezes on a shown ordinal', async () => {
   } finally {
     go('lab', {}, { replace: true });
   }
+});
+
+test('DR3-31: a first-time beat holds longer than a repeat burst', () => {
+  expect(holdMs(1, 1, false, true)).toBe(FIRST_HOLD_MS[1]);
+  expect(holdMs(1, 1, false)).toBe(HOLD_MS[1]);
+  expect(FIRST_HOLD_MS[1]).toBeGreaterThan(HOLD_MS[1]);
 });
