@@ -4,8 +4,14 @@ export const STEP_MS = { quiet: 0, short: 160, normal: 260, big: 420, banner: 50
 
 export type PlaybackSpeed = 1 | 2 | 4;
 
-/** Held beat timings at Motion Normal. The 1× entry mirrors `--dur-held`. */
-export const HOLD_MS = { 1: 800, 2: 250, 4: 100, reduced: 300 } as const;
+/**
+ * Held beat timings at Motion Normal (DR3-31: long enough to read the card; a tap still speeds it
+ * up). Reduced motion keeps the reading time and only drops the movement.
+ */
+export const HOLD_MS = { 1: 1500, 2: 800, 4: 400, reduced: 1500 } as const;
+
+/** A first-time beat names something new, so it holds longer than a repeat burst (DR3-31). */
+export const FIRST_HOLD_MS = { 1: 2600, 2: 1600, 4: 900, reduced: 2600 } as const;
 
 /** The Motion device preference (UF-11): 1 normal, 0.5 quick. */
 export { motionScale } from './prefs.svelte';

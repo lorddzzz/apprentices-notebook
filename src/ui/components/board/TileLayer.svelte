@@ -26,6 +26,7 @@
   const stamps = $derived(stampsOf(tile));
   // With a scene behind the grid the vector floor lets it show through.
   const floorOpacity = $derived(owner ? 0.62 : 1);
+  const FLOOR_ART_OPACITY = 0.8;
   const floorFill = $derived((owner && FIGHT_KITS[owner]?.tileTone) || 'var(--parchment)');
 
   const origin = $derived(cellOrigin(at));
@@ -50,14 +51,16 @@
 
 <g transform="translate({origin.x} {origin.y})">
   {#if floorArt}
+    <!-- DR3-24: a painted floor lets the room's scene show through, as the vector floor does. -->
     <image
       href={floorArt.url}
       width={CELL}
       height={CELL}
+      opacity={owner ? FLOOR_ART_OPACITY : undefined}
       transform={floorArt.rotation ? `rotate(${floorArt.rotation} ${CELL / 2} ${CELL / 2})` : undefined}
     />
   {:else}
-    <rect width="100" height="100" fill={floorFill} fill-opacity={floorOpacity} stroke="var(--line)" stroke-width="1.5" />
+    <rect width="100" height="100" fill={floorFill} fill-opacity={floorOpacity} />
   {/if}
   {#if bodyArt}
     <image href={bodyArt.url} width="100" height="100" data-art={material} />

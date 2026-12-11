@@ -170,7 +170,7 @@ export class Playback {
   private stepMs(step: Step | null | undefined): number {
     if (!step) return 0;
     return step.beat && step.beat.kind !== 'ordinary'
-      ? holdMs(this.speed, this.settings.scale, this.settings.reduced)
+      ? holdMs(this.speed, this.settings.scale, this.settings.reduced, step.beat.first)
       : step.ms / this.speed;
   }
 }

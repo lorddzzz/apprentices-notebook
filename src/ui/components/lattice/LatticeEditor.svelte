@@ -801,21 +801,36 @@
   }
 
   /* ── The Study's notebook (household): painted plates when shipped, CSS without ── */
+  /* DR3-10: tighter seams between the page, the strip and the drawer, so the Study reads as one desk. */
   .editor.notebook {
     position: relative;
-    gap: 8px;
+    gap: 4px;
     font-family: var(--font-serif);
   }
   /* Tabs get room for two lines and, with the painted plate, for its torn lower edge. */
   .editor.notebook {
     --tab-height: 54px;
   }
+  /* DR3-2/3: with the painted plate the tab is the plate alone (no flat paper under its torn top
+     and bottom), a little taller, the two lines centred on the paint and the seat's bar kept in
+     its own band under them. */
+  .editor.notebook:has(.bookmarks.plated) {
+    --tab-height: 58px;
+  }
   .bookmarks.notebook {
     align-items: stretch;
     min-height: var(--tab-height);
   }
   .bookmarks.notebook.plated {
-    --tab-lip: 12px;
+    --tab-lip: 14px;
+  }
+  .bookmarks.notebook.plated .mark,
+  .bookmarks.notebook.plated .plus {
+    padding-top: 8px;
+    background-color: transparent;
+  }
+  .bookmarks.notebook.plated .mark.on {
+    background-color: transparent;
   }
   .editor.notebook .mark {
     border: 1.5px solid #b9a679;
@@ -843,7 +858,7 @@
     content: '';
     position: absolute;
     right: 10px;
-    bottom: calc(var(--tab-lip, 0px) + 3px);
+    bottom: calc(var(--tab-lip, 0px) - 5px);
     left: 10px;
     height: 3px;
     border-radius: 2px;
@@ -906,7 +921,9 @@
   .editor.notebook .page.notebook.framed {
     border: 12px solid transparent;
     border-left-width: 18px;
-    border-image: var(--plate-frame) 64 64 64 96 fill / 12px 12px 12px 18px / 0 stretch;
+    /* DR3-14: the art's last 19 of 64 bottom rows are empty, so the leather edge sat 3.5 px above
+       the box with paper showing under it; the outset puts that empty band below the box. */
+    border-image: var(--plate-frame) 64 64 64 96 fill / 12px 12px 12px 18px / 0 0 3.5px 0 stretch;
     box-shadow: none;
     overflow-clip-margin: 18px;
   }
@@ -1030,7 +1047,7 @@
   /* Short phones (UH-D2): gaps 8 → 4, the strip is one line. The seat tabs never compress. */
   @media (max-height: 740px) {
     .editor.notebook {
-      gap: 4px;
+      gap: 3px;
     }
     .editor.notebook .info.strip {
       height: 44px;

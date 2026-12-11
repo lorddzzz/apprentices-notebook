@@ -53,14 +53,13 @@
       {@const o = cellOrigin(h.at)}
       <rect data-state={h.habit ? 'aim-habit' : 'aim'} x={o.x + 3} y={o.y + 3} width="94" height="94" rx="6" fill={h.habit ? 'var(--habit)' : 'var(--overlay-reach)'} opacity={h.habit ? 0.45 : 0.4} />
       {#if h.chevron}
-        <polyline
-          points={pointsAttr(chevron(h.at, h.chevron))}
-          fill="none"
-          stroke="var(--member-draughtsman)"
-          stroke-width="8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+        <!-- DR3-23: a larger arrow with a dark under-stroke, so it reads on the blue reach wash. -->
+        {@const pts = pointsAttr(chevron(h.at, h.chevron, 1.7))}
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" data-cast-arrow>
+          <polyline points={pts} stroke="var(--ink)" stroke-width="15" />
+          <polyline points={pts} stroke="var(--parchment)" stroke-width="10" />
+          <polyline points={pts} stroke="var(--member-draughtsman)" stroke-width="6" />
+        </g>
       {/if}
     {:else if h.kind === 'target'}
       {@const o = cellOrigin(h.at)}

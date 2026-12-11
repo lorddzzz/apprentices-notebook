@@ -178,14 +178,15 @@ export function intentArrow(from: Coord, hit: Coord, dir: Dir): IntentArrow {
 }
 
 /** A small ">" chevron beside a unit pointing along `dir` (playback-time intent marker). */
-export function chevron(at: Coord, dir: Dir): Coord[] {
+export function chevron(at: Coord, dir: Dir, size = 1): Coord[] {
   const tipPos = along(cellCenter(at), dir, 44);
-  const back = along(tipPos, dir, -14);
+  const back = along(tipPos, dir, -14 * size);
   const s = sideways(dir);
+  const half = 11 * size;
   return [
-    { x: back.x + s.x * 11, y: back.y + s.y * 11 },
+    { x: back.x + s.x * half, y: back.y + s.y * half },
     tipPos,
-    { x: back.x - s.x * 11, y: back.y - s.y * 11 },
+    { x: back.x - s.x * half, y: back.y - s.y * half },
   ];
 }
 

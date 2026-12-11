@@ -6,6 +6,8 @@ export const PAPER = {
   emptyRadius: 2,
   editPitch: 60,
   fitMarkerSize: 4,
+  /** At Fit, empty sockets are still drawn down to this pitch (DR3-13); below it, runes only. */
+  fitGridMinPitch: 20,
   fitInset: 4,
   minTarget: 44,
   dragThreshold: 10,

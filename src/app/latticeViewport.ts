@@ -117,7 +117,9 @@ export function renderedCells(
   size: ViewSize,
   occupied: readonly Coord[],
 ): Coord[] {
-  if (view.mode === 'fit') {
+  // DR3-13: the empty sockets stay drawn at Fit while a cell is still big enough to read; only a
+  // page shrunk to miniatures (a very long chain) falls back to its runes alone.
+  if (view.mode === 'fit' && view.pitch < PAPER.fitGridMinPitch) {
     const pixels = new Map<string, Coord>();
     for (const at of occupied) {
       const p = worldToScreen(view, at);
@@ -132,8 +134,8 @@ export function renderedCells(
     }
     return [...pixels.values()];
   }
-  const budget =
-    (Math.ceil(size.width / PAPER.editPitch) + 4) * (Math.ceil(size.height / PAPER.editPitch) + 4);
+  const pitch = Math.min(view.pitch, PAPER.editPitch);
+  const budget = (Math.ceil(size.width / pitch) + 4) * (Math.ceil(size.height / pitch) + 4);
   return [...cellsInWindow(visibleWindow(view, size), budget)];
 }
 export function sessionView(

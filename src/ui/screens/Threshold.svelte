@@ -73,6 +73,7 @@
           <BattleView
             {session}
             {top}
+            artDistrict={district}
             continueLabel={session.state.phase === 'won' ? 'Onward' : 'Retry'}
             oncontinue={() => threshold.finish()}
           />

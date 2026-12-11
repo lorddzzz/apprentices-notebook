@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { FIRST_EVENING } from '$data/narration';
   import {
     type CellKey,
     type Coord,
@@ -30,6 +31,7 @@
     NO_SELECTION,
     previewFairCopy,
   } from '../../app/faircopy';
+  import { isFirstEvening } from '../../app/firstEvening';
   import { game } from '../../app/instance';
   import { go } from '../../app/router.svelte';
   import {
@@ -140,6 +142,13 @@
   const doneCaption = $derived(blocker ?? doorwayDoneCaption(game.save.trip));
   // The header's paper note: the rumour heard on the last trip (K-20), or a doorway's rule.
   const rumour = $derived(rumourLine(game.save.lastTrip));
+  // The first evening's line rides on the same paper note (DR3-1). Reading its page closes it for
+  // the session; the first cast ends it for good (nothing is stored).
+  let eveningRead = $state(false);
+  let eveningOpen = $state(false);
+  const evening = $derived(
+    !field && !eveningRead && isFirstEvening(game.profile, game.save.trip !== null),
+  );
   const note = $derived(
     field
       ? {
@@ -149,7 +158,14 @@
         }
       : rumour
         ? { text: rumour, title: 'A rumour', testid: 'rumour-line' }
-        : null,
+        : evening
+          ? {
+              text: FIRST_EVENING.lamp,
+              title: 'The Leaning House',
+              testid: 'first-evening',
+              onopen: () => (eveningOpen = true),
+            }
+          : null,
   );
   const emptySeats = $derived(seatsOf(profile).filter((s) => s === null).length);
 
@@ -213,7 +229,6 @@
   <!-- display: contents, so their sheets still cover the whole screen; the cards are positioned
        to paint above the header's 24 px bleed -->
   <div class="rows">
-    <FirstEvening />
     <NoteUnderDoor />
   </div>
 
@@ -326,6 +341,13 @@
   {/if}
   </div>
 
+  <FirstEvening
+    open={eveningOpen}
+    onclose={() => {
+      eveningOpen = false;
+      eveningRead = true;
+    }}
+  />
   {#if field}
     <PocketSheet
       controller={pocket}
@@ -405,6 +427,12 @@
   }
   .doorbox {
     flex: none;
+  }
+  /* DR3-11: a slimmer band above the door, and under it only the part of the home-indicator inset
+     the swipe needs (the card's lower edge may sit over the inset's upper part). */
+  .doorbox :global(.slot) {
+    padding-top: var(--space-1);
+    padding-bottom: max(var(--space-1), calc(var(--safe-bottom) - 14px));
   }
   .desk {
     flex: 1;

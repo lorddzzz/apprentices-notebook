@@ -39,6 +39,11 @@
     slots?: readonly string[];
     /** A trip fight's room: the district (header, scene and tile art) and whether it is an arena. */
     district?: DistrictId;
+    /**
+     * The district whose painted figures, tiles and scene the board wears when there is no trip
+     * chrome (DR3-34: a threshold room shows its party and pieces in the district's art).
+     */
+    artDistrict?: DistrictId;
     arena?: boolean;
     /** The end overlay's extra lines (FT-23); absent = just the result. */
     summary?: EndSummary | null;
@@ -57,6 +62,7 @@
     oncontinue,
     slots,
     district,
+    artDistrict,
     arena = false,
     summary = null,
     inspection = null,
@@ -74,7 +80,9 @@
   const trip = $derived(session.mode === 'trip' ? game.save.trip : null);
   const room = $derived((trip?.encounter ?? 0) + 1);
   const rooms = $derived(trip ? roomsOf(trip).length : 0);
-  const kit = $derived(district ? { district, arena } : undefined);
+  const kit = $derived(
+    district ? { district, arena } : artDistrict ? { district: artDistrict, arena: false } : undefined,
+  );
 
   const view = $derived(session.view);
   const battle = $derived(session.state);

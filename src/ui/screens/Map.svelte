@@ -144,7 +144,9 @@
           <ArtImage id="map/city/halvemeer" fit="cover" />
         </div>
         {#each crops as c (c.id)}
-          <div
+          <!-- DR3-16: the district's picture opens it too; the node's name stays the button a reader finds. -->
+          <button
+            type="button"
             class="ink"
             class:fresh={c.fresh}
             data-testid={`ink-${c.id}`}
@@ -152,10 +154,12 @@
             style:top="{c.top}%"
             style:width="{c.width}%"
             style:height="{c.height}%"
+            tabindex="-1"
             aria-hidden="true"
+            onclick={() => (target = c.id)}
           >
             <ArtImage id={c.art} fit="cover" />
-          </div>
+          </button>
         {/each}
         <svg class="paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {#each paths as p (p.id)}
@@ -253,7 +257,7 @@
     flex: 1;
     min-height: 0;
     box-sizing: border-box;
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    padding: var(--space-2) var(--space-3) calc(var(--space-3) + var(--safe-bottom));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -275,6 +279,14 @@
   .ink {
     position: absolute;
     pointer-events: none;
+  }
+  .ink {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
   }
   .plate-extra {
     right: 0;
@@ -306,6 +318,7 @@
   .paths {
     position: absolute;
     inset: 0;
+    pointer-events: none;
     width: 100%;
     height: 100%;
   }

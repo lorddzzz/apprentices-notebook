@@ -116,6 +116,11 @@ describe('FT-10 HP and selection', () => {
     expect(ten.first).not.toContain('--mono');
   });
 
+  test('DR3-22: 8 pips stay on one row inside the cell', () => {
+    const ys = new Set([...pips(8).first.matchAll(/<rect[^>]* y="([\d.]+)"/g)].map((m) => m[1]));
+    expect(ys.size).toBe(1);
+  });
+
   test('the selection ring has a dark, a light and a hue stroke (greyscale-safe)', () => {
     const v = view();
     const id = v.units[0]?.id;

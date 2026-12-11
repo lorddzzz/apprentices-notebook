@@ -23,6 +23,20 @@
   const Art = $derived(node.solved ? DISTRICT_UI[node.id]?.solvedArt?.[node.solvedArt] : undefined);
 </script>
 
+{#snippet markArt()}
+  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+    {#if Art}
+      <Art />
+    {:else if node.solved}
+      <!-- a district with no art of its own yet: a ringed dot with a tick through it -->
+      <circle cx="12" cy="12" r="8" class="char" />
+      <path d="M8 12l3 3 5-6" class="char" />
+    {:else}
+      <circle cx="12" cy="12" r="6" class="dot" />
+    {/if}
+  </svg>
+{/snippet}
+
 <div
   class="node {node.label}"
   class:open
@@ -37,17 +51,14 @@
   data-label={node.label}
   data-lean={node.lean}
 >
-  <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
-    {#if Art}
-      <Art />
-    {:else if node.solved}
-      <!-- a district with no art of its own yet: a ringed dot with a tick through it -->
-      <circle cx="12" cy="12" r="8" class="char" />
-      <path d="M8 12l3 3 5-6" class="char" />
-    {:else}
-      <circle cx="12" cy="12" r="6" class="dot" />
-    {/if}
-  </svg>
+  {#if open}
+    <!-- DR3-16: the district's mark opens it as its name does; the name stays the button a reader finds. -->
+    <button type="button" class="mark-hit" tabindex="-1" aria-hidden="true" onclick={onopen}>
+      {@render markArt()}
+    </button>
+  {:else}
+    {@render markArt()}
+  {/if}
   <div class="caption">
     {#if open}
       <button type="button" class="name" onclick={onopen} data-testid={`open-${node.id}`}>
@@ -130,6 +141,16 @@
   .right .caption {
     align-items: flex-start;
     text-align: left;
+  }
+  .mark-hit {
+    flex: none;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   .mark {
     flex: none;
