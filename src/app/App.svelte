@@ -168,6 +168,11 @@
        sits under the door card. */
     padding-bottom: 0;
   }
+  /* DR3-17: the trip map runs its wall to the screen's foot; no parchment band shows under it. */
+  main:has(> :global(.map)) {
+    padding-bottom: 0;
+    background: var(--wall);
+  }
   .refusal {
     height: 100%;
     overflow-y: auto;
