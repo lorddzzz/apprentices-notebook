@@ -178,3 +178,13 @@ test('overscan and partial cells do not attract focus outside the camera viewpor
   );
   expect(cellTabStop(fit, { x: -1000000, y: 0 }, size)).toBe(true);
 });
+
+test('DR3-13: Fit keeps the empty sockets around a short chain', () => {
+  const column = Array.from({ length: 7 }, (_, y) => ({ x: 0, y }));
+  const phone = { width: 327, height: 380 };
+  const fit = framePage(column, phone, true);
+  expect(fit.mode).toBe('fit');
+  const drawn = renderedCells(fit, phone, column);
+  expect(drawn).toEqual(expect.arrayContaining(column));
+  expect(drawn.some((at) => at.x !== 0)).toBe(true);
+});

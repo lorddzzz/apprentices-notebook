@@ -8,7 +8,7 @@
   import { latticePan } from '../../attach/latticePan';
   import { latticeGestures } from './latticeGestures';
   import { openingView, sameView } from './openingView';
-  import { alignView, inSnapWindow, snapClip, snapWindow } from './viewportSnap';
+  import { alignView } from './viewportSnap';
 
   interface Props {
     sessionKey: string;
@@ -37,20 +37,11 @@
   const cells = $derived(renderedCells(view, size, occupied));
   const bounds = $derived(view.mode === 'fit' ? pageBounds(occupied) : visibleWindow(view, size));
   const origin = $derived(worldToScreen(view, bounds.origin));
-  // Edit scale shows whole cells only: the clip sits on cell boundaries, never through a socket.
-  const snap = $derived(snapWindow(view, size));
-  const clip = $derived(snapClip(snap));
-  // Every settled view is aligned so cell edges meet the window; only a drag moves it freely.
+  // DR3-5/6: the grid runs to the page's edges and fades out there (no hard cut through a socket,
+  // no band of bare paper), and a drag leaves the paper where it was let go: no snap after a move.
+  // Views the page sets itself (opening, Fit, Edit scale) still start on whole cells.
   function show(next: ViewTransform, to: ViewSize = size): void { view = next; rememberView(sessionKey, next, to); }
   function update(next: ViewTransform): void { show(alignView(next, size)); }
-  let settling = $state(false);
-  let settleTimer: ReturnType<typeof setTimeout> | undefined;
-  function settle(): void {
-    const next = alignView(view, size);
-    if (next === view) return;
-    settling = true; clearTimeout(settleTimer); settleTimer = setTimeout(() => (settling = false), 160);
-    show(next);
-  }
   // A remembered view comes back as it was; a page with none opens on its chain (see `openingView`).
   function openingFor(key: string): ViewTransform {
     const saved = sessionView(key, occupied, size);
@@ -86,7 +77,6 @@
     size: () => size,
     update,
     pan: next => show(next),
-    inWindow: p => inSnapWindow(snap, size, p),
     point,
     hit: client => {
       const hit = surface?.ownerDocument.elementFromPoint(client.x, client.y)?.closest<HTMLElement>('[data-at]');
@@ -95,20 +85,34 @@
     onCellTap: at => onCellTap(at),
     onCellHold: at => onCellHold(at),
   });
-  const gestures = latticePan({ ...panOptions, onEnd: settle });
+  const gestures = latticePan(panOptions);
 </script>
 
 <div class="paper-viewport" class:floating data-testid="lattice-viewport" data-mode={view.mode}>
   <div class="paper-controls" class:floating data-testid="lattice-toolbar">
     {#if lead}<div class="paper-lead">{@render lead()}</div>{/if}
     {@render controls?.()}
-    <button type="button" onclick={() => update(framePage(occupied, size, true))}>Fit</button>
-    <button type="button" onclick={() => update(editAt(view, { x: width / 2, y: height / 2 }, size))}>{readonly ? 'Read scale' : 'Edit scale'}</button>
+    <!-- DR3-4: on the page (floating) the two are small drawn marks, so they take less of the board -->
+    <button type="button" class:mark={floating} aria-label="Fit" title="Fit the whole page" data-testid="lattice-fit" onclick={() => update(framePage(occupied, size, true))}>
+      {#if floating}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+        </svg>
+      {:else}Fit{/if}
+    </button>
+    <button type="button" class:mark={floating} aria-label={readonly ? 'Read scale' : 'Edit scale'} title={readonly ? 'Read scale' : 'Edit scale'} data-testid="lattice-scale" onclick={() => update(editAt(view, { x: width / 2, y: height / 2 }, size))}>
+      {#if floating}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6" />
+          <path d="M15 15l5 5M8 10.5h5M10.5 8v5" />
+        </svg>
+      {:else}{readonly ? 'Read scale' : 'Edit scale'}{/if}
+    </button>
     {#if view.mode === 'fit' && !floating}<span>Tap a region to {readonly ? 'read' : 'edit'}</span>{/if}
   </div>
   {#key sessionKey}
   <div class="paper-surface" bind:this={surface} {@attach measure} {@attach gestures}>
-    <div class="paper-window" class:settling style:clip-path={clip}>
+    <div class="paper-window" class:faded={view.mode === 'edit'}>
     {#each cells as at (key(at))}
       {@const p = worldToScreen(view, at)}
       {@const marker = view.mode === 'fit' && view.pitch < PAPER.fitMarkerSize}
@@ -143,11 +147,20 @@
   .paper-controls.floating { position: relative; z-index: 2; gap: 2px 6px; padding: 4px 6px 2px; justify-content: flex-end; }
   .paper-lead { display: flex; flex: none; align-items: center; margin-right: auto; }
   .paper-controls.floating :global(button) { flex: none; min-height: var(--tap, 44px); padding: 0 var(--space-2, 8px); border-width: 1.5px; border-color: var(--home-ink-soft, #5a4a3a); font: 600 15px var(--font-serif); white-space: nowrap; background: rgba(241, 230, 204, 0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  /* DR3-4: the drawn marks are squarer and quieter than a worded button; the target stays 44 px. */
+  .paper-controls.floating .mark { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap, 44px); min-height: var(--tap, 44px); width: var(--tap, 44px); padding: 0; border-radius: 50%; color: var(--home-ink, #2b2118); background: rgba(241, 230, 204, 0.8); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
   .paper-viewport.floating .paper-surface { background: transparent; }
   .paper-controls span { font-size: 0.8rem; }
   .paper-surface { position: relative; width: 100%; height: var(--lattice-surface-height, min(52vh, 420px)); min-height: var(--lattice-surface-min-height, 240px); flex: var(--lattice-surface-flex, none); overflow: clip; touch-action: none; user-select: none; background: var(--paper, #f3ead6); }
   .paper-window { position: absolute; inset: 0; }
-  .paper-window.settling .paper-cell { transition: left 0.15s ease-out, top 0.15s ease-out; }
+  /* The paper continues past the page: cells cut by an edge fade into it instead of ending in a line. */
+  .paper-window.faded {
+    --fade: 14px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-composite: intersect;
+  }
   .paper-cell { position: absolute; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; overflow: hidden; }
   .overview-marker { background: currentColor; border-radius: 50%; }
 

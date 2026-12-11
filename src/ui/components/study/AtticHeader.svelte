@@ -14,8 +14,8 @@
    * It also paints the zero-art fallback of the 24 px bleed that hangs under the header, behind
    * the seat tabs (with art, AppHeader's strip layer carries the painted bleed). A quiet doorway
    * uses the same header with its own title and a Codex object only.
-   * `note` is up to two lines of paper under the title (the rumour, or the doorway's rule), ellipsised after that;
-   * a tap opens its full text.
+   * `note` is up to two lines of paper under the title (the rumour, the doorway's rule or the first
+   * evening's line), ellipsised after that; a tap opens its full text, or calls the note's own `onopen`.
    */
   interface Props {
     /** A quiet doorway: the field editor's header (no Bench or Desk slots). */
@@ -25,7 +25,7 @@
     onbench?: (() => void) | null;
     /** Set once a rune has footnote points; null keeps an empty slot. */
     ondesk?: (() => void) | null;
-    note?: { text: string; title: string; testid: string } | null;
+    note?: { text: string; title: string; testid: string; onopen?: () => void } | null;
     /** The pocket notebook's icon (FT-27): the field header only, left of the Codex object. */
     onpocket?: (() => void) | null;
   }
@@ -45,6 +45,11 @@
   let reading = $state(false);
   let menuOpen = $state(false);
   const menu = $derived({ open: menuOpen, onopen: () => (menuOpen = true) });
+
+  function openNote(): void {
+    if (note?.onopen) note.onopen();
+    else reading = true;
+  }
 </script>
 
 <div class="attic" class:doorway class:pocketed={doorway && onpocket} data-testid={doorway ? 'field-header' : 'study-header'}>
@@ -101,7 +106,12 @@
   </HomeStrip>
   {#if !painted}<span class="bleed" aria-hidden="true"></span>{/if}
   {#if note}
-    <button type="button" class="note" onclick={() => (reading = true)} data-testid={note.testid}>
+    <button
+      type="button"
+      class="note"
+      onclick={openNote}
+      data-testid={note.testid}
+    >
       <span class="paper">{note.text}</span>
     </button>
   {/if}
@@ -109,7 +119,7 @@
 
 <MenuSheet open={menuOpen} onclose={() => (menuOpen = false)} />
 
-{#if note}
+{#if note && !note.onopen}
   <Sheet open={reading} title={note.title} onclose={() => (reading = false)}>
     <p class="full">{note.text}</p>
   </Sheet>
