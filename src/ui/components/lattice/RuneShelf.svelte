@@ -397,7 +397,7 @@
 {#if drawer}
   <!-- The drawer keeps one reserved footprint in the layout; opening grows the panel upward over
        the strip and the page's lower edge, so nothing above it resizes (UH-D4). -->
-  <div class="dw" class:compact style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')} style:--tile-w="{tileW}px" style:--copy-w="{copyW}px">
+  <div class="dw" class:compact class:carded={plate('rune-card') !== undefined} style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')} style:--plate-seat={plate('seat-tab')} style:--tile-w="{tileW}px" style:--copy-w="{copyW}px">
     <div class="panel" class:open class:rested={resting} data-testid="drawer">
       {@render tabsrow()}
       <div class="mid">{@render body()}</div>
@@ -706,6 +706,18 @@
     color: var(--home-ink);
     font-weight: 600;
   }
+  /* DR3-8: with the painted seat-tab plate the drawer's tabs are torn paper like the seat tabs
+     above the page, not flat rectangles; the closed ones are the same paper in the drawer's shade. */
+  .dw.carded .tab {
+    border: 0;
+    border-image: var(--plate-seat) 24 fill / 10px / 0 stretch;
+    background: none;
+    color: var(--home-ink);
+    filter: brightness(0.72) saturate(0.85);
+  }
+  .dw.carded .tab.on {
+    filter: none;
+  }
   .dw .tab small {
     font: 12px var(--font-serif);
     font-variant-numeric: lining-nums;
@@ -781,6 +793,13 @@
     background: var(--plate-card, none), var(--home-paper);
     background-size: 100% 100%;
     color: var(--home-ink);
+  }
+  /* DR3-9: with the painted card the torn top and bottom edges show the drawer behind them, not a
+     band of flat paper under the art, and the card's own edges replace the drawn rectangle. */
+  .dw.carded .slot,
+  .dw.carded .copy {
+    border-color: transparent;
+    background: var(--plate-card) center / 100% 100% no-repeat;
   }
   .dw .slot.selected,
   .dw .copy.selected {

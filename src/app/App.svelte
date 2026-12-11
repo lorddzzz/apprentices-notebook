@@ -164,6 +164,9 @@
   /* The Study is wood to the glass: its safe-area padding shows the desk (top plank, bottom plank), not paper. */
   main:has(> :global(.study)) {
     background: linear-gradient(var(--wood-dark) 50%, #3a281c 50%);
+    /* DR3-11: the Study's door slot takes the home-indicator inset itself, so no empty band of desk
+       sits under the door card. */
+    padding-bottom: 0;
   }
   .refusal {
     height: 100%;

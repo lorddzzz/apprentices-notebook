@@ -428,6 +428,12 @@
   .doorbox {
     flex: none;
   }
+  /* DR3-11: a slimmer band above the door, and under it only the part of the home-indicator inset
+     the swipe needs (the card's lower edge may sit over the inset's upper part). */
+  .doorbox :global(.slot) {
+    padding-top: var(--space-1);
+    padding-bottom: max(var(--space-1), calc(var(--safe-bottom) - 14px));
+  }
   .desk {
     flex: 1;
     min-height: 0;
