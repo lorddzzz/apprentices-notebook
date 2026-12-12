@@ -60,7 +60,7 @@ Order of work: B1, then B2, then B3 and B4, then B5, with B6 alongside Study (B2
 
 ### Browser check at 375×812 (2026-12-12, Claude, dev server, fresh save)
 
-Screenshots in [ux-device-review-3-evidence/](ux-device-review-3-evidence/). A desktop Chromium phone preset, not the player's iPhone, so fine paint, fonts and touch feel still need the device. Not covered: announcements and toasts mid-fight (#30, #31), the Bench, the ledger, Fit behaviour after moves, and the dead-letter office (#34).
+Screenshots in [ux-device-review-3-evidence/](ux-device-review-3-evidence/). A desktop Chromium phone preset, not the player's iPhone, so fine paint, fonts and touch feel still need the device. Not covered: announcements and toasts mid-fight (#30, #31), the ledger, the loot screen, Fit behaviour after moves, and the dead-letter office (#34).
 
 | Item | Result |
 |---|---|
@@ -78,6 +78,9 @@ Screenshots in [ux-device-review-3-evidence/](ux-device-review-3-evidence/). A d
 | #24 Floor | The Seam's floor shows at 80% opacity; reads as one consistent green-grey floor with a faint inner frame. Room scene is only visible at the very top edge, so the player may still say it is barely visible. Verify on device |
 | #27 Grid | One even hairline on every tile |
 | #29 Black line | Gone |
+| #33 Bench | Confirmed old design: flat cream page, plain grid with thin lines, a letter-badge token (D) for the subject, flat swatch row. Only the header strip is painted. Screenshot: bench.png |
+| #34 Dead-letter office | Not reachable in a fresh save (`#/threshold?d=inkQuarter` says "You have not heard of this place yet"). Needs a save that has unlocked the Ink Quarter, so it is still a device check |
+| Not reachable here | Ledger, loot screen, mid-fight announcements and toasts, Joost's two-line pips: all need play progress or a played fight. Still device checks |
 | New | After one "End turn?" tap the primary button turns red and the caption warns; the red caption tick is fine. Nothing to change |
 
 ## Issues

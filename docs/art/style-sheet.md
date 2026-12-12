@@ -14,7 +14,7 @@ You inherit a room someone meant to come back to. Worn timber, rubbed paper and 
 
 ### Map (`city` threshold): warm paper at a cold threshold
 
-The owner's ink-and-wash survey is a thing you unfold before going out. The door and the returning lamp carry the change of mood (door and rain going out, lamp and notebook coming back, pen at the handover). Paper, banks and washes are painted; district states, route lines, labels and margin notes are separate code layers. **The map carries no lettering and no pseudo-writing** (UA-D8). Unseen districts stay `???` in code.
+The owner's ink-and-wash survey is a thing you unfold before going out. The door and the returning lamp carry the change of mood (door and rain going out, lamp and notebook coming back, pen at the handover). Paper, banks and washes are painted; district states, route lines, labels and margin notes are separate code layers. **The painted map carries no lettering and no pseudo-writing** (UA-D8). Code-rendered district labels in the app's fonts are allowed on top of it (device review 3, T15): warm near-black ink with a flat cream halo that follows the glyphs, no box, no texture behind them ([probe](experiments/map-lettering/README.md)). Unseen districts stay `???` in code.
 
 ### City (`city`): cool air, local pools of light
 
