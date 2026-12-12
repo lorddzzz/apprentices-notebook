@@ -2077,6 +2077,30 @@
       "bytes": 315248,
       "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/flow-ribbon.master.png"
+    },
+    {
+      "file": "tiles/shared/slick-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1065943,
+      "sha256": "78b48d7bee31cb2a1ec4413c24adf7de808214c71efa5976fddba759e93266ee",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/slick-floor.master.png"
+    },
+    {
+      "file": "tiles/shared/blot-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1196710,
+      "sha256": "95830019b23c96615a7ab33e3c4910efb6e83cc8b90e89fdafd716f004696a09",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/blot-floor.master.png"
+    },
+    {
+      "file": "tiles/shared/plate-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1596114,
+      "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/plate-floor.master.png"
     }
   ]
 }

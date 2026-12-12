@@ -1,4 +1,4 @@
-import { DISTRICTS, type DistrictId } from '$data';
+import { CHEMISTRY, DISTRICTS, type DistrictId, TUNING } from '$data';
 import {
   type Action,
   memberById,
@@ -18,7 +18,11 @@ import type { ThresholdStore } from '../threshold.svelte';
 import { wipeFixture } from '../tripUx';
 import { BOSS_FIXTURES, type BossFixtureId } from './fixtures/bossFixtures';
 import { DISTRICT_FIGHT_FIXTURES, type DistrictFixtureId } from './fixtures/districtFixtures';
-import { FIGHT_EXTRA_FIXTURES, type FightExtraFixtureId } from './fixtures/fightFixtures';
+import {
+  FIGHT_EXTRA_FIXTURES,
+  type FightExtraFixtureId,
+  idleFight,
+} from './fixtures/fightFixtures';
 import { HOMECOMING_FIXTURES, type HomecomingFixtureId } from './fixtures/homecomingFixtures';
 import { LAB_GALLERY_FIXTURES, type LabGalleryFixtureId } from './fixtures/homeFixtures';
 import { LENT_FIXTURES, type LentFixtureId } from './fixtures/lentFixtures';
@@ -73,6 +77,8 @@ import {
 export type FixtureId =
   | 'threshold-canals-burnt'
   | 'study-fresh'
+  | 'fight-states'
+  | 'fight-states-lampwater'
   | 'fight-seam'
   | 'fight-lampwater'
   | 'fight-wide-7x9'
@@ -662,6 +668,24 @@ const D1_FIXTURES: Record<D1FixtureId, Fixture> = {
   },
 };
 
+// B3: the clear B–D run on each seeded board, away from the opening intents.
+function fieldStates(row: number) {
+  return (game: GameStore) => {
+    const battle = idleFight(game);
+    const { state } = battle;
+    const tiles = state.tiles.map((tile, index) => {
+      const id = (['plate', 'blot', 'slick'] as const)[index - row * state.width - 1];
+      if (!id) return tile;
+      const layer =
+        id === 'plate'
+          ? { id, rounds: TUNING.plateRounds, hits: CHEMISTRY.plateHits, origin: null }
+          : { id, rounds: 0, origin: null };
+      return { ...tile, state: layer };
+    });
+    battle.replace({ ...state, tiles }, battle.log);
+  };
+}
+
 export const FIXTURES: Record<FixtureId, Fixture> = {
   ...HOME_FIXTURES,
   ...MAP_FIXTURES,
@@ -704,6 +728,22 @@ export const FIXTURES: Record<FixtureId, Fixture> = {
   // UF-15c: static fight boards, the first room of a fresh trip (`setOut`, then the Combat
   // screen's own `startBattle`). `end-turn` only mounts once the intro has played and the party
   // may act, so the idle state is what the loader waits for.
+  'fight-states': {
+    id: 'fight-states',
+    route: 'trip',
+    save: () => fightSave('seam', lockProfile()),
+    setup: fieldStates(3),
+    expect: 'end-turn',
+    note: 'The Seam, B4–D4. A timed brass plate, ink and oil. Add ?field=B before # for painted states.',
+  },
+  'fight-states-lampwater': {
+    id: 'fight-states-lampwater',
+    route: 'trip',
+    save: () => fightSave('canals', lockProfile()),
+    setup: fieldStates(6),
+    expect: 'end-turn',
+    note: 'Lampwater, B7–D7. The same plate, ink and oil on blue quay stone.',
+  },
   'fight-seam': {
     id: 'fight-seam',
     route: 'trip',

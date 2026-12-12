@@ -1,0 +1,50 @@
+{
+  "id": "tiles/shared/blot-floor",
+  "screen": "fight",
+  "district": "shared",
+  "subject": "blot-floor",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [128, 128],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/shared/blot-floor.master.png",
+    "sha256": "95830019b23c96615a7ab33e3c4910efb6e83cc8b90e89fdafd716f004696a09",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "30eb5d9acd9d06084436b0986b575b3c78b0429b939c41adf3062bb4b6066aca",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "168570e16c91043219acc10af2d512d5bdec7fa9c31569ee1ed822d1f663ae3d"
+    ]
+  },
+  "crop": "Centred square cover crop.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#253235", "#55625E", "#BC9273", "#1F2A3A", "#101633", "#304878"],
+  "model": "unexposed",
+  "prompt": "Single transparent game floor decal. A flat matte blue-black ink blot, dense indigo #101633 heart with cobalt #304878 bleeding edges, bold ragged radiating splashes and a few large satellite spatters. Iconic spiky splat silhouette. No sheen. Strict orthographic overhead square, largest native resolution. Fill 88% of width, centered with clear padding. Match paint finish of attached approved anchors, first is material reference, second finish, last palette. Shared for wet stone in Seam #253235 #55625E #BC9273 and city #1F2A3A. Strong silhouette at 24px greyscale. Transparent RGBA outside material, no ground, no shadow, no pips. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "src/assets/art/tiles/shared/blot.webp",
+    "art-src/anchors/seam/plate.approved.webp",
+    "docs/art/style-sheet.md#3.1,3.4"
+  ],
+  "generationId": "ed8b3b4c-6b60-4b80-889e-edfa958c3791",
+  "seed": null,
+  "date": "2026-12-12",
+  "pack": "p5",
+  "slice": null,
+  "bbox": null,
+  "layerId": "blot",
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "95830019b23c96615a7ab33e3c4910efb6e83cc8b90e89fdafd716f004696a09",
+      "size": [1254, 1254]
+    },
+    "notes": ["defringed 16809 partial-alpha pixels"]
+  }
+}

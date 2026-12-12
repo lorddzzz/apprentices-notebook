@@ -323,3 +323,33 @@ describe('DR2-16 fightStack', () => {
     expect(s.spare).toBe(0);
   });
 });
+
+test.each(['slick', 'blot', 'plate'] as const)(
+  'B3: %s shares its floor painting across districts',
+  (state) => {
+    const id = `tiles/shared/${state}-floor`;
+    shipped.ids.add(id);
+    const draw = (district: 'canals' | 'seam') =>
+      render(TileLayer, {
+        props: {
+          tile: { state, jar: null, vent: false, rounds: 0, hits: 0 },
+          at: { x: 1, y: 1 },
+          board: { width: 5, height: 9 },
+          kit: { district },
+        },
+      }).body;
+    try {
+      expect(draw('seam')).toContain('data-field="A"');
+      vi.stubGlobal('location', { search: '?field=B' });
+      for (const district of ['seam', 'canals'] as const) {
+        const out = draw(district);
+        expect(out).toContain('data-field="B"');
+        expect(out).toContain(`href="/art/${id}.webp"`);
+        expect(out).not.toContain('data-stamp');
+      }
+    } finally {
+      vi.unstubAllGlobals();
+      shipped.ids.clear();
+    }
+  },
+);
