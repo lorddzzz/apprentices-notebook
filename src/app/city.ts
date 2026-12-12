@@ -16,6 +16,8 @@ import { kitLabel } from './drawing';
 export const MAP_PAGE_HEIGHT = 1900;
 /** A node's caption is this wide (px); the layout check and the CSS share it. */
 export const MAP_CAPTION_WIDTH = 150;
+/** The selected district's lettering is up to this wide (px), kept on the page (T15a). */
+export const MAP_SELECTED_WIDTH = 340;
 
 /** One district as the sketch map draws it (design §1). Unheard districts have no node. */
 export interface MapNode {
