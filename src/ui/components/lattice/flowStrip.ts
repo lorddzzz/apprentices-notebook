@@ -3,7 +3,6 @@ import { type Coord, key, type Spell, type Step } from '$engine';
 
 /** Width of one step column and height of one lane, in CSS px (B's tighter spacing). */
 export const FLOW_COL_WIDTH = 68;
-export const FLOW_ROW_HEIGHT = 56;
 /** Clear space kept beside a node that is scrolled into view, so its arrow or branch exit shows. */
 export const FLOW_EXIT_ROOM = FLOW_COL_WIDTH * 0.6;
 
@@ -54,7 +53,13 @@ export function flowLayout(spell: Spell): FlowLayout {
 
   // Walk `step` as a chain starting at (col,row). `prev` is the node it follows; `branch` marks
   // that the first node starts a lower row, so it hangs from `prev` instead of getting an arrow.
-  const walk = (step: Step | null, prev: number, col: number, row: number, branch: boolean): void => {
+  const walk = (
+    step: Step | null,
+    prev: number,
+    col: number,
+    row: number,
+    branch: boolean,
+  ): void => {
     let at: Step | null = step;
     let from = prev;
     let c = col;
