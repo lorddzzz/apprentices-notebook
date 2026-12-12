@@ -5,8 +5,10 @@ import { describe, expect, test } from 'vitest';
 import type { MemberId } from '$data';
 import { compileLattice, describeSpell, newProfile, parseLattice } from '$engine';
 import { profileShelf } from '../../src/app/study';
+import { artUrl } from '../../src/ui/art/registry';
 import LatticeEditor from '../../src/ui/components/lattice/LatticeEditor.svelte';
 import RuneShelf from '../../src/ui/components/lattice/RuneShelf.svelte';
+import Study from '../../src/ui/screens/Study.svelte';
 
 /** UH-4 seat tabs and UH-5 spell ribbon and drawer: server render plus the component CSS as text. */
 
@@ -129,4 +131,14 @@ describe('UH-5 drawer', () => {
     expect(html).not.toContain('data-testid="drawer-pull"');
     expect(html).toContain('data-testid="shelf"');
   });
+});
+
+test('B6 shares one painted desk across the editor and city card', () => {
+  const url = artUrl('scenes/home/study-desk');
+  if (!url) throw new Error('Missing Study desk');
+  const { body } = render(Study);
+  const root = body.match(/<div [^>]*data-testid="study"[^>]*>/)?.[0];
+  expect(root).toContain('background-image');
+  expect(root).toContain(url);
+  expect(body.split(url)).toHaveLength(2);
 });

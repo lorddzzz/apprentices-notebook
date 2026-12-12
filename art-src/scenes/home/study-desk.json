@@ -1,0 +1,51 @@
+{
+  "id": "scenes/home/study-desk",
+  "screen": "Study",
+  "district": "home",
+  "subject": "study-desk",
+  "state": null,
+  "role": "scene",
+  "size": [750, 1624],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/scenes/home/study-desk.master.png",
+    "sha256": "4eb53a5ced062bcdf66431c13de9622a3c249f12ed2330c0446decfcb809cf7f",
+    "origSize": [852, 1847],
+    "processor": "art-process@1",
+    "quality": 76,
+    "refSha256": [
+      "1b2422b6c00c9878de7ba444e04cb2040f72363758ccf74d4e7b574af3a1a0e9",
+      "919c92408a14d0f30f9b21e74e848d4560e292a8f4ca435a6b9a9a29fc60ef0c",
+      "3465cc578c9603dfe4a6fe90eda73d248d507688cb9ac909326346f3e96315d4",
+      "2032ac311f7b7dac041bf1a3c93475168f0e7f56a3b88b142bd4cbd16b17ad5f"
+    ]
+  },
+  "crop": "centre cover 852x1847 to 750x1624",
+  "focal": [0.5, 0.5],
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#432824", "#553530", "#693A26", "#6B4A2F", "#8C4C1D", "#E8B04A", "#283549"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.\nPaint just the empty wooden surface of the attached attic desk, directly overhead, a tall portrait 1:2.17 full bleed scene at maximum resolution. Match the wood and finish of references 1 and 2, light of 3 and palette of 4. Nothing on the desk. No visible edges of table. Wide uneven old boards running vertically, slender dark joints picked out with broken amber highlights. Cinnamon brown #693A26 and #553530 timber, glancing golden lamp spill from upper left washing down the left side all the way to bottom, a little cold blue #283549 reflected window light along the right side, warm midtones throughout. A few painterly worn nicks, small knots and expressive long strokes of grain along margins, calm central 60%. Wood must read in narrow horizontal glimpses. No vignette, no objects, no figures, no symbols, no lettering, no border.",
+  "references": [
+    "/tmp/p6-handoff/desk-strip.png",
+    "/tmp/p6-handoff/wood-tile.png",
+    "/tmp/p6-handoff/attic-header-night.png",
+    "/tmp/p6-handoff/palette.png"
+  ],
+  "generationId": "exec-41225c70-63d0-4263-9a9f-1fdff357b5d9",
+  "seed": null,
+  "date": "2026-12-12",
+  "pack": "p6-study-backdrop",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "4eb53a5ced062bcdf66431c13de9622a3c249f12ed2330c0446decfcb809cf7f",
+      "size": [852, 1847]
+    }
+  }
+}

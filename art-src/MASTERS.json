@@ -2109,6 +2109,14 @@
       "bytes": 1596114,
       "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
       "archiveKey": "r2:apprentices-notebook-art/tiles/shared/plate-floor.master.png"
+    },
+    {
+      "file": "scenes/home/study-desk.master.png",
+      "width": 852,
+      "height": 1847,
+      "bytes": 2072856,
+      "sha256": "4eb53a5ced062bcdf66431c13de9622a3c249f12ed2330c0446decfcb809cf7f",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/study-desk.master.png"
     }
   ]
 }

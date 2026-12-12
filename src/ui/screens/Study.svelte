@@ -51,6 +51,7 @@
   import { toast } from '../../app/toasts.svelte';
   import { markNavigation } from '../../app/transition';
   import { rumourLine } from '../../app/tripviews';
+  import { artUrl } from '../art/registry';
   import Button from '../components/common/Button.svelte';
   import ArgPicker from '../components/lattice/ArgPicker.svelte';
   import LatticeEditor from '../components/lattice/LatticeEditor.svelte';
@@ -67,6 +68,8 @@
   import GlyphSheet from '../components/study/GlyphSheet.svelte';
   import HouseholdShelf from '../components/study/HouseholdShelf.svelte';
   import RevisionEditor from '../components/study/RevisionEditor.svelte';
+
+  const desk = artUrl('scenes/home/study-desk');
 
   // In a quiet doorway the Study is the field editor: the banked collection only, no Bench, no
   // Fair copy, and "Done" in place of the door. Edits live in a draft until Done.
@@ -216,7 +219,11 @@
   }
 </script>
 
-<div class="study" data-testid="study">
+<div
+  class="study"
+  data-testid="study"
+  style:background-image={desk ? `url(${desk})` : undefined}
+>
   <AtticHeader
     doorway={field}
     oncodex={() => go('codex')}
@@ -412,11 +419,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    /* the desk: dark planks lit from the lamp side */
-    background:
-      radial-gradient(ellipse at 65% 0%, rgba(232, 176, 74, 0.22), transparent 60%),
-      repeating-linear-gradient(90deg, transparent 0 58px, rgba(0, 0, 0, 0.18) 58px 59px),
-      linear-gradient(var(--wood-dark), #3a281c);
+    background: var(--wood-dark) center / cover no-repeat;
   }
   .rows {
     display: contents;
