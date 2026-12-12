@@ -58,6 +58,28 @@ Order of work: B1, then B2, then B3 and B4, then B5, with B6 alongside Study (B2
 - #3, #14, #24, #30 (scope check of every pop-up and toast), #34: need a device check before anything else.
 - The cut-off items in the notices (purple sliver, "+" tab, "Ink 1" tile, ledger quote card): not yet decided; check on device.
 
+### Browser check at 375×812 (2026-12-12, Claude, dev server, fresh save)
+
+Screenshots in [ux-device-review-3-evidence/](ux-device-review-3-evidence/). A desktop Chromium phone preset, not the player's iPhone, so fine paint, fonts and touch feel still need the device. Not covered: announcements and toasts mid-fight (#30, #31), the Bench, the ledger, Fit behaviour after moves, and the dead-letter office (#34).
+
+| Item | Result |
+|---|---|
+| #3 Seat tabs | OK in the Study shot: name and stat line centred, selection line sits under the tab with no overlap (Pell selected). Joost selected not tried |
+| #4 Fit / scale | OK: two round drawn buttons, small |
+| #5 Board edges | OK: grid reaches the page edges with a soft fade |
+| #11 Bottom | OK: the city card sits at the bottom with almost no dark band; the brown band is gone. B6 (desk backdrop) is about the dark gaps between panels, not the bottom |
+| #7 Flow strip | Confirmed plain: three parchment chips, arrows, a row of small red squares at the right whose meaning is unclear. Needs the selected-rune cue (none today) |
+| #16, #17 Map | OK: no cream band under the map. Selected-district card still boxed (T15). Unselected districts have no names, only pale shapes |
+| #18 Set out sheet | Confirmed plain (flat cream sheet, flat grey-brown party cards). Party cards show a letter badge, no portrait |
+| #19 Empty band | Confirmed: about 100 px of flat navy between the header and the message line, with the board centred below it. T19 stands |
+| #20 Foes | OK: no dark ring, soft shadow. The rats read as standing |
+| #21, #25 States | Tags confirmed: "//" above three rats' row, black squares at D2, C5 and the oil blot. They look like UI, not environment. The oil blot reads as a dark ink pool, not oil |
+| #22 Pips | Row of grey pips under each party card; fine at 8. Joost's two-line case not seen |
+| #24 Floor | The Seam's floor shows at 80% opacity; reads as one consistent green-grey floor with a faint inner frame. Room scene is only visible at the very top edge, so the player may still say it is barely visible. Verify on device |
+| #27 Grid | One even hairline on every tile |
+| #29 Black line | Gone |
+| New | After one "End turn?" tap the primary button turns red and the caption warns; the red caption tick is fine. Nothing to change |
+
 ## Issues
 
 | # | Area | Issue | Priority (proposed) | Links to review 2 | Image | Status | Note |
