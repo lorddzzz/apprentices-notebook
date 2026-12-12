@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { describe, expect, test } from 'vitest';
 import { newProfile, openAll, type Profile } from '$engine';
-import { type MapNode, mapNodes, nodeTag } from '../../src/app/city';
+import { type MapNode, mapNode, mapNodes, nodeTag } from '../../src/app/city';
 import DistrictNode from '../../src/ui/components/map/DistrictNode.svelte';
+import SetOutSheet from '../../src/ui/components/map/SetOutSheet.svelte';
 
 /** T15a-c: district names are ink lettering on the painted map, not a boxed card. */
 
@@ -97,5 +98,54 @@ describe('district lettering (T15a)', () => {
     expect(out).toContain('data-selected="true"');
     expect(out).toContain(seam.name);
     expect(out).toContain(nodeTag(seam));
+  });
+});
+
+/** The canals heard of (not open): the Seam open, nothing else. */
+const heardProfile: Profile = {
+  ...newProfile(),
+  city: { ...newProfile().city, heard: ['seam', 'canals'], open: ['seam'] },
+};
+const sheet = (profile: Profile, district: string): string =>
+  render(SetOutSheet, {
+    props: { open: true, district, profile, onclose: () => {}, onsetout: () => {} },
+  }).body;
+
+describe('the quote and the lock leave the map (T15b)', () => {
+  const canals = mapNode(heardProfile, 'canals') as MapNode;
+
+  test('a heard-of district is a small pale name on the map: no quote, no barred line, no lock', () => {
+    expect(canals.state).toBe('heard');
+    expect(canals.tryLock).toBe(true);
+    const out = html(canals);
+    expect(out).toContain(canals.name);
+    expect(out).toContain('data-testid="heard-canals"');
+    expect(out).not.toContain(canals.line);
+    expect(out).not.toContain(canals.barred);
+    expect(out).not.toContain('try-lock');
+    // Even selected, the map keeps to the name and one line.
+    const picked = html(canals, { selected: true });
+    expect(picked).toContain(nodeTag(canals));
+    expect(picked).not.toContain(canals.line);
+    expect(picked).not.toContain('try-lock');
+  });
+
+  test('the Set out sheet of a heard-of district holds the quote, how it is barred and the lock', () => {
+    const out = sheet(heardProfile, 'canals');
+    expect(out).toContain('data-testid="heard-sheet"');
+    expect(out).toContain(canals.line);
+    expect(out).toContain(canals.barred);
+    expect(out).toContain('data-testid="try-lock-canals"');
+    expect(out).toContain('#/threshold');
+    // Nothing to set out for yet: no party, no Set out button.
+    expect(out).not.toContain('data-testid="set-out"');
+    expect(out).not.toContain('data-testid="carry"');
+  });
+
+  test('an open district keeps the party and Set out, with no quote or lock', () => {
+    const out = sheet(heardProfile, 'seam');
+    expect(out).toContain('data-testid="set-out"');
+    expect(out).not.toContain('heard-sheet');
+    expect(out).not.toContain('try-lock');
   });
 });

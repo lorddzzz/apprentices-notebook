@@ -327,8 +327,8 @@ const MAP_FIXTURES: Record<MapFixtureId, Fixture> = {
     route: 'map',
     save: plain(mapFrontierProfile),
     expect: 'node-canals',
-    taps: ['node-inkQuarter'],
-    note: 'The Seam open, the canals and the Ink Quarter heard of but barred (the frontier).',
+    taps: ['heard-canals', 'heard-sheet'],
+    note: "The Seam open, the canals and the Ink Quarter heard of but barred (the frontier); the canals tapped: their sheet holds the owner's line and the lock.",
   },
   'map-lower-seam': {
     id: 'map-lower-seam',

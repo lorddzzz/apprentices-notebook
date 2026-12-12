@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { MAP_CAPTION_WIDTH, MAP_SELECTED_WIDTH, type MapNode, nodeTag } from '../../../app/city';
-  import { href } from '../../../app/routes';
   import { DISTRICT_UI } from '../../districts';
 
   interface Props {
@@ -23,7 +22,6 @@
   const open = $derived(node.state === 'open');
   /** The district's own solved art (its UI module), if it has one. */
   const sheetLabel = $derived(DISTRICT_UI[node.id]?.mapSheet?.label);
-  const lockLabel = $derived(DISTRICT_UI[node.id]?.thresholdLabel ?? 'Try the lock');
   const Art = $derived(node.solved ? DISTRICT_UI[node.id]?.solvedArt?.[node.solvedArt] : undefined);
 </script>
 
@@ -68,13 +66,15 @@
     <span class="mark-hit">{@render markArt()}</span>
   {/if}
   <div class="caption">
-    {#if open}
-      <button type="button" class="name" onclick={onopen} data-testid={`open-${node.id}`}>
-        {node.name}{#if node.heart}<span class="heart" role="img" aria-label="heart cleared"> ✦</span>{/if}
-      </button>
-    {:else}
-      <h2 class="name smudge">{node.name}</h2>
-    {/if}
+    <!-- Open or only heard of, the name opens the Set out sheet (a heard district's sheet holds its line and its lock). -->
+    <button
+      type="button"
+      class="name"
+      onclick={onopen}
+      data-testid={open ? `open-${node.id}` : `heard-${node.id}`}
+    >
+      {node.name}{#if node.heart}<span class="heart" role="img" aria-label="heart cleared"> ✦</span>{/if}
+    </button>
     {#if selected}<p class="tag" data-testid={`tag-${node.id}`}>{nodeTag(node)}</p>{/if}
     {#if node.checkpoint}
       <p class="doorway" data-testid={`checkpoint-${node.id}`}>
@@ -84,15 +84,6 @@
     {/if}
     {#if sheetLabel && onsheet}
       <button type="button" class="margin-link" onclick={onsheet} data-testid={`sheet-${node.id}`}>{sheetLabel}</button>
-    {/if}
-    {#if !open}
-      <p class="line">&ldquo;{node.line}&rdquo;</p>
-      <p class="barred">{node.barred}</p>
-      {#if node.tryLock}
-        <a class="lock" href={href('threshold', { d: node.id })} data-testid={`try-lock-${node.id}`}>
-          {lockLabel}
-        </a>
-      {/if}
     {/if}
     {#if under}<div class="under">{@render under()}</div>{/if}
   </div>
@@ -253,11 +244,11 @@
     clip-path: path('M 0 4 Q 26 -1 70 1.5 L 88 3 Q 32 2 3 6 Z');
     pointer-events: none;
   }
-  .smudge {
-    min-height: 0;
+  /* Only heard of: the name is paler and slanted, still a tap away from the owner's line. */
+  .heard .name {
     font-style: italic;
+    font-weight: 400;
     color: var(--ink-soft);
-    cursor: default;
   }
   .tag {
     margin: 0;
@@ -296,34 +287,6 @@
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
-  }
-  .line {
-    margin: var(--space-1) 0 0;
-    font-style: italic;
-    font-size: 17px;
-    color: var(--ink-soft);
-  }
-  .barred {
-    margin: var(--space-1) 0 0;
-    font-size: 15px;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  .lock {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: var(--space-2);
-    padding: 0 var(--space-2);
-    min-height: var(--tap);
-    white-space: nowrap;
-    border: 2px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--halo);
-    color: var(--accent);
-    font-weight: bold;
-    text-decoration: none;
-    text-shadow: none;
   }
   .heart {
     color: var(--accent);

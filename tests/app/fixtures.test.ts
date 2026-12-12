@@ -618,8 +618,15 @@ function mapMounted(p: UiProbe, id: string): boolean {
   const nodes = mapNodes(profile);
   const under = underSeam(profile);
   // The district the Set-out sheet is open for: the last node or page tapped.
-  const last = [...p.tapped].reverse().find((t) => /^open-|^page-\d$/.test(t));
-  const sheet = last === undefined ? null : last.startsWith('page-') ? 'inkedPage' : last.slice(5);
+  const last = [...p.tapped].reverse().find((t) => /^open-|^heard-(?!sheet)|^page-\d$/.test(t));
+  const heardSheet = last?.startsWith('heard-') ?? false;
+  // A heard-of district's sheet holds its line, how it is barred and its lock: no party, no Set out.
+  const sheet =
+    last === undefined || heardSheet
+      ? null
+      : last.startsWith('page-')
+        ? 'inkedPage'
+        : last.slice(5);
   const party = tripParty(profile).length;
   switch (id) {
     case 'map':
@@ -629,6 +636,8 @@ function mapMounted(p: UiProbe, id: string): boolean {
       return under.stair && under.canSetOut;
     case 'under-pages':
       return under.pages.length > 0 || under.blank;
+    case 'heard-sheet':
+      return heardSheet;
     case 'carry':
       return sheet !== null && party > 0;
     case 'spell':
@@ -637,8 +646,9 @@ function mapMounted(p: UiProbe, id: string): boolean {
       );
     case 'no-party':
       return sheet !== null && party === 0;
-    case 'set-out':
     case 'not-yet':
+      return sheet !== null || heardSheet;
+    case 'set-out':
       return sheet !== null;
     case 'starts':
     case 'start-checkpoint':
@@ -649,6 +659,8 @@ function mapMounted(p: UiProbe, id: string): boolean {
   }
   const node = /^node-(.+)$/.exec(id)?.[1];
   if (node !== undefined) return nodes.some((n) => n.id === node);
+  const heard = /^heard-(.+)$/.exec(id)?.[1];
+  if (heard !== undefined) return nodes.some((n) => n.id === heard && n.state === 'heard');
   const open = /^open-(.+)$/.exec(id)?.[1];
   if (open === 'lowerSeam') return under.stair && under.canSetOut;
   if (open !== undefined) return nodes.some((n) => n.id === open && n.state === 'open');
