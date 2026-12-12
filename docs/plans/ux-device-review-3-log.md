@@ -2,6 +2,9 @@
 
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| P1 T19a-c,T21 | merge of pack/p1-fight-layout | Sonnet / high | 0 | ~5% | SceneFill; autofixer only on SceneFill |
+| P2 T15a-c | merge of pack/p2-map-lettering | Sonnet / high | 0 | ~5% | tagline contrast 12.7:1 |
+| P3 T7 | merge of pack/p3-flow-strip | Sonnet / high | 0 | ~5% | FlowStrip + nine-slice ribbon; master uploaded, SHA verified (needs --s3-no-check-bucket) |
 
 ## Usage
 

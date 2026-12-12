@@ -7,19 +7,20 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 **Reset:** n/a
 
 ## Next
-1. Wave 1: P1, P2, P3 (Claude), P4a (Codex Astra). Then P7 (Terra) in a free slot, A1 after wave 1 merges.
-2. Wave 2: P4b (after P2 + P4a), P5 (after P1), P6 (after P3). Wave 3: P8 (after P5). Close.
+1. Wave 1 code merged (P1, P2, P3; fast gate green). Next: A1 audit, P5 (unblocked), P6 (unblocked), P4b after P4a. Wave 3: P8 after P5. Close.
 
 ## Running or partial
-- Running P1 · f7ace3fd8bbf · sonnet high · pack/p1-fight-layout @ 2660eaa
-- Running P2 · c52fbb041f67 · sonnet high · pack/p2-map-lettering @ 2660eaa
-- Running P3 · 2bb4d59f3f8c · sonnet high · pack/p3-flow-strip @ 2660eaa
+- Running P7 · b2fe8e29d07b · codex gpt-6.1-terra high · pack/p7-imp
 - Running P4a · 6631c946ee0a · codex gpt-6.3-astra medium · pack/p4a-page-kit @ 2660eaa
 
 ## Needs design review
 (none)
 
 ## Owed
+- P1: STRIP_H geometry cleanup; committed fight-states fixture (fold into P5 brief); autofixer on BattleView/Caption/Readout/TileLayer/Map.svelte/LatticeEditor (A1 or Close).
+- P3: delete unused chainScroll.ts; fork-page Study fixture; check FlowStrip at 402x874; select the spell holding the tapped rune.
+- P2: route line crosses selected label; open-district Set out sheet not screenshotted (P4b).
+- rclone uploads need `--s3-no-check-bucket`.
 - Gallery fixture or debug save for the dead-letter office — owed by P8 first step.
 - P5: show player improved-tile vs painted-floor side by side (one-question call at wave boundary).
 
