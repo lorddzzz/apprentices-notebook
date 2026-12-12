@@ -16,6 +16,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 (none)
 
 ## Owed
+- Close code review of the plan's diff (33f48666 and the range from 2660eaa) — not run; run as a Codex worker (Claude in Hold until the reset, then either).
 - A1 new items: Study board panel gold top rule stops at binding strip (N1 residual); '+' seat tab plate has flat ends so reads cut (N2). Autofixer not run on BattleView/Map/LatticeEditor/FlowStrip (Close).
 - P1: STRIP_H geometry cleanup; committed fight-states fixture (fold into P5 brief); autofixer on BattleView/Caption/Readout/TileLayer/Map.svelte/LatticeEditor (A1 or Close).
 - P3: delete unused chainScroll.ts; fork-page Study fixture; check FlowStrip at 402x874; select the spell holding the tapped rune.
@@ -25,7 +26,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 - P5: show player improved-tile vs painted-floor side by side (one-question call at wave boundary).
 
 ## Close checklist
-- [x] full gate · [x] phone check (map, Study, fight; others from pack evidence) · [ ] code review (skipped: no new Claude subagents) · [x] DESIGN §11 / ROADMAP · [x] item index · [x] worktrees/handoffs · [ ] CI deployed · [x] review 4 list
+- [x] full gate · [x] phone check (map, Study, fight; others from pack evidence) · [ ] code review (skipped: no new Claude subagents) · [x] DESIGN §11 / ROADMAP · [x] item index · [x] worktrees/handoffs · [x] CI deployed (33f48666) · [x] review 4 list
 
 ## Rough edges
 - Player device pass D1 is pending and never blocks.

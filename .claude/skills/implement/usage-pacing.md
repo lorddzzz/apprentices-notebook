@@ -6,7 +6,7 @@ Subagents share the orchestrator's usage window. Commit checkpoints and the stat
 
 In Tandem, call the **`get_usage`** tool first (every chat agent and worker has it, no board needed). It lists plan usage per agent and account, marks your own account and the limit currently binding, and gives each reading's age and reset time; a failed refresh returns the last reading with the reason, so check the age before trusting it. Elsewhere, or for a runner `get_usage` does not cover, run `node .claude/skills/implement/usage.mjs` (`--json` for scripts): it reads both tools' 5h and weekly use. A missing reading is `unknown`.
 
-Read usage **at each spawn and each merge batch**, and once more if agents have run 20 minutes without a report. Each reading is a turn (and the Claude reading itself costs a little), so don't poll.
+Read usage **at each spawn and each merge batch** (the SKILL's spawn gate makes this one step with the Running count and a Usage-table row; skipping it was the main process miss of the device review 3 build), and once more if agents have run 20 minutes without a report. Each reading is a turn (and the Claude reading itself costs a little), so don't poll.
 
 `rate = Δused% / Δminutes` from two readings of the same tool in the same window, and `projected = used% + rate × min(minutes to reset, 30)`. Each tool has its own window and its own reset time: apply the zones to each tool separately.
 
