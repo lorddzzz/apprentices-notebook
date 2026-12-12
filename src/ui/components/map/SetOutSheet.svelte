@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { APPRENTICES, DISTRICTS, type DistrictId } from '$data';
+  import { DISTRICTS, type DistrictId } from '$data';
   import { DISTRICT_KIT } from '$data/districts/index';
   import { compiledFor, describeSpell, type Profile, tripParty } from '$engine';
   import type { StartAt } from '$engine/districts/types';
@@ -7,11 +7,13 @@
   import { mapNode, TUNED_FOR, TUNED_LINE } from '../../../app/city';
   import { startCheckpoint } from '../../../app/crossroads';
   import { DEPTH_WORDS } from '../../../app/drawing';
-import { href } from '../../../app/routes';
-import { DISTRICT_UI } from '../../districts';
+  import { href } from '../../../app/routes';
+  import { DISTRICT_UI } from '../../districts';
   import { pageFacts } from '../../districts/inkedPage';
   import ActionButton from '../common/ActionButton.svelte';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import Page from '../common/paper/Page.svelte';
+  import PortraitChip from '../common/paper/PortraitChip.svelte';
+  import SectionHeading from '../common/paper/SectionHeading.svelte';
   import Sheet from '../common/Sheet.svelte';
 
   interface Props {
@@ -48,7 +50,7 @@ import { DISTRICT_UI } from '../../districts';
   // Who goes out the door (the trip slots) and what each carries.
   const carried = $derived(
     tripParty(profile).map((m) => ({
-      def: APPRENTICES[m],
+      member: m,
       spells: compiledFor(profile, m).spells.map((s) => ({
         // DR1-12: the chain as steps (wrapping only between them), the charges apart.
         steps: describeSpell(s).split(' → '),
@@ -71,124 +73,136 @@ import { DISTRICT_UI } from '../../districts';
 </script>
 
 <Sheet {open} title={heard ? heard.name : 'Set out?'} {onclose} size="tall">
-  {#if heard}
-    <section class="heard" data-testid="heard-sheet">
-      <blockquote class="quote" data-testid="district-line">&ldquo;{heard.line}&rdquo;</blockquote>
-      <p class="barred" data-testid="district-barred">{heard.barred}</p>
-      {#if heard.tryLock && district}
-        <a class="lock" href={href('threshold', { d: district })} data-testid={`try-lock-${district}`}>
-          {lockLabel}
-        </a>
+  <Page>
+    {#if heard}
+      <section class="heard" data-testid="heard-sheet">
+        <blockquote class="quote" data-testid="district-line">&ldquo;{heard.line}&rdquo;</blockquote>
+        <hr class="rule" />
+        <p class="barred" data-testid="district-barred">{heard.barred}</p>
+        {#if heard.tryLock && district}
+          <a class="lock" href={href('threshold', { d: district })} data-testid={`try-lock-${district}`}>
+            {lockLabel}
+          </a>
+        {/if}
+      </section>
+    {:else}
+      {#if place && !drawing}
+        <p class="where" data-testid="setout-where">
+          <strong>{place}</strong>{#if roomCount}<span>&ensp;·&ensp;{roomCount} rooms deep</span>{/if}
+        </p>
       {/if}
-    </section>
-    <div class="row">
-      <ActionButton kind="quiet" onclick={onclose} testid="not-yet">Not yet</ActionButton>
-    </div>
-  {:else}
-  {#if place && !drawing}
-    <p class="where" data-testid="setout-where">
-      <strong>{place}</strong>{#if roomCount}<span>&ensp;·&ensp;{roomCount} rooms deep</span>{/if}
-    </p>
-  {/if}
-  {#if drawing}
-    <section class="drawn" data-testid="drawn-page">
-      <h3>{drawing.name}</h3>
-      <p class="depth">{DEPTH_WORDS[weightBand(drawing)]}</p>
-      <ul>
-        {#each pageFacts(drawing) as fact (fact)}<li>{fact}</li>{/each}
-      </ul>
-    </section>
-  {/if}
-  {#if carried.length === 0}
-    <p class="hint" data-testid="no-party">
-      Nobody is in a trip slot. Pick the party on the study's shelf, then come back.
-    </p>
-  {:else}
-    <p class="hint">
-      The party takes only what is inscribed. Charges do not come back until you return home, and if
-      everyone falls, whatever you found is lost.
-    </p>
-    <ul class="carry" data-testid="carry">
-      {#each carried as c (c.def.id)}
-        <li class="chip">
-          <strong><ApprenticeToken def={c.def} size="ledger" /> {c.def.name}</strong>
-          {#if c.spells.length === 0}
-            <span>no spells inscribed</span>
-          {:else}
-            <ul class="spells">
-              {#each c.spells as sp, i (i)}
-                <li class="spell" data-testid="spell">
-                  <span class="chain">{#each sp.steps as step, k (k)}<span class="step">{step}{#if k < sp.steps.length - 1}&nbsp;→{/if}</span>{/each}</span>
-                  <span class="charges">{sp.charges} charges</span>
-                </li>
-              {/each}
-            </ul>
-          {/if}
-        </li>
-      {/each}
-    </ul>
-    {#if staying}<p class="staying" data-testid="staying">{staying}</p>{/if}
-    {#if tunedLine}<p class="staying" data-testid="tuned">{tunedLine}</p>{/if}
-  {/if}
-  {#if doorway && carried.length > 0}
-    <fieldset class="starts" data-testid="starts">
-      <legend>Where to start</legend>
-      <label class:on={at === 'checkpoint'}>
-        <input
-          type="radio"
-          name="start"
-          value="checkpoint"
-          checked={at === 'checkpoint'}
-          onchange={() => (chosen = 'checkpoint')}
-          data-testid="start-checkpoint"
-        />
-        <span>
-          <strong>{doorway}</strong>
-          <small>Start past it, at full health and charges. The rooms before it are skipped.</small>
-        </span>
-      </label>
-      <label class:on={at === 'start'}>
-        <input
-          type="radio"
-          name="start"
-          value="start"
-          checked={at === 'start'}
-          onchange={() => (chosen = 'start')}
-          data-testid="start-first"
-        />
-        <span>
-          <strong>The first room</strong>
-          <small>The whole way in.</small>
-        </span>
-      </label>
-    </fieldset>
-  {/if}
+      {#if drawing}
+        <section class="drawn" data-testid="drawn-page">
+          <h3>{drawing.name}</h3>
+          <p class="depth">{DEPTH_WORDS[weightBand(drawing)]}</p>
+          <ul>
+            {#each pageFacts(drawing) as fact (fact)}<li>{fact}</li>{/each}
+          </ul>
+        </section>
+      {/if}
+      {#if carried.length === 0}
+        <p class="hint" data-testid="no-party">
+          Nobody is in a trip slot. Pick the party on the study's shelf, then come back.
+        </p>
+      {:else}
+        <SectionHeading stamp="party">The party</SectionHeading>
+        <p class="hint">
+          The party takes only what is inscribed. Charges do not come back until you return home, and
+          if everyone falls, whatever you found is lost.
+        </p>
+        <ul class="carry" data-testid="carry">
+          {#each carried as c (c.member)}
+            <li class="member">
+              <PortraitChip member={c.member} />
+              {#if c.spells.length === 0}
+                <span class="none">no spells inscribed</span>
+              {:else}
+                <ul class="spells">
+                  {#each c.spells as sp, i (i)}
+                    <li class="spell" data-testid="spell">
+                      <span class="chain">{#each sp.steps as step, k (k)}<span class="step">{step}{#if k < sp.steps.length - 1}&nbsp;→{/if}</span>{/each}</span>
+                      <span class="charges">{sp.charges} charges</span>
+                    </li>
+                  {/each}
+                </ul>
+              {/if}
+            </li>
+          {/each}
+        </ul>
+        {#if staying}<p class="staying" data-testid="staying">{staying}</p>{/if}
+        {#if tunedLine}<p class="staying" data-testid="tuned">{tunedLine}</p>{/if}
+      {/if}
+      {#if doorway && carried.length > 0}
+        <fieldset class="starts" data-testid="starts">
+          <legend>Where to start</legend>
+          <label class:on={at === 'checkpoint'}>
+            <input
+              type="radio"
+              name="start"
+              value="checkpoint"
+              checked={at === 'checkpoint'}
+              onchange={() => (chosen = 'checkpoint')}
+              data-testid="start-checkpoint"
+            />
+            <span>
+              <strong>{doorway}</strong>
+              <small>Start past it, at full health and charges. The rooms before it are skipped.</small>
+            </span>
+          </label>
+          <label class:on={at === 'start'}>
+            <input
+              type="radio"
+              name="start"
+              value="start"
+              checked={at === 'start'}
+              onchange={() => (chosen = 'start')}
+              data-testid="start-first"
+            />
+            <span>
+              <strong>The first room</strong>
+              <small>The whole way in.</small>
+            </span>
+          </label>
+        </fieldset>
+      {/if}
+    {/if}
+  </Page>
   <div class="row">
     <ActionButton kind="quiet" onclick={onclose} testid="not-yet">Not yet</ActionButton>
-    <ActionButton disabled={carried.length === 0} onclick={() => onsetout(at)} testid="set-out">Set out</ActionButton>
+    {#if !heard}
+      <ActionButton disabled={carried.length === 0} onclick={() => onsetout(at)} testid="set-out">Set out</ActionButton>
+    {/if}
   </div>
-  {/if}
 </Sheet>
 
 <style>
+  /* The sheet's paper is the kit's page: its ink tokens, its fonts, its dividers. */
   .heard {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
+    padding-top: var(--space-2);
   }
   .quote {
     margin: 0;
     font-family: var(--font-hand-small);
     font-style: italic;
     font-size: 19px;
-    color: var(--ink);
+    color: var(--home-ink);
+  }
+  .rule {
+    width: 100%;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
   }
   .barred {
     margin: 0;
-    font-size: 15px;
+    font-size: var(--type-md);
     font-style: italic;
-    color: var(--ink-soft);
+    color: var(--home-ink-soft);
   }
   .lock {
     display: inline-flex;
@@ -205,13 +219,13 @@ import { DISTRICT_UI } from '../../districts';
   }
   .hint {
     margin: 0 0 var(--space-2);
-    font-size: 14px;
-    color: var(--ink-soft);
+    font-size: var(--type-sm);
+    color: var(--home-ink-soft);
   }
   .drawn {
-    margin: 0 0 var(--space-2);
+    margin: var(--space-2) 0;
     padding: var(--space-2);
-    border: 2px solid var(--line);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
   }
   .drawn h3 {
@@ -224,50 +238,50 @@ import { DISTRICT_UI } from '../../districts';
     margin: 0;
     font-size: 13px;
     font-style: italic;
-    color: var(--ink-soft);
+    color: var(--home-ink-soft);
   }
   .drawn ul {
     margin: var(--space-1) 0 0;
     padding: 0;
     list-style: none;
-    font-size: 14px;
+    font-size: var(--type-sm);
+  }
+  .where {
+    margin: var(--space-1) 0 var(--space-2);
+    font-size: var(--type-md);
+  }
+  .where span {
+    color: var(--home-ink-soft);
+    font-size: var(--type-sm);
   }
   .carry {
+    display: flex;
+    flex-direction: column;
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: 15px;
   }
-  .where {
-    margin: 0 0 var(--space-2);
-    font-size: 16px;
-  }
-  .where span {
-    color: var(--ink-soft);
-    font-size: 14px;
-  }
-  .carry {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-  .carry li.chip {
+  .carry li.member {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 4px;
     text-align: left;
-    padding: var(--space-1) var(--space-2);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
+    padding: var(--space-1) 0;
+    border-top: 1px solid var(--line);
   }
-  .carry li.chip > span {
-    font-size: 14px;
-    color: var(--ink-soft);
+  .carry li.member:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .none {
+    font-size: var(--type-sm);
+    color: var(--home-ink-soft);
   }
   .spells {
     align-self: stretch;
-    margin: 2px 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 0 0 0 40px;
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -278,8 +292,8 @@ import { DISTRICT_UI } from '../../districts';
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-2);
-    font-size: 14px;
-    color: var(--ink-soft);
+    font-size: var(--type-sm);
+    color: var(--home-ink-soft);
   }
   .chain {
     display: flex;
@@ -299,7 +313,7 @@ import { DISTRICT_UI } from '../../districts';
     margin: var(--space-2) 0 0;
     font-size: 13px;
     font-style: italic;
-    color: var(--ink-soft);
+    color: var(--home-ink-soft);
   }
   .starts {
     display: flex;
@@ -312,9 +326,10 @@ import { DISTRICT_UI } from '../../districts';
   .starts legend {
     padding: 0;
     margin-bottom: var(--space-2);
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--ink-soft);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    font-size: var(--type-md);
+    color: var(--home-wood-dark);
   }
   .starts label {
     display: flex;
@@ -323,20 +338,21 @@ import { DISTRICT_UI } from '../../districts';
     min-height: 44px;
     box-sizing: border-box;
     padding: var(--space-2);
-    border: 2px solid var(--line);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     cursor: pointer;
   }
   .starts label.on {
-    border-color: var(--ink);
-    background: var(--parchment-dark);
+    border: 2px solid var(--home-ink);
+    padding: calc(var(--space-2) - 1px);
+    background: var(--home-paper-dark);
   }
   .starts input {
     margin: 4px 0 0;
     width: 20px;
     height: 20px;
     flex: none;
-    accent-color: var(--ink);
+    accent-color: var(--home-ink);
   }
   .starts span {
     display: flex;
@@ -345,7 +361,7 @@ import { DISTRICT_UI } from '../../districts';
   }
   .starts small {
     font-size: 13px;
-    color: var(--ink-soft);
+    color: var(--home-ink-soft);
   }
   .row {
     display: flex;
