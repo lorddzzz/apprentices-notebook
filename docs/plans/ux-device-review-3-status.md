@@ -13,7 +13,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 - Running P5 · 4cb44e574b49 · codex astra-6.3 medium · pack/p5-field-states
 - Running P6 · 40836569e118 · codex astra-6.3 medium · pack/p6-study-backdrop
 - Running A1 · b2d489545176 · sonnet high · pack/a1-audit
-- Running P4a · 6631c946ee0a · codex gpt-6.3-astra medium · pack/p4a-page-kit @ 2660eaa
+- Running P4b · 8d1bc318e565 · sonnet high · pack/p4b-setout-kit @ 2ae6a17e
 
 ## Needs design review
 (none)
