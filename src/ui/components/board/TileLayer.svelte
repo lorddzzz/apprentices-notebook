@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Coord, Dir } from '$engine';
   import type { BoardView, TileView } from '../../../app/view';
-  import { DROP, firstArt, materialOf, maxHits, PLATE_LIKE, stampsOf, TILE_STAMP } from './art';
+  import { DROP, firstArt, materialOf, maxHits, PLATE_LIKE } from './art';
   import { FIGHT_KITS, type FightArtContext, fightArtIds } from './fightArt';
   import { floorArtAt } from './floorArt';
   import { CELL, cellOrigin } from './geometry';
@@ -19,11 +19,11 @@
   const owner = $derived(kit?.district);
   const material = $derived(materialOf(tile));
   const floorArt = $derived(floorArtAt(owner, at, board));
-  // A material with its own art replaces the vector body; the stamp, pips and timers stay vector.
+  // A material with its own art replaces the vector body; the pips and timers stay vector. The
+  // corner stamps are gone (T21): the art says what a tile is, the numbers say how long it lasts.
   const bodyArt = $derived(
     material === 'floor' ? null : firstArt(fightArtIds(owner, { kind: 'tile', material })),
   );
-  const stamps = $derived(stampsOf(tile));
   // With a scene behind the grid the vector floor lets it show through.
   const floorOpacity = $derived(owner ? 0.62 : 1);
   const FLOOR_ART_OPACITY = 0.8;
@@ -242,24 +242,6 @@
   {#if timed > 0}
     <text x="91" y="95" text-anchor="end" font-size="22" font-weight="bold" fill="var(--ink)" stroke="var(--parchment)" stroke-width="4" paint-order="stroke" font-family="var(--mono)">{timed}</text>
   {/if}
-
-  {#each stamps as key, i (key)}
-    {@const st = TILE_STAMP[key]}
-    {#if st}
-      <g
-        data-stamp={key}
-        transform="translate({72 - i * 28} 4)"
-        fill={st.filled ? 'var(--ink)' : 'none'}
-        stroke="var(--ink)"
-        stroke-width="2.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect x="-2" y="-2" width="28" height="28" rx="3" fill="var(--parchment)" fill-opacity="0.82" stroke="none" />
-        <path d={st.path} fill-rule="evenodd" />
-      </g>
-    {/if}
-  {/each}
 </g>
 
 <style>
