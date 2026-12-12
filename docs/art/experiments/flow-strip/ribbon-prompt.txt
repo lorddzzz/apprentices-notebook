@@ -1,0 +1,7 @@
+Use case: stylized-concept. Generate one isolated, flat, front-on game asset: a long honey-parchment bookmark backed with a narrow, worn umber timber lip. It will sit between a parchment notebook and a dark wooden drawer. The first reference is the existing Study spell strip for asset identity and face treatment, the second is the drawer top for the existing material finish, and the third is the Study palette. Match their matte painted finish.
+
+Target object aspect ratio 5.6:1, about 1000 by 180 after trimming and downsampling. Make it nearly fill the canvas width. Keep the long top and bottom edges straight and parallel, with a clean, shallow swallowtail cut only at the right end and a slightly folded left end. No perspective or cast shadow. The center 75 percent should be smooth, even pale honey #DAB780 lifted toward #F1E6CC. Use warm light #E8B04A across the upper left edge. Restrict #6B4A2F and #2B2118 to the thin lip and edge wear. The cutout must have a genuinely transparent surround and an opaque paper face.
+
+Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.
+
+No glyphs, seal impressions, symbols, pseudo-writing, buttons, pre-drawn slots, drop shadows, scenery or background texture.
