@@ -13,7 +13,7 @@
   import DistrictBanners from '../../districts/DistrictBanners.svelte';
   import BattleBoard from '../board/BattleBoard.svelte';
   import { foeHeaderKind, largeHeadroom } from '../board/fightArt';
-  import { fightStack } from '../board/geometry';
+  import { fightStack, STRIP_H } from '../board/geometry';
   import RuleMeter from '../board/RuleMeter.svelte';
   import ActionBar from './ActionBar.svelte';
   import BeatCard from './BeatCard.svelte';
@@ -123,12 +123,15 @@
     view.units.some((u) => u.kind === 'enemy' && u.alive && foeHeaderKind(u.def as EnemyId)),
   );
   // DR2-16: the board is anchored to the party strip; the wrap's spare height sits above it.
+  // T19a: the message line moved out of the stage to sit under the header, so the stage no longer
+  // spends `fightStack`'s caption strip: the wrap is measured 24 px taller to cancel it.
   let wrapW = $state(0);
   let wrapH = $state(0);
   const needsReach = $derived(hasNext || meters.length > 0);
   const stack = $derived(
-    fightStack(wrapW, wrapH, view.width, view.height, largeHeadroom(view.units), needsReach),
+    fightStack(wrapW, wrapH + STRIP_H, view.width, view.height, largeHeadroom(view.units), needsReach),
   );
+  const stageH = $derived(stack.stageH - STRIP_H);
   const measured = $derived(wrapW > 0 && wrapH > 0);
   const ended = $derived(session.over && (battle.phase === 'won' || battle.phase === 'lost'));
   // Reading a rival (a tap on his header) is the same as tapping his tile with nothing selected.
@@ -190,13 +193,24 @@
       {#if !chrome}<BossHeader units={view.units} {rule} />{/if}
     </div>
 
+    <!-- T19a: the message line sits directly under the header; the board is anchored to the party
+         strip below it, and the spare height is between them. -->
+    <div class="arena" class:fight={chrome}>
+    <div class="message" data-testid="message">
+      {#if busy}
+        <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
+      {:else}
+        <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
+      {/if}
+    </div>
+
     <div class="board-wrap" bind:clientWidth={wrapW} bind:clientHeight={wrapH}>
-      <!-- The stage (the 24 px caption strip, then the board) sits on the gauges strip, which sits on
-           the party strip; the spare height is above it. Unmeasured, it fills the wrap. -->
+      <!-- The stage (the board) sits on the gauges strip, which sits on the party strip; the spare
+           height is above it. Unmeasured, it fills the wrap. -->
       <div
         class="stage"
         class:fill={!measured}
-        style:height={measured ? `${stack.stageH}px` : undefined}
+        style:height={measured ? `${stageH}px` : undefined}
         style:bottom={measured ? `${stack.reach}px` : undefined}
         data-testid="board-stage"
       >
@@ -219,11 +233,6 @@
           />
         </div>
         <div class="board-top">
-          {#if busy}
-            <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
-          {:else}
-            <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
-          {/if}
           <TrickBanner tricks={session.overlay.tricks ?? []} />
         </div>
         <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
@@ -247,6 +256,7 @@
           Next round
         </button>
       {/if}
+    </div>
     </div>
 
     <!-- One stable status region, mounted for the whole fight, so the result is announced once. -->
@@ -410,6 +420,7 @@
      and the Next round toggle (never over a tile); the spare height is above it. */
   .board-wrap {
     position: relative;
+    z-index: 1;
     flex: 1;
     min-height: 0;
   }
@@ -424,6 +435,19 @@
   }
   .board-box {
     position: absolute;
-    inset: 24px 0 0;
+    inset: 0;
+  }
+  /* T19a: the arena is the message line and the board area. Its spare height shows between them. */
+  .arena {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+  }
+  .message {
+    position: relative;
+    flex: none;
   }
 </style>

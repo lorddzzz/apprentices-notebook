@@ -84,6 +84,18 @@ describe('BattleView hosts', () => {
     expect(body).toContain('room line');
   });
 
+  test('T19a: the message line sits under the header, before the board stage, not inside it', () => {
+    const { body } = render(BattleView, { props: combatProps(trip()) });
+    const header = body.indexOf('data-testid="fight-header"');
+    const message = body.indexOf('data-testid="message"');
+    const stage = body.indexOf('data-testid="board-stage"');
+    expect(header).toBeGreaterThan(-1);
+    expect(message).toBeGreaterThan(header);
+    expect(stage).toBeGreaterThan(message);
+    // the caption is the message's, so it comes before the stage too
+    expect(body.indexOf('data-testid="caption"')).toBeLessThan(stage);
+  });
+
   test('the Combat host mounts the beat card and the step marker layer with typed props', () => {
     const { body } = render(BattleView, { props: combatProps(trip()) });
     // the render is lazy: reading the body runs the components
