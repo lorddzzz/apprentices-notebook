@@ -339,14 +339,15 @@ test.each(['slick', 'blot', 'plate'] as const)(
         },
       }).body;
     try {
-      expect(draw('seam')).toContain('data-field="A"');
-      vi.stubGlobal('location', { search: '?field=B' });
+      expect(draw('seam')).toContain('data-field="B"');
       for (const district of ['seam', 'canals'] as const) {
         const out = draw(district);
         expect(out).toContain('data-field="B"');
         expect(out).toContain(`href="/art/${id}.webp"`);
         expect(out).not.toContain('data-stamp');
       }
+      vi.stubGlobal('location', { search: '?field=A' });
+      expect(draw('seam')).toContain('data-field="A"');
     } finally {
       vi.unstubAllGlobals();
       shipped.ids.clear();

@@ -16,9 +16,9 @@
 
   let { tile, at, board, kit }: Props = $props();
 
-  // P5 review links use ?field=B before the fixture hash. A remains the default.
-  const painted = import.meta.env.DEV && typeof location !== 'undefined' &&
-    new URLSearchParams(location.search).get('field') === 'B';
+  // Player chose the painted floor (B) as default; ?field=A shows the old tinted tiles in dev.
+  const painted = !(import.meta.env.DEV && typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('field') === 'A');
   const tintId = $props.id();
   const owner = $derived(kit?.district);
   const material = $derived(materialOf(tile));
