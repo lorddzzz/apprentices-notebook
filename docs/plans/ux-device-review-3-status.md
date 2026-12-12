@@ -4,7 +4,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 
 **State:** building wave 1 · **next window:** routine
 **Session rules:** simple art packs on Codex gpt-6.1-terra high; complex or failure-prone art on gpt-6.3-astra medium; code packs on Claude sonnet high. Stop when all done, or when real 5h usage on both providers is 94 %+. Player's art order B1, B2, B3/B4, B5, B6. No number tuning. Screens at 375x812 and 402x874.
-**Reset:** n/a
+**Reset:** player rule (2026-12-12): no new Claude subagents until Claude usage resets; Codex was reset by the player. Route any further packs to Codex.
 
 ## Next
 1. Merged: P1-P7, A1, P4b, P6, P4a. Running: P8. Then Close.
