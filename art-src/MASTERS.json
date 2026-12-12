@@ -2077,6 +2077,14 @@
       "bytes": 315248,
       "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/flow-ribbon.master.png"
+    },
+    {
+      "file": "ui-plates/shared/ledger-leaf.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1728075,
+      "sha256": "e28c620410cd6d5bfc1f6714ed1a26c005a175c9490ace61291b969fdaab4a31",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/shared/ledger-leaf.master.png"
     }
   ]
 }

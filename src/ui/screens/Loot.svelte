@@ -7,12 +7,12 @@
   import { offerNovelty } from '../../app/tripUx';
   import ActionButton from '../components/common/ActionButton.svelte';
   import AppHeader from '../components/common/AppHeader.svelte';
+  import PartySummary from '../components/common/paper/PartySummary.svelte';
   import PocketButton from '../components/pocket/PocketButton.svelte';
   import PocketSheet from '../components/pocket/PocketSheet.svelte';
   import { PocketController } from '../components/pocket/pocketController.svelte';
   import { pocketSourceFor } from '../components/pocket/pocketSource';
   import OfferCard from '../components/trip/OfferCard.svelte';
-  import TripStrip from '../components/trip/TripStrip.svelte';
   import { crestFor, DISTRICT_UI } from '../districts';
   import { settledTermLine } from '../districts/inkQuarter/terms';
 
@@ -116,7 +116,7 @@
         {/each}
       </div>
 
-      <TripStrip {trip} profile={game.profile} />
+      <PartySummary {trip} profile={game.profile} />
     </div>
 
     <footer>
