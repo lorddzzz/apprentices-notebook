@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
   import {
     APPRENTICE_IDS,
     APPRENTICES,
@@ -31,6 +32,7 @@
   import { editSocket, NO_TOOL, type ShelfTool, shelfSlots } from '../../app/study';
   import { toast } from '../../app/toasts.svelte';
   import { type BoardView, viewOfSpec } from '../../app/view';
+  import BeatCard from '../components/battle/BeatCard.svelte';
   import TrickBanner from '../components/battle/TrickBanner.svelte';
   import BattleBoard from '../components/board/BattleBoard.svelte';
   import { boardViewBox } from '../components/board/geometry';
@@ -73,7 +75,16 @@
 
   let sheetOpen = $state(false);
 
-  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'crests', 'art', 'districts', 'index'] as const;
+  const PARTS = ['glyphs', 'board', 'rooms', 'fx', 'tricks', 'popups', 'lattice', 'foundry', 'hall', 'drawing', 'tokens', 'crests', 'art', 'districts', 'index'] as const;
+  type BeatSample = NonNullable<ComponentProps<typeof BeatCard>['beat']>;
+  const BEAT_SAMPLES: { id: string; label: string; beat: BeatSample }[] = [
+    { id: 'burst', label: 'Burst', beat: { kind: 'burst', name: 'Ink burst', first: false } },
+    { id: 'compound', label: 'Compound', beat: { kind: 'compound', name: 'Scalding Steam', first: false } },
+    { id: 'first-burst', label: 'First burst', beat: { kind: 'burst', name: 'Tidal Surge of the Lower Seam', first: true } },
+    { id: 'first-compound', label: 'First compound', beat: { kind: 'compound', name: 'Oil Slick', first: true } },
+    { id: 'first', label: 'First time', beat: { kind: 'first', name: 'A new glyph', first: true } },
+  ];
+  let beatSample = $state<BeatSample | null>(BEAT_SAMPLES[0]?.beat ?? null);
   const districtRows = districtReviewRows();
   const extraRows = extraReviewRows();
   let fixtureRows = $state.raw<FixtureIndexRow[]>([]);
@@ -337,6 +348,33 @@
     <div class="boardbox" style:aspect-ratio={aspect(trickView.view)} data-testid="trick-board">
       <BattleBoard view={trickView.view} overlay={trickView.overlay} ontap={() => {}} />
     </div>
+  {:else if part === 'popups'}
+    <div class="row">
+      {#each BEAT_SAMPLES as b (b.id)}
+        <Button
+          label={b.label}
+          variant={b.beat === beatSample ? 'primary' : 'quiet'}
+          onclick={() => (beatSample = b.beat)}
+          testid={`beat-${b.id}`}
+        />
+      {/each}
+    </div>
+    <div class="row">
+      <Button label="Toast" variant="quiet" onclick={() => toast('A small toast')} testid="toast-info" />
+      <Button label="Warn toast" variant="quiet" onclick={() => toast('Aim away from the caster', 'warn')} testid="toast-warn" />
+      <Button
+        label="Long toast"
+        variant="quiet"
+        onclick={() => toast('This fight could not be resumed, so the party came home.', 'warn')}
+        testid="toast-long"
+      />
+    </div>
+    <div class="beatstage" data-testid="beat-stage">
+      <div class="boardbox" style:aspect-ratio={aspect(showcase)}>
+        <BattleBoard view={showcase} overlay={SHOWCASE_OVERLAY} ontap={() => {}} />
+      </div>
+      <BeatCard beat={beatSample} onspeedup={() => {}} onskip={() => {}} />
+    </div>
   {:else if part === 'lattice'}
     <LatticeEditor
       sessionKey={`gallery:${part}:${member}`}
@@ -556,6 +594,9 @@
   }
   .boardbox {
     margin: 0;
+  }
+  .beatstage {
+    position: relative;
   }
   h2 {
     margin: var(--space-3) 0 var(--space-2);
