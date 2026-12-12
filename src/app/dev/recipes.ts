@@ -252,6 +252,15 @@ export function mapFrontierProfile(): Profile {
   return { ...p, city: cityOf(p, ['seam'], ['canals', 'inkQuarter']) };
 }
 
+/** Five districts entered, one heard of but barred and the rest unheard: the map's lettering at a glance (T15c). */
+export function mapEnteredProfile(): Profile {
+  const p = threeSeats();
+  return {
+    ...p,
+    city: cityOf(p, ['seam', 'canals', 'bathhouses', 'foundry', 'inkQuarter'], ['bridges']),
+  };
+}
+
 /** The Marginalia fallen (the Seam's heart cleared) with floors open below: the stair and its floors. */
 export function lowerSeamProfile(): Profile {
   const p = threeSeats();

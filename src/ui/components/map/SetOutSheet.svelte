@@ -4,9 +4,11 @@
   import { compiledFor, describeSpell, type Profile, tripParty } from '$engine';
   import type { StartAt } from '$engine/districts/types';
   import { drawingsOf, weightBand } from '$engine/drawing';
-  import { TUNED_FOR, TUNED_LINE } from '../../../app/city';
+  import { mapNode, TUNED_FOR, TUNED_LINE } from '../../../app/city';
   import { startCheckpoint } from '../../../app/crossroads';
   import { DEPTH_WORDS } from '../../../app/drawing';
+import { href } from '../../../app/routes';
+import { DISTRICT_UI } from '../../districts';
   import { pageFacts } from '../../districts/inkedPage';
   import ActionButton from '../common/ActionButton.svelte';
   import ApprenticeToken from '../common/ApprenticeToken.svelte';
@@ -25,6 +27,13 @@
 
   let { open, district = null, page = null, profile, onclose, onsetout }: Props = $props();
   const place = $derived(district ? DISTRICTS[district].name : null);
+  // A district only heard of has no door to set out for: its sheet holds the owner's line, how the
+  // way is barred and the lock to try (T15b: these used to be written on the map).
+  const heard = $derived.by(() => {
+    const n = district ? mapNode(profile, district) : null;
+    return n?.state === 'heard' ? n : null;
+  });
+  const lockLabel = $derived(district ? (DISTRICT_UI[district]?.thresholdLabel ?? 'Try the lock') : 'Try the lock');
   const roomCount = $derived(district ? (DISTRICT_KIT[district]?.rooms?.length ?? null) : null);
   const drawing = $derived(district === 'inkedPage' && page !== null ? (drawingsOf(profile)[page] ?? null) : null);
 
@@ -61,7 +70,21 @@
   );
 </script>
 
-<Sheet {open} title="Set out?" {onclose} size="tall">
+<Sheet {open} title={heard ? heard.name : 'Set out?'} {onclose} size="tall">
+  {#if heard}
+    <section class="heard" data-testid="heard-sheet">
+      <blockquote class="quote" data-testid="district-line">&ldquo;{heard.line}&rdquo;</blockquote>
+      <p class="barred" data-testid="district-barred">{heard.barred}</p>
+      {#if heard.tryLock && district}
+        <a class="lock" href={href('threshold', { d: district })} data-testid={`try-lock-${district}`}>
+          {lockLabel}
+        </a>
+      {/if}
+    </section>
+    <div class="row">
+      <ActionButton kind="quiet" onclick={onclose} testid="not-yet">Not yet</ActionButton>
+    </div>
+  {:else}
   {#if place && !drawing}
     <p class="where" data-testid="setout-where">
       <strong>{place}</strong>{#if roomCount}<span>&ensp;·&ensp;{roomCount} rooms deep</span>{/if}
@@ -144,9 +167,42 @@
     <ActionButton kind="quiet" onclick={onclose} testid="not-yet">Not yet</ActionButton>
     <ActionButton disabled={carried.length === 0} onclick={() => onsetout(at)} testid="set-out">Set out</ActionButton>
   </div>
+  {/if}
 </Sheet>
 
 <style>
+  .heard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .quote {
+    margin: 0;
+    font-family: var(--font-hand-small);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink);
+  }
+  .barred {
+    margin: 0;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--space-2);
+    min-height: var(--tap);
+    white-space: nowrap;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+  }
   .hint {
     margin: 0 0 var(--space-2);
     font-size: 14px;

@@ -16,6 +16,8 @@ import { kitLabel } from './drawing';
 export const MAP_PAGE_HEIGHT = 1900;
 /** A node's caption is this wide (px); the layout check and the CSS share it. */
 export const MAP_CAPTION_WIDTH = 150;
+/** The selected district's lettering is up to this wide (px), kept on the page (T15a). */
+export const MAP_SELECTED_WIDTH = 340;
 
 /** One district as the sketch map draws it (design §1). Unheard districts have no node. */
 export interface MapNode {
@@ -240,9 +242,7 @@ export interface Box {
 }
 // A node's rough footprint: the mark plus the tallest caption its state draws.
 const MARK = 28;
-const OPEN_CAPTION = 70;
-const HEARD_CAPTION = 165;
-const LOCK_BUTTON = 48;
+const NAME_CAPTION = 44; // a small lettered name; the quote and the lock live in the Set out sheet
 const UNDER_SEAM = 260; // the margin link, stem, stair, five floor labels, a quiet line and the door
 const PAGE_ROW = 52; // one drawn page: its name, then depth, rule and heart (EN-7)
 const BLANK_ROW = 40; // the blank page and its line
@@ -272,10 +272,7 @@ export function nodeBox(
 ): Box {
   const cx = (n.x / 100) * pageWidth;
   const cy = (n.y / 100) * pageHeight;
-  const caption =
-    (n.state === 'open' ? OPEN_CAPTION : HEARD_CAPTION) +
-    (n.tryLock ? LOCK_BUTTON : 0) +
-    (n.id === 'seam' ? UNDER_SEAM + underExtra : 0);
+  const caption = NAME_CAPTION + (n.id === 'seam' ? UNDER_SEAM + underExtra : 0);
   const w = MAP_CAPTION_WIDTH;
   const top = cy - MARK / 2;
   switch (n.label) {

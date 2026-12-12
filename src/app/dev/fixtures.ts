@@ -42,6 +42,7 @@ import {
   lateProfile,
   lowerProfile,
   lowerSeamProfile,
+  mapEnteredProfile,
   mapFreshProfile,
   mapFrontierProfile,
   midProfile,
@@ -306,6 +307,7 @@ const HOME_FIXTURES: Record<HomeFixtureId, Fixture> = {
 export type MapFixtureId =
   | 'map-fresh'
   | 'map-frontier'
+  | 'map-entered'
   | 'map-lower-seam'
   | 'map-inked-pages'
   | 'setout-seam'
@@ -327,8 +329,15 @@ const MAP_FIXTURES: Record<MapFixtureId, Fixture> = {
     route: 'map',
     save: plain(mapFrontierProfile),
     expect: 'node-canals',
-    taps: ['node-inkQuarter'],
-    note: 'The Seam open, the canals and the Ink Quarter heard of but barred (the frontier).',
+    taps: ['heard-canals', 'heard-sheet'],
+    note: "The Seam open, the canals and the Ink Quarter heard of but barred (the frontier); the canals tapped: their sheet holds the owner's line and the lock.",
+  },
+  'map-entered': {
+    id: 'map-entered',
+    route: 'map',
+    save: plain(mapEnteredProfile),
+    expect: 'open-seam',
+    note: 'Five districts entered (small lettered names), one heard of (pale), the rest unnamed; the Seam selected.',
   },
   'map-lower-seam': {
     id: 'map-lower-seam',

@@ -77,6 +77,18 @@
   $effect(() => () => pocket.dispose());
   const pocketSource = $derived(pocketSourceFor(game.profile, null));
   let target = $state<DistrictId | null>(null);
+  // The district whose name is lettered large (T15a): the newest ink on arrival, else the Seam, then
+  // whichever the player picked last. It stays after the Set out sheet closes.
+  let picked = $state<DistrictId | null>(null);
+  const selected = $derived(
+    picked ?? [...freshOnArrival].find((id) => nodes.some((n) => n.id === id)) ?? (nodes.some((n) => n.id === 'seam') ? 'seam' : null),
+  );
+  // A neighbour on the selected district's tier lifts its small name clear of the wider lettering.
+  const selectedY = $derived(nodes.find((n) => n.id === selected)?.y);
+  function pick(id: DistrictId): void {
+    picked = id;
+    target = id;
+  }
   /** The drawn page Set out is open for (EN-7), when `target` is 'inkedPage'. */
   let pageSlot = $state<0 | 1 | 2 | null>(null);
   /** A district's own map sheet (the Seam's margin) that is open. */
@@ -156,7 +168,7 @@
             style:height="{c.height}%"
             tabindex="-1"
             aria-hidden="true"
-            onclick={() => (target = c.id)}
+            onclick={() => pick(c.id)}
           >
             <ArtImage id={c.art} fit="cover" />
           </button>
@@ -184,7 +196,9 @@
             <DistrictNode
               node={n}
               inked={inkedIds.has(n.id)}
-              onopen={() => (target = n.id)}
+              selected={selected === n.id}
+              lifted={selected !== n.id && n.y === selectedY}
+              onopen={() => pick(n.id)}
               onsheet={() => (sheetOf = n.id)}
               under={underSeamSlot}
             />
@@ -192,7 +206,9 @@
             <DistrictNode
               node={n}
               inked={inkedIds.has(n.id)}
-              onopen={() => (target = n.id)}
+              selected={selected === n.id}
+              lifted={selected !== n.id && n.y === selectedY}
+              onopen={() => pick(n.id)}
               onsheet={() => (sheetOf = n.id)}
             />
           {/if}
@@ -270,8 +286,10 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     clip-path: polygon(0 1%, 8% 0, 22% 1.2%, 40% 0, 61% 1%, 80% 0, 100% 1.4%, 99% 40%, 100% 70%, 98.5% 100%, 70% 99%, 45% 100%, 20% 98.8%, 0 100%, 1% 60%);
   }
+  /* A size container: the district lettering measures itself in the page's own width (`cqw`). */
   .layer {
     position: relative;
+    container-type: inline-size;
   }
   /* Base plate: the node layer's real width x 1900 px, whatever the width (stretched, not cropped). */
   .plate,
