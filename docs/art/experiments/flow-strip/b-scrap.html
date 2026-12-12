@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Handwritten scrap · Study rune flow</title>
+  <link rel="stylesheet" href="probe.css" />
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M3 12h15M14 7l5 5-5 5M3 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+    <symbol id="ink" viewBox="0 0 24 24"><path d="M12 3c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+    <symbol id="strike" viewBox="0 0 24 24"><path d="M12 3v10M7 8l5 5 5-5M5 17l-2 2M12 18v3M19 17l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+    <symbol id="fork" viewBox="0 0 24 24"><path d="M12 21v-8M12 13 5 5M12 13l7-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+    <symbol id="shove" viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+    <symbol id="guard" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></symbol>
+  </svg>
+  <main class="scrap">
+    <header>
+      <p>Study · Rune flow</p>
+      <h1>Handwritten scrap</h1>
+    </header>
+    <section class="short" aria-labelledby="short-title">
+      <h2 id="short-title">Three runes</h2>
+      <div class="lattice" aria-hidden="true">
+        <span class="socket"></span>
+        <span class="socket occupied"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bolt" /></svg></span>
+        <span class="socket occupied chosen"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ink" /></svg></span>
+        <span class="socket occupied"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#strike" /></svg></span>
+        <span class="socket"></span>
+      </div>
+      <div class="strip">
+        <div class="viewport">
+          <ol class="flow" aria-label="Effect order">
+          <li class="step"><span class="order" aria-hidden="true">1</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bolt" /></svg></span><span class="name">Bolt</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step chosen" aria-current="true"><span class="order" aria-hidden="true">2</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ink" /></svg></span><span class="name">Ink</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step"><span class="order" aria-hidden="true">3</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#strike" /></svg></span><span class="name">Strike</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="drawer" aria-hidden="true">Runes</div>
+
+    </section>
+    <section class="long" aria-labelledby="long-title">
+      <h2 id="long-title">Six runes · one branch</h2>
+      <div class="lattice" aria-hidden="true">
+        <span class="socket"></span>
+        <span class="socket occupied"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bolt" /></svg></span>
+        <span class="socket occupied chosen"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ink" /></svg></span>
+        <span class="socket occupied"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#fork" /></svg></span>
+        <span class="socket"></span>
+      </div>
+      <div class="strip">
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Focus lets keyboard users scroll the overflowing chain. -->
+        <section class="viewport" tabindex="0" aria-labelledby="long-title" aria-describedby="scroll-hint">
+          <ol class="flow" aria-label="Effect order. Fork splits left to Strike then Shove, and right to Guard.">
+          <li class="step"><span class="order" aria-hidden="true">1</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bolt" /></svg></span><span class="name">Bolt</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step chosen" aria-current="true"><span class="order" aria-hidden="true">2</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ink" /></svg></span><span class="name">Ink</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step"><span class="order" aria-hidden="true">3</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#fork" /></svg></span><span class="name">Fork</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><svg class="fork-line" viewBox="0 0 66 47" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v22q0 17 17 17h47M58 35l6 4-6 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step"><span class="order" aria-hidden="true">4</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#strike" /></svg></span><span class="name">Strike</span><svg class="next" viewBox="0 0 32 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 8q9-3 21 0M21 4l5 4-6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></li>
+          <li class="step"><span class="order" aria-hidden="true">5</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#shove" /></svg></span><span class="name">Shove</span></li>
+          <li class="step branch"><span class="order" aria-hidden="true">6</span><span class="mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#guard" /></svg></span><span class="name">Guard</span></li>
+          </ol>
+        </section>
+      </div>
+      <div class="drawer" aria-hidden="true">Runes</div>
+      <p class="scroll-hint" id="scroll-hint">Swipe the strip to follow both paths →</p>
+    </section>
+  </main>
+</body>
+</html>
