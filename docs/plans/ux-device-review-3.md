@@ -21,6 +21,43 @@ Statuses come from reading the fix commits (be2a784, 871ee8e, b08a754, 788550c, 
 
 **Counts:** 16 fixed · 7 partly or verify · 1 simple decision · 3 design round · 6 art pass · 1 note.
 
+## Design round results (2026-12-12)
+
+Decisions made with the player. Fine details are left to each task. One feedback item can produce several tasks.
+
+### Tasks (code and layout)
+
+| Task | From | What | Notes |
+|---|---|---|---|
+| T19a | #19 | Move the battle message line up, directly under the header rule | |
+| T19b | #19 | Paint any spare height above or below the board with the room's scene, so no gap shows | Combination of move-up and paint |
+| T19c | #19 | Message line becomes two lines tall (room for hints and warnings) | Restyle follows the fight art pass |
+| T7 | #7 | Redesign the rune flow strip (Bolt → Ink → Strike) as a proper art element, not a revert | Must show order of effect and which rune is selected. Own art brief; start with Codex probes |
+| T15a | #15 | Trip map: selected district's detail as ink lettering on the map, soft paper stain or halo behind the letters only, no box | Mock up first. Replaces the boxed card |
+| T15b | #15 | Selected district shows name plus one line; the quote and "Try the lock" move to the Set out sheet | |
+| T15c | #15 | Entered districts keep small lettered names on the map; undiscovered stay pale and unnamed | |
+| T21 | #25, #21 | Drop the corner tags (the "//" and square marks) on field states. Timers and hits-left stay as clear numbers or pips | The state art must read on sight |
+| T34 | #34 | Re-check the dead-letter office on device. It is the Ink Quarter threshold room, so the district-art fix should apply; confirm the party shows as figures | Pieces (letters, desks) are in B5 |
+| T-probe | #7, #15 | Codex subagent makes 2-3 quick looks each for map lettering and the flow strip, saved under `docs/art/experiments/` | Not started |
+
+### Art briefs (high level only; detail when each is worked on)
+
+Order of work: B1, then B2, then B3 and B4, then B5, with B6 alongside Study (B2).
+
+| Brief | From | Direction |
+|---|---|---|
+| B1 Notebook page kit | #18, #26, #32 | One shared treatment for the Set out sheet, loot party summary and ledger: page texture, table rows, section headers, dividers, stamps. Party people shown as small portrait chips cropped from the existing figure art, with HP and charge as drawn gauges. No new characters. No favourite screen; build the kit once |
+| B2 Study flow strip | #7 | The redesigned flow strip (see T7) plus Study polish that rides with it |
+| B3 Field states | #21 | Try to improve the current approach (tinted tile plus icon) first. If it is not clearly better, fall back to states painted onto the floor (oil as a glossy puddle, ink as a blot, plate set into the floor). Same state art in every district, tinted per district and blended into the floor. No per-district sets |
+| B4 Imp | #28 | Re-make only the imp for silhouette and contrast. The player reviews the other foes during a later general art review, in several iterations |
+| B5 Puzzle boards | #33, #34 | The Bench and the Ink Quarter threshold room reuse the fight board's painted tiles, figures and floor art, plus a small set of new pieces (letters, desks, subject tokens, rune swatches). Party members appear as their figure art |
+| B6 Study backdrop | #10, #11 | One painted desk or wall backdrop behind all Study panels, so the gaps between panels and the area under the city card read as objects on a desk, not dark leftovers |
+
+### Still open
+
+- #3, #14, #24, #30 (scope check of every pop-up and toast), #34: need a device check before anything else.
+- The cut-off items in the notices (purple sliver, "+" tab, "Ink 1" tile, ledger quote card): not yet decided; check on device.
+
 ## Issues
 
 | # | Area | Issue | Priority (proposed) | Links to review 2 | Image | Status | Note |
@@ -31,34 +68,34 @@ Statuses come from reading the fix commits (be2a784, 871ee8e, b08a754, 788550c, 
 | 4 | Study · Fit / Edit scale | The two buttons are too large and hide a big part of the board. They use words where symbols would do. | P1 | #1 | 1 | ✅ Fixed | Fit and scale are now drawn marks, not words (be2a784). |
 | 5 | Lattice board | The grid stops well short of the panel on all four edges, so the board looks cut inside its container. | P1 | #3 | 1 | ✅ Fixed | Grid runs to the page edges with a soft fade (be2a784). |
 | 6 | Lattice board | Every move triggers a fit-the-whole-grid step. Happens every time; the player finds it unnecessary. | P1 | New | 1 | ✅ Fixed | Drag no longer snaps back (be2a784). Confirm per-move Fit is gone. |
-| 7 | Rune flow strip (Bolt → Ink → Strike) | Regression from today: changed about two sessions ago. The new version is too plain; the previous one matched the remaining art better. | P1 | New | 1 | 🧭 Needs design round | Not touched. Decide: revert to the previous flow strip, or restyle the new one to the art. |
+| 7 | Rune flow strip (Bolt → Ink → Strike) | Regression from today: changed about two sessions ago. The new version is too plain; the previous one matched the remaining art better. | P1 | New | 1 | 🧭 Decided → task T7 | Not touched. Decide: revert to the previous flow strip, or restyle the new one to the art. |
 | 8 | Runes header | The "Runes" title tab looks visually out of place, like a leftover from the old plain design. | P1 | New | 1 | ✅ Fixed | Drawer tabs wear the seat plate (871ee8e). |
 | 9 | Rune tiles | A plain paper strip shows at the top and bottom of every tile. The custom texture covers the middle. | P1 | New | 1 | ✅ Fixed | Rune tiles lose the flat paper strips (871ee8e). |
-| 10 | Section gaps | Dark gaps between the Study panel, flow strip, Runes panel and city card make the screen feel less like one whole. | P2 | New | 1 | 🟡 Partly fixed | Seams tightened; verify on device that the dark gaps read as one whole. |
-| 11 | Bottom of screen | Too much empty space at the bottom: the dark area below the city card and the brown band above it. | P1 | New | 1 | 🟡 Partly fixed | Bottom band slimmed; the empty dark area under the city card was not addressed. Verify. |
+| 10 | Section gaps | Dark gaps between the Study panel, flow strip, Runes panel and city card make the screen feel less like one whole. | P2 | New | 1 | 🟡 Partly fixed; decided → brief B6 | Seams tightened; verify on device that the dark gaps read as one whole. |
+| 11 | Bottom of screen | Too much empty space at the bottom: the dark area below the city card and the brown band above it. | P1 | New | 1 | 🟡 Partly fixed; decided → brief B6 | Bottom band slimmed; the empty dark area under the city card was not addressed. Verify. |
 | 12 | Seat tabs · selection line | Blue for the first seat, red for the second. Low priority; reference only. | Note | #5 | 1 | 📝 Note only | Reference; no action. |
 | 13 | Lattice board · Fit | With Joost selected, the board entered fit mode and the empty grid cells disappeared: only the placed runes (a vertical column) remain. The player does not like this. | P1 | New | 3 | ✅ Fixed | Fit keeps empty sockets (be2a784). |
 | 14 | Lattice board · bottom edge | A thin brown strip sits at the bottom of the board, below the parchment. It should be the board's bottom edge but is not in the right position. | P1 | New | 3 | 🟡 Fixed, verify | Board edge moved onto the box (871ee8e). Confirm the brown strip is gone. |
-| 15 | Trip map · district labels | The detail for a selected district (here The Seam) appears as a boxed card over the middle of the map. The player finds it less immersive than the earlier version, where text was written on the map. Wanted: close to that earlier look, with readability improvements. Several options to try before deciding. | P1 | #10 (conflicting direction) | 4 | 🧭 Needs design round | Not touched. Player wants on-map writing with better readability; try several options first (mockups). |
+| 15 | Trip map · district labels | The detail for a selected district (here The Seam) appears as a boxed card over the middle of the map. The player finds it less immersive than the earlier version, where text was written on the map. Wanted: close to that earlier look, with readability improvements. Several options to try before deciding. | P1 | #10 (conflicting direction) | 4 | 🧭 Decided → task T15 | Not touched. Player wants on-map writing with better readability; try several options first (mockups). |
 | 16 | Trip map · entering areas | Tapping the area's picture does nothing. The area responds only through its title, which is not obvious. The player found it by trial. | P1 (proposed; was P0 before the answer) | New | 4 | ✅ Fixed | A district's picture and mark now open it (b08a754). |
 | 17 | Trip map · bottom edge | A cream band sits below the map, above the dark area. | P1 | #10 (cream band under the map, still present) | 4 | ✅ Fixed | Parchment band under the map removed (b08a754). |
-| 18 | Set out sheet | The whole "Set out?" sheet (The Seam, party cards, route lines, Not yet / Set out) uses the old plain design. Can be improved in many ways: textured background, images for the people brought, fonts, etc. Not visually broken. | P2 | New | 5 | 🎨 Needs art pass | Not touched. Textured background, party portraits, fonts. Not broken (P2). |
-| 19 | Fight · board top | An empty band sits between the header rule and the battle message line. | P2 | New | 6 | ⚪ Simple decision | Not touched. Remove or fill the empty band? Propose: remove it (P2). |
+| 18 | Set out sheet | The whole "Set out?" sheet (The Seam, party cards, route lines, Not yet / Set out) uses the old plain design. Can be improved in many ways: textured background, images for the people brought, fonts, etc. Not visually broken. | P2 | New | 5 | 🎨 Decided → brief B1 | Not touched. Textured background, party portraits, fonts. Not broken (P2). |
+| 19 | Fight · board top | An empty band sits between the header rule and the battle message line. | P2 | New | 6 | ⚪ Decided → task T19 | Not touched. Remove or fill the empty band? Propose: remove it (P2). |
 | 20 | Fight · rats | The rats look like they float: the black ring under each rat makes it look raised off the ground. | P1 | New | 6 | ✅ Fixed | Foes stand on a soft contact shadow, no dark ring (47d9280). |
-| 21 | Fight · field states | Oil, ink and plate states do not feel part of the environment. Oil is the weakest. | P1 | New | 6 | 🎨 Needs art pass | Not touched. Oil, ink and plate states need to sit in the environment; oil is weakest. |
+| 21 | Fight · field states | Oil, ink and plate states do not feel part of the environment. Oil is the weakest. | P1 | New | 6 | 🎨 Decided → brief B3 | Not touched. Oil, ink and plate states need to sit in the environment; oil is weakest. |
 | 22 | Fight · black health pips | The black health pips are first too big, then unclear, especially when they wrap to two lines. Seen on Joost. | P1 | New | 6 | ✅ Fixed | One slim HP row up to 8, a number beyond (47d9280). Check Joost on device. |
 | 23 | Fight · cast arrows | Cast arrows are barely visible (e.g. the blue chevrons at D1 and B2). | P1 | New | 6 | ✅ Fixed | Larger arrows with dark and light under-stroke (47d9280). |
 | 24 | Fight · room background | A room background or environment image seems to exist, but is only visible at the edges of the board. | P1 | New | 6 | 🟡 Fixed, verify | Floors 80% opaque so the room shows (47d9280). Confirm it reads on device. |
-| 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 | 🧭 Needs design round | Not touched. Corner tags are too vague; decide what they should convey (icons, legend, or drop). |
-| 26 | Loot · party summary | The circled character part of the "A find" screen (CLEARED 1/4 · 0 FINDS, Pell and Joost with their HP and charge rows) is too plain. | P2 | New | 7 | 🎨 Needs art pass | Not touched. Party summary on the loot screen (P2). |
+| 25 | Fight · state corner tags | The corner tags on states (e.g. the "//" and square marks) are too vague. | P1 | New | 6 | 🧭 Decided → task T21 (tags dropped) | Not touched. Corner tags are too vague; decide what they should convey (icons, legend, or drop). |
+| 26 | Loot · party summary | The circled character part of the "A find" screen (CLEARED 1/4 · 0 FINDS, Pell and Joost with their HP and charge rows) is too plain. | P2 | New | 7 | 🎨 Decided → brief B1 | Not touched. Party summary on the loot screen (P2). |
 | 27 | Fight · board grid | Some tiles are separated by a line and others are not. The player cannot tell why. | P1 | New | 8 | ✅ Fixed | One hairline outlines every real tile (47d9280). |
-| 28 | Fight · imp | The imp is hard to read. It is distinguishable, but only just. | P2 | New | 8 | 🎨 Needs art pass | Not touched. Imp silhouette and contrast (P2). |
+| 28 | Fight · imp | The imp is hard to read. It is distinguishable, but only just. | P2 | New | 8 | 🎨 Decided → brief B4 | Not touched. Imp silhouette and contrast (P2). |
 | 29 | Fight · enemies | Enemies have a black vertical line on their right side. The player cannot tell what it means. It is not health: enemy health is the squares below the figure. | P1 | New | 8 | ✅ Fixed | The side bar is removed (47d9280). Meaning question is moot. |
 | 30 | Fight · announcement pop-ups | In many pop-ups that announce something happened (here "FIRST TIME · Cashing In"), the blast image overlaps the text. | P1 | New | 9 | 🟡 Partly fixed | First-time flare moved to the flourish row. The scope check of every pop-up and toast is still open. |
 | 31 | Fight · announcement pop-ups | Announcements disappear too fast. The player never manages to read them fully. | P1 | New | 9 | ✅ Fixed | Beat cards hold 1.5 s (2.6 s first time); toasts 4 s plus 60 ms a character past 40. Tune by playing. |
-| 32 | Home from the Seam · ledger | The ledger table (Spell, Casts, Damage, Kills) is too plain. | P2 | New | 10 | 🎨 Needs art pass | Not touched. Ledger table (P2). |
-| 33 | The Bench · board and pieces | The board and the pieces (grid, subject tokens, rune swatches) look like the old design. | P2 | New | 11 | 🎨 Needs art pass | Not touched. Bench board, tokens, swatches (P2). |
-| 34 | Dead-letter office · party and objects | The party characters (Joost, Pell) have no character images on this board; they show only as plain tokens. The letter and desk objects (e.g. the 12/12 letter token, the desks) look like the old design. | P1 | New | 12 | 🟡 Partly fixed | Threshold fights wear district art (5dffa4c). The dead-letter office board, character images and desk objects were not checked. Clarify whether this screen is the threshold room. |
+| 32 | Home from the Seam · ledger | The ledger table (Spell, Casts, Damage, Kills) is too plain. | P2 | New | 10 | 🎨 Decided → brief B1 | Not touched. Ledger table (P2). |
+| 33 | The Bench · board and pieces | The board and the pieces (grid, subject tokens, rune swatches) look like the old design. | P2 | New | 11 | 🎨 Decided → brief B5 | Not touched. Bench board, tokens, swatches (P2). |
+| 34 | Dead-letter office · party and objects | The party characters (Joost, Pell) have no character images on this board; they show only as plain tokens. The letter and desk objects (e.g. the 12/12 letter token, the desks) look like the old design. | P1 | New | 12 | 🟡 Partly fixed; decided → brief B5 + check | Threshold fights wear district art (5dffa4c). The dead-letter office board, character images and desk objects were not checked. Clarify whether this screen is the threshold room. |
 
 **Notices, image 10 (not prioritised):**
 - ❓ The quote card above "The ledger" starts cut off at the top ("sender, lies in the attic."). Could be scroll position; to confirm.
