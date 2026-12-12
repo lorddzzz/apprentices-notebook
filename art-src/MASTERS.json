@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -514,8 +514,8 @@
       "file": "foes/seam/familiar.master.png",
       "width": 1070,
       "height": 1470,
-      "bytes": 782415,
-      "sha256": "d1ad01387ecbcc38a2b23bcf97cf91a9d0c6100ae3352c564ad37f77bf530003",
+      "bytes": 884564,
+      "sha256": "a7958e82011bff780f4bcf5ca6447db750f9603418fa03d3b9875a70ce8f920e",
       "archiveKey": "r2:apprentices-notebook-art/foes/seam/familiar.master.png"
     },
     {
