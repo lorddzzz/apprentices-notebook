@@ -10,7 +10,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 1. Wave 1 code merged (P1, P2, P3; fast gate green). Next: A1 audit, P5 (unblocked), P6 (unblocked), P4b after P4a. Wave 3: P8 after P5. Close.
 
 ## Running or partial
-- Running P5 · 4cb44e574b49 · codex astra-6.3 medium · pack/p5-field-states
+- Running P8 · 4410b46b9d4b · codex astra-6.3 medium · pack/p8-puzzle-boards @ dbd25f93
 - Running P6 · 40836569e118 · codex astra-6.3 medium · pack/p6-study-backdrop
 - Running A1 · b2d489545176 · sonnet high · pack/a1-audit
 - Running P4b · 8d1bc318e565 · sonnet high · pack/p4b-setout-kit @ 2ae6a17e
