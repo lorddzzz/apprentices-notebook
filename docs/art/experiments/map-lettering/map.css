@@ -1,0 +1,215 @@
+@import "./fonts.css";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #2e2420;
+  color: #2b2118;
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+.phone {
+  position: relative;
+  width: min(100%, 375px);
+  height: 812px;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.masthead {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  background: #1f2a3a;
+  color: #f1e6cc;
+  border-bottom: 1px solid #41464d;
+  font-size: 20px;
+}
+
+.map {
+  --halo: #f1e6cc;
+  position: absolute;
+  inset: 56px 16px 16px;
+  background: #e6c392;
+  clip-path: polygon(
+    1% 0,
+    100% 0,
+    99.5% 40%,
+    100% 68%,
+    98.5% 100%,
+    70% 97.4%,
+    45% 100%,
+    20% 97%,
+    0 100%,
+    1% 53%
+  );
+  overflow: hidden;
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1900px;
+}
+
+.patch {
+  position: absolute;
+  display: block;
+}
+
+.seam {
+  left: 38.2667%;
+  top: 1312px;
+  width: 23.4667%;
+  height: 112px;
+}
+
+.lampwater {
+  left: 12.2667%;
+  top: 1274px;
+  width: 25.6%;
+  height: 112px;
+}
+
+.routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.entered {
+  position: absolute;
+  top: 224px;
+  left: 25.0667%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: #4a3426;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow:
+    0 0 2px var(--halo),
+    0 0 5px var(--halo);
+}
+
+.selected {
+  position: absolute;
+  inset: 246px 0 auto;
+  text-align: center;
+}
+
+.selected h1,
+.tagline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.selected h1 {
+  top: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+.tagline {
+  top: 37px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.variant-a .selected {
+  text-shadow:
+    0 0 1px var(--halo),
+    0 0 2px var(--halo),
+    0 0 4px var(--halo),
+    0 0 7px var(--halo),
+    0 0 10px var(--halo);
+}
+
+.variant-b h1 {
+  font-family: "Pinyon Script", "EB Garamond", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.variant-b .tagline,
+.variant-c .tagline {
+  font-style: italic;
+}
+
+.variant-b h1,
+.variant-b .tagline {
+  isolation: isolate;
+}
+
+.variant-b h1::before,
+.variant-b .tagline::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4px -24px;
+  background: radial-gradient(ellipse at 50% 52%, #f1e6cced 28%, #f1e6ccc4 51%, #f1e6cc00 73%);
+  filter: blur(3px);
+}
+
+.variant-b h1::before {
+  transform: rotate(-4deg);
+}
+
+.variant-b .tagline::before {
+  inset: -7px -33px;
+  transform: rotate(0.9deg);
+}
+
+.variant-b :target h1::before,
+.variant-b :target .tagline::before {
+  inset: -8px -22px;
+  background: url("paper-stain.png") center / 100% 100% no-repeat;
+  filter: none;
+  opacity: 0.9;
+}
+
+.variant-b :target .tagline::before {
+  inset: -8px -34px;
+}
+
+.variant-c .selected {
+  text-shadow:
+    0 0 2px var(--halo),
+    0 0 4px var(--halo),
+    0 0 8px var(--halo);
+}
+
+.variant-c h1 {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.07em;
+}
+
+.variant-c h1::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: calc(50% - 50px);
+  width: 100px;
+  height: 7px;
+  background: #614332;
+  clip-path: path("M 0 5 Q 29 -1 80 2 L 100 4 Q 35 2 3 7 Z");
+}
+
+.variant-c .tagline {
+  top: 43px;
+}
+
+.base-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
