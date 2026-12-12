@@ -16,13 +16,24 @@
 
   let { tile, at, board, kit }: Props = $props();
 
+  // P5 review links use ?field=B before the fixture hash. A remains the default.
+  const painted = import.meta.env.DEV && typeof location !== 'undefined' &&
+    new URLSearchParams(location.search).get('field') === 'B';
+  const tintId = $props.id();
   const owner = $derived(kit?.district);
   const material = $derived(materialOf(tile));
+  // Break up straight runs of oil without turning the key light away from the top left.
+  const tilt = $derived(material === 'slick' ? ((at.x + at.y) % 3 - 1) * 16 : 0);
   const floorArt = $derived(floorArtAt(owner, at, board));
+  const fieldArt = $derived(
+    material === 'slick' || material === 'blot' || material === 'plate'
+      ? firstArt([`tiles/shared/${material}-floor`])
+      : null,
+  );
   // A material with its own art replaces the vector body; the pips and timers stay vector. The
   // corner stamps are gone (T21): the art says what a tile is, the numbers say how long it lasts.
   const bodyArt = $derived(
-    material === 'floor' ? null : firstArt(fightArtIds(owner, { kind: 'tile', material })),
+    fieldArt || material === 'floor' ? null : firstArt(fightArtIds(owner, { kind: 'tile', material })),
   );
   // With a scene behind the grid the vector floor lets it show through.
   const floorOpacity = $derived(owner ? 0.62 : 1);
@@ -40,7 +51,7 @@
   const BLOT =
     'M28 54C25 36 42 24 56 29C72 23 82 40 75 55C84 68 68 80 54 73C42 82 24 71 28 54Z';
   // Clouds, brand clouds, grease fog and banks are drawn over the units by SteamLayer.
-  const LINGERING = ['fire', 'stain', 'pool', 'skidPlate', 'kettle', 'wall'];
+  const LINGERING = ['plate', 'fire', 'stain', 'pool', 'skidPlate', 'kettle', 'wall'];
   // Plates, skid plates, kettles and walls wear: pips for the hits left, a crack on a damaged wall.
   const pips = $derived(tile.state && PLATE_LIKE.has(tile.state) ? tile.hits : 0);
   const worn = $derived(tile.state === 'wall' && tile.hits > 0 && tile.hits < maxHits('wall'));
@@ -62,11 +73,39 @@
   {:else}
     <rect width="100" height="100" fill={floorFill} fill-opacity={floorOpacity} />
   {/if}
-  {#if bodyArt}
+  {#if fieldArt}
+    <g data-art={material} data-field={painted ? 'B' : 'A'}>
+      {#if painted}
+        <!-- Tint only the painted pixels. The stone grain shows through the wash. -->
+        <filter id={tintId} color-interpolation-filters="sRGB">
+          <feFlood flood-color={material === 'blot' ? '#091130' : 'var(--district-mid, #55625e)'}
+            flood-opacity={material === 'blot' ? 0.35 : 0.12} />
+          <feComposite in2="SourceGraphic" operator="atop" />
+          {#if material === 'blot'}
+            <feDropShadow dx="-1" dy="-1" stdDeviation="3" flood-color="var(--district-light, #bc9273)" flood-opacity="0.65" />
+          {/if}
+        </filter>
+        <image href={fieldArt.url} width="100" height="100" filter="url(#{tintId})"
+          transform={tilt ? `rotate(${tilt} 50 50)` : undefined}
+          opacity={material === 'slick' ? 0.92 : 0.97} />
+      {:else}
+        <rect x="1" y="1" width="98" height="98"
+          fill={material === 'slick' ? '#e6a533' : material === 'blot' ? '#5176bf' : 'var(--m-brass)'}
+          opacity="0.3" />
+        {#if material === 'slick'}
+          <path d="M50 15C45 32 27 43 27 60a23 23 0 0 0 46 0C73 43 55 32 50 15Z"
+            fill="#e6a533" stroke="#593710" stroke-width="4" />
+          <path d="M46 40Q31 56 39 66" fill="none" stroke="#fff0b8" stroke-width="6" stroke-linecap="round" />
+        {:else}
+          <image href={fieldArt.url} x="10" y="10" width="80" height="80" />
+        {/if}
+      {/if}
+    </g>
+  {:else if bodyArt}
     <image href={bodyArt.url} width="100" height="100" data-art={material} />
   {/if}
 
-  {#if !bodyArt}
+  {#if !bodyArt && !fieldArt}
 
   {#if tile.water}
     <rect x="1" y="1" width="98" height="98" fill="var(--shield)" opacity="0.3" data-state="water" />
@@ -232,7 +271,7 @@
   {/if}
 
   {#if pips > 0}
-    <g data-trait="hits" fill="var(--ink)" stroke="var(--parchment)" stroke-width="2.5">
+    <g data-trait="hits" fill="var(--ink)" stroke="var(--parchment)" stroke-width="3.5">
       {#each { length: pips } as _, i (i)}
         <circle cx={14 + i * 14} cy="14" r="5.5" />
       {/each}
@@ -240,7 +279,7 @@
   {/if}
 
   {#if timed > 0}
-    <text x="91" y="95" text-anchor="end" font-size="22" font-weight="bold" fill="var(--ink)" stroke="var(--parchment)" stroke-width="4" paint-order="stroke" font-family="var(--mono)">{timed}</text>
+    <text x="91" y="95" text-anchor="end" font-size="27" font-weight="bold" fill="var(--ink)" stroke="var(--parchment)" stroke-width="5" paint-order="stroke" font-family="var(--mono)">{timed}</text>
   {/if}
 </g>
 

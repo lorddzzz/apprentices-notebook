@@ -193,3 +193,19 @@ test.each([null, 2])(
     expect(log).toContain(`<li>${readout.text}</li>`);
   },
 );
+
+test.each([
+  ['fight-states', 'seam', 3],
+  ['fight-states-lampwater', 'canals', 6],
+] as const)('%s shows the same three materials on clear ground', async (name, district, row) => {
+  const view = await openFixture(name);
+  expect(game.save.trip?.district).toBe(district);
+  const { tiles, width, units } = session().state;
+  const start = row * width + 1;
+  const run = tiles.slice(start, start + 3);
+  expect(run.map((tile) => tile.state?.id)).toEqual(['plate', 'blot', 'slick']);
+  expect(units.some(({ pos }) => pos.y === row && pos.x >= 1 && pos.x <= 3)).toBe(false);
+  const { battle } = view();
+  expect(battle).toContain('data-trait="hits"');
+  expect(battle).toMatch(/font-weight="bold"[^>]*>3<\/text>/);
+});

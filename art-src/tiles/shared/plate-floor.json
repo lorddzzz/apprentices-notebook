@@ -1,0 +1,50 @@
+{
+  "id": "tiles/shared/plate-floor",
+  "screen": "fight",
+  "district": "shared",
+  "subject": "plate-floor",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [128, 128],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/shared/plate-floor.master.png",
+    "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "19663da8720e766243ee41cb9c76feef7b6bd83709122b7e030dfe31f3bfc9c7",
+      "168570e16c91043219acc10af2d512d5bdec7fa9c31569ee1ed822d1f663ae3d"
+    ]
+  },
+  "crop": "Centred square cover crop.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#253235", "#55625E", "#BC9273", "#1F2A3A", "#B5882E"],
+  "model": "unexposed",
+  "prompt": "Single transparent game floor decal. A perfectly square, axis-aligned, flush inset aged brass floor pressure plate #B5882E, four stout flush corner rivets, thin dark recessed seam around edge, narrow worn bevel catching gold, plain brushed face with a few scratches. No thickness or perspective. No stone surround. Strict orthographic overhead square, largest native resolution. Fill 88% of width, centered with clear padding. Match paint finish of attached approved anchors, first is material reference, second finish, last palette. Shared for wet stone in Seam #253235 #55625E #BC9273 and city #1F2A3A. Strong silhouette at 24px greyscale. Transparent RGBA outside material, no ground, no shadow, no pips. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": [
+    "art-src/anchors/seam/plate.approved.webp",
+    "art-src/anchors/seam/slick.approved.webp",
+    "docs/art/style-sheet.md#3.1,3.4"
+  ],
+  "generationId": "56248b85-79dd-40cd-a1da-e8b79f39ba67",
+  "seed": null,
+  "date": "2026-12-12",
+  "pack": "p5",
+  "slice": null,
+  "bbox": null,
+  "layerId": "plate",
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
+      "size": [1254, 1254]
+    },
+    "notes": ["defringed 6272 partial-alpha pixels"]
+  }
+}

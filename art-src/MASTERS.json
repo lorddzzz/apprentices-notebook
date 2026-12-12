@@ -2085,6 +2085,30 @@
       "bytes": 1728075,
       "sha256": "e28c620410cd6d5bfc1f6714ed1a26c005a175c9490ace61291b969fdaab4a31",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/shared/ledger-leaf.master.png"
+    },
+    {
+      "file": "tiles/shared/slick-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1065943,
+      "sha256": "78b48d7bee31cb2a1ec4413c24adf7de808214c71efa5976fddba759e93266ee",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/slick-floor.master.png"
+    },
+    {
+      "file": "tiles/shared/blot-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1196710,
+      "sha256": "95830019b23c96615a7ab33e3c4910efb6e83cc8b90e89fdafd716f004696a09",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/blot-floor.master.png"
+    },
+    {
+      "file": "tiles/shared/plate-floor.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1596114,
+      "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/plate-floor.master.png"
     }
   ]
 }
