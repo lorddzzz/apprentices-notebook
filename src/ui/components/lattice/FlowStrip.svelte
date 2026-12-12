@@ -111,6 +111,7 @@
 >
   <span class="plate" aria-hidden="true"></span>
   <!-- Tap opens the page's spell list; the Read button beside it is the keyboard route. -->
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex : a scrollable strip must take focus to scroll by keyboard; Read is the keyboard route to the list -->
   <!-- biome-ignore lint/a11y/useKeyWithClickEvents: the button next to the strip is the keyboard path to the same list. -->
   <section
     class="viewport"

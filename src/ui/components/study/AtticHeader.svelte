@@ -52,7 +52,7 @@
   }
 </script>
 
-<div class="attic" class:doorway class:pocketed={doorway && onpocket} data-testid={doorway ? 'field-header' : 'study-header'}>
+<div class="attic" class:doorway class:noted={!doorway && !!note} class:pocketed={doorway && onpocket} data-testid={doorway ? 'field-header' : 'study-header'}>
   <HomeStrip strip={STRIP} title={doorway ? 'A quiet doorway' : 'The Study'} variant="study" {menu}>
     {#snippet right()}
       <div class="objects">
@@ -134,8 +134,9 @@
   .attic.doorway {
     --note-w: 250px;
   }
-  /* The doorway's rule takes two lines of paper, so the title rides up to clear it. */
-  .attic.doorway :global(.title) {
+  /* The doorway's rule (or the Study's note, when it wraps to two lines at 375 px) takes two lines of paper, so the title rides up to clear it. */
+  .attic.doorway :global(.title),
+  .attic.noted :global(.title) {
     transform: translateY(-14px);
   }
   /* The notebook icon takes the room the note had: the note is narrower beside it. */
