@@ -2,8 +2,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render } from 'svelte/server';
 import { describe, expect, test } from 'vitest';
+import type { DistrictId } from '$data';
 import { newProfile, openAll, type Profile } from '$engine';
 import { type MapNode, mapNode, mapNodes, nodeTag } from '../../src/app/city';
+import { mapEnteredProfile } from '../../src/app/dev/recipes';
+import { frontierMarks } from '../../src/app/tripUx';
 import DistrictNode from '../../src/ui/components/map/DistrictNode.svelte';
 import SetOutSheet from '../../src/ui/components/map/SetOutSheet.svelte';
 
@@ -106,7 +109,7 @@ const heardProfile: Profile = {
   ...newProfile(),
   city: { ...newProfile().city, heard: ['seam', 'canals'], open: ['seam'] },
 };
-const sheet = (profile: Profile, district: string): string =>
+const sheet = (profile: Profile, district: DistrictId): string =>
   render(SetOutSheet, {
     props: { open: true, district, profile, onclose: () => {}, onsetout: () => {} },
   }).body;
@@ -147,5 +150,44 @@ describe('the quote and the lock leave the map (T15b)', () => {
     expect(out).toContain('data-testid="set-out"');
     expect(out).not.toContain('heard-sheet');
     expect(out).not.toContain('try-lock');
+  });
+});
+
+describe('entered, heard-of and unseen districts (T15c)', () => {
+  const entered = mapNodes(mapEnteredProfile());
+  const byState = (state: string) => entered.filter((n) => n.state === state);
+
+  test('entered districts keep a small lettered name and nothing else', () => {
+    const open = byState('open');
+    expect(open.length).toBeGreaterThanOrEqual(4);
+    for (const n of open) {
+      const out = html(n);
+      expect(out, n.id).toContain(n.name);
+      expect(out, n.id).toContain('data-selected="false"');
+      expect(out, n.id).not.toContain('class="tag');
+      expect(out, n.id).not.toContain(nodeTag(n));
+    }
+    expect(declsFor('.name')).toMatch(/font-size:\s*15px/);
+  });
+
+  test('a heard-of district is the same small name in paler, slanted ink', () => {
+    const heard = byState('heard');
+    expect(heard.map((n) => n.id)).toEqual(['bridges']);
+    expect(declsFor('.heard .name')).toMatch(/color:\s*var\(--ink-soft\)/);
+    expect(declsFor('.heard .name')).toMatch(/font-style:\s*italic/);
+  });
+
+  test('undiscovered districts carry no name: the frontier marks are positions only', () => {
+    const marks = frontierMarks(mapEnteredProfile());
+    for (const m of marks) {
+      expect(Object.keys(m).sort(), m.id).toEqual(['id', 'x', 'y']);
+      expect(
+        entered.some((n) => n.id === m.id && n.state !== 'open'),
+        m.id,
+      ).toBe(false);
+    }
+    // Districts nobody has heard of are not nodes at all, so no lettering can name them.
+    const named = new Set(entered.map((n) => n.id));
+    expect(named.has('cartographers')).toBe(false);
   });
 });

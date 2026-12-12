@@ -815,6 +815,7 @@ describe('UF-15a study and home fixtures', () => {
 const MAP_SCREEN: Record<string, Screen> = {
   'map-fresh': 'map',
   'map-frontier': 'map',
+  'map-entered': 'map',
   'map-lower-seam': 'map',
   'map-inked-pages': 'map',
   'setout-seam': 'map',

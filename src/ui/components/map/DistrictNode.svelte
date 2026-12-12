@@ -76,12 +76,6 @@
       {node.name}{#if node.heart}<span class="heart" role="img" aria-label="heart cleared"> ✦</span>{/if}
     </button>
     {#if selected}<p class="tag" data-testid={`tag-${node.id}`}>{nodeTag(node)}</p>{/if}
-    {#if node.checkpoint}
-      <p class="doorway" data-testid={`checkpoint-${node.id}`}>
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 11V5a4 4 0 0 1 8 0v6M2 11h8" /></svg>
-        {node.checkpoint}
-      </p>
-    {/if}
     {#if sheetLabel && onsheet}
       <button type="button" class="margin-link" onclick={onsheet} data-testid={`sheet-${node.id}`}>{sheetLabel}</button>
     {/if}
@@ -269,24 +263,6 @@
     border: 0;
     border-bottom: 1px dashed var(--ink-faint);
     cursor: pointer;
-  }
-  .doorway {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    margin: var(--space-1) 0 0;
-    font-size: 14px;
-    font-style: italic;
-    color: var(--accent);
-  }
-  .doorway svg {
-    flex: none;
-    width: 12px;
-    height: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
   }
   .heart {
     color: var(--accent);
