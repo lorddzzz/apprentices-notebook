@@ -84,6 +84,30 @@ describe('BattleView hosts', () => {
     expect(body).toContain('room line');
   });
 
+  test('T19a: the message line sits under the header, before the board stage, not inside it', () => {
+    const { body } = render(BattleView, { props: combatProps(trip()) });
+    const header = body.indexOf('data-testid="fight-header"');
+    const message = body.indexOf('data-testid="message"');
+    const stage = body.indexOf('data-testid="board-stage"');
+    expect(header).toBeGreaterThan(-1);
+    expect(message).toBeGreaterThan(header);
+    expect(stage).toBeGreaterThan(message);
+    // the caption is the message's, so it comes before the stage too
+    expect(body.indexOf('data-testid="caption"')).toBeLessThan(stage);
+  });
+
+  test('T19b: a trip fight paints its scene behind the whole arena, a plain host does not', () => {
+    const { body } = render(BattleView, { props: combatProps(trip()) });
+    const fill = body.indexOf('data-testid="scene-fill"');
+    expect(fill).toBeGreaterThan(-1);
+    // behind the message line and the stage, so no band between them is flat
+    expect(fill).toBeLessThan(body.indexOf('data-testid="message"'));
+    const plain = render(BattleView, {
+      props: { ...combatProps(trip(labBattle('sandbox'))), district: undefined },
+    });
+    expect(plain.body).not.toContain('data-testid="scene-fill"');
+  });
+
   test('the Combat host mounts the beat card and the step marker layer with typed props', () => {
     const { body } = render(BattleView, { props: combatProps(trip()) });
     // the render is lazy: reading the body runs the components

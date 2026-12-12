@@ -78,8 +78,8 @@
     align-items: center;
     justify-content: flex-start;
     gap: var(--space-2);
-    /* Below the caption and readout rows, over the top of the board: the cells stay in view. */
-    padding-top: 60px;
+    /* Below the trick banner, over the top of the board: the cells stay in view. */
+    padding-top: 40px;
     pointer-events: none;
   }
   .card,

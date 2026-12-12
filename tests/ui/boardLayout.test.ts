@@ -1,10 +1,9 @@
 import { render } from 'svelte/server';
 import { describe, expect, test, vi } from 'vitest';
-import { viewOfSpec } from '../../src/app/view';
+import { type TileView, viewOfSpec } from '../../src/app/view';
 import { parseBoard } from '../../src/engine';
 import { sceneRect, stampsOf, TILE_STAMP } from '../../src/ui/components/board/art';
 import BattleBoard from '../../src/ui/components/board/BattleBoard.svelte';
-
 import {
   boardLayout,
   boardViewBox,
@@ -16,6 +15,7 @@ import {
   REACH_H,
   STRIP_H,
 } from '../../src/ui/components/board/geometry';
+import TileLayer from '../../src/ui/components/board/TileLayer.svelte';
 
 /** FT-5: `boardLayout` from the FT-5s spike's numbers (docs/plans/ux-fight-evidence/FT-5s-measured.md). */
 
@@ -182,7 +182,6 @@ describe('FT-7 TileLayer', () => {
       expect(out).toMatch(
         /<image href="\/art\/tiles\/bathhouses\/border\.webp"[^>]*transform="rotate\(90 50 50\)"/,
       );
-      expect(out).toContain('data-stamp="slick"');
     } finally {
       shipped.ids.clear();
     }
@@ -202,20 +201,42 @@ describe('FT-7 TileLayer', () => {
     expect(stampsOf({ ...base, state: null })).toEqual([]);
   });
 
-  test('tile art replaces the vector body but the stamp stays vector', () => {
+  test('T21: no tile wears a corner stamp, shipped art or vector', () => {
+    expect(html({ kit: { district: 'seam' } })).not.toContain('data-stamp');
+    shipped.ids.add('tiles/seam/slick');
+    try {
+      expect(html({ kit: { district: 'seam' } })).not.toContain('data-stamp');
+    } finally {
+      shipped.ids.clear();
+    }
+  });
+
+  test('T21: a timed layer still shows its rounds and a plate its hits left, as numbers and pips', () => {
+    const base: TileView = { state: null, jar: null, vent: false, rounds: 0, hits: 0 };
+    const board = { width: 3, height: 3 };
+    const draw = (tile: Partial<TileView>) =>
+      render(TileLayer, { props: { tile: { ...base, ...tile }, at: { x: 0, y: 0 }, board } }).body;
+    const pool = draw({ state: 'pool', rounds: 3 });
+    expect(pool).toMatch(/font-weight="bold"[^>]*>3<\/text>/);
+    const stain = draw({ state: 'stain', rounds: 2 });
+    expect(stain).toMatch(/font-weight="bold"[^>]*>2<\/text>/);
+    const plate = draw({ state: 'plate', hits: 3 });
+    expect(plate.match(/<circle cx="(?:14|28|42)" cy="14" r="5.5"/g)).toHaveLength(3);
+    expect(plate).not.toContain('data-stamp');
+  });
+
+  test('tile art replaces the vector body', () => {
     shipped.ids.add('tiles/seam/slick');
     try {
       const out = html({ kit: { district: 'seam' } });
       expect(out).toContain('href="/art/tiles/seam/slick.webp"');
       expect(out).toContain('data-art="slick"');
-      expect(out).toContain('data-stamp="slick"');
       expect(out).not.toContain('data-state="slick"');
     } finally {
       shipped.ids.clear();
     }
     const plain = html({ kit: { district: 'seam' } });
     expect(plain).toContain('data-state="slick"');
-    expect(plain).toContain('data-stamp="slick"');
   });
 });
 
