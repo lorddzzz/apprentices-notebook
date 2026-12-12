@@ -26,6 +26,7 @@
   import PartyStrip from './PartyStrip.svelte';
   import Readout from './Readout.svelte';
   import RivalSheet from './RivalSheet.svelte';
+  import SceneFill from './SceneFill.svelte';
   import SpellSheet from './SpellSheet.svelte';
   import TrickBanner from './TrickBanner.svelte';
 
@@ -196,6 +197,7 @@
     <!-- T19a: the message line sits directly under the header; the board is anchored to the party
          strip below it, and the spare height is between them. -->
     <div class="arena" class:fight={chrome}>
+    <SceneFill {kit} />
     <div class="message" data-testid="message">
       {#if busy}
         <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
@@ -448,6 +450,13 @@
   }
   .message {
     position: relative;
+    z-index: 1;
     flex: none;
+  }
+  /* T19b: in the fight the arena bleeds to the screen's edges, so the scene fills it side to side. */
+  .arena.fight {
+    margin: 0 calc(-1 * (var(--space-2) + var(--safe-right))) 0
+      calc(-1 * (var(--space-2) + var(--safe-left)));
+    padding: 0 calc(var(--space-2) + var(--safe-right)) 0 calc(var(--space-2) + var(--safe-left));
   }
 </style>
