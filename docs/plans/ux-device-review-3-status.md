@@ -2,12 +2,12 @@
 
 Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-briefs.md](ux-device-review-3-briefs.md). Log: [ux-device-review-3-log.md](ux-device-review-3-log.md) (not read on resume; `git log --grep '<ID>'`).
 
-**State:** building wave 1 · **next window:** routine
+**State:** done, waiting on player's device pass (review 4) · **next window:** routine (small fixes)
 **Session rules:** simple art packs on Codex gpt-6.1-terra high; complex or failure-prone art on gpt-6.3-astra medium; code packs on Claude sonnet high. Stop when all done, or when real 5h usage on both providers is 94 %+. Player's art order B1, B2, B3/B4, B5, B6. No number tuning. Screens at 375x812 and 402x874.
 **Reset:** player rule (2026-12-12): no new Claude subagents until Claude usage resets; Codex was reset by the player. Route any further packs to Codex.
 
 ## Next
-1. Merged: P1-P7, A1, P4b, P6, P4a. Running: P8. Then Close.
+1. Player device pass (review 4): everything marked 🔵 in the plan's item index plus P1 to P8 screens. Then small fix tasks from the Owed list.
 
 ## Running or partial
 - Running P8 · 4410b46b9d4b · codex astra-6.3 medium · pack/p8-puzzle-boards @ dbd25f93
@@ -25,7 +25,7 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 - P5: show player improved-tile vs painted-floor side by side (one-question call at wave boundary).
 
 ## Close checklist
-- [ ] full gate on main · [ ] full-loop phone check · [ ] code review · [ ] DESIGN §11 / ROADMAP BL-135 · [ ] plan item index updated · [ ] worktrees, refs, handoffs reconciled · [ ] CI deployed · [ ] review 4 list
+- [x] full gate · [x] phone check (map, Study, fight; others from pack evidence) · [ ] code review (skipped: no new Claude subagents) · [x] DESIGN §11 / ROADMAP · [x] item index · [x] worktrees/handoffs · [ ] CI deployed · [x] review 4 list
 
 ## Rough edges
 - Player device pass D1 is pending and never blocks.

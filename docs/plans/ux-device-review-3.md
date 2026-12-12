@@ -124,6 +124,10 @@ Anything that fails becomes a small fix task in whichever pack owns that screen,
 - **Small player calls, not rounds:** P5 (improved tile versus painted floor) and any T15 fallback (variant C) are one-question calls with screenshots. Ask in batches at wave boundaries.
 - **Records:** each merged pack adds a line to DESIGN §11 if it settles a design detail, and updates the item index below (status column).
 
+## 4b. Build result (2026-12-12)
+
+All packs merged (P1 to P8, A1); full gate green (533 files, 10,000 tests); phone check at 375×812 of map, Study and fight on merged main. Evidence in [ux-device-review-3-evidence/](ux-device-review-3-evidence/). Player chose painted field states (B). Open follow-ups are in [the status file](ux-device-review-3-status.md) Owed list. Items marked 🔵 in the index below now need the player's device pass (review 4).
+
 ## 5. Item index
 
 Status: ✅ fixed on main (glance on device) · 🔵 verify on device (D1) · ▶ open, owned by a pack · 📝 note.
@@ -136,37 +140,37 @@ Status: ✅ fixed on main (glance on device) · 🔵 verify on device (D1) · �
 | 4 | Study | Fit and scale buttons too big, used words | ✅ | Drawn marks; browser OK |
 | 5 | Lattice | Grid stopped short of the panel edges | ✅ | Runs to the edges with a fade; browser OK |
 | 6 | Lattice | Fit ran after every move | 🔵 | Drag no longer snaps back · D1 |
-| 7 | Flow strip | New strip too plain (a regression) | ▶ | P3 (T7) |
+| 7 | Flow strip | New strip too plain (a regression) | ✅ | P3 merged; 🔵 verify on device |
 | 8 | Runes header | "Runes" tab looked like old design | ✅ | Wears the seat plate |
 | 9 | Rune tiles | Plain paper strips at top and bottom | 🔵 | Removed (871ee8e) · D1 |
-| 10 | Study | Dark gaps between panels | ▶ | Seams tightened; P6 (B6) |
+| 10 | Study | Dark gaps between panels | 🔵 | Seams tightened; P6 (B6) |
 | 11 | Study | Empty dark area at the bottom | ✅ | Browser OK: city card sits at the bottom, brown band gone |
 | 12 | Seat tabs | Selection line blue for seat 1, red for seat 2 | 📝 | Intended; no action |
 | 13 | Lattice | Fit hid empty sockets | ✅ | Fit keeps empty sockets |
 | 14 | Lattice | Brown strip near the board's bottom | 🔵 | Edge moved onto the box (871ee8e) · D1 |
-| 15 | Map | Boxed district card; wanted on-map writing | ▶ | P2 (T15a-c) |
+| 15 | Map | Boxed district card; wanted on-map writing | 🔵 | P2 (T15a-c) |
 | 16 | Map | Tapping a district's picture did nothing | ✅ | Picture and mark open it |
 | 17 | Map | Cream band under the map | ✅ | Removed; browser OK |
-| 18 | Set out | Sheet uses the old plain design | ▶ | P4b (B1) |
-| 19 | Fight | Empty band above the message line | ▶ | P1 (T19a-c); browser confirmed about 100 px |
+| 18 | Set out | Sheet uses the old plain design | 🔵 | P4b (B1) |
+| 19 | Fight | Empty band above the message line | 🔵 | P1 (T19a-c); browser confirmed about 100 px |
 | 20 | Fight | Rats looked like they float | ✅ | Soft contact shadow; browser OK |
-| 21 | Fight | Field states don't sit in the environment; oil weakest | ▶ | P5 (B3) |
+| 21 | Fight | Field states don't sit in the environment; oil weakest | 🔵 | P5 (B3) |
 | 22 | Fight | HP pips too big, wrapped to two lines (Joost) | 🔵 | One slim row up to 8 · D1 for Joost |
 | 23 | Fight | Cast arrows barely visible | ✅ | Larger, under-stroked |
 | 24 | Fight | Room scene visible only at the edges | 🔵 | Floors at 80 %; browser shows little of the scene · D1; P1's T19b also helps |
-| 25 | Fight | State corner tags too vague | ▶ | P1 (T21: dropped) |
-| 26 | Loot | Party summary too plain | ▶ | P4a (B1) |
+| 25 | Fight | State corner tags too vague | 🔵 | P1 (T21: dropped) |
+| 26 | Loot | Party summary too plain | 🔵 | P4a (B1) |
 | 27 | Fight | Grid lines inconsistent | ✅ | One hairline per tile; browser OK |
-| 28 | Fight | Imp hard to read | ▶ | P7 (B4) |
+| 28 | Fight | Imp hard to read | 🔵 | P7 (B4) |
 | 29 | Fight | Black vertical line on enemies | ✅ | Removed; browser OK |
 | 30 | Pop-ups | Blast image overlaps text | ▶ | Flare moved; A1 audits every pop-up and toast |
 | 31 | Pop-ups | Announcements vanish too fast | 🔵 | 1.5 s / 2.6 s first time; toasts 4 s + · D1 |
-| 32 | Ledger | Table too plain | ▶ | P4a (B1) |
-| 33 | Bench | Board and pieces look like old design | ▶ | P8 (B5); browser confirmed, `bench.png` |
-| 34 | Dead-letter office | Party as plain tokens; letters and desks old design | ▶ | It is the Ink Quarter threshold room. P8 (B5) · D1 |
-| N1 | Study | Purple sliver at the board panel's top-left | ▶ | A1 · D1 |
-| N2 | Seat tabs | "+" tab cut at the right edge | ▶ | A1 · D1 |
-| N3 | Rune tray | Rightmost tile ("Ink 1") cut at the right edge | ▶ | A1 · D1 |
+| 32 | Ledger | Table too plain | 🔵 | P4a (B1) |
+| 33 | Bench | Board and pieces look like old design | 🔵 | P8 (B5); browser confirmed, `bench.png` |
+| 34 | Dead-letter office | Party as plain tokens; letters and desks old design | 🔵 | It is the Ink Quarter threshold room. P8 (B5) · D1 |
+| N1 | Study | Purple sliver at the board panel's top-left | 🔵 | A1 audited (see a1-audit.md) · D1 |
+| N2 | Seat tabs | "+" tab cut at the right edge | 🔵 | A1 audited (see a1-audit.md) · D1 |
+| N3 | Rune tray | Rightmost tile ("Ink 1") cut at the right edge | 🔵 | A1 audited (see a1-audit.md) · D1 |
 | N4 | Ledger | Quote card starts cut off at the top | ▶ | A1 (may be scroll position) · D1 |
 
 Settled along the way: the tray count's "▾" arrow stays (the player's call, DESIGN §11). The pale rounded shapes on the map are undiscovered districts; they stay unnamed (T15c).
