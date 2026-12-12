@@ -197,68 +197,68 @@
     <!-- T19a: the message line sits directly under the header; the board is anchored to the party
          strip below it, and the spare height is between them. -->
     <div class="arena" class:fight={chrome}>
-    <SceneFill {kit} />
-    <div class="message" data-testid="message">
-      {#if busy}
-        <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
-      {:else}
-        <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
-      {/if}
-    </div>
-
-    <div class="board-wrap" bind:clientWidth={wrapW} bind:clientHeight={wrapH}>
-      <!-- The stage (the board) sits on the gauges strip, which sits on the party strip; the spare
-           height is above it. Unmeasured, it fills the wrap. -->
-      <div
-        class="stage"
-        class:fill={!measured}
-        style:height={measured ? `${stageH}px` : undefined}
-        style:bottom={measured ? `${stack.reach}px` : undefined}
-        data-testid="board-stage"
-      >
-        <div class="board-box">
-          <BattleBoard
-            view={session.view}
-            overlay={session.overlay}
-            fx={session.fx}
-            fxKey={session.fxKey}
-            playbackActive={busy}
-            minimal={busy}
-            showNext={showNext || danger}
-            {kit}
-            markers={session.markers}
-            beat={session.beat}
-            speed={session.playback.speed}
-            cellInputEpoch={() => session.cellInputEpoch}
-            ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
-            onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
-          />
-        </div>
-        <div class="board-top">
-          <TrickBanner tricks={session.overlay.tricks ?? []} />
-        </div>
-        <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
+      <SceneFill {kit} />
+      <div class="message" data-testid="message">
+        {#if busy}
+          <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
+        {:else}
+          <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
+        {/if}
       </div>
-      {#if meters.length > 0}
-        <div class="meters">
-          {#each meters as m, i (i)}
-            <RuleMeter label={m.label} value={m.value} max={m.max} forecast={m.forecast} danger={m.danger} />
-          {/each}
-        </div>
-      {/if}
-      {#if hasNext}
-        <button
-          class="next"
-          class:on={showNext}
-          type="button"
-          aria-pressed={showNext}
-          data-testid="next-toggle"
-          onclick={() => (showNext = !showNext)}
+
+      <div class="board-wrap" bind:clientWidth={wrapW} bind:clientHeight={wrapH}>
+        <!-- The stage (the board) sits on the gauges strip, which sits on the party strip; the spare
+             height is above it. Unmeasured, it fills the wrap. -->
+        <div
+          class="stage"
+          class:fill={!measured}
+          style:height={measured ? `${stageH}px` : undefined}
+          style:bottom={measured ? `${stack.reach}px` : undefined}
+          data-testid="board-stage"
         >
-          Next round
-        </button>
-      {/if}
-    </div>
+          <div class="board-box">
+            <BattleBoard
+              view={session.view}
+              overlay={session.overlay}
+              fx={session.fx}
+              fxKey={session.fxKey}
+              playbackActive={busy}
+              minimal={busy}
+              showNext={showNext || danger}
+              {kit}
+              markers={session.markers}
+              beat={session.beat}
+              speed={session.playback.speed}
+              cellInputEpoch={() => session.cellInputEpoch}
+              ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
+              onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
+            />
+          </div>
+          <div class="board-top">
+            <TrickBanner tricks={session.overlay.tricks ?? []} />
+          </div>
+          <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
+        </div>
+        {#if meters.length > 0}
+          <div class="meters">
+            {#each meters as m, i (i)}
+              <RuleMeter label={m.label} value={m.value} max={m.max} forecast={m.forecast} danger={m.danger} />
+            {/each}
+          </div>
+        {/if}
+        {#if hasNext}
+          <button
+            class="next"
+            class:on={showNext}
+            type="button"
+            aria-pressed={showNext}
+            data-testid="next-toggle"
+            onclick={() => (showNext = !showNext)}
+          >
+            Next round
+          </button>
+        {/if}
+      </div>
     </div>
 
     <!-- One stable status region, mounted for the whole fight, so the result is announced once. -->
@@ -448,10 +448,14 @@
     gap: 6px;
     min-height: 0;
   }
+  /* T19c: two lines of 12 px text. The row keeps its height whatever it holds (a hint, a warning, a
+     step readout, nothing yet), so the board never moves with the message. */
   .message {
+    --message-h: 40px;
     position: relative;
     z-index: 1;
     flex: none;
+    height: var(--message-h);
   }
   /* T19b: in the fight the arena bleeds to the screen's edges, so the scene fills it side to side. */
   .arena.fight {

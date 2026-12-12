@@ -17,16 +17,18 @@
 {#if shown}
   <!-- The board's tap-faster surface too (FT-D4): a tap here speeds the chain up. -->
   <button type="button" class="readout" data-testid="readout" onclick={onspeedup}>
-    Step {shown.n} of {shown.total} · {shown.text}
+    <span class="text">Step {shown.n} of {shown.total} · {shown.text}</span>
   </button>
 {/if}
 
 <style>
   .readout {
-    display: block;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
     width: 100%;
-    min-height: 24px;
-    padding: 2px var(--space-2);
+    height: var(--message-h, 40px);
+    padding: 3px var(--space-2);
     border: 0;
     border-left: 3px solid var(--gold);
     background: color-mix(in srgb, var(--ink) 86%, transparent);
@@ -35,10 +37,15 @@
     font-size: var(--type-xs);
     line-height: 1.15;
     text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     pointer-events: auto;
     cursor: pointer;
+  }
+  /* The message line is two lines tall (T19c): a long step wraps before it is cut. */
+  .text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 </style>
