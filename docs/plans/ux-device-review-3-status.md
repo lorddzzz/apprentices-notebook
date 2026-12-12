@@ -11,7 +11,10 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 2. Wave 2: P4b (after P2 + P4a), P5 (after P1), P6 (after P3). Wave 3: P8 (after P5). Close.
 
 ## Running or partial
-(none yet)
+- Running P1 · f7ace3fd8bbf · sonnet high · pack/p1-fight-layout @ 2660eaa
+- Running P2 · c52fbb041f67 · sonnet high · pack/p2-map-lettering @ 2660eaa
+- Running P3 · 2bb4d59f3f8c · sonnet high · pack/p3-flow-strip @ 2660eaa
+- Running P4a · 6631c946ee0a · codex gpt-6.3-astra medium · pack/p4a-page-kit @ 2660eaa
 
 ## Needs design review
 (none)
