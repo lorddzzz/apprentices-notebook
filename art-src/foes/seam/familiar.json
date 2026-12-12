@@ -10,15 +10,14 @@
   "groundContact": [64, 160],
   "master": {
     "path": "art-src/foes/seam/familiar.master.png",
-    "sha256": "d1ad01387ecbcc38a2b23bcf97cf91a9d0c6100ae3352c564ad37f77bf530003",
+    "sha256": "a7958e82011bff780f4bcf5ca6447db750f9603418fa03d3b9875a70ce8f920e",
     "origSize": [1070, 1470],
     "processor": "art-process@1",
     "quality": 80,
     "refSha256": [
-      "f2009b8a6a98b210b11187096ad69287e0550dfb8b2a37dd4017556c8752a98d",
-      "cca59d4ce5c82d4560d95dcbf482b5c26264143d67d89060fec70fc54899481f",
-      "35a49b2f750abb1e50802cb2b8c0f764ede46310298ef0333ad6a46202fa6714",
-      "f4b8994df1e220014bc2e09d207b800596202d40f1c3db2d670fceb9f6331a0c"
+      "7b40cb94f99b962a402867fd7f80522dcf78a9fb03fbd11103877bd259265cb3",
+      "4ede70052bcc2937c544c04c2acb05f0437b8c89000175d1d759ecf09bfade73",
+      "042aa359eb272a4727a46d3b9887e51dc224d00b3871e7a018f32244f2c2bfb8"
     ]
   },
   "crop": "Measured broad ink foot. The smaller body leaves headroom beneath taller foes.",
@@ -38,17 +37,16 @@
     "#B5882E",
     "#E2A312"
   ],
-  "model": "unexposed",
-  "prompt": "Asset: One small leftover inky spirit carrying a lot of dark Prussian blue #1D2A4A in broad matte shapes. The body resembles a crooked upright ink-drop with a big bent wick crest, two long silhouette flaps hanging asymmetrically, and one broad foot formed from hardened ink clearly planted bottom-centre. A small twisted pale warm plane suggests a curious face, and a forward upper muzzle can spit. Original compact cartoon-dark fantasy silhouette, smaller and much more upright than a rat, no animal ears, mouth lettering, separate liquid trail, diffuse glow or floating motes. The key silhouette is an upturned single ink wick over a squat body. Image 1 defines ink-liquid colour and weight; images 2 and 3 give approved edge treatment and camera. One full head-to-feet game sprite at the largest native portrait resolution for The Apprentice’s Notebook, downsampled to 128×176. Camera: steep high three-quarter tactics view, sees upper planes and feet, slight face toward screen right, full figure centered with transparent padding on every side. Clearly planted contact on the near foot or support near the bottom centre. Lighting: faint upper-left edge light only, warm muted local worklight, no side rim, no baked shadow, painted floor, display base or other objects. Palette Seam #253235 #55625E #BC9273, city #1F2A3A #3A4148 #5D666D #A9BCC6, painted pigments ink #1D2A4A, oil #7A6420, steam #A9BCC6, brass #B5882E and spark #E2A312. Edges: broad matte gouache, crisp where silhouette matters, fine paint granulation, short engraved accents. Make the key silhouette clear at 24 px in greyscale. Match the style, proportions and finish of the attached approved anchors. Return genuine isolated RGBA with no backdrop and no alpha fringe. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "model": "image_gen (model unexposed)",
+  "prompt": "Redraw the first reference, the small ink familiar, as one isolated full-body game figure. Preserve its unmistakable single bent wick crest, squat upright ink-drop body, asymmetrical hanging flaps, small pale warm face and broad planted foot. Make the silhouette bold and legible at 24 pixels: open clear gaps around flaps, broad pale warm grey-blue and muted parchment value masses on the front against deep Prussian blue ink, with a strong distinct outline and contrast against a dark grey-green stone fight floor. Not a rat, not horns, not a human, no props. Figure high three-quarter view, feet near bottom center, transparent background, no ground or baked shadow. References 2 and 3 are for paint grain, edge treatment and value grouping only. Dry opaque matte gouache, two or three broad flat value masses per material, visible brush grain, sparse engraved ink at material edges, faint diffuse upper-left light. No specular highlights, no rim light, no glossy plastic, not a 3D render, no airbrush gradients. Seam swatches #253235 #55625E #BC9273; city #1F2A3A #3A4148 #5D666D #A9BCC6. Match style, proportions and finish of attached approved anchors. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
   "references": [
-    "art-src/anchors/seam/slick.approved.webp",
-    "art-src/anchors/seam/cloud.approved.webp",
-    "art-src/anchors/seam/sentry.approved.webp",
-    "docs/art/style-sheet.md#3.1,3.4"
+    "src/assets/art/foes/seam/familiar.webp (pre-P7, 7b40cb94f99b962a402867fd7f80522dcf78a9fb03fbd11103877bd259265cb3)",
+    "src/assets/art/foes/seam/dummy.webp",
+    "art-src/anchors/party/draughtsman.approved.webp"
   ],
-  "generationId": "19f5090d-9a9a-4059-9dfd-d2615d5b2efa",
+  "generationId": "exec-eb436f0f-04e5-445e-bed5-e1dc2d6485df",
   "seed": null,
-  "date": "2026-11-27",
+  "date": "2026-12-12",
   "pack": "seam-fight",
   "slice": null,
   "bbox": null,
@@ -56,15 +54,15 @@
   "process": {
     "mode": "ship",
     "source": {
-      "sha256": "d1ad01387ecbcc38a2b23bcf97cf91a9d0c6100ae3352c564ad37f77bf530003",
+      "sha256": "a7958e82011bff780f4bcf5ca6447db750f9603418fa03d3b9875a70ce8f920e",
       "size": [1070, 1470]
     },
     "figure": {
-      "groundContact": [525, 1301],
-      "bodyHeight": 1155,
-      "drawHeight": 103,
-      "scale": 0.08918
+      "groundContact": [547, 1286],
+      "bodyHeight": 1122,
+      "drawHeight": 112,
+      "scale": 0.09982
     },
-    "notes": ["defringed 9665 partial-alpha pixels"]
+    "notes": ["defringed 8846 partial-alpha pixels"]
   }
 }
