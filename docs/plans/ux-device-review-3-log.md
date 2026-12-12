@@ -2,6 +2,9 @@
 
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| A1 | merge of pack/a1-audit | Sonnet / high | 0 | ~4% | audit note; AtticHeader title fix; N1/N2 residuals to P6 area |
+| P4b B1 | merge of 3337356b | Sonnet / high | 0 | ~4% | Set out on page kit |
+| P6 B6 | merge of pack/p6-study-backdrop | Astra 6.3 / medium | 0 | ~7% Codex | desk backdrop; master uploaded, SHA verified |
 | P5 B3 | dbd25f93 | Astra 6.3 / medium | 0 | ~8% Codex | A/B switch; player chose B (painted floor), made default; 3 masters uploaded, SHA verified |
 | P4a B1 | 2ae6a17e (merge) | Astra 6.3 / medium | 0 | ~8% Codex | kit + Loot + ledger; MASTERS.json union; master uploaded, SHA verified |
 | P7 B4 | merge of pack/p7-imp | Terra / high | 0 | ~3% Codex | imp redrawn; master uploaded, SHA verified |

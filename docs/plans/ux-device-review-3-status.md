@@ -7,18 +7,16 @@ Plan: [ux-device-review-3](ux-device-review-3.md). Briefs: [ux-device-review-3-b
 **Reset:** n/a
 
 ## Next
-1. Wave 1 code merged (P1, P2, P3; fast gate green). Next: A1 audit, P5 (unblocked), P6 (unblocked), P4b after P4a. Wave 3: P8 after P5. Close.
+1. Merged: P1-P7, A1, P4b, P6, P4a. Running: P8. Then Close.
 
 ## Running or partial
 - Running P8 · 4410b46b9d4b · codex astra-6.3 medium · pack/p8-puzzle-boards @ dbd25f93
-- Running P6 · 40836569e118 · codex astra-6.3 medium · pack/p6-study-backdrop
-- Running A1 · b2d489545176 · sonnet high · pack/a1-audit
-- Running P4b · 8d1bc318e565 · sonnet high · pack/p4b-setout-kit @ 2ae6a17e
 
 ## Needs design review
 (none)
 
 ## Owed
+- A1 new items: Study board panel gold top rule stops at binding strip (N1 residual); '+' seat tab plate has flat ends so reads cut (N2). Autofixer not run on BattleView/Map/LatticeEditor/FlowStrip (Close).
 - P1: STRIP_H geometry cleanup; committed fight-states fixture (fold into P5 brief); autofixer on BattleView/Caption/Readout/TileLayer/Map.svelte/LatticeEditor (A1 or Close).
 - P3: delete unused chainScroll.ts; fork-page Study fixture; check FlowStrip at 402x874; select the spell holding the tapped rune.
 - P2: route line crosses selected label; open-district Set out sheet not screenshotted (P4b).
