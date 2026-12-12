@@ -2109,6 +2109,38 @@
       "bytes": 1596114,
       "sha256": "6b603a3bda492abdb15875b8304a6e2216423ddf8814fdd477854e480649fdea",
       "archiveKey": "r2:apprentices-notebook-art/tiles/shared/plate-floor.master.png"
+    },
+    {
+      "file": "props/inkQuarter/sorting-desk.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1314577,
+      "sha256": "30313dcac8277fd45b77c1fa0518d032e8fc805892650594564b27999cbbf9aa",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/sorting-desk.master.png"
+    },
+    {
+      "file": "props/inkQuarter/sealed-letter.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1395841,
+      "sha256": "af2f41aa1c7494b105247054b053cff76f2ca4c16034a4859762e9fcb13dd91b",
+      "archiveKey": "r2:apprentices-notebook-art/props/inkQuarter/sealed-letter.master.png"
+    },
+    {
+      "file": "props/home/subject-plinth.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1334594,
+      "sha256": "7ef74edf4c6b1eb4ca6165c6c94135a784c16f77b1707a09d2288933a004d2a8",
+      "archiveKey": "r2:apprentices-notebook-art/props/home/subject-plinth.master.png"
+    },
+    {
+      "file": "props/home/rune-swatch.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1881495,
+      "sha256": "0976c8dba93bbad38e850981d0fc0303037f0930afee5f7d91aae6e504d5d7ca",
+      "archiveKey": "r2:apprentices-notebook-art/props/home/rune-swatch.master.png"
     }
   ]
 }

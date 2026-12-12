@@ -953,7 +953,7 @@ async function tripMountedModel({
       ids.add('threshold');
       const plan = planThreshold(game.profile, router.params.get('d'));
       if (threshold.solved && threshold.district !== null) ids.add('threshold-solved');
-      else if (plan.ok) ids.add('threshold-goal');
+      else if (plan.ok) ids.add('threshold-goal').add('threshold-enter');
       else ids.add('threshold-note');
     }
     if (screen === 'wiped') ids.add('wiped');
@@ -1101,6 +1101,22 @@ describe('UF-14a: trip late states', () => {
     });
     expect(b.root.dataset.fixtureError).toMatch(/"push" never mounted/);
   }, 20_000);
+
+  test('P8: the office fixture reaches the barred room with its desk, letter and three figures', async () => {
+    const { router, threshold } = await openFixture('threshold-ink-quarter');
+    expect(FIXTURES['threshold-ink-quarter'].taps).toEqual(['threshold-enter']);
+    threshold.load(router.params.get('d'));
+    expect(threshold.district).toBe('inkQuarter');
+    const { render } = await import('svelte/server');
+    const { default: Threshold } = await import('../../src/ui/screens/Threshold.svelte');
+    const { body } = render(Threshold);
+    expect(body).toContain('data-testid="threshold-enter"');
+    expect(body).toContain('sorting-desk.webp');
+    expect(body).toContain('sealed-letter.webp');
+    expect(body).toContain('data-figure="foes/inkQuarter/letter"');
+    expect(body.match(/data-figure="units\/shared\//g)).toHaveLength(3);
+    expect(body).toContain('data-field="B"');
+  });
 
   test('threshold-canals: the intro and its Enter control render first, with no fight chrome', async () => {
     const f = FIXTURES['threshold-canals'];

@@ -1,11 +1,14 @@
 <script lang="ts">
   import { DISTRICTS } from '$data';
+  import { parseBoard } from '$engine';
   import { game } from '../../app/instance';
   import { go, router } from '../../app/router.svelte';
   import { planThreshold, thresholdRoom } from '../../app/threshold';
   import { threshold } from '../../app/threshold.svelte';
   import { placeInText } from '../../app/tripviews';
+  import { artUrl } from '../art/registry';
   import BattleView from '../components/battle/BattleView.svelte';
+  import { CELL, cellOrigin } from '../components/board/geometry';
   import ActionButton from '../components/common/ActionButton.svelte';
   import AppHeader from '../components/common/AppHeader.svelte';
   import ThresholdIntro from '../components/trip/ThresholdIntro.svelte';
@@ -17,6 +20,15 @@
   const burnt = $derived(threshold.solved && threshold.district !== null);
   const gate = $derived(threshold.district ? DISTRICTS[threshold.district] : null);
   const room = $derived(threshold.district ? (thresholdRoom(threshold.district) ?? null) : null);
+
+  // The desk belongs to the letter's starting square, even during a shove or a replay.
+  const desk = $derived(
+    threshold.district === 'inkQuarter' && room
+      ? parseBoard(room.board).units.find((u) => u.def === 'letter')?.at
+      : undefined,
+  );
+  const deskArt = artUrl('props/inkQuarter/sorting-desk');
+  const letterArt = artUrl('props/inkQuarter/sealed-letter');
 
   // UT-D1: the intro shows first, again for another route or room; Retry keeps the live room.
   // The intro is "entered" only for the route and room it was entered on.
@@ -47,7 +59,28 @@
     </section>
   {:else if session && room && threshold.district && (plan.ok || threshold.won)}
     {@const district = threshold.district}
-    <section class="stage" data-district={district}>
+    <section class="stage" data-district={district} class:office={desk && deskArt && letterArt}>
+      {#if desk && deskArt && letterArt}
+        {@const origin = cellOrigin(desk)}
+        {@const surface = session.view.tiles[desk.y * session.view.width + desk.x]}
+        <!-- Both the intro and the live board use these local SVG filters. The grid is
+             below the units. The envelope follows the moving figure, clear of its HP. -->
+        <svg width="0" height="0" aria-hidden="true">
+          <defs>
+            <filter id="office-desk" color-interpolation-filters="sRGB">
+              <feImage href={deskArt} x={origin.x} y={origin.y} width={CELL} height={CELL} />
+              <!-- Let a cast on the desk show its field state and timer. -->
+              {#if surface?.state}
+                <feComponentTransfer><feFuncA type="linear" slope="0.25" /></feComponentTransfer>
+              {/if}
+              <feComposite in2="SourceGraphic" operator="over" />
+            </filter>
+            <filter id="office-letter" color-interpolation-filters="sRGB">
+              <feImage href={letterArt} x="14" y="-4" width="72" height="72" />
+            </filter>
+          </defs>
+        </svg>
+      {/if}
       <AppHeader
         variant="city"
         title={room.name}
@@ -103,6 +136,15 @@
     flex: 1 1 0;
     flex-direction: column;
     min-height: 0;
+  }
+  .office :global([data-layer="tiles"]) {
+    filter: url(#office-desk);
+  }
+  .office :global([data-figure="foes/inkQuarter/letter"] image) {
+    filter: url(#office-letter);
+  }
+  .stage[data-district="inkQuarter"] :global(.title) {
+    font-size: 16px;
   }
   .tap {
     min-width: 44px;
