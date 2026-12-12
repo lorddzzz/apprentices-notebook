@@ -2077,6 +2077,14 @@
       "bytes": 315248,
       "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
       "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/flow-ribbon.master.png"
+    },
+    {
+      "file": "scenes/home/study-desk.master.png",
+      "width": 852,
+      "height": 1847,
+      "bytes": 2072856,
+      "sha256": "4eb53a5ced062bcdf66431c13de9622a3c249f12ed2330c0446decfcb809cf7f",
+      "archiveKey": "r2:apprentices-notebook-art/scenes/home/study-desk.master.png"
     }
   ]
 }
