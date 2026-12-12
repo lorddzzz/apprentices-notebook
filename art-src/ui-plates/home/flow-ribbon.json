@@ -1,0 +1,42 @@
+{
+  "id": "ui-plates/home/flow-ribbon",
+  "screen": "study",
+  "district": "home",
+  "subject": "flow-ribbon",
+  "state": null,
+  "role": "nine-slice",
+  "size": [750, 131],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/ui-plates/home/flow-ribbon.master.png",
+    "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
+    "origSize": [1000, 175],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": ["e26f164a38d91ec72e7b53a1c6821c39bc8bfb90fcfb8680360d8026e3874d86"]
+  },
+  "crop": "Probe master 1000x175 (cropped and downsampled from 2172x724 by the probe); no further crop.",
+  "focal": null,
+  "angle": "",
+  "light": "top-left",
+  "palette": [],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Use case: stylized-concept. Generate one isolated, flat, front-on game asset: a long honey-parchment bookmark backed with a narrow, worn umber timber lip. It will sit between a parchment notebook and a dark wooden drawer. The first reference is the existing Study spell strip for asset identity and face treatment, the second is the drawer top for the existing material finish, and the third is the Study palette. Match their matte painted finish.\n\nTarget object aspect ratio 5.6:1, about 1000 by 180 after trimming and downsampling. Make it nearly fill the canvas width. Keep the long top and bottom edges straight and parallel, with a clean, shallow swallowtail cut only at the right end and a slightly folded left end. No perspective or cast shadow. The center 75 percent should be smooth, even pale honey #DAB780 lifted toward #F1E6CC. Use warm light #E8B04A across the upper left edge. Restrict #6B4A2F and #2B2118 to the thin lip and edge wear. The cutout must have a genuinely transparent surround and an opaque paper face.\n\nPainted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.\n\nNo glyphs, seal impressions, symbols, pseudo-writing, buttons, pre-drawn slots, drop shadows, scenery or background texture.",
+  "references": ["docs/art/experiments/flow-strip/ribbon-palette.png"],
+  "generationId": "01a26b48-6e4d-71c3-8375-ed0655e2608c",
+  "seed": null,
+  "date": "2026-12-12",
+  "pack": "home",
+  "slice": [8, 44, 16, 32],
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
+      "size": [1000, 175]
+    },
+    "notes": ["defringed 4429 partial-alpha pixels"]
+  }
+}

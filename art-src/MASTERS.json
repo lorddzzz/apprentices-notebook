@@ -1,5 +1,5 @@
 {
-  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md \u00a77 and UA-D15.",
+  "policy": "Masters (native-resolution generator sources, PNG) are NOT in Git. Each entry here is committed with its hash; the file lives in the external art archive. See TECH.md §7 and UA-D15.",
   "archive": {
     "provider": "Cloudflare R2",
     "bucket": "apprentices-notebook-art",
@@ -2069,6 +2069,14 @@
       "bytes": 1784967,
       "sha256": "42669a3edcc39853d18a732eb414320842b7596e80d7f8e4d762a33b1db620b4",
       "archiveKey": "r2:apprentices-notebook-art/map/city/ink-lowerSeam.master.png"
+    },
+    {
+      "file": "ui-plates/home/flow-ribbon.master.png",
+      "width": 1000,
+      "height": 175,
+      "bytes": 315248,
+      "sha256": "f0cd7706eb8050b5ab0d661d8017556c6f65830cff42524506eb1232667db4d6",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/home/flow-ribbon.master.png"
     }
   ]
 }

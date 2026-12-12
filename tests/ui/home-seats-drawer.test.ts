@@ -74,13 +74,14 @@ describe('UH-4 seat tabs', () => {
 });
 
 describe('UH-5 spell ribbon', () => {
-  test('the focused spell reads as a ribbon of chips and arrows', () => {
+  test('the focused spell reads as a ribbon of rune steps and arrows (T7)', () => {
     const html = editor();
     const names = describeSpell(compiled.spells[0] ?? (undefined as never)).split(' → ');
     expect(names.length).toBeGreaterThanOrEqual(3);
-    expect(html.match(/class="chip/g)?.length).toBe(names.length);
-    expect(html.match(/class="arrow/g)?.length).toBe(names.length - 1);
+    expect(html.match(/class="node/g)?.length).toBe(names.length);
+    expect(html.match(/class="link/g)?.length).toBe(names.length - 1);
     expect(html).toContain(`>${names[0]}<`);
+    expect(html).toContain('data-testid="flow-strip"');
     expect(html).toContain('data-testid="reading"');
   });
 

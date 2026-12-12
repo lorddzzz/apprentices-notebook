@@ -1,6 +1,5 @@
 <script lang="ts">
   import { type Snippet, tick } from 'svelte';
-  import type { Attachment } from 'svelte/attachments';
   import { APPRENTICES, type LineId, MEMBERS, type MemberId, type RuneRef } from '$data';
   import {
     type CellKey,
@@ -26,7 +25,7 @@
   import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
-  import { chainHidden } from './chainScroll';
+  import FlowStrip from './FlowStrip.svelte';
   import InkPot from './InkPot.svelte';
   import LatticeGrid from './LatticeGrid.svelte';
   import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from './pageBalance';
@@ -234,30 +233,15 @@
   const infoBase = $derived(infoRune ? inkOf(infoRune, inventions) : 0);
   const infoCost = $derived(infoRune ? inkOf(infoRune, inventions, lean) : 0);
   const spellIndex = $derived(compiled.spells.findIndex((s) => s.key === liveFocus));
-  // A long chain scrolls inside the strip; a different spell starts at its first step again, and the
-  // right edge fades only while steps remain beyond it.
-  let stepsEl = $state<HTMLElement>();
-  let moreSteps = $state(false);
-  function syncMore(el: HTMLElement): void {
-    moreSteps = chainHidden(el.scrollLeft, el.clientWidth, el.scrollWidth);
-  }
-  const watchSteps: Attachment<HTMLElement> = (el) => {
-    const sync = (): void => syncMore(el);
-    const observer = new ResizeObserver(sync);
-    observer.observe(el);
-    el.addEventListener('scroll', sync, { passive: true });
-    sync();
-    return () => {
-      observer.disconnect();
-      el.removeEventListener('scroll', sync);
-    };
-  };
-  $effect(() => {
-    void liveFocus;
-    if (!stepsEl) return;
-    stepsEl.scrollLeft = 0;
-    syncMore(stepsEl);
-  });
+  // The flow strip stands in for the info card whenever the page's focused spell is on show; a board
+  // selection stays on it (the strip rings the rune and the caption below reads it).
+  const flowOn = $derived(
+    notebook &&
+      focusedSpell !== null &&
+      tool.kind === 'none' &&
+      detail === null &&
+      inspectedGlyph === null,
+  );
 </script>
 
 {#snippet faircontrol()}
@@ -382,7 +366,13 @@
     />
   </div>
 
-  <div class="info" class:strip={notebook} data-testid="info" style:--plate-strip={plate('spell-strip')}>
+  <div
+    class="info"
+    class:strip={notebook}
+    class:flowing={flowOn}
+    data-testid="info"
+    style:--plate-strip={plate('spell-strip')}
+  >
     {#if tool.kind === 'erase'}
       <p class="line pad">Tap a rune to erase it. Holding a rune also lifts it.</p>
     {:else if heldGlyph}
@@ -428,6 +418,23 @@
           </button>
         </div>
       </div>
+    {:else if flowOn && focusedSpell}
+      <FlowStrip
+        spell={focusedSpell}
+        spellNumber={spellIndex + 1}
+        spellCount={compiled.spells.length}
+        {inventions}
+        selected={inspected}
+        summary={describeSpell(focusedSpell, inventions)}
+        onread={() => (reading = true)}
+      />
+      <p class="caption" data-testid="flow-caption">
+        {#if inspectedRune && infoDetail}
+          <b>{infoDetail.name}</b> · {infoDetail.role ?? 'rune'} · {infoCost} ink. {infoDetail.headline}
+        {:else}
+          Tap a rune on the page to read it here.
+        {/if}
+      </p>
     {:else if infoRune && infoDetail}
       {@const arrow = hasArrow(infoRune)}
       <div class="rune" data-testid="rune-detail">
@@ -448,26 +455,6 @@
           <p class="rule clamp">{infoDetail.headline}{arrow ? ' Tap it to turn.' : ''}</p>
         </div>
       </div>
-    {:else if focusedSpell && notebook}
-      <button
-        type="button"
-        class="reading ribbon"
-        data-testid="reading"
-        aria-haspopup="dialog"
-        aria-label={`${describeSpell(focusedSpell, inventions)}. Tap to read the spells on this page.`}
-        onclick={() => (reading = true)}
-      >
-        <span class="steps" class:more={moreSteps} aria-hidden="true" bind:this={stepsEl} {@attach watchSteps}>
-          {#each describeSpell(focusedSpell, inventions).split(' → ') as step, i (i)}
-            {#if i > 0}<span class="arrow">→</span>{/if}
-            <span class="chip">{step}</span>
-          {/each}
-        </span>
-        {#if compiled.spells.length > 1}
-          <span class="nth" aria-hidden="true">{spellIndex + 1}/{compiled.spells.length}</span>
-        {/if}
-        <span class="charges"><Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" /></span>
-      </button>
     {:else if focusedSpell}
       <button
         type="button"
@@ -979,56 +966,26 @@
     background: rgba(241, 230, 204, 0.92);
     color: var(--home-ink);
   }
-  .ribbon {
-    color: var(--home-ink);
-    font-family: var(--font-serif);
+  /* T7: the painted ribbon is the strip itself, so the box around it goes; the caption reads the
+     selected rune under it. */
+  .editor.notebook .info.strip.flowing {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
   }
-  /* DR2-E4: the chain scrolls sideways inside the plate, so a chip's text is never cut and the
-     charge pips and "1/2" always stay inside it. The last 16px fade; the padding keeps a short
-     chain clear of the fade. */
-  .steps {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    padding-right: 2px;
-    overflow: auto hidden;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-  .steps.more {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
-  }
-  .steps::-webkit-scrollbar {
-    display: none;
-  }
-  .chip {
-    flex: none;
-    padding: 2px 10px;
-    border: 1px solid #b9a679;
-    border-radius: 6px;
+  .caption {
+    margin: 4px 2px 0;
+    padding: 1px 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
     background: var(--home-paper);
     color: var(--home-ink);
-    font: 17px/1.15 var(--font-serif);
+    font: 13px/1.3 var(--font-serif);
+    text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .charges {
-    display: flex;
-    flex: none;
-    align-items: center;
-  }
-  .arrow {
-    flex: none;
-    font-size: 18px;
-    color: var(--home-ink);
-  }
-  .nth {
-    flex: none;
-    font: italic 13px var(--font-serif);
-    font-variant-numeric: lining-nums;
-    opacity: 0.85;
   }
   .editor.notebook .fairpanel {
     border-radius: 10px;
@@ -1059,10 +1016,6 @@
     }
     .strip .pad {
       padding: 0 var(--space-2);
-    }
-    .strip .chip {
-      padding: 0 8px;
-      font-size: 15px;
     }
     .strip .buttons {
       flex-direction: row;
