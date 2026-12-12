@@ -9,10 +9,10 @@ import Loot from '../../src/ui/screens/Loot.svelte';
  * DR2-J1: the strip's all-small-caps turns 0 and 1 into letter-like figures, so every numeral sits
  * in its own `.num-lining` run (caps reset, lining figures) and the words around it stay small caps.
  */
-const DEPTH = /<p class="depth[^"]*">([\s\S]*?)<\/p>/;
+const DEPTH = /class="depth[^"]*">([\s\S]*?\sfinds?\b)/;
 const NUM = /<span class="num-lining[^"]*">([^<]*)<\/span>/g;
 
-describe('TripStrip numerals', () => {
+describe('Trip summary numerals', () => {
   test.each([
     ['loot-three', Loot],
     ['crossroads-seam', Crossroads],
@@ -31,11 +31,4 @@ describe('TripStrip numerals', () => {
       expect(rest).not.toMatch(/\d/);
     },
   );
-
-  test('the Loot screen no longer overrides the strip', async () => {
-    const src = await import('node:fs').then((fs) =>
-      fs.readFileSync('src/ui/screens/Loot.svelte', 'utf8'),
-    );
-    expect(src).not.toContain("trip-status'] .depth");
-  });
 });

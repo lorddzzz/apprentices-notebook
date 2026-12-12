@@ -2069,6 +2069,14 @@
       "bytes": 1784967,
       "sha256": "42669a3edcc39853d18a732eb414320842b7596e80d7f8e4d762a33b1db620b4",
       "archiveKey": "r2:apprentices-notebook-art/map/city/ink-lowerSeam.master.png"
+    },
+    {
+      "file": "ui-plates/shared/ledger-leaf.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1728075,
+      "sha256": "e28c620410cd6d5bfc1f6714ed1a26c005a175c9490ace61291b969fdaab4a31",
+      "archiveKey": "r2:apprentices-notebook-art/ui-plates/shared/ledger-leaf.master.png"
     }
   ]
 }

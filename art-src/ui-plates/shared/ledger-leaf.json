@@ -1,0 +1,41 @@
+{
+  "id": "ui-plates/shared/ledger-leaf",
+  "screen": "loot",
+  "district": "shared",
+  "subject": "ledger-leaf",
+  "state": null,
+  "role": "strip",
+  "size": [768, 768],
+  "alpha": false,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/ui-plates/shared/ledger-leaf.master.png",
+    "sha256": "e28c620410cd6d5bfc1f6714ed1a26c005a175c9490ace61291b969fdaab4a31",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": ["1409d05153109c4dcfe3befeab03d82f459ea8ca27d9dfc84381c17bf848c194"]
+  },
+  "crop": "Full leaf, downscaled to 768 square. Reference combined paper-tile with the palette below.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#F1E6CC", "#E2D2AE", "#D6C39A", "#8C4C1D"],
+  "model": "unexposed (Codex imagegen)",
+  "prompt": "Adapt the attached approved blank notebook paper and palette reference to a gently worn ledger leaf texture. Square, largest resolution. Flat overhead, full bleed opaque paper everywhere, no visible edges or background. Remove the swatch strip. Match the finish of the attached anchor. One distinctive shape at thumbnail size: a slim uneven ochre bookbinding crease running vertically within the leftmost 2% with rubbed amber flecks and stray paper fibres only along that crease. Soft scuffs at extreme right. The central 92% is almost completely flat, light warm cream #F1E6CC, no stains or patterns, very subtle tooth of paper. Slightly richer buff #E2D2AE #D6C39A and sparse #8C4C1D at fold. Light even, no vignette, no lettering, marks, pseudo-writing, rules or objects. Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark.",
+  "references": ["src/assets/art/ui-plates/home/paper-tile.webp"],
+  "generationId": "exec-b3c3ec8f-2bbb-4c5c-ba31-a03a7d9946fb",
+  "seed": null,
+  "date": "2026-12-12",
+  "pack": "p4a",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "e28c620410cd6d5bfc1f6714ed1a26c005a175c9490ace61291b969fdaab4a31",
+      "size": [1254, 1254]
+    }
+  }
+}
