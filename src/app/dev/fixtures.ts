@@ -467,6 +467,7 @@ const GLYPH_FIXTURES: Record<GlyphFixtureId, Fixture> = {
 
 export type D1FixtureId =
   | 'threshold-canals'
+  | 'threshold-ink-quarter'
   | 'threshold-nothing'
   | 'crossroads-seam'
   | 'crossroads-span'
@@ -503,6 +504,15 @@ const D1_FIXTURES: Record<D1FixtureId, Fixture> = {
     save: () => saveOn(lockProfile()),
     expect: 'threshold-goal',
     note: 'The canal lock as the party first finds it: heard, barred, the live room with its goal line. The intro stage shows first (its goal line carries the `threshold-goal` testid); tap `threshold-enter` to mount the fight.',
+  },
+  'threshold-ink-quarter': {
+    id: 'threshold-ink-quarter',
+    route: 'threshold',
+    params: { d: 'inkQuarter' },
+    save: plain(mapFrontierProfile),
+    expect: 'threshold-goal',
+    taps: ['threshold-enter'],
+    note: 'The dead-letter office with three apprentices at the Ink Quarter gate.',
   },
   'threshold-nothing': {
     id: 'threshold-nothing',

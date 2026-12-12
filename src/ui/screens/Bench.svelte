@@ -107,6 +107,7 @@
     <div class="board-wrap" data-testid="scene" class:aiming={bench.aiming} class:authored={page !== null}>
       {#if session}
         <BattleBoard
+          kit={{ district: 'seam' }}
           view={session.view}
           overlay={EMPTY_OVERLAY}
           fx={session.fx}
@@ -251,16 +252,21 @@
   /* The ordinary Bench is 6x5 cells at 58 px (the fight board's cell, plus its label gutter);
      a page trial keeps its authored board and takes the room that is left. */
   .board-wrap {
-    width: 362px;
-    height: 304px;
-    margin: 0 0 0 calc((100% - 362px) / 2);
+    width: min(362px, 100%);
+    aspect-ratio: 624 / 524;
+    margin: 0 auto;
     border-radius: var(--radius);
   }
   .board-wrap.authored {
     width: 100%;
-    height: auto;
+    aspect-ratio: auto;
     min-height: 304px;
     margin: 0;
+  }
+  /* Keep empty placement squares visible against the dark Seam floor. */
+  .board-wrap :global(.board:has([data-scene="art"]) [data-grid]) {
+    stroke: var(--parchment);
+    opacity: 0.18;
   }
   .board-wrap.aiming {
     outline: 3px solid var(--select);

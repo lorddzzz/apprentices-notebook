@@ -3,7 +3,7 @@
   import type { InventionLibrary } from '$engine';
   import type { Choice } from '../../../app/bench';
   import Sheet from '../common/Sheet.svelte';
-  import RuneGlyph from '../RuneGlyph.svelte';
+  import RuneSwatch from './RuneSwatch.svelte';
 
   interface Props {
     open: boolean;
@@ -43,7 +43,7 @@
         data-testid="part-{c.ref}"
         onclick={() => tap(c)}
       >
-        <RuneGlyph rune={c.ref} size={40} dim={c.reason !== null} {inventions} />
+        <RuneSwatch rune={c.ref} size={40} dim={c.reason !== null} {inventions} />
         <span>{c.name}</span>
       </button>
     {/each}

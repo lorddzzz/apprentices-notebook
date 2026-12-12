@@ -1,7 +1,7 @@
 <script lang="ts">
   import { BIND_EVENT_PHRASE, type BindEvent, METHODS, type MethodId, type RuneRef } from '$data';
   import { type InventionLibrary, nameOf } from '$engine';
-  import RuneGlyph from '../RuneGlyph.svelte';
+  import RuneSwatch from './RuneSwatch.svelte';
 
   interface Props {
     method: MethodId;
@@ -29,7 +29,7 @@
       onclick={() => onslot(i)}
     >
       <span class="art">
-        {#if part}<RuneGlyph rune={part} size={36} {inventions} />{:else}+{/if}
+        {#if part}<RuneSwatch rune={part} size={36} {inventions} />{:else}+{/if}
       </span>
       <span class="what">
         <b>{part ? nameOf(part, inventions) : 'Choose'}</b>

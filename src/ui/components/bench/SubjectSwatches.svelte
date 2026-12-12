@@ -2,18 +2,19 @@
   import { onDestroy, onMount } from 'svelte';
   import { APPRENTICE_IDS, APPRENTICES, ENEMIES, ENEMY_IDS } from '$data';
   import type { PaletteEntry, PaletteItem } from '../../../app/lab';
+  import { type ArtId, artUrl } from '../../art/registry';
   import { bindLongpress } from '../../attach/longpress';
   import { pieceArtFor } from '../../districts';
   import { TILE_STAMP } from '../board/art';
+  import { enemyArtId } from '../board/fightArt';
   import { CELL } from '../board/geometry';
   import PieceGlyph from '../board/PieceGlyph.svelte';
   import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import { swatchMeaning } from './swatchLegend';
 
   /**
-   * UH-11. The Bench's swatches: every subject (a caster or a foe) shows a shape and a letter, so a
-   * swatch reads without colour; terrain and states show their board stamp. The Lab keeps its own
-   * Palette; the stamps are read from the board art, never edited.
+   * Subjects and materials share the board paintings. Keep the original tokens and stamps
+   * when a painting is unavailable.
    * DR2-K1: the selected swatch is named under the palette; a long-press (touch), hover or keyboard
    * focus shows a tooltip with its name and, where the data has one, its meaning.
    */
@@ -26,7 +27,37 @@
   let { selected, onselect, entries }: Props = $props();
 
   const WHO = new Map(APPRENTICE_IDS.map((id) => [APPRENTICES[id].token, APPRENTICES[id]]));
-  const FOES = new Set<string>(ENEMY_IDS.map((id) => ENEMIES[id].token));
+  const FOES = new Map(ENEMY_IDS.map((id) => [ENEMIES[id].token, id]));
+  const plinth = artUrl('props/home/subject-plinth');
+  const PAINT: Readonly<Record<string, ArtId>> = {
+    o: 'tiles/shared/slick-floor',
+    i: 'tiles/shared/blot-floor',
+    '=': 'tiles/shared/plate-floor',
+    '~': 'tiles/shared/cloud',
+    '*': 'tiles/shared/fire',
+    '@': 'tiles/shared/vent',
+    '!': 'tiles/shared/mark-plain',
+    h: 'tiles/canals/grate',
+    l: 'props/canals/lamp',
+    '{stain}': 'tiles/shared/stain',
+    '{brand}': 'tiles/shared/brand-cloud',
+    '{pool}': 'tiles/shared/pool',
+    '{fog}': 'tiles/shared/grease-fog',
+    '{skid}': 'tiles/shared/skid-plate',
+    '{bank}': 'tiles/shared/bank',
+    '{kettle}': 'tiles/shared/kettle',
+    '{wall}': 'tiles/shared/wall',
+  };
+  // Two vector-only units have painted prop equivalents in the drawer.
+  function swatchArt(item: string): ArtId | null {
+    const who = WHO.get(item);
+    if (who) return `units/shared/${who.id}`;
+    const foe = FOES.get(item);
+    if (foe === 'barge') return 'props/canals/crate';
+    if (foe === 'clockSeal') return 'props/inkQuarter/clock';
+    return foe ? enemyArtId(foe) : (PAINT[item] ?? null);
+  }
+
   // A swatch's board stamp, by palette token.
   const STAMP: Record<string, string> = {
     o: 'slick',
@@ -145,6 +176,9 @@
     {@const name = entry.name}
     {@const piece = entry.piece}
     {@const who = WHO.get(item)}
+    {@const foe = FOES.get(item)}
+    {@const id = swatchArt(item)}
+    {@const paint = id && artUrl(id)}
     {@const Art = piece ? pieceArtFor(piece.art) : undefined}
     {@const stamp = stampOf(item)}
     <button
@@ -163,9 +197,16 @@
       onblur={() => hide()}
       {@attach (button) => bindLongpress(button, () => show(entry, button))}
     >
-      {#if who}
+      {#if paint}
+        {#if who || foe}
+          {#if plinth}<img class="plinth" src={plinth} alt="" draggable="false" />{/if}
+          <img class="figure" src={paint} alt="" draggable="false" />
+        {:else}
+          <img width="36" height="36" src={paint} alt="" draggable="false" />
+        {/if}
+      {:else if who}
         <ApprenticeToken def={who} size={32} />
-      {:else if FOES.has(item)}
+      {:else if foe}
         <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" data-shape={item === 'b' ? 'square' : 'circle'}>
           {#if item === 'b'}
             <rect x="3" y="3" width="26" height="26" rx="4" fill="var(--enemy)" stroke="var(--ink)" stroke-width="2" />
@@ -181,11 +222,6 @@
           {:else}
             <PieceGlyph label={name} size={CELL} />
           {/if}
-        </svg>
-      {:else if item === 'd' || item === 'D'}
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" data-shape="diamond">
-          <path d="M16 2 30 16 16 30 2 16z" fill="var(--parchment)" stroke="var(--ink)" stroke-width="2" />
-          <text x="16" y="22" text-anchor="middle" font-size="16" font-weight="bold" fill="var(--ink)" font-family="Georgia, serif">{letterOf(item, name)}</text>
         </svg>
       {:else if stamp}
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
@@ -264,11 +300,28 @@
     flex: none;
     /* The cap is set from the room that is left (script): whole rows, then scroll. */
     overflow-y: auto;
+    scroll-snap-type: y mandatory;
     overscroll-behavior: contain;
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
+  .plinth {
+    position: absolute;
+    width: 31px;
+    height: 22px;
+    bottom: -2px;
+  }
+  .figure {
+    position: relative;
+    height: 39px;
+    max-width: 100%;
+    object-fit: contain;
+    bottom: 2px;
+  }
   .swatch {
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
     display: grid;
     place-items: center;
     min-width: 0;
