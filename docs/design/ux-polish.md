@@ -17,7 +17,7 @@ The main feature set is built (every plan in [ROADMAP.md](../ROADMAP.md) §2.3 i
 | Direction | **B, a lamplit study and a rainy night city**, with the notebook look (A) in the Study (player, 2026-11-25) | Home and away should feel like two places; the city visited, not read |
 | Art ambition | A **premium 2D look**; a lot of art is acceptable (player) | The player's aim for the finished game |
 | Fight readability | **Hard constraint**: five layers, a flat tactical overlay never themed per district (§5) | Pillar 2, fair danger |
-| Chain reactions | In the world, with a numbered marker per step; bursts, compounds and firsts get a held beat (Claude's call, player delegated) | Pillar 3 with readability |
+| Chain reactions | In the world, as an ink trail with only the live step numbered (the last ~3 fade); bursts, compounds and firsts get a held beat, announced in the message line (Claude's call 2026-11-25; trail and notice placement by the player 2026-12-19, replacing a numbered marker per step) | Pillar 3 with readability |
 | Layout freedom | Any screen's layout may change, the fight and lattice included (player) | |
 | Fonts | Ship web fonts: one serif, one script, precached (player) | Same look on every device |
 | Sound, dark mode, accessibility | **Out of this pass** (player); stay BL-42, BL-75 | Scope |
