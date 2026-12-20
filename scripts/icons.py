@@ -9,17 +9,15 @@ Needs Pillow and NumPy. The masters live in the art archive, not in Git (UA-D15)
 Outputs (public/):
   favicon.ico (16, 32, 48), pwa-64x64.png, pwa-192x192.png
       simple tile, transparent outside its rounded corners
-  apple-touch-icon-180x180.png
-      simple tile, full-bleed square (iOS draws its own rounded mask)
-  pwa-512x512.png, maskable-icon-512x512.png
-      detailed painting, full-bleed square
+  apple-touch-icon-180x180.png, pwa-512x512.png, maskable-icon-512x512.png
+      detailed painting, full-bleed square (iOS draws its own rounded mask)
 """
 
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
 OUT = Path(__file__).resolve().parent.parent / 'public'
 
@@ -45,25 +43,6 @@ def tile_alpha(size: int, inset: float = 3.0, n: float = 5.3) -> np.ndarray:
     return inside.reshape(size, ss, size, ss).mean(axis=(1, 3))
 
 
-def fill_outside(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
-    """Paint the transparent corners with the tile's own colours (push-pull fill)."""
-    out = rgb.astype(float)
-    known = alpha >= 0.999
-    w = Image.fromarray(np.uint8(known * 255))
-    for radius in (4, 12, 32, 80):
-        num = np.asarray(
-            Image.fromarray(np.uint8(out * known[..., None])).filter(ImageFilter.GaussianBlur(radius))
-        ).astype(float)
-        den = np.asarray(w.filter(ImageFilter.GaussianBlur(radius))).astype(float)[..., None] / 255
-        est = np.where(den > 0.01, num / np.maximum(den, 1e-6), out)
-        newly = (~known) & (den[..., 0] > 0.01)
-        out[newly] = est[newly]
-        known = known | newly
-        w = Image.fromarray(np.uint8(known * 255))
-    a = alpha[..., None]
-    return np.uint8(rgb * a + out * (1 - a))
-
-
 def resize(im: Image.Image, size: int) -> Image.Image:
     return im.resize((size, size), Image.Resampling.LANCZOS)
 
@@ -80,12 +59,11 @@ def main(detailed_path: str, simple_path: str) -> None:
     alpha = tile_alpha(s)
 
     rounded = Image.fromarray(np.dstack([tile, np.uint8(alpha * 255)]), 'RGBA')
-    square = Image.fromarray(fill_outside(tile, alpha), 'RGB')
 
     resize(rounded, 64).save(OUT / 'pwa-64x64.png', optimize=True)
     resize(rounded, 192).save(OUT / 'pwa-192x192.png', optimize=True)
     resize(rounded, 256).save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
-    resize(square, 180).save(OUT / 'apple-touch-icon-180x180.png', optimize=True)
+    resize(detailed, 180).save(OUT / 'apple-touch-icon-180x180.png', optimize=True)
     resize(detailed, 512).save(OUT / 'pwa-512x512.png', optimize=True)
     resize(detailed, 512).save(OUT / 'maskable-icon-512x512.png', optimize=True)
 
