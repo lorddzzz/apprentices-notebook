@@ -2,7 +2,7 @@
 
 Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-1219-briefs.md](ux-feedback-1219-briefs.md). Log: [ux-feedback-1219-log.md](ux-feedback-1219-log.md) (not read on resume; `git log --grep '<ID>'`).
 
-**State:** closing (all packs merged, full gate green; Codex review running) · **next window:** routine
+**State:** done, waiting on player's device pass · **next window:** routine (small fixes) · **next window:** routine
 **Session rules:** code packs split across Claude (sonnet high) and Codex (gpt-6.2-sol high) by remaining budget; all new art on Codex (player: free to improve other art if it helps looks). No balance tuning. Screens at 375x812 and 402x874. Max 3 running.
 **Reset:** none pending.
 
@@ -11,7 +11,6 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 2. Wave 1: S, B, SP (+P, ART in free slots). Wave 2: T, N (after S, SP, ART-2), BS. Then Close.
 
 ## Running or partial
-- Running Close review · 990a7b83267f · codex sol xhigh (read-only) 
 - Running BS (UF-4d, UF-4c, UF-6e) · 1465abb97613 · claude sonnet high · pack/bs @ c069fed5
 - Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
 - Running S (UF-1, UF-2) · 239ce5c92d1f · claude sonnet high · pack/s
@@ -21,10 +20,11 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 (none)
 
 ## Owed
+- Review follow-ups (Codex, 2026-12-20): spellSummary shows 2 dmg for Bolt→Oil→Spark (really 3 + fire) and treats Oil before Fork as a fire burst on side tiles (spellSummary.ts:126,140); StepMarkerLayer keeps a remembered marker when a skipped cast is followed by End turn (line 44); tripScreensFit tests assert nothing about bounds. Fixed in Close: invented runes in battle picker, ink pot blocking Study grid taps.
+- Full-loop phone check at 375x812 not run at Close (Claude Narrow); packs' own screenshots stand.
 - B: autofixer on BattleView/Combat/Caption/Footer/BeatCard/PartyStrip (Close, Claude).
 - T: autofixer whole-file on ThresholdIntro/PartySummary/Loot (Close); optional threshold fixtures (/tmp/packT-fixtures.diff, skip); 3-member find screen with notices untested.
 - N: Shape/Trigger/Seal/Aura drawer rows and dark not seen; autofixer on whole RuneShelf/FlowStrip (Close).
-- SpellSheet `inventions` from BattleView — after B merges (Close fix).
 - S: Fit mode with a big chain and Lab/Revision/Profiler lattice panels not screenshotted (Close). Stray /tmp/ufs scratch (harmless).
 - SP: pass `inventions` into SpellSheet from BattleView (optional prop exists) — owed by B/BS follow-up; autofixer on TripStrip/SpellSheet/whole SpellCard (Close).
 - Base has no 90° turning tile: C2 is Return to Sender; UF-9a text and ART-1 art reflect that (player to confirm wording/art fit). Autofixer not run on StepMarkerLayer (Close, Claude).

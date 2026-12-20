@@ -148,6 +148,8 @@
      wraps the pot onto its own line instead). Only the buttons and the pot catch touches. */
   .paper-controls.floating { position: absolute; inset: 0 0 auto; z-index: 2; gap: 2px 6px; padding: 4px 6px 2px; justify-content: flex-end; pointer-events: none; }
   .paper-controls.floating > :global(*) { pointer-events: auto; }
+  .paper-controls.floating > .paper-lead { pointer-events: none; }
+  .paper-lead :global(button) { pointer-events: auto; }
   .paper-lead { display: flex; flex: none; align-items: center; margin-right: auto; }
   .paper-controls.floating :global(button) { flex: none; min-height: var(--tap, 44px); padding: 0 var(--space-2, 8px); border-width: 1.5px; border-color: var(--home-ink-soft, #5a4a3a); font: 600 15px var(--font-serif); white-space: nowrap; background: rgba(241, 230, 204, 0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
   /* DR3-4: the drawn marks are squarer and quieter than a worded button; the target stays 44 px. */

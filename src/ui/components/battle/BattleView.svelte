@@ -319,6 +319,7 @@
   who={selected?.name ?? ''}
   {spells}
   {chip}
+  inventions={battle.inventions}
   onchoose={(key) => session.chooseSpell(key)}
   onclose={() => (sheetOpen = false)}
 />
