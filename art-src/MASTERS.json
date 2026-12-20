@@ -2149,6 +2149,14 @@
       "bytes": 1881495,
       "sha256": "0976c8dba93bbad38e850981d0fc0303037f0930afee5f7d91aae6e504d5d7ca",
       "archiveKey": "r2:apprentices-notebook-art/props/home/rune-swatch.master.png"
+    },
+    {
+      "file": "tiles/shared/turntable.master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2091550,
+      "sha256": "a0b23f11d990a9d3a5b449c0c3b18dbfb00a914609d2f6ae4f9bb4f2ac40af5f",
+      "archiveKey": "r2:apprentices-notebook-art/tiles/shared/turntable.master.png"
     }
   ]
 }

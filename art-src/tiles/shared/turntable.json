@@ -1,0 +1,50 @@
+{
+  "id": "tiles/shared/turntable",
+  "screen": "fight",
+  "district": "shared",
+  "subject": "turntable",
+  "state": null,
+  "role": "material-overlay-alpha",
+  "size": [128, 128],
+  "alpha": true,
+  "groundContact": null,
+  "master": {
+    "path": "art-src/tiles/shared/turntable.master.png",
+    "sha256": "a0b23f11d990a9d3a5b449c0c3b18dbfb00a914609d2f6ae4f9bb4f2ac40af5f",
+    "origSize": [1254, 1254],
+    "processor": "art-process@1",
+    "quality": 80,
+    "refSha256": [
+      "d1b5f01621bb8b25fd1229fc4914e452c9a286cba9eee793f855b92366479216",
+      "7a4c25fc578d265d97a1386c0e2044c44227a88840439a41f00cdf7e7ffa135a",
+      "31637fc975d4bfc6b0b2334f7d9bb8a2e3dfc5ae8890dce8e5c097614128eb04"
+    ]
+  },
+  "crop": "Centred square cover crop.",
+  "focal": null,
+  "angle": "overhead",
+  "light": "top-left",
+  "palette": ["#272632", "#656475", "#A28D6D", "#B5882E", "#7A5A1A"],
+  "model": "unexposed (Codex built-in image tool)",
+  "prompt": "Painted 2D game art, broad matte gouache-like value masses, fine paint grain, sparse engraved ink detail at material edges. Light from the upper left. Warm lamp light against cold blue night; wet surfaces catch small highlights. Soft distant detail. No text, no letters, no numbers, no UI, no frames, no arrows, no grid lines, no reach dots, no health bars, no targeting rings, no watermark. Single exception to no arrows: exactly one enormous deeply engraved CLOCKWISE curved arrow cut into the face, blackened recess with thin glint of gold along its cut edge. It must dominate, thick continuous curved shaft starting lower left, sweeping up the left and across the top, ending on the right with a bold triangular arrowhead pointing DOWN. One isolated perfectly round worn brass turntable inset into floor, orthographic overhead, narrow recessed dark seam, a few tiny flush rim studs, warm worn luminous ochre brass #B5882E, tarnish #7A5A1A, muted night #272632 #656475 #A28D6D. Match attached plate material and approved anchor finish and palette. Round disc fills 90% square canvas at largest native size. Transparent outside, no ground or shadow, no thickness. Clear at 24px greyscale.",
+  "references": [
+    "src/assets/art/tiles/shared/plate-floor.webp",
+    "art-src/anchors/seam/plate.approved.webp",
+    "docs/art/style-sheet.md#3.1,3.4"
+  ],
+  "generationId": "d11064a5-99c4-4dc9-9a93-45cd3a803e66",
+  "seed": null,
+  "date": "2026-12-20",
+  "pack": "ART-1",
+  "slice": null,
+  "bbox": null,
+  "layerId": null,
+  "process": {
+    "mode": "ship",
+    "source": {
+      "sha256": "a0b23f11d990a9d3a5b449c0c3b18dbfb00a914609d2f6ae4f9bb4f2ac40af5f",
+      "size": [1254, 1254]
+    },
+    "notes": ["defringed 8013 partial-alpha pixels"]
+  }
+}
