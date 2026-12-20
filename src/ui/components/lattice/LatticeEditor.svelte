@@ -22,8 +22,8 @@
   } from '$engine';
   import { detailOf, type GlyphSlot, type ShelfSlot, type ShelfTool } from '../../../app/study';
   import MemberBadge from '../common/MemberBadge.svelte';
-  import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
   import FlowStrip from './FlowStrip.svelte';
   import InkPot from './InkPot.svelte';
@@ -458,15 +458,15 @@
         aria-haspopup="dialog"
         onclick={() => (reading = true)}
       >
-        <RuneGlyph rune={focusedSpell.source} dir={focusedSpell.path[0]?.dir} size={30} />
-        <span class="grow">
-          <span class="summary">{describeSpell(focusedSpell)}</span>
-          <span class="more">
-            {#if compiled.spells.length > 1}Spell {spellIndex + 1} of {compiled.spells.length} · {/if}
-            Tap to read &rsaquo;
-          </span>
+        <SpellCard
+          spell={focusedSpell}
+          {inventions}
+          size="strip"
+          charges={{ left: focusedSpell.charges, max: focusedSpell.charges }}
+        />
+        <span class="more">
+          {#if compiled.spells.length > 1}{spellIndex + 1}/{compiled.spells.length} {/if}Read &rsaquo;
         </span>
-        <Pips value={focusedSpell.charges} max={focusedSpell.charges} tone="charge" />
       </button>
     {:else}
       <p class="line pad soft">No spell yet. A Source rune (Bolt, Splash, Touch, Vat) starts the flow.</p>
@@ -505,6 +505,7 @@
       focus={liveFocus}
       {member}
       onfocus={(k) => (focus = k)}
+      {inventions}
     />
   </Sheet>
 </div>
@@ -758,20 +759,12 @@
     text-align: left;
     cursor: pointer;
   }
-  .reading .grow {
-    display: flex;
-    flex-direction: column;
-  }
-  .summary {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    font-size: 14px;
-    line-height: 1.25;
+  .reading :global(.card) {
+    flex: 1;
   }
   .more {
+    flex: none;
+    margin-left: auto;
     font-size: 12px;
     color: var(--f-source);
   }

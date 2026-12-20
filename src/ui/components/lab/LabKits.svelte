@@ -2,8 +2,8 @@
   import { APPRENTICES, type ApprenticeId, type BasicActionId, HABIT_IDS, HABITS, type HabitId } from '$data';
   import { BASIC_LABEL } from '../../../app/describe';
   import { LAB_ACTIONS, type LabKit } from '../../../app/lab';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import Button from '../common/Button.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Sheet from '../common/Sheet.svelte';
 
   let { open, member, lineup, roster, kit, native, changed, onmember, onaction, onhabit, onreset, onclose }: {
@@ -52,7 +52,7 @@
     </label>
 
     <div class="who">
-      <ApprenticeToken def={a} size={28} />
+      <MemberBadge def={a} size={28} />
       <span class="name">{a.name}</span>
       <span class="own">Own: {BASIC_LABEL[native.action].name}, {nativeHabit}</span>
     </div>

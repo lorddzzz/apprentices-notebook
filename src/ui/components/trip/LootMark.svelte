@@ -2,7 +2,7 @@
   import { APPRENTICES, RUNES } from '$data';
   import type { LootItem } from '$engine';
   import { METHOD_ART } from '../../runeArt';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
   import SolventIcon from '../SolventIcon.svelte';
 
@@ -25,7 +25,7 @@
     </svg>
   </span>
 {:else if item.kind === 'recruit'}
-  <ApprenticeToken def={APPRENTICES[item.apprentice]} size={26} />
+  <MemberBadge def={APPRENTICES[item.apprentice]} size={26} />
 {:else}
   <span class="icon" aria-hidden="true">{item.kind === 'ink' ? '●' : item.kind === 'key' ? '⚷' : '✎'}</span>
 {/if}

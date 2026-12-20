@@ -1,6 +1,6 @@
 <script lang="ts">
   import { recruitCard } from '../../../app/lootviews';
-  import ApprenticeToken from '../../components/common/ApprenticeToken.svelte';
+  import MemberBadge from '../../components/common/MemberBadge.svelte';
   import CardFace from './CardFace.svelte';
   import FallbackCard from './FallbackCard.svelte';
 
@@ -17,7 +17,7 @@
 {#if card}
   <CardFace title={card.title} text={card.text}>
     {#snippet mark()}
-      <span data-testid="recruit-token"><ApprenticeToken def={card.def} size={52} label /></span>
+      <span data-testid="recruit-token"><MemberBadge def={card.def} size={52} label /></span>
     {/snippet}
   </CardFace>
 {:else}

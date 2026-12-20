@@ -4,7 +4,7 @@
   import { pieceArtFor } from '../../districts';
   import { CELL } from '../board/geometry';
   import PieceGlyph from '../board/PieceGlyph.svelte';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
 
   interface Props {
     selected: PaletteItem;
@@ -41,7 +41,7 @@
       onclick={() => onselect(item)}
     >
       {#if who}
-        <ApprenticeToken def={who} size={34} />
+        <MemberBadge def={who} size={34} />
       {:else if piece}
         <!-- A registered piece draws itself; one with no art shows the board's fallback glyph. -->
         <svg class="art" viewBox="0 0 {CELL} {CELL}" width="34" height="34" aria-hidden="true">

@@ -3,8 +3,8 @@
   import type { Profile } from '$engine';
   import { benchOf, cardOf, seatsOf, TRIP_LOCK } from '../../../app/study';
   import { toast } from '../../../app/toasts.svelte';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import Button from '../common/Button.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Sheet from '../common/Sheet.svelte';
   import ApprenticeFull from './ApprenticeFull.svelte';
   import ApprenticePortrait from './ApprenticePortrait.svelte';
@@ -133,7 +133,7 @@
 
 {#if dragging && ghost}
   <div class="ghost" style:left="{dragging.x}px" style:top="{dragging.y}px" aria-hidden="true">
-    <ApprenticeToken def={ghost} size={22} />
+    <MemberBadge def={ghost} size={22} />
     <span>{ghost.name}</span>
   </div>
 {/if}

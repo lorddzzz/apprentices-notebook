@@ -9,7 +9,7 @@
   import { enemyArtId } from '../board/fightArt';
   import { CELL } from '../board/geometry';
   import PieceGlyph from '../board/PieceGlyph.svelte';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import { swatchMeaning } from './swatchLegend';
 
   /**
@@ -205,7 +205,7 @@
           <img width="36" height="36" src={paint} alt="" draggable="false" />
         {/if}
       {:else if who}
-        <ApprenticeToken def={who} size={32} />
+        <MemberBadge def={who} size={32} />
       {:else if foe}
         <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" data-shape={item === 'b' ? 'square' : 'circle'}>
           {#if item === 'b'}

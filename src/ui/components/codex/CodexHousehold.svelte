@@ -2,8 +2,8 @@
   import type { HouseholdRow } from '../../../app/codexHousehold';
   import { game } from '../../../app/instance';
   import { ACTION_INFO } from '../../../app/study';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import HabitFinePrint from '../common/HabitFinePrint.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
 
   interface Props {
     row: HouseholdRow;
@@ -17,7 +17,7 @@
 
 <article class="who" style:--c="var(--hue-{def.look.hue})" data-testid="codex-household-{def.id}">
   <header>
-    <ApprenticeToken {def} size={34} />
+    <MemberBadge {def} size={34} />
     <div>
       <h3>{def.name}, the {def.trade}</h3>
       <span class="met" data-testid="codex-household-met">{row.met}</span>

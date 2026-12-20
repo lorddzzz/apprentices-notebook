@@ -2,9 +2,9 @@
   import { game } from '../../../app/instance';
   import type { NoteView } from '../../../app/recruitNotes';
   import { ACTION_INFO } from '../../../app/study';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import Button from '../common/Button.svelte';
   import HabitFinePrint from '../common/HabitFinePrint.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Sheet from '../common/Sheet.svelte';
   import ActionIcon from '../study/ActionIcon.svelte';
 
@@ -25,7 +25,7 @@
       <p class="paper" data-testid="note-text">&ldquo;{note.text}&rdquo;</p>
       <section class="who" data-testid="welcome-card-{def.id}">
         <header>
-          <ApprenticeToken {def} size={34} />
+          <MemberBadge {def} size={34} />
           <h3>{def.name}</h3>
         </header>
         <p class="blurb">{def.blurb}</p>

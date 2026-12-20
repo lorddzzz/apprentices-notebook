@@ -1,7 +1,7 @@
 <script lang="ts">
   import { APPRENTICES, type ApprenticeId } from '$data';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
   import Button from '../common/Button.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Sheet from '../common/Sheet.svelte';
 
   let { open, lineup, roster, starts, canField, ontoggle, onfield, onredraw, onclose }: {
@@ -38,7 +38,7 @@
             data-testid="lineup-{id}"
             onclick={() => ontoggle(id)}
           >
-            <ApprenticeToken def={a} size={28} />
+            <MemberBadge def={a} size={28} />
             <span class="name">{a.name}</span>
             {#if place >= 0}<span class="slot">{place + 1}</span>{/if}
           </button>
