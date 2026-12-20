@@ -7,10 +7,11 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 **Reset:** none pending.
 
 ## Next
-1. UF-0, ART-1, ART-2 merged (ART-2 tile: artUrl('ui-plates/home/rune-tile'); masters uploaded). Spawn B (Codex) when a slot frees; then T, N (needs S, SP), BS (incl. UF-4c).
+1. UF-0, ART-1, ART-2 merged (ART-2 tile: artUrl('ui-plates/home/rune-tile'); masters uploaded). Then T, N (needs S, SP), BS (incl. UF-4c).
 2. Wave 1: S, B, SP (+P, ART in free slots). Wave 2: T, N (after S, SP, ART-2), BS. Then Close.
 
 ## Running or partial
+- Running B (UF-8a, UF-10b, UF-4b) · 27150a725da7 · codex gpt-6.2-sol high · pack/b
 - Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
 - Running S (UF-1, UF-2) · 239ce5c92d1f · claude sonnet high · pack/s
 - Running P (UF-10a, UF-9a; UF-4c moved to BS) · 16f3b97edd93 · codex gpt-6.2-sol high · pack/p @ 0b80dbc9
@@ -19,6 +20,7 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 (none)
 
 ## Owed
+- Base has no 90° turning tile: C2 is Return to Sender; UF-9a text and ART-1 art reflect that (player to confirm wording/art fit). Autofixer not run on StepMarkerLayer (Close, Claude).
 - Every pack swaps ApprenticeToken -> MemberBadge in files it owns; BS greps (only UnitFigure, Gallery, MemberBadge fallback may remain).
 - ART-2 tile paper consumed by UF-3 (Pack N). ART-1 counterclockwise mirror only verified synthetically: check on a real CCW tile at Close.
 

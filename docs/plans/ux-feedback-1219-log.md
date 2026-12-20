@@ -3,6 +3,7 @@
 ## Tasks
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| UF-10a, UF-9a | see git log --grep UF-10a | Codex sol / high | 0 | ~10% | trail + live number; tile is Return to Sender, no turning tile in base |
 | ART-1, ART-2 | art-merge (see git log --grep ART-) | Codex astra / medium | 0 | n/m | turntable + rune tile, masters verified; CCW mirror unverified in game |
 | UF-0 | 55512240 | Haiku / high | 0 | ~4% | MemberBadge; dark screenshot missing (no theme switch) |
 
@@ -12,3 +13,4 @@
 | 2026-12-20 start | 2% / 2% | 0% / 0% | baseline |
 | 2026-12-20 +40m | 6% / 2% | 31% / 5% | merge UF-0, spawn SP (sonnet) |
 | 2026-12-20 +75m | ~8% / 2% | n/m | merge ART, spawn S (sonnet) |
+| 2026-12-20 +2h | 35% / 5% | 41% / 6% | merge P, gate green (9365), spawn B (sol) |
