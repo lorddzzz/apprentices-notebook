@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { describeSpell, type Spell, type SpellKey } from '$engine';
+  import type { InventionLibrary, Spell, SpellKey } from '$engine';
   import { armFromSheet, type SpellChipModel } from '../../../app/spellChip';
-  import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
-  import RuneGlyph from '../RuneGlyph.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
 
   interface Props {
     open: boolean;
@@ -13,9 +12,11 @@
     chip: SpellChipModel;
     onchoose: (key: SpellKey) => void;
     onclose: () => void;
+    /** The household's inventions, so an invented step reads as its method. */
+    inventions?: InventionLibrary;
   }
 
-  let { open, who, spells, chip, onchoose, onclose }: Props = $props();
+  let { open, who, spells, chip, onchoose, onclose, inventions = {} }: Props = $props();
 
   function pick(key: SpellKey): void {
     if (armFromSheet(chip, key, onchoose)) onclose();
@@ -36,14 +37,8 @@
           data-testid="spell-row"
           onclick={() => pick(spell.key)}
         >
-          <RuneGlyph rune={spell.source} dir={spell.path[0]?.dir} size={36} />
-          <span class="text">
-            <span class="desc">{describeSpell(spell)}</span>
-            <span class="meta">
-              <Pips value={charges} max={spell.charges} tone="charge" />
-              {#if !usable}<span class="why">{charges > 0 ? 'Already acted' : 'No charges left'}</span>{/if}
-            </span>
-          </span>
+          <SpellCard {spell} {inventions} size="row" detail charges={{ left: charges, max: spell.charges }} />
+          {#if !usable}<span class="why">{charges > 0 ? 'Already acted' : 'No charges left'}</span>{/if}
         </button>
       </li>
     {/each}
@@ -87,23 +82,9 @@
     outline: 3px solid var(--select);
     outline-offset: 1px;
   }
-  .text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-  .desc {
-    font-size: var(--type-md);
-    line-height: 1.2;
-  }
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--type-xs);
-  }
   .why {
+    margin-left: auto;
+    font-size: var(--type-xs);
     font-style: italic;
   }
 </style>

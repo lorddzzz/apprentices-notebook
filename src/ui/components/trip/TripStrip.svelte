@@ -1,10 +1,10 @@
 <script lang="ts">
   import { APPRENTICES, MEMBERS } from '$data';
-  import { compiledFor, type Profile, roomsOf, type Trip } from '$engine';
+  import { compiledFor, inventionLibrary, type Profile, roomsOf, type Trip } from '$engine';
   import { DISTRICT_UI, tripLinesFor } from '../../districts';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Pips from '../common/Pips.svelte';
-  import RuneGlyph from '../RuneGlyph.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
 
   /**
    * UT-7. The trip's state as one flat strip: depth, finds, then each seat's HP and charges. No
@@ -21,6 +21,7 @@
 
   const Badge = $derived(DISTRICT_UI[trip.district]?.tripBadge);
   const terms = $derived(tripLinesFor(trip));
+  const inventions = $derived(inventionLibrary(profile));
   const rows = $derived(
     trip.party.map((m) => ({
       id: m,
@@ -28,11 +29,8 @@
       hp: trip.hp[m] ?? 0,
       maxHp: MEMBERS[m].hp,
       spells: compiledFor(profile, m).spells.map((s) => ({
-        key: s.key,
-        source: s.source,
-        dir: s.path[0]?.dir,
+        spell: s,
         left: trip.charges[m]?.[s.key] ?? 0,
-        max: s.charges,
       })),
     })),
   );
@@ -52,14 +50,11 @@
   {/each}
   {#each rows as r (r.id)}
     <div class="row" data-member={r.id}>
-      <span class="who"><ApprenticeToken def={APPRENTICES[r.id]} size="strip" /><span class="name">{r.name}</span></span>
+      <span class="who"><MemberBadge def={APPRENTICES[r.id]} size="strip" /><span class="name">{r.name}</span></span>
       <span class="hp"><Pips value={r.hp} max={r.maxHp} /><span class="num">{r.hp}/{r.maxHp}</span></span>
       <span class="spells">
-        {#each r.spells as s (s.key)}
-          <span class="spell" data-spell={s.source}>
-            <RuneGlyph rune={s.source} dir={s.dir} size={large ? 32 : 24} />
-            <Pips value={s.left} max={s.max} tone="charge" />
-          </span>
+        {#each r.spells as s (s.spell.key)}
+          <SpellCard spell={s.spell} charges={{ left: s.left, max: s.spell.charges }} {inventions} size={large ? 'row' : 'strip'} />
         {/each}
       </span>
     </div>
@@ -144,14 +139,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: var(--space-2);
-  }
-  .large .spells {
-    gap: var(--space-3);
-  }
-  .spell {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
+    gap: var(--space-3) var(--space-3);
+    padding-bottom: 4px; /* the sigil's pips hang below the ring */
   }
 </style>

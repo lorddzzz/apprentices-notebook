@@ -1,9 +1,12 @@
 <script lang="ts">
   import { APPRENTICES } from '$data';
   import { DISTRICT_IDS } from '$data/districts';
+  import { compileLattice, newProfile, parseLattice, setMemberLattice, startTrip } from '$engine';
   import ActionButton from '../common/ActionButton.svelte';
   import AppHeader from '../common/AppHeader.svelte';
   import MemberBadge from '../common/MemberBadge.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
+  import TripStrip from '../trip/TripStrip.svelte';
 
   /**
    * UF-6: the Gallery `tokens` page. Everything reads the live custom properties from
@@ -115,6 +118,21 @@
 
   const BADGE_SIZES = [18, 22, 26, 32] as const;
   // P-f: a member with no portrait art. Any id with no shipped `portraits/shared/<id>` works.
+  /** UF-6b: sample spells, compiled from ASCII like the game's own. Two Bolts that differ by arrow. */
+  const SPELLS = [
+    'Bolt> Strike',
+    'Boltv\nStrike',
+    'Bolt> Strike Shove Ink',
+    '. Strike .\nBolt> Fork .\n. Guard .',
+    'Splash> Oil Spark',
+  ].map((ascii) => compileLattice(parseLattice(ascii)).spells[0]);
+  /** Pell's two Bolt spells (Shove, Strike) in the Crossroads strip: told apart by the effect line. */
+  const STRIP_PROFILE = setMemberLattice(
+    newProfile(),
+    'draughtsman',
+    parseLattice('Bolt> Shove . . .\n. . . . .\nBolt> Strike . . .'),
+  );
+  const STRIP_TRIP = startTrip(STRIP_PROFILE, 7, 'seam');
   const NO_PORTRAIT = { ...APPRENTICES.draughtsman, id: 'no-portrait-yet' };
 
   const SPACING = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5'] as const;
@@ -223,6 +241,25 @@
     </li>
   </ul>
 
+  <h2 class="label">SpellCard</h2>
+  <div class="spell-cards" data-testid="tokens-spells">
+    <div class="spell-strip">
+      {#each SPELLS as spell, i (i)}
+        {#if spell}<SpellCard {spell} charges={{ left: 3, max: 5 }} />{/if}
+      {/each}
+    </div>
+    <div class="spell-rows">
+      {#each SPELLS as spell, i (i)}
+        {#if spell}<SpellCard {spell} size="row" detail charges={{ left: 2, max: 3 }} />{/if}
+      {/each}
+    </div>
+  </div>
+
+  <h2 class="label">TripStrip (Crossroads, large)</h2>
+  <div class="trip-demo" data-testid="tokens-tripstrip">
+    <TripStrip trip={STRIP_TRIP} profile={STRIP_PROFILE} large />
+  </div>
+
   <h2 class="label">AppHeader</h2>
   <div class="headers" data-testid="tokens-headers">
     <AppHeader
@@ -264,6 +301,18 @@
     flex-direction: column;
     margin-bottom: var(--space-2);
     line-height: 1.2;
+  }
+  .spell-cards,
+  .spell-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .spell-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 14px;
+    padding-bottom: 8px;
   }
   .meta {
     font-family: var(--font-mono);
