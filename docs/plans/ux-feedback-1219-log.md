@@ -3,6 +3,7 @@
 ## Tasks
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| UF-1, UF-2 | c8d098a5 | Sonnet / high | 0 | ~6% | 12px band all edges; pageBalance.ts removed |
 | UF-6a, UF-6b, UF-6c | f3ddc643 | Sonnet / high | 0 | ~25% | all rune kinds summarise statically; pull/heal unused; dark shot missing |
 | UF-10a, UF-9a | see git log --grep UF-10a | Codex sol / high | 0 | ~10% | trail + live number; tile is Return to Sender, no turning tile in base |
 | ART-1, ART-2 | art-merge (see git log --grep ART-) | Codex astra / medium | 0 | n/m | turntable + rune tile, masters verified; CCW mirror unverified in game |
@@ -16,3 +17,4 @@
 | 2026-12-20 +75m | ~8% / 2% | n/m | merge ART, spawn S (sonnet) |
 | 2026-12-20 +2h | 35% / 5% | 41% / 6% | merge P, gate green (9365), spawn B (sol) |
 | 2026-12-20 +3h | 36% / 4% | 42% / 7% | merge SP, spawn T (sonnet) |
+| 2026-12-20 +4h | 42% / 5% | 46% / 7% | merge S, spawn N (sonnet) |
