@@ -1,10 +1,9 @@
 <script lang="ts">
   import type { MemberId } from '$data';
-  import { describeSpell, type Spell, type SpellKey } from '$engine';
+  import type { InventionLibrary, Spell, SpellKey } from '$engine';
   import { game } from '../../../app/instance';
   import { spellLine } from '../../../app/tripviews';
-  import Pips from '../common/Pips.svelte';
-  import RuneGlyph from '../RuneGlyph.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
 
   interface Props {
     spells: Spell[];
@@ -14,9 +13,11 @@
     onfocus: (key: SpellKey) => void;
     /** Whose lattice this is, for last trip's tallies (defaults to the Study's member). */
     member?: MemberId;
+    /** The household's inventions, so an invented rune reads as its method. */
+    inventions?: InventionLibrary;
   }
 
-  let { spells, charges, focus, onfocus, member }: Props = $props();
+  let { spells, charges, focus, onfocus, member, inventions = {} }: Props = $props();
 
   const tallies = $derived(
     (game.save.lastTrip?.stats.spells ?? []).filter((t) => t.member === (member ?? game.member)),
@@ -37,9 +38,13 @@
         aria-pressed={focus === s.key}
         onclick={() => onfocus(s.key)}
       >
-        <RuneGlyph rune={s.source} dir={s.path[0]?.dir} size={28} />
-        <span class="text">{describeSpell(s)}</span>
-        <Pips value={charges?.[s.key] ?? s.charges} max={s.charges} tone="charge" />
+        <SpellCard
+          spell={s}
+          {inventions}
+          size="row"
+          detail
+          charges={{ left: charges?.[s.key] ?? s.charges, max: s.charges }}
+        />
       </button>
       {#if line}<p class="last" data-testid="last-trip">{line}</p>{/if}
     </li>
@@ -71,14 +76,9 @@
     border-color: var(--f-source);
     background: rgba(139, 58, 43, 0.1);
   }
-  .text {
-    flex: 1;
-    font-size: 14px;
-    line-height: 1.25;
-  }
   .last {
     margin: 0;
-    padding: 0 var(--space-2) 2px calc(var(--space-2) + 36px);
+    padding: 0 var(--space-2) 2px calc(var(--space-2) + 46px);
     font-size: 12px;
     font-style: italic;
     color: var(--ink-faint);

@@ -2,7 +2,7 @@
   import type { Attachment } from 'svelte/attachments';
   import { type Coord, type InventionLibrary, key, nameOf, type Spell } from '$engine';
   import { artUrl } from '../../art/registry';
-  import Pips from '../common/Pips.svelte';
+  import SpellCard from '../common/SpellCard.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
   import {
     FLOW_COL_WIDTH,
@@ -169,9 +169,8 @@
     {#if spellCount > 1}
       <span class="nth" aria-hidden="true">{spellNumber}/{spellCount}</span>
     {/if}
-    <span class="charges" aria-hidden="true">
-      <Pips value={spell.charges} max={spell.charges} tone="charge" />
-      <span class="tag">charges</span>
+    <span class="card" aria-hidden="true">
+      <SpellCard {spell} {inventions} charges={{ left: spell.charges, max: spell.charges }} />
     </span>
   </button>
 </div>
@@ -348,6 +347,7 @@
     justify-content: center;
     gap: 2px;
     min-width: 54px;
+    max-width: 130px;
     margin-left: 2px;
     padding: 0 2px;
     border: 0;
@@ -360,14 +360,13 @@
     font: italic 13px/1 var(--font-serif);
     font-variant-numeric: lining-nums;
   }
-  .charges {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-  }
-  .tag {
-    font: italic 11px/1 var(--font-serif);
-    opacity: 0.85;
+  /* UF-6d: the shared spell card, at the strip size, in the right-hand end. */
+  .card {
+    display: flex;
+    min-width: 0;
+    max-width: 124px;
+    text-align: left;
+    color: var(--home-ink);
   }
   .flow.tight {
     min-height: 0;

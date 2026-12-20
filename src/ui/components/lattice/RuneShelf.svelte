@@ -9,6 +9,7 @@
     type ShelfTool,
     shelfGroups,
   } from '../../../app/study';
+  import { artUrl } from '../../art/registry';
   import { longpress } from '../../attach/longpress';
   import { ROLE_COLOR } from '../../runeArt';
   import RuneGlyph from '../RuneGlyph.svelte';
@@ -64,6 +65,8 @@
   const groups = $derived(shelfGroups(slots));
   const made = $derived(inventionSlots(slots));
   const erasing = $derived(tool.kind === 'erase');
+  // UF-3: the squarer paper tile (ART-2); without the plate the tile is flat ivory in CSS.
+  const tileUrl = artUrl('ui-plates/home/rune-tile');
   const roleName = (r: Role): string => r.charAt(0).toUpperCase() + r.slice(1);
 
   type Tab = 'runes' | 'inventions' | 'glyphs';
@@ -381,7 +384,7 @@
         <RuneGlyph
           rune={slot.rune}
           dir={hasArrow(slot.rune) ? 'right' : undefined}
-          size={30}
+          size={32}
           dim={!slot.usable}
         />
         <span class="count" class:poor={slot.usable && !slot.affordable}>
@@ -397,7 +400,7 @@
 {#if drawer}
   <!-- The drawer keeps one reserved footprint in the layout; opening grows the panel upward over
        the strip and the page's lower edge, so nothing above it resizes (UH-D4). -->
-  <div class="dw" class:compact class:carded={plate('rune-card') !== undefined} style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')} style:--plate-seat={plate('seat-tab')} style:--tile-w="{tileW}px" style:--copy-w="{copyW}px">
+  <div class="dw" class:compact class:carded={plate('rune-card') !== undefined} class:tiled={tileUrl !== null} style:--plate-tile={tileUrl ? `url(${tileUrl})` : undefined} style:--extend={`${extend}px`} style:--plate-top={plate('drawer-top')} style:--plate-mid={plate('drawer-mid')} style:--plate-bottom={plate('drawer-bottom')} style:--plate-card={plate('rune-card')} style:--plate-seat={plate('seat-tab')} style:--tile-w="{tileW}px" style:--copy-w="{copyW}px">
     <div class="panel" class:open class:rested={resting} data-testid="drawer">
       {@render tabsrow()}
       <div class="mid">{@render body()}</div>
@@ -771,9 +774,20 @@
   .dw .rest .copy {
     height: auto;
   }
-  /* The card plate's torn lower edge is about 9px: counts and names sit above it. */
+  /* UF-3: a rune tile is a squarer paper slip with the token centred in even padding. The count is
+     an ink stamp on its top-right corner, out of the flow, so it takes no height. */
   .dw .slot {
-    padding: 2px 0 9px;
+    position: relative;
+    padding: 0;
+    border-top: 1px solid #b9a679;
+  }
+  .dw .shelf:not(.rest) .slot {
+    aspect-ratio: 1;
+    height: auto;
+  }
+  /* Room above the tiles for the stamps' overlap, which the tray would otherwise clip. */
+  .dw .shelf {
+    padding-top: 6px;
   }
   .dw .copy {
     padding-bottom: 7px;
@@ -796,20 +810,53 @@
   }
   /* DR3-9: with the painted card the torn top and bottom edges show the drawer behind them, not a
      band of flat paper under the art, and the card's own edges replace the drawn rectangle. */
-  .dw.carded .slot,
   .dw.carded .copy {
     border-color: transparent;
     background: var(--plate-card) center / 100% 100% no-repeat;
+  }
+  /* The tile plate replaces the drawn rectangle; the card's torn edge no longer sets the padding. */
+  .dw.tiled .slot {
+    border-color: transparent;
+    background: var(--plate-tile) center / 100% 100% no-repeat;
   }
   .dw .slot.selected,
   .dw .copy.selected {
     border: 2px solid var(--select);
     box-shadow: 0 0 8px rgba(232, 176, 74, 0.7);
   }
-  .dw .count,
   .dw .badges {
     font: 12px/1 var(--font-serif);
     font-variant-numeric: lining-nums;
+  }
+  .dw .slot .count {
+    position: absolute;
+    top: -6px;
+    right: -1px;
+    z-index: 1;
+    box-sizing: border-box;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--home-ink, #2b2118);
+    color: var(--parchment);
+    font: 700 12px/17px var(--font-serif);
+    font-variant-numeric: lining-nums;
+    text-align: center;
+    pointer-events: none;
+  }
+  .dw .slot .count b {
+    font-size: 12px;
+  }
+  .dw .slot .count .trained {
+    color: var(--parchment);
+    opacity: 0.8;
+  }
+  .dw .slot .count.poor {
+    background: var(--danger);
+  }
+  .dw .slot .count.poor b {
+    color: var(--parchment);
   }
   .dw .ename {
     font: 12px var(--font-serif);
