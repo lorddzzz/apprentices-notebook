@@ -37,7 +37,7 @@ export default defineConfig({
     artMetaPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon-180x180.png', 'favicon.ico'],
+      includeAssets: ['apple-touch-icon-180x180.png', 'favicon.ico'],
       manifest: {
         name: "The Apprentice's Notebook",
         short_name: 'Notebook',

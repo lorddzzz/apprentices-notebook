@@ -20,7 +20,7 @@ Project skills live in `.claude/skills/`. At the start of each session, GPT/Code
 - `pnpm check:fast`: `svelte-check` + `tsc --noEmit --incremental` (`typecheck:ts`, warm about 5 s; svelte-check alone missed a tsc crash) + lint + tests without the slow bot play-through sims (`tests/sim/`). **Must pass before every commit** during a build.
 - `pnpm check:changed`: only the tests affected by changes since `main` (no sims); for a quick loop, not a gate.
 - `pnpm check`: the full gate, sims included. Run it when a wave or plan finishes (and before telling the player a feature is done); CI runs it on every push.
-- `pnpm test`: Vitest. `pnpm format`: Biome. `pnpm icons`: regenerate PWA icons from `public/icon.svg`.
+- `pnpm test`: Vitest. `pnpm format`: Biome. `pnpm icons <detailed-master> <simple-master>`: regenerate the app icons in `public/` from the two icon masters (Python with Pillow and NumPy; see `scripts/icons.py`).
 
 ## Architecture rules
 

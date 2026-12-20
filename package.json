@@ -22,7 +22,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm art:check && pnpm test",
     "check:changed": "vitest run --changed main --exclude 'tests/sim/**'",
     "check:fast": "pnpm typecheck:svelte && pnpm typecheck:ts && pnpm lint && pnpm art:check && vitest run --exclude 'tests/sim/**'",
-    "icons": "pwa-assets-generator",
+    "icons": "python3 scripts/icons.py",
     "art:check": "node --experimental-strip-types scripts/art-check.ts",
     "art:process": "node scripts/art/process.mjs",
     "art:sheet": "node scripts/art/sheet.mjs"
