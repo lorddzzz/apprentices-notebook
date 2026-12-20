@@ -140,7 +140,7 @@
     gap: var(--space-2);
     min-height: 0;
     overflow-y: auto;
-    padding: var(--space-3);
+    padding: var(--space-2) var(--space-3);
   }
   .body > :global(*) {
     flex-shrink: 0;
@@ -179,19 +179,22 @@
   .offers {
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    /* Room for the NEW tag, which rides the next card's top border. */
+    gap: var(--space-3);
+    padding-top: var(--space-1);
   }
   footer {
     display: flex;
     flex: none;
     flex-direction: column;
     align-items: stretch;
-    padding: var(--space-1) var(--space-3) calc(var(--space-3) + 14px);
+    /* The shell already pads the safe-area inset under the footer (UF-7): no strip of our own. */
+    padding: var(--space-2) var(--space-3) var(--space-1);
     border-top: 1px solid var(--line);
     background: var(--parchment);
   }
   footer :global(.action) {
-    min-height: 52px;
+    min-height: 48px;
     font-size: 18px;
   }
 </style>

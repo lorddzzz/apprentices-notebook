@@ -55,6 +55,10 @@
     font-size: var(--type-md);
     letter-spacing: 0.02em;
   }
+  /* UF-7: a tighter party table, so the find screen fits the phone without scrolling. */
+  [data-testid='trip-status'] :global(.paper-table td) {
+    padding-block: 3px;
+  }
   .term {
     margin: 0 0 6px;
     font-size: var(--type-sm);

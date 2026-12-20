@@ -6,12 +6,15 @@
   import ArtImage from '../../art/ArtImage.svelte';
   import type { ArtId } from '../../art/registry';
   import BattleBoard from '../board/BattleBoard.svelte';
+  import { boardViewBox } from '../board/geometry';
   import ActionButton from '../common/ActionButton.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
 
   /**
    * UT-6, the Threshold's first stage. The banner (painted when it ships, else a vector dusk), a
    * rule card, and the live room's own session drawn read-only, so Enter starts what was shown.
+   * UF-11: nothing scrolls. The banner is short and gives way first, the map shrinks to the height
+   * the card and the Enter bar leave, so a tall room shows whole, and spare height goes to the banner.
    * No parent of the board carries a tint or a dim filter: the overlay is drawn as it is in play.
    */
   interface Props {
@@ -26,6 +29,12 @@
   const pictogram = $derived(thresholdPictogram(room.goal));
   const banner = $derived(`scenes/${district}/threshold` as ArtId);
   const view = $derived(session.view);
+  // The map's own shape (label gutter included), so its box is as tall as the map needs and the
+  // banner takes any height left over.
+  const shape = $derived.by(() => {
+    const [, , w = 1, h = 1] = boardViewBox(view.width, view.height).split(' ').map(Number);
+    return `${w} / ${h}`;
+  });
 </script>
 
 {#snippet dusk()}
@@ -48,11 +57,11 @@
       <section class="rule" data-testid="threshold-rule">
         <span class="picto" data-picto={pictogram} aria-hidden="true">
           {#if pictogram === 'goal'}
-            <svg viewBox="0 0 24 24" width="32" height="32" role="img" aria-label="Goal">
+            <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Goal">
               <path d="M12 3 21 12 12 21 3 12Z" fill="none" stroke="currentColor" stroke-width="2" />
             </svg>
           {:else}
-            <RuneGlyph rune={pictogram} size={32} />
+            <RuneGlyph rune={pictogram} size={28} />
           {/if}
         </span>
         <div class="text">
@@ -61,7 +70,7 @@
         </div>
       </section>
 
-      <div class="preview" data-testid="threshold-preview" style:aspect-ratio="{view.width} / {view.height}">
+      <div class="preview" data-testid="threshold-preview" style:aspect-ratio={shape}>
         <BattleBoard
           {view}
           overlay={session.overlay}
@@ -92,11 +101,12 @@
     flex: 1 1 0;
     flex-direction: column;
     min-height: 0;
-    overflow-y: auto;
   }
+  /* The banner is the springy part: it soaks up spare height (up to its old size) and gives way first. */
   .banner {
-    flex: none;
-    height: 208px;
+    flex: 1 8 120px;
+    min-height: 64px;
+    max-height: 208px;
     overflow: hidden;
     background: linear-gradient(var(--district-dark, var(--city-night)), var(--district-mid, var(--city-stone)));
   }
@@ -109,15 +119,18 @@
   }
   .page {
     display: flex;
+    flex: 0 1 auto;
     flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-3);
+    gap: var(--space-2);
+    min-height: 0;
+    padding: var(--space-2) var(--space-3);
   }
   .rule {
     display: flex;
+    flex: none;
     gap: var(--space-2);
     align-items: flex-start;
-    padding: var(--space-2) var(--space-3);
+    padding: 6px var(--space-3);
     border: 1px solid var(--line);
     background: var(--parchment);
   }
@@ -129,31 +142,36 @@
     min-width: 0;
   }
   .goal {
-    margin: 0 0 var(--space-1);
-    font-size: var(--type-md, 17px);
+    margin: 0 0 2px;
+    font-size: 16px;
+    line-height: 1.25;
     font-weight: bold;
   }
   .note {
     margin: 0;
     color: var(--ink-soft);
-    font-size: 14px;
+    font-size: 13px;
     font-style: italic;
+    line-height: 1.25;
   }
+  /* The board scales to fit this box (its svg letterboxes itself): shorter than its shape, never cropped. */
   .preview {
+    flex: 0 1 auto;
     width: 100%;
-    max-height: 300px;
+    min-height: 0;
     margin: 0 auto;
     pointer-events: none;
   }
+  /* The shell already pads the safe-area inset under the bar (UF-11): no band of our own. */
   footer {
     flex: none;
-    padding: var(--space-2) var(--space-3) calc(var(--space-3) + 14px);
+    padding: var(--space-2) var(--space-3) var(--space-1);
     border-top: 1px solid var(--line);
     background: var(--parchment);
   }
   footer :global(.action) {
     width: 100%;
-    min-height: 52px;
+    min-height: 48px;
     font-size: 18px;
   }
 </style>

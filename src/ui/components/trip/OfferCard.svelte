@@ -11,10 +11,10 @@
   import SolventIcon from '../SolventIcon.svelte';
 
   /**
-   * UT-7. The offer card's shell: 112 px baseline, sized to content (never stretched), the find's
+   * UT-7, tightened by UF-7. The offer card's shell: 76 px baseline, sized to content (never stretched), the find's
    * art on the left (the vector mark until the raster ships), its words on the right. A chosen
    * card has its own cue (amber edge and a check); the gold ribbon is only for a find the
-   * notebook does not have (UT-D2). A district's registered card body is hosted unchanged.
+   * notebook does not have (UT-D2), pinned across the top border like a tab. A district's registered card body is hosted unchanged.
    */
   interface Props {
     item: LootItem;
@@ -135,8 +135,8 @@
     align-items: center;
     gap: var(--space-3);
     width: 100%;
-    min-height: 112px;
-    padding: 10px var(--space-3);
+    min-height: 76px;
+    padding: 6px var(--space-3);
     border: 2px solid var(--parchment-deep);
     border-radius: var(--radius);
     background: var(--parchment);
@@ -175,11 +175,12 @@
   }
   .ribbon {
     position: absolute;
-    top: -2px;
-    /* Clear of the art: starts where the words do (card padding, art 88, gap). */
-    left: calc(var(--space-3) * 2 + 88px);
-    padding: 1px var(--space-2) 2px;
-    border-radius: 0 0 var(--radius) var(--radius);
+    /* Straddles the top border (2 px) so it costs no card height. */
+    top: -7px;
+    left: var(--space-3);
+    padding: 0 var(--space-2) 1px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-1);
     background: var(--gold);
     color: var(--ink);
     font-size: var(--type-xs);
@@ -192,8 +193,8 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 88px;
-    height: 88px;
+    width: 64px;
+    height: 64px;
   }
   /* The item's own glyph, centred on the painted page. */
   .mark {
@@ -204,8 +205,8 @@
     pointer-events: none;
   }
   .art :global(img) {
-    width: 88px;
-    height: 88px;
+    width: 64px;
+    height: 64px;
     object-fit: contain;
   }
   .words {
@@ -216,17 +217,17 @@
     padding-right: var(--space-4);
   }
   .title {
-    font-size: 19px;
+    font-size: 18px;
     line-height: 1.2;
   }
   .text {
     display: -webkit-box;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     font-size: 13px;
-    line-height: 1.25;
+    line-height: 1.2;
     color: var(--ink-soft);
   }
 </style>
