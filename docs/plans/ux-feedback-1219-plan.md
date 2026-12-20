@@ -2,7 +2,7 @@
 
 Source: [feedback notes](../feedback/ux-ui-2026-12-19.md) (items 1–11). Design round: 2026-12-19, DESIGN §11. Roadmap: BL-135. Task prefix `UF`.
 
-State: Drafted
+State: Built 2026-12-20 (all packs merged, full gate green; code review and device pass pending)
 
 Scope: fix the eleven items from the player's two feedback batches. Rules, content and balance stay frozen (BL-135). Run it with `implement` at plan size: `ux-feedback-1219-status.md`, `ux-feedback-1219-log.md`, briefs in `ux-feedback-1219-briefs.md`.
 
@@ -174,14 +174,14 @@ Close
 
 | # | Item | Task(s) | Status |
 |---|---|---|---|
-| 1 | Party tab glow | UF-1 | ▶ |
-| 2 | Lattice fade uneven | UF-2 | ▶ |
-| 3 | Rune tiles overflow | ART-2, UF-3 | ▶ |
-| 4 | Letter badges | UF-0, UF-1, UF-4b–d, UF-6c | ▶ |
-| 5 | Pocket lattice strip | UF-2 | ▶ |
-| 6 | Spells indistinguishable | UF-6a–d | ▶ |
-| 7 | Find screen too tall | UF-7 | ▶ |
-| 8 | Battle board too small | UF-8a | ▶ |
-| 9 | Turning tile text and art | UF-9a, ART-1 | ▶ |
-| 10 | Step badge pile-up | UF-10a, UF-10b | ▶ |
-| 11 | Briefing map cut off | UF-11 | ▶ |
+| 1 | Party tab glow | UF-1 | 🔵 |
+| 2 | Lattice fade uneven | UF-2 | 🔵 |
+| 3 | Rune tiles overflow | ART-2, UF-3 | 🔵 |
+| 4 | Letter badges | UF-0, UF-1, UF-4b–d, UF-6c | 🔵 |
+| 5 | Pocket lattice strip | UF-2 | 🔵 |
+| 6 | Spells indistinguishable | UF-6a–d | 🔵 |
+| 7 | Find screen too tall | UF-7 | 🔵 |
+| 8 | Battle board too small | UF-8a | 🔵 |
+| 9 | Turning tile text and art | UF-9a, ART-1 | 🔵 |
+| 10 | Step badge pile-up | UF-10a, UF-10b | 🔵 |
+| 11 | Briefing map cut off | UF-11 | 🔵 |

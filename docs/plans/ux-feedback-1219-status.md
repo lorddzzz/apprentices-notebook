@@ -2,7 +2,7 @@
 
 Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-1219-briefs.md](ux-feedback-1219-briefs.md). Log: [ux-feedback-1219-log.md](ux-feedback-1219-log.md) (not read on resume; `git log --grep '<ID>'`).
 
-**State:** building (wave 0) · **next window:** routine
+**State:** closing (all packs merged, full gate green; Codex review running) · **next window:** routine
 **Session rules:** code packs split across Claude (sonnet high) and Codex (gpt-6.2-sol high) by remaining budget; all new art on Codex (player: free to improve other art if it helps looks). No balance tuning. Screens at 375x812 and 402x874. Max 3 running.
 **Reset:** none pending.
 
@@ -11,6 +11,7 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 2. Wave 1: S, B, SP (+P, ART in free slots). Wave 2: T, N (after S, SP, ART-2), BS. Then Close.
 
 ## Running or partial
+- Running Close review · 990a7b83267f · codex sol xhigh (read-only) 
 - Running BS (UF-4d, UF-4c, UF-6e) · 1465abb97613 · claude sonnet high · pack/bs @ c069fed5
 - Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
 - Running S (UF-1, UF-2) · 239ce5c92d1f · claude sonnet high · pack/s
@@ -31,7 +32,7 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 - ART-2 tile paper consumed by UF-3 (Pack N). ART-1 counterclockwise mirror only verified synthetically: check on a real CCW tile at Close.
 
 ## Close checklist
-- [ ] full gate on main · [ ] full-loop phone check · [ ] code review · [ ] DESIGN §11 / ux-polish §0 / TECH §7 · [ ] plan State + roadmap row · [ ] ledger clean · [ ] worktrees, refs and handoffs reconciled · [ ] CI deployed
+- [x] full gate on main (10044) · [ ] full-loop phone check · [ ] code review · [ ] DESIGN §11 / ux-polish §0 / TECH §7 · [ ] plan State + roadmap row · [ ] ledger clean · [ ] worktrees, refs and handoffs reconciled · [ ] CI deployed
 
 ## Open questions for the player (defaults held)
 (none)
