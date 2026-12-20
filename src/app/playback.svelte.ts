@@ -44,6 +44,8 @@ export interface StepMarker {
   n: number;
   at: Coord;
   first: boolean;
+  /** On the latest anchor, the displayed ordinal (which can belong to an unanchored step). */
+  current?: number | null;
 }
 
 /** Reactive wrapper: the board renders `current` while `playing`, else the engine state. */
@@ -87,13 +89,16 @@ export class Playback {
   }
 
   get markers(): StepMarker[] {
-    return this.steps
+    const markers: StepMarker[] = this.steps
       .slice(0, this.index + 1)
       .flatMap((step) =>
         step.n !== undefined && step.anchor
           ? [{ n: step.n, at: step.anchor, first: step.beat?.first ?? false }]
           : [],
       );
+    const latest = markers.at(-1);
+    if (latest) latest.current = this.current?.n ?? null;
+    return markers;
   }
 
   /** Resolves when the steps finish or are skipped. */

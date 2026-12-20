@@ -22,22 +22,33 @@ const noop = () => {};
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
-test('markers render in log order', () => {
+test('only the live marker has a number and the trail keeps earlier segments', () => {
+  const markers = Array.from({ length: 5 }, (_, i) => ({
+    n: i + 1,
+    at: { x: i, y: 0 },
+    first: i === 4,
+  }));
   const out = html(StepMarkerLayer, {
-    markers: [
-      { n: 1, at: { x: 0, y: 0 }, first: false },
-      { n: 2, at: { x: 2, y: 0 }, first: false },
-      { n: 3, at: { x: 0, y: 0 }, first: true },
-    ],
+    markers,
   });
-  expect([...out.matchAll(/data-marker="(\d+)"/g)].map((m) => m[1])).toEqual(['1', '2', '3']);
-  // 1 and 3 share a cell: they stack side by side (slots 0 and 1); 3 is the gold variant.
-  expect([...out.matchAll(/data-slot="(\d+)"/g)].map((m) => m[1])).toEqual(['0', '0', '1']);
+  expect([...out.matchAll(/data-marker="(\d+)"/g)].map((m) => m[1])).toEqual(['5']);
+  expect([...out.matchAll(/data-trail-age="(\d+)"/g)].map((m) => m[1])).toEqual([
+    '3',
+    '2',
+    '1',
+    '0',
+  ]);
+  expect(out.match(/class="trace\b/g)).toHaveLength(3);
   expect(out.match(/class="[^"]*\bgold\b[^"]*" data-marker/g)).toHaveLength(1);
   expect(html(StepMarkerLayer, { markers: [] })).not.toContain('data-marker');
+  const unanchored = html(StepMarkerLayer, {
+    markers: [...markers.slice(0, -1), { ...markers[4], current: 6 }],
+  });
+  expect(unanchored).not.toContain('data-marker');
+  expect(unanchored).toContain('data-trail-age="4"');
 });
 
-test('fight-chain frozen at shown ordinal 3 shows markers 1 to 3 and the readout', async () => {
+test('fight-chain frozen at shown ordinal 3 exposes its anchors and readout', async () => {
   go('lab', { step: '3' }, { replace: true });
   try {
     const session = new BattleSession({ state: battleOf(CAST_BOARD), events: [] }, 'lab', {});
@@ -50,6 +61,7 @@ test('fight-chain frozen at shown ordinal 3 shows markers 1 to 3 and the readout
     vi.runAllTimers();
     expect(session.readout?.n).toBe(3);
     const ns = session.markers.map((m) => m.n);
+    expect(session.markers.at(-1)?.current).toBe(3);
     expect(ns.length).toBeGreaterThan(0);
     expect(ns).toEqual([...ns].sort((a, b) => a - b));
     expect(Math.max(...ns)).toBeLessThanOrEqual(3);

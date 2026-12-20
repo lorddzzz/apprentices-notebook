@@ -1,10 +1,25 @@
 import { INK_FOE_TUNING } from '$data/districts/inkQuarter/enemies';
 import { INK_TERMS } from '$data/districts/inkQuarter/terms';
-import { type BattleState, type EnemyUnit, findUnit, type LootItem, label } from '$engine';
+import {
+  type BattleState,
+  type EnemyUnit,
+  findUnit,
+  type LootItem,
+  label,
+  type Tile,
+} from '$engine';
 import { deliveryBurst } from '$engine/districts/inkQuarter/foes';
+import { RETURN_PIECE } from '$engine/districts/inkQuarter/types';
 import type { Telegraph } from '$engine/rivals/types';
 import { ordinal, shortName } from '../../../app/describe';
 import type { DistrictDescribe } from '../logic';
+
+export function describeInkPiece(piece: Tile['piece']): string | null {
+  if (piece?.id === RETURN_PIECE) {
+    return 'Return to Sender, sends a unit back to where it started the round';
+  }
+  return null;
+}
 
 /**
  * The postal staff's telegraphs in words (IQ-16): who is addressed, whose mark moves where, which

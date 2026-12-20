@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { applyAction, scenarioBattle } from '$engine';
+import { applyAction, scenarioBattle, tileAt } from '$engine';
+import { tileLine } from '../../src/app/describe';
 import { fallbackLattices } from '../../src/app/lab';
 import { holdLine, runesOf } from '../../src/app/peek';
 import { at } from './battleFixtures';
@@ -35,4 +36,12 @@ test('the runes of a jar come in walking order', () => {
 
 test('holding a plain tile falls back to the inspect line', () => {
   expect(holdLine(sealed(), at('C2'))).toMatch(/^C2: /);
+});
+
+test('tileLine names turning tile and turn direction', () => {
+  const state = scenarioBattle({ board: 'D . .\n. . {return}\n. . d' }, { lab: true });
+  const cell = at('C2');
+  const line = 'C2: Return to Sender, sends a unit back to where it started the round';
+  expect(tileLine(tileAt(state, cell), cell)).toBe(line);
+  expect(holdLine(state, cell)).toBe(line);
 });

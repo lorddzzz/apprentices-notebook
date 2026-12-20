@@ -63,6 +63,7 @@ import { KIT } from '$engine/districts/kit';
 import { type RivalPreviewDetail, rivalPreview } from '$engine/rivals';
 import { dryStrikeIntent, rivalDefOf, rivalVerb, trickOf } from '$engine/rivals/resolve';
 import { jarLocation } from '$engine/rivals/wick';
+import { describeInkPiece } from '../ui/districts/inkQuarter/describe';
 import {
   describeGaugeFor,
   describeIntentFor,
@@ -117,6 +118,8 @@ function layerPhrase(layer: Layer): string {
 
 export function tileLine(tile: Tile, at: Coord): string {
   const parts: string[] = [];
+  const piece = describeInkPiece(tile.piece);
+  if (piece) parts.push(piece);
   if (tile.state) parts.push(layerPhrase(tile.state));
   if (tile.jar) {
     const first = firstRune(tile.jar.rest);
