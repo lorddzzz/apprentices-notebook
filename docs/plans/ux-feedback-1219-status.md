@@ -12,7 +12,6 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 
 ## Running or partial
 - Running BS (UF-4d, UF-4c, UF-6e) · 1465abb97613 · claude sonnet high · pack/bs @ c069fed5
-- Running T (UF-7, UF-11) · 114aad941ff3 · claude sonnet high · pack/t @ f3ddc643
 - Running B (UF-8a, UF-10b, UF-4b) · 27150a725da7 · codex gpt-6.2-sol high · pack/b
 - Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
 - Running S (UF-1, UF-2) · 239ce5c92d1f · claude sonnet high · pack/s
@@ -22,6 +21,7 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 (none)
 
 ## Owed
+- T: autofixer whole-file on ThresholdIntro/PartySummary/Loot (Close); optional threshold fixtures (/tmp/packT-fixtures.diff, skip); 3-member find screen with notices untested.
 - N: Shape/Trigger/Seal/Aura drawer rows and dark not seen; autofixer on whole RuneShelf/FlowStrip (Close).
 - SpellSheet `inventions` from BattleView — after B merges (Close fix).
 - S: Fit mode with a big chain and Lab/Revision/Profiler lattice panels not screenshotted (Close). Stray /tmp/ufs scratch (harmless).

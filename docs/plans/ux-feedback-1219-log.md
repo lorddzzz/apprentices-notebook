@@ -3,6 +3,7 @@
 ## Tasks
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| UF-7, UF-11 | see git log --grep UF-7 | Sonnet / high | 0 | ~6% | find fits at 375x812; briefing map fits |
 | UF-3, UF-6d | c069fed5 | Sonnet / high | 0 | ~6% | tile on paper + stamp; SpellCard in lists and chain bar |
 | UF-1, UF-2 | c8d098a5 | Sonnet / high | 0 | ~6% | 12px band all edges; pageBalance.ts removed |
 | UF-6a, UF-6b, UF-6c | f3ddc643 | Sonnet / high | 0 | ~25% | all rune kinds summarise statically; pull/heal unused; dark shot missing |
