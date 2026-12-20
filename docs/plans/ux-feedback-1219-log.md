@@ -3,6 +3,7 @@
 ## Tasks
 | ID | Commit | Model / effort | Returns | Usage Δ | Note |
 |---|---|---|---|---|---|
+| UF-3, UF-6d | c069fed5 | Sonnet / high | 0 | ~6% | tile on paper + stamp; SpellCard in lists and chain bar |
 | UF-1, UF-2 | c8d098a5 | Sonnet / high | 0 | ~6% | 12px band all edges; pageBalance.ts removed |
 | UF-6a, UF-6b, UF-6c | f3ddc643 | Sonnet / high | 0 | ~25% | all rune kinds summarise statically; pull/heal unused; dark shot missing |
 | UF-10a, UF-9a | see git log --grep UF-10a | Codex sol / high | 0 | ~10% | trail + live number; tile is Return to Sender, no turning tile in base |
@@ -18,3 +19,4 @@
 | 2026-12-20 +2h | 35% / 5% | 41% / 6% | merge P, gate green (9365), spawn B (sol) |
 | 2026-12-20 +3h | 36% / 4% | 42% / 7% | merge SP, spawn T (sonnet) |
 | 2026-12-20 +4h | 42% / 5% | 46% / 7% | merge S, spawn N (sonnet) |
+| 2026-12-20 +5h | ~45% / 5% | ~47% / 7% | merge N, spawn BS (sonnet) |

@@ -11,7 +11,7 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 2. Wave 1: S, B, SP (+P, ART in free slots). Wave 2: T, N (after S, SP, ART-2), BS. Then Close.
 
 ## Running or partial
-- Running N (UF-3, UF-6d) · acc91e7b8cec · claude sonnet high · pack/n @ c8d098a5
+- Running BS (UF-4d, UF-4c, UF-6e) · 1465abb97613 · claude sonnet high · pack/bs @ c069fed5
 - Running T (UF-7, UF-11) · 114aad941ff3 · claude sonnet high · pack/t @ f3ddc643
 - Running B (UF-8a, UF-10b, UF-4b) · 27150a725da7 · codex gpt-6.2-sol high · pack/b
 - Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
@@ -22,6 +22,8 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 (none)
 
 ## Owed
+- N: Shape/Trigger/Seal/Aura drawer rows and dark not seen; autofixer on whole RuneShelf/FlowStrip (Close).
+- SpellSheet `inventions` from BattleView — after B merges (Close fix).
 - S: Fit mode with a big chain and Lab/Revision/Profiler lattice panels not screenshotted (Close). Stray /tmp/ufs scratch (harmless).
 - SP: pass `inventions` into SpellSheet from BattleView (optional prop exists) — owed by B/BS follow-up; autofixer on TripStrip/SpellSheet/whole SpellCard (Close).
 - Base has no 90° turning tile: C2 is Return to Sender; UF-9a text and ART-1 art reflect that (player to confirm wording/art fit). Autofixer not run on StepMarkerLayer (Close, Claude).
