@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { APPRENTICES } from '$data';
   import { DISTRICT_IDS } from '$data/districts';
   import ActionButton from '../common/ActionButton.svelte';
   import AppHeader from '../common/AppHeader.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
 
   /**
    * UF-6: the Gallery `tokens` page. Everything reads the live custom properties from
@@ -111,6 +113,10 @@
     },
   ] as const;
 
+  const BADGE_SIZES = [18, 22, 26, 32] as const;
+  // P-f: a member with no portrait art. Any id with no shipped `portraits/shared/<id>` works.
+  const NO_PORTRAIT = { ...APPRENTICES.draughtsman, id: 'no-portrait-yet' };
+
   const SPACING = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5'] as const;
   const MOTION = ['--dur-quick', '--dur-base', '--dur-held'] as const;
   const noop = () => {};
@@ -202,6 +208,20 @@
     <ActionButton kind="secondary" danger label="Danger" onclick={noop} />
     <ActionButton kind="primary" disabled label="Disabled" onclick={noop} />
   </div>
+
+  <h2 class="label">MemberBadge</h2>
+  <ul class="badges" data-testid="tokens-badges">
+    {#each BADGE_SIZES as px (px)}
+      <li>
+        <MemberBadge def={APPRENTICES.draughtsman} size={px} />
+        <span class="meta">{px} px</span>
+      </li>
+    {/each}
+    <li>
+      <MemberBadge def={NO_PORTRAIT} size={26} />
+      <span class="meta">no art</span>
+    </li>
+  </ul>
 
   <h2 class="label">AppHeader</h2>
   <div class="headers" data-testid="tokens-headers">
@@ -354,6 +374,18 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+  .badges li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
   }
   .headers {
     display: flex;
