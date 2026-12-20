@@ -1,4 +1,4 @@
-import type { Component } from 'svelte';
+import { type Component, createRawSnippet } from 'svelte';
 import { render } from 'svelte/server';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { BattleSession } from '../../src/app/battle.svelte';
@@ -9,6 +9,7 @@ import { projectBatch } from '../../src/app/playback';
 import { go } from '../../src/app/router.svelte';
 import { viewOf } from '../../src/app/view';
 import type { GameEvent } from '../../src/engine';
+import BattleView from '../../src/ui/components/battle/BattleView.svelte';
 import BeatCard from '../../src/ui/components/battle/BeatCard.svelte';
 import Readout from '../../src/ui/components/battle/Readout.svelte';
 import { fxRate, spriteIdOf } from '../../src/ui/components/board/fxSprites';
@@ -93,11 +94,48 @@ test('the beat card: plain burst, gold first, nothing at rest', () => {
   expect(burst).toContain('Fire');
   expect(burst).toContain('data-testid="beat-skip"');
   expect(burst).not.toContain('First time');
-  const first = html(BeatCard, { ...props, beat: { kind: 'burst', name: 'Fire', first: true } });
+  const first = html(BeatCard, {
+    onspeedup: noop,
+    beat: { kind: 'first', name: 'A newly witnessed line', first: true },
+  });
   expect(first).toContain('data-first="true"');
   expect(first).toContain('First time');
+  expect(first).not.toContain('beat-skip');
   expect(html(BeatCard, { ...props, beat: null })).not.toContain('beat-card');
 });
+
+test.each([
+  { event: { type: 'mixed', compound: 'stain', at: { x: 1, y: 0 } }, notice: 'Compound: Stain' },
+  {
+    event: { type: 'burst', burst: 'fire', at: { x: 1, y: 0 }, tiles: [], units: [] },
+    notice: 'Burst: Fire',
+  },
+] satisfies Array<{ event: GameEvent; notice: string }>)(
+  'the battle shows $notice and the step in the caption, with one Skip',
+  async ({ event, notice }) => {
+    const session = new BattleSession({ state: battleOf(CAST_BOARD), events: [] }, 'lab', {});
+    const done = session.playback.play(session.view, [event], [], { freezeAt: 1 });
+    const out = render(BattleView, {
+      props: {
+        session,
+        top: createRawSnippet(() => ({ render: () => '<div></div>' })),
+        continueLabel: 'Play again',
+        oncontinue: noop,
+      },
+    }).body;
+    session.skip();
+    await done;
+
+    const message = out.slice(
+      out.indexOf('data-testid="message"'),
+      out.indexOf('data-testid="board-stage"'),
+    );
+    expect(message.replace(/<!--.*?-->/g, '')).toContain(notice);
+    expect(message.replace(/<!--.*?-->/g, '')).toContain('Step 1 of 1');
+    expect(out.match(/>Skip ▸▸</g)).toHaveLength(1);
+    expect(out).not.toContain('data-scrim');
+  },
+);
 
 test('FX sprites use the registry ids; unshipped art falls back to the vector', () => {
   const at = { x: 1, y: 1 };

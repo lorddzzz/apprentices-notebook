@@ -13,7 +13,7 @@
   import DistrictBanners from '../../districts/DistrictBanners.svelte';
   import BattleBoard from '../board/BattleBoard.svelte';
   import { foeHeaderKind, largeHeadroom } from '../board/fightArt';
-  import { fightStack, STRIP_H } from '../board/geometry';
+  import { boardFit } from '../board/geometry';
   import RuleMeter from '../board/RuleMeter.svelte';
   import ActionBar from './ActionBar.svelte';
   import BeatCard from './BeatCard.svelte';
@@ -112,28 +112,23 @@
     !!selected && (basicOf(battle, selected.id)?.dirs.length ?? 0) > 0,
   );
   const canUndo = $derived(!!selected && canUndoMove(battle, selected.id));
-  // The card is for a held beat; an ordinary step has none.
-  const held = $derived.by(() => {
-    const b = session.beat;
-    return b && b.kind !== 'ordinary' ? { name: b.name, first: b.first, kind: b.kind } : null;
-  });
+  const beat = $derived(session.beat);
+  const firstBeat = $derived(beat?.kind === 'first' ? { ...beat, kind: beat.kind } : null);
+  const notice = $derived(beat?.kind === 'burst' || beat?.kind === 'compound' ? beat : null);
   const chip = $derived(spellChipModel(spells, input));
   // The header's second line (FT-21): a boss or rival, with the room's rule when it has a gauge.
   const rule = $derived(meters[0] ? `${meters[0].label} ${meters[0].value}/${meters[0].max}` : null);
   const hasBoss = $derived(
     view.units.some((u) => u.kind === 'enemy' && u.alive && foeHeaderKind(u.def as EnemyId)),
   );
-  // DR2-16: the board is anchored to the party strip; the wrap's spare height sits above it.
-  // T19a: the message line moved out of the stage to sit under the header, so the stage no longer
-  // spends `fightStack`'s caption strip: the wrap is measured 24 px taller to cancel it.
   let wrapW = $state(0);
   let wrapH = $state(0);
-  const needsReach = $derived(hasNext || meters.length > 0);
-  const stack = $derived(
-    fightStack(wrapW, wrapH + STRIP_H, view.width, view.height, largeHeadroom(view.units), needsReach),
+  const fit = $derived(
+    boardFit({ w: wrapW, h: wrapH }, { w: view.width, h: view.height }, largeHeadroom(view.units)),
   );
-  const stageH = $derived(stack.stageH - STRIP_H);
-  const measured = $derived(wrapW > 0 && wrapH > 0);
+  // When the board reaches the bottom edge, dock the toggle in the message row to keep every cell tappable.
+  const NEXT_CLEARANCE = 46;
+  const nextInMessage = $derived(hasNext && fit.y < NEXT_CLEARANCE);
   const ended = $derived(session.over && (battle.phase === 'won' || battle.phase === 'lost'));
   // Reading a rival (a tap on his header) is the same as tapping his tile with nothing selected.
   function readRival(u: UnitView): void {
@@ -167,6 +162,24 @@
   <BossHeader units={view.units} {rule} onread={readRival} />
 {/snippet}
 
+{#snippet playbackReadout()}
+  <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
+{/snippet}
+
+{#snippet nextToggle(floating: boolean)}
+  <button
+    class={floating ? "next floating" : "next"}
+    class:on={showNext}
+    type="button"
+    disabled={busy}
+    aria-pressed={showNext}
+    data-testid="next-toggle"
+    onclick={() => (showNext = !showNext)}
+  >
+    Next round
+  </button>
+{/snippet}
+
 <section
   class="battle"
   class:fight={chrome}
@@ -194,50 +207,44 @@
       {#if !chrome}<BossHeader units={view.units} {rule} />{/if}
     </div>
 
-    <!-- T19a: the message line sits directly under the header; the board is anchored to the party
-         strip below it, and the spare height is between them. -->
+    <!-- T19a: the message line sits directly under the header. -->
     <div class="arena" class:fight={chrome}>
       <SceneFill {kit} />
       <div class="message" data-testid="message">
-        {#if busy}
-          <Readout readout={session.readout} onspeedup={() => session.tapReadout()} />
-        {:else}
-          <Caption text={session.caption.text} tone={session.caption.tone} live={!ended} />
-        {/if}
+        <div class="message-copy">
+          <Caption
+            text={session.caption.text}
+            tone={session.caption.tone}
+            live={!ended}
+            {notice}
+            playback={busy ? playbackReadout : undefined}
+          />
+        </div>
+        {#if nextInMessage}{@render nextToggle(false)}{/if}
       </div>
 
       <div class="board-wrap" bind:clientWidth={wrapW} bind:clientHeight={wrapH}>
-        <!-- The stage (the board) sits on the gauges strip, which sits on the party strip; the spare
-             height is above it. Unmeasured, it fills the wrap. -->
-        <div
-          class="stage"
-          class:fill={!measured}
-          style:height={measured ? `${stageH}px` : undefined}
-          style:bottom={measured ? `${stack.reach}px` : undefined}
-          data-testid="board-stage"
-        >
-          <div class="board-box">
-            <BattleBoard
-              view={session.view}
-              overlay={session.overlay}
-              fx={session.fx}
-              fxKey={session.fxKey}
-              playbackActive={busy}
-              minimal={busy}
-              showNext={showNext || danger}
-              {kit}
-              markers={session.markers}
-              beat={session.beat}
-              speed={session.playback.speed}
-              cellInputEpoch={() => session.cellInputEpoch}
-              ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
-              onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
-            />
-          </div>
-          <div class="board-top">
+        <div class="stage" data-testid="board-stage">
+          <BattleBoard
+            view={session.view}
+            overlay={session.overlay}
+            fx={session.fx}
+            fxKey={session.fxKey}
+            playbackActive={busy}
+            minimal={busy}
+            showNext={showNext || danger}
+            {kit}
+            markers={session.markers}
+            beat={firstBeat}
+            speed={session.playback.speed}
+            cellInputEpoch={() => session.cellInputEpoch}
+            ontap={(at, pressedAt) => session.tapCell(at, pressedAt)}
+            onhold={(at, pressedAt) => session.holdCell(at, pressedAt)}
+          />
+          <div class="board-top" style:top={`${fit.y}px`}>
             <TrickBanner tricks={session.overlay.tricks ?? []} />
           </div>
-          <BeatCard beat={held} speed={session.playback.speed} onspeedup={() => session.tapReadout()} onskip={() => session.skip()} />
+          <BeatCard beat={firstBeat} speed={session.playback.speed} onspeedup={() => session.tapReadout()} />
         </div>
         {#if meters.length > 0}
           <div class="meters">
@@ -246,73 +253,62 @@
             {/each}
           </div>
         {/if}
-        {#if hasNext}
-          <button
-            class="next"
-            class:on={showNext}
-            type="button"
-            aria-pressed={showNext}
-            data-testid="next-toggle"
-            onclick={() => (showNext = !showNext)}
-          >
-            Next round
-          </button>
-        {/if}
+        {#if hasNext && !nextInMessage}{@render nextToggle(true)}{/if}
       </div>
-    </div>
 
-    <!-- One stable status region, mounted for the whole fight, so the result is announced once. -->
-    <p class="sr-only" role="status" data-testid="end-status">{ended ? (battle.phase === 'won' ? 'The party wins' : 'The party is wiped out') : ''}</p>
-    {#if ended && (battle.phase === 'won' || battle.phase === 'lost')}
-      <!-- FT-23: the end overlay takes the bottom stack's place; the board above stays whole. -->
-      <EndOverlay
-        phase={battle.phase}
-        label={continueLabel}
-        {oncontinue}
-        onlog={() => (logOpen = true)}
-        {summary}
-        {inspection}
-      />
-    {:else}
-    <!-- While a chain plays only the board (tap faster) and Skip answer; the rest is inert (FT-D4). -->
-    <div class="stack-row" inert={busy}>
-      <PartyStrip
-        members={party}
-        selected={selectedId}
-        threatened={session.threatened}
-        shown={busy ? view.units : null}
-        onselect={(id) => session.selectMember(id)}
-      />
-    </div>
+      <!-- One stable status region, mounted for the whole fight, so the result is announced once. -->
+      <p class="sr-only" role="status" data-testid="end-status">{ended ? (battle.phase === 'won' ? 'The party wins' : 'The party is wiped out') : ''}</p>
+      {#if ended && (battle.phase === 'won' || battle.phase === 'lost')}
+        <!-- FT-23: the end overlay takes the bottom stack's place; the board above stays whole. -->
+        <EndOverlay
+          phase={battle.phase}
+          label={continueLabel}
+          {oncontinue}
+          onlog={() => (logOpen = true)}
+          {summary}
+          {inspection}
+        />
+      {:else}
+        <!-- While a chain plays only the board (tap faster) and Skip answer; the rest is inert (FT-D4). -->
+        <div class="stack-row" inert={busy}>
+          <PartyStrip
+            members={party}
+            selected={selectedId}
+            threatened={session.threatened}
+            shown={busy ? view.units : null}
+            onselect={(id) => session.selectMember(id)}
+          />
+        </div>
 
-    <div class="stack-row actions-row" inert={busy}>
-      <ActionBar
-        member={selected}
-        {spells}
-        mode={input}
-        {canBasic}
-        {canUndo}
-        onspell={(key) => session.chooseSpell(key)}
-        onsheet={() => (sheetOpen = true)}
-        onbasic={() => session.chooseBasic()}
-        onundo={() => session.undoMove()}
-      />
-    </div>
+        <div class="stack-row actions-row" inert={busy}>
+          <ActionBar
+            member={selected}
+            {spells}
+            mode={input}
+            {canBasic}
+            {canUndo}
+            onspell={(key) => session.chooseSpell(key)}
+            onsheet={() => (sheetOpen = true)}
+            onbasic={() => session.chooseBasic()}
+            onundo={() => session.undoMove()}
+          />
+        </div>
 
-    <Footer
-      left={targeting && !busy ? 'cancel' : 'log'}
-      {right}
-      armed={session.armed}
-      {confirmLabel}
-      {hurtsParty}
-      logLine={session.logLine}
-      onlog={() => (logOpen = true)}
-      oncancel={() => session.cancel()}
-      onconfirm={() => session.confirm()}
-      onendturn={() => session.endTurn()}
-      onskip={() => session.skip()}
-    />
-    {/if}
+        <Footer
+          left={targeting && !busy ? 'cancel' : 'log'}
+          {right}
+          armed={session.armed}
+          {confirmLabel}
+          {hurtsParty}
+          logLine={session.logLine}
+          onlog={() => (logOpen = true)}
+          oncancel={() => session.cancel()}
+          onconfirm={() => session.confirm()}
+          onendturn={() => session.endTurn()}
+          onskip={() => session.skip()}
+        />
+      {/if}
+    </div>
   </div>
 </section>
 
@@ -351,8 +347,7 @@
     min-height: 0;
     padding: 0 var(--space-2) 16px;
   }
-  /* The trip's fight: the city night world, edge to edge (the screen's safe padding is taken back
-     so the header's own inset and the page colour reach the notch). Stack gaps are 12 (FT-D9). */
+  /* The trip fight's header and scene reach the screen edges. */
   .battle.fight {
     --header-lift: 0px;
     height: calc(100% + var(--safe-top) + var(--safe-bottom));
@@ -363,8 +358,7 @@
     font-family: var(--font-serif);
   }
   .fight .body {
-    gap: 12px;
-    padding: 0 calc(var(--space-2) + var(--safe-right)) calc(12px + var(--safe-bottom))
+    padding: 0 calc(var(--space-2) + var(--safe-right)) var(--safe-bottom)
       calc(var(--space-2) + var(--safe-left));
   }
   /* Lines not yet folded into the header or the board stay readable on a paper strip. */
@@ -384,7 +378,6 @@
   }
   .board-top {
     position: absolute;
-    top: 0;
     left: 0;
     right: 0;
     z-index: 4;
@@ -399,12 +392,10 @@
     flex-direction: column;
     gap: 3px;
     max-width: calc(100% - 118px);
+    pointer-events: none;
   }
   .next {
-    position: absolute;
-    bottom: 2px;
-    right: 2px;
-    z-index: 2;
+    flex: none;
     min-height: 44px;
     padding: 0 var(--space-3);
     border: 2px solid var(--shield);
@@ -413,13 +404,16 @@
     color: var(--ink);
     font-size: 13px;
   }
+  .next.floating {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    z-index: 2;
+  }
   .next.on {
     background: var(--shield);
     color: #fff;
   }
-  /* DR2-16: the board is anchored to the party strip. `.stage` (the 24 px caption / readout strip,
-     then the board) is placed from the bottom by `fightStack`, on the strip for the floating gauges
-     and the Next round toggle (never over a tile); the spare height is above it. */
   .board-wrap {
     position: relative;
     z-index: 1;
@@ -428,20 +422,11 @@
   }
   .stage {
     position: absolute;
-    left: 0;
-    right: 0;
-  }
-  .stage.fill {
-    top: 0;
-    bottom: 0;
-  }
-  .board-box {
-    position: absolute;
     inset: 0;
   }
-  /* T19a: the arena is the message line and the board area. Its spare height shows between them. */
   .arena {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -451,14 +436,21 @@
   /* T19c: two lines of 12 px text. The row keeps its height whatever it holds (a hint, a warning, a
      step readout, nothing yet), so the board never moves with the message. */
   .message {
-    --message-h: 40px;
+    --message-h: 44px;
     position: relative;
     z-index: 1;
+    display: flex;
     flex: none;
+    gap: 6px;
     height: var(--message-h);
   }
-  /* T19b: in the fight the arena bleeds to the screen's edges, so the scene fills it side to side. */
+  .message-copy {
+    flex: 1;
+    min-width: 0;
+  }
+  /* T19b: the scene fills the spaces around the map and reaches the screen edges. */
   .arena.fight {
+    --scene-bottom: calc(-1 * var(--safe-bottom));
     margin: 0 calc(-1 * (var(--space-2) + var(--safe-right))) 0
       calc(-1 * (var(--space-2) + var(--safe-left)));
     padding: 0 calc(var(--space-2) + var(--safe-right)) 0 calc(var(--space-2) + var(--safe-left));

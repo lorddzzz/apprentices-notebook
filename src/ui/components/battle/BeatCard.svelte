@@ -7,7 +7,7 @@
   interface Props {
     beat: { kind: 'burst' | 'compound' | 'first'; name: string; first: boolean } | null;
     onspeedup: () => void;
-    onskip: () => void;
+    onskip?: () => void;
     /** The playback speed: the card arrives faster as the hold shortens. */
     speed?: PlaybackSpeed;
   }
@@ -39,7 +39,7 @@
     data-first={beat.first}
     style:--arrive="{arrive}ms"
   >
-    <!-- Tap anywhere on the card is tap-faster; Skip jumps to the result. Nothing else is live. -->
+    <!-- Tapping the card speeds up the hold. -->
     <button type="button" class="card" data-testid="beat-tap" onclick={onspeedup}>
       <span class="flourish" aria-hidden="true">
         <!-- DR3-30: the first-time flare glows in the flourish row, never under the words. -->
@@ -64,7 +64,9 @@
       <span class="kind">{kind}</span>
       <span class="name">{beat.name}</span>
     </button>
-    <button type="button" class="skip" data-testid="beat-skip" onclick={onskip}>Skip ▸▸</button>
+    {#if onskip}
+      <button type="button" class="skip" data-testid="beat-skip" onclick={onskip}>Skip ▸▸</button>
+    {/if}
   </div>
 {/if}
 
@@ -135,15 +137,15 @@
     text-transform: uppercase;
     opacity: 0.85;
   }
-  .gold .kind,
-  .gold .name {
-    color: var(--gold);
-  }
   .name {
     font-size: var(--type-lg, 20px);
     font-style: italic;
     text-align: center;
     text-wrap: balance;
+  }
+  .gold .kind,
+  .gold .name {
+    color: var(--gold);
   }
   .flourish :global(.flare-art),
   .flare {

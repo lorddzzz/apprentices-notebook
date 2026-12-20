@@ -2,7 +2,7 @@
   import { APPRENTICES } from '$data';
   import type { MemberUnit, UnitId } from '$engine';
   import type { UnitView } from '../../../app/view';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Pips from '../common/Pips.svelte';
 
   interface Props {
@@ -48,6 +48,7 @@
 <div class="party" class:dim={shown !== null} data-testid="party">
   {#each cards as c (c.m.id)}
     {@const m = c.m}
+    {@const def = APPRENTICES[m.def]}
     {@const danger = threatened.includes(m.id) && !c.out && !c.down}
     {@const text = status(c, danger)}
     <button
@@ -58,13 +59,13 @@
       class:out={c.out}
       class:danger
       disabled={c.out}
-      style:--c="var(--hue-{APPRENTICES[m.def].look.hue})"
+      style:--c="var(--hue-{def.look.hue})"
       aria-pressed={selected === m.id}
       aria-label="{m.name}, {c.hp} of {m.maxHp} HP, {text}"
       onclick={() => onselect(m.id)}
     >
       <span class="row">
-        <ApprenticeToken def={APPRENTICES[m.def]} size={20} />
+        <MemberBadge {def} size={20} />
         <span class="name">{m.name}</span>
         {#if danger}<span class="alarm" aria-hidden="true">!</span>{/if}
       </span>

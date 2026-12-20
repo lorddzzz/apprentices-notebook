@@ -34,7 +34,8 @@
   .fill {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    bottom: var(--scene-bottom, 0px);
+    z-index: -1;
     background-color: color-mix(in srgb, var(--wash) 16%, transparent);
     background-repeat: no-repeat;
     background-size: cover;

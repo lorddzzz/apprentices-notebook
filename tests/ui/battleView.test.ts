@@ -84,6 +84,18 @@ describe('BattleView hosts', () => {
     expect(body).toContain('room line');
   });
 
+  test('the Pell and Joost cards show shared portraits', () => {
+    const { body } = render(BattleView, { props: combatProps(trip()) });
+    const party = body.slice(
+      body.indexOf('data-testid="party"'),
+      body.indexOf('data-testid="actions"'),
+    );
+    expect(party).toContain('aria-label="Pell,');
+    expect(party).toContain('aria-label="Joost,');
+    expect(party).toContain('portraits/shared/draughtsman.webp');
+    expect(party).toContain('portraits/shared/stoker.webp');
+  });
+
   test('T19a: the message line sits under the header, before the board stage, not inside it', () => {
     const { body } = render(BattleView, { props: combatProps(trip()) });
     const header = body.indexOf('data-testid="fight-header"');
@@ -116,7 +128,7 @@ describe('BattleView hosts', () => {
     expect(seen.beat).toHaveLength(1);
     expect(seen.beat[0]).toMatchObject({ beat: null });
     expect(typeof seen.beat[0]?.onspeedup).toBe('function');
-    expect(typeof seen.beat[0]?.onskip).toBe('function');
+    expect(seen.beat[0]?.onskip).toBeUndefined();
     expect(seen.markers.length).toBeGreaterThan(0);
     expect(seen.markers[0]?.markers).toEqual([]);
     // idle: no readout, no end overlay
