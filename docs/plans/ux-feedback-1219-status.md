@@ -7,11 +7,11 @@ Plan: [ux-feedback-1219-plan](ux-feedback-1219-plan.md). Briefs: [ux-feedback-12
 **Reset:** none pending.
 
 ## Next
-1. Wave 0: Pack 0 (UF-0 MemberBadge) merges first, then spawn S (Claude), B (Codex), SP (Claude) as slots free.
+1. UF-0 merged (55512240). Spawn S (Claude) and B (Codex) as slots free (max 3 running).
 2. Wave 1: S, B, SP (+P, ART in free slots). Wave 2: T, N (after S, SP, ART-2), BS. Then Close.
 
 ## Running or partial
-- Running Pack 0 (UF-0) · 303a047ccdea · claude haiku high · pack/uf-0 @ 0b80dbc9
+- Running SP (UF-6a-c) · 4c51b09fcffa · claude sonnet high · pack/sp @ 55512240
 - Running ART (ART-1, ART-2) · 4463acc61599 · codex gpt-6.3-astra medium · pack/art @ 0b80dbc9 (no network: orchestrator uploads masters)
 - Running P (UF-10a, UF-9a; UF-4c moved to BS) · 16f3b97edd93 · codex gpt-6.2-sol high · pack/p @ 0b80dbc9
 
