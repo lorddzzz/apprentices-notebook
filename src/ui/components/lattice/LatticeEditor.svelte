@@ -21,14 +21,13 @@
     socketAt,
   } from '$engine';
   import { detailOf, type GlyphSlot, type ShelfSlot, type ShelfTool } from '../../../app/study';
-  import ApprenticeToken from '../common/ApprenticeToken.svelte';
+  import MemberBadge from '../common/MemberBadge.svelte';
   import Pips from '../common/Pips.svelte';
   import Sheet from '../common/Sheet.svelte';
   import RuneGlyph from '../RuneGlyph.svelte';
   import FlowStrip from './FlowStrip.svelte';
   import InkPot from './InkPot.svelte';
   import LatticeGrid from './LatticeGrid.svelte';
-  import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from './pageBalance';
   import { plate } from './plate';
   import RuneShelf from './RuneShelf.svelte';
   import SpellList from './SpellList.svelte';
@@ -181,8 +180,6 @@
   // The pocket notebook reads the same page as the Study: round medallions, Fit and scale floating.
   const pocketPage = $derived(readonly && !notebook);
   const showFair = $derived(!readonly && fair?.available === true);
-  // The grid centres on the whole page: the thicker binding edge is balanced by padding on the right.
-  const balance = $derived(pageBalance(plate('page-frame') ? FRAMED_EDGES : LEAF_EDGES));
 
   function tap(at: Coord, longPress: boolean): void {
     if (readonly) return;
@@ -289,7 +286,7 @@
         data-member={id}
         onclick={() => switchMember(id)}
       >
-        <ApprenticeToken def={APPRENTICES[id]} size={household ? 26 : 18} />
+        <MemberBadge def={APPRENTICES[id]} size={household ? 26 : 'ledger'} />
         {#if household}
           <span class="mtext">
             <span class="mname">{APPRENTICES[id].name}</span>
@@ -335,8 +332,6 @@
     class:pocketpage={pocketPage}
     class:framed={plate('page-frame') !== undefined}
     style:--lattice-controls-reserve={showFair && !household ? '110px' : '0px'}
-    style:--page-pad-left="{balance.left}px"
-    style:--page-pad-right="{balance.right}px"
     style:--plate-frame={plate('page-frame')}
     style:--plate-paper={plate('paper-tile')}
     style:--plate-paper-size={plate('paper-tile') ? '256px 256px' : undefined}
@@ -838,7 +833,21 @@
     border-width: 2px;
     background: var(--home-paper);
     color: var(--home-ink);
-    box-shadow: 0 0 10px rgba(232, 176, 74, 0.75);
+  }
+  /* UF-1: the lamp glow is drawn inside the tab's own box (border included, same radius), so it
+     never spills past the tab. The painted plate leaves a transparent band at its top and bottom
+     (seat-tab.webp: 14 and 12 of 88 rows, drawn at half height), so there the box is the paper. */
+  .bookmarks.notebook.plated {
+    --plate-gap-top: 7px;
+    --plate-gap-bottom: 6px;
+  }
+  .editor.notebook .mark.on::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--plate-gap-top, 0px) - 2px) -2px calc(var(--plate-gap-bottom, 0px) - 2px);
+    border-radius: 10px;
+    box-shadow: inset 0 0 12px 2px rgba(232, 176, 74, 0.85);
+    pointer-events: none;
   }
   /* DR2-E5: the seat's colour is a bar just above the plate's torn lower edge, never under it. */
   .editor.notebook .mark.on::after {
@@ -903,7 +912,6 @@
     background-repeat: repeat;
     background-position: 0 0;
     box-shadow: inset 0 0 18px rgba(90, 60, 30, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
-    padding-inline: var(--page-pad-left, 0px) var(--page-pad-right, 0px);
   }
   .editor.notebook .page.notebook.framed {
     border: 12px solid transparent;

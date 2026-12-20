@@ -8,7 +8,7 @@
   import { latticePan } from '../../attach/latticePan';
   import { latticeGestures } from './latticeGestures';
   import { openingView, sameView } from './openingView';
-  import { alignView } from './viewportSnap';
+  import { alignView, fadeMask } from './viewportSnap';
 
   interface Props {
     sessionKey: string;
@@ -37,8 +37,8 @@
   const cells = $derived(renderedCells(view, size, occupied));
   const bounds = $derived(view.mode === 'fit' ? pageBounds(occupied) : visibleWindow(view, size));
   const origin = $derived(worldToScreen(view, bounds.origin));
-  // DR3-5/6: the grid runs to the page's edges and fades out there (no hard cut through a socket,
-  // no band of bare paper), and a drag leaves the paper where it was let go: no snap after a move.
+  // DR3-5/6, UF-2: the grid runs to the panel's edges and fades out there over one band, the same on
+  // all four sides and in every view (no hard cut through a socket, no strip of bare paper), and a drag leaves the paper where it was let go: no snap after a move.
   // Views the page sets itself (opening, Fit, Edit scale) still start on whole cells.
   function show(next: ViewTransform, to: ViewSize = size): void { view = next; rememberView(sessionKey, next, to); }
   function update(next: ViewTransform): void { show(alignView(next, size)); }
@@ -86,6 +86,7 @@
     onCellHold: at => onCellHold(at),
   });
   const gestures = latticePan(panOptions);
+  const mask = fadeMask();
 </script>
 
 <div class="paper-viewport" class:floating data-testid="lattice-viewport" data-mode={view.mode}>
@@ -112,7 +113,7 @@
   </div>
   {#key sessionKey}
   <div class="paper-surface" bind:this={surface} {@attach measure} {@attach gestures}>
-    <div class="paper-window" class:faded={view.mode === 'edit'}>
+    <div class="paper-window" style:mask-image={mask} style:-webkit-mask-image={mask}>
     {#each cells as at (key(at))}
       {@const p = worldToScreen(view, at)}
       {@const marker = view.mode === 'fit' && view.pitch < PAPER.fitMarkerSize}
@@ -142,9 +143,11 @@
   .paper-controls button:active { transform: translateY(1px); filter: brightness(1.15); }
   .paper-controls button:focus-visible { outline: 3px solid var(--select); outline-offset: 2px; }
   .paper-viewport { position: relative; }
-  /* DR2-E1/E2: one row above the grid. The pot leads on the left, the buttons follow on the right and
-     never overlap (a very narrow page wraps the pot onto its own line instead). */
-  .paper-controls.floating { position: relative; z-index: 2; gap: 2px 6px; padding: 4px 6px 2px; justify-content: flex-end; }
+  /* DR2-E1/E2, UF-2: one row over the top of the grid (the grid runs under it, so no strip above it).
+     The pot leads on the left, the buttons follow on the right and never overlap (a very narrow page
+     wraps the pot onto its own line instead). Only the buttons and the pot catch touches. */
+  .paper-controls.floating { position: absolute; inset: 0 0 auto; z-index: 2; gap: 2px 6px; padding: 4px 6px 2px; justify-content: flex-end; pointer-events: none; }
+  .paper-controls.floating > :global(*) { pointer-events: auto; }
   .paper-lead { display: flex; flex: none; align-items: center; margin-right: auto; }
   .paper-controls.floating :global(button) { flex: none; min-height: var(--tap, 44px); padding: 0 var(--space-2, 8px); border-width: 1.5px; border-color: var(--home-ink-soft, #5a4a3a); font: 600 15px var(--font-serif); white-space: nowrap; background: rgba(241, 230, 204, 0.94); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
   /* DR3-4: the drawn marks are squarer and quieter than a worded button; the target stays 44 px. */
@@ -153,12 +156,10 @@
   .paper-controls span { font-size: 0.8rem; }
   .paper-surface { position: relative; width: 100%; height: var(--lattice-surface-height, min(52vh, 420px)); min-height: var(--lattice-surface-min-height, 240px); flex: var(--lattice-surface-flex, none); overflow: clip; touch-action: none; user-select: none; background: var(--paper, #f3ead6); }
   .paper-window { position: absolute; inset: 0; }
-  /* The paper continues past the page: cells cut by an edge fade into it instead of ending in a line. */
-  .paper-window.faded {
-    --fade: 14px;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  /* The paper continues past the panel: cells cut by an edge fade into it instead of ending in a line.
+     The gradients come from `fadeMask` (inline); the two axes are intersected here. */
+  .paper-window {
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent), linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     mask-composite: intersect;
   }
   .paper-cell { position: absolute; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; overflow: hidden; }

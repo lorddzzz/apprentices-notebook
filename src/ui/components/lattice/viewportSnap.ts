@@ -75,3 +75,16 @@ export function alignView(
   const dy = shift(view.offset.y, view.pitch, w.top);
   return Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6 ? view : panView(view, { x: dx, y: dy });
 }
+
+/** UF-2: the one fade band every lattice panel has, the same on all four edges (CSS px). */
+export const EDGE_FADE = 12;
+
+/**
+ * The panel's edge mask: a linear gradient per axis (the two are intersected in CSS), each going
+ * from clear to solid over `band` px at both ends. One number, so the four edges cannot differ.
+ */
+export function fadeMask(band: number = EDGE_FADE): string {
+  const axis = (to: string): string =>
+    `linear-gradient(to ${to}, transparent, #000 ${band}px, #000 calc(100% - ${band}px), transparent)`;
+  return `${axis('right')}, ${axis('bottom')}`;
+}

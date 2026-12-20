@@ -6,51 +6,37 @@ import {
   openingView,
   sameView,
 } from '../../src/ui/components/lattice/openingView';
-import { FRAMED_EDGES, LEAF_EDGES, pageBalance } from '../../src/ui/components/lattice/pageBalance';
 import { trayTiles } from '../../src/ui/components/lattice/trayTiles';
-import { snapWindow } from '../../src/ui/components/lattice/viewportSnap';
+import { EDGE_FADE, fadeMask, snapWindow } from '../../src/ui/components/lattice/viewportSnap';
 
-/** The surface's centre in page coordinates, given the borders and the balancing padding. */
-function surfaceCentre(width: number, edges: { left: number; right: number }): number {
-  const pad = pageBalance(edges);
-  const left = edges.left + pad.left;
-  const right = width - edges.right - pad.right;
-  return (left + right) / 2;
-}
-
-describe('DR2-E3 the grid centres on the page, not on the paper between its borders', () => {
-  test('the thicker binding edge is balanced by padding on the right', () => {
-    expect(pageBalance(FRAMED_EDGES)).toEqual({ left: 0, right: 6 });
-    expect(pageBalance(LEAF_EDGES)).toEqual({ left: 0, right: 8 });
-    expect(pageBalance({ left: 4, right: 10 })).toEqual({ left: 6, right: 0 });
-    expect(pageBalance({ left: 5, right: 5 })).toEqual({ left: 0, right: 0 });
+describe('UF-2 one fade band on all four edges, no padding strip beside the grid', () => {
+  test('the mask is one band: the same px at both ends of both axes', () => {
+    const mask = fadeMask();
+    const bands = [...mask.matchAll(/#000 (\d+)px, #000 calc\(100% - (\d+)px\)/g)];
+    expect(bands).toHaveLength(2);
+    for (const [, start, end] of bands)
+      expect([Number(start), Number(end)]).toEqual([EDGE_FADE, EDGE_FADE]);
+    expect(mask).toContain('to right');
+    expect(mask).toContain('to bottom');
   });
 
-  test.each([
-    ['framed', FRAMED_EDGES],
-    ['leaf', LEAF_EDGES],
-  ])('the %s page puts the surface centre at the page centre', (_name, edges) => {
-    expect(surfaceCentre(367, edges)).toBe(367 / 2);
+  test('the band is the size asked for, and minimal (under one socket gap)', () => {
+    expect(fadeMask(9)).toContain('#000 9px, #000 calc(100% - 9px)');
+    expect(EDGE_FADE).toBeLessThanOrEqual(16);
   });
 
-  test('the whole-cell window has equal gutters on both sides of the page at 375 wide', () => {
-    const pad = pageBalance(FRAMED_EDGES);
-    const surface = {
-      width: 367 - FRAMED_EDGES.left - FRAMED_EDGES.right - pad.right,
-      height: 262,
-    };
+  test('the whole-cell window has equal gutters on both sides of the surface', () => {
     const view = {
       anchor: { x: 0, y: 0 },
       offset: { x: 0, y: 0 },
       pitch: 60,
       mode: 'edit' as const,
     };
-    const w = snapWindow(view, surface);
+    const w = snapWindow(view, { width: 331, height: 262 });
     expect(w).not.toBeNull();
     if (!w) return;
-    const leftGutter = FRAMED_EDGES.left + w.left;
-    const rightGutter = FRAMED_EDGES.right + pad.right + w.right;
-    expect(leftGutter).toBe(rightGutter);
+    expect(w.left).toBe(w.right);
+    expect(w.top).toBe(w.bottom);
   });
 });
 
