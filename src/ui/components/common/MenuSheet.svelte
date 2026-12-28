@@ -139,6 +139,11 @@
         </fieldset>
         <p class="hint">Quick plays every animation at twice the speed. It is kept on this device.</p>
       </Card>
+      {#await import('../playtest/PlaytestSettings.svelte') then { default: PlaytestSettings }}
+        <PlaytestSettings />
+      {:catch}
+        <p class="hint">The playtest settings could not load.</p>
+      {/await}
       <div class="row">
         <ActionButton kind="quiet" label="Back" onclick={() => (view = 'list')} />
       </div>

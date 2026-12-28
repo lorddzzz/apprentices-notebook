@@ -78,7 +78,7 @@ Goal: Claude can verify a change is *correct* without the player, so the player'
 
 **Lab scene (player-facing dev tool):** a free-play grid where you place enemies, terrain and materials, edit lattices with unlimited ink, and cast anything. It's for hunting combos and judging feel. Lab setups use the same format as scenario tests, so a combo found in the lab can become a test.
 
-**Not doing (yet):** a separate debug overlay. The event log covers most of what it would show; we can add a dev-only log panel later if needed.
+**Playtest logger (`src/app/playtest/`, `src/ui/components/playtest/`):** with a key set in Settings, a three-finger tap anywhere pauses the game, takes a screenshot (`getDisplayMedia`, iOS 27 and later) and opens a note to mark and write. The note carries the build, screen and open sheets, the fight (district, encounter, seed, action count, playback step), Study and Lab state, the full save, the last 30 log lines and 20 errors, and frame times. Notes are kept in IndexedDB until they are sent. Without a key none of it loads or listens. `#/fixture?note=<id>` on the dev server opens a pulled note at the same moment.
 
 ## 5. Repo, deploy, workflow
 
@@ -88,13 +88,14 @@ Goal: Claude can verify a change is *correct* without the player, so the player'
 - **Workflow:** Claude commits **straight to `main`**. Git history is the safety net.
 - **Build stamp:** the game shows its short commit hash in a corner, so you always know which build you're playing.
 - **iPhone:** open the Pages URL in Safari → Share → *Add to Home Screen*. The app updates itself; if a change seems missing, close and reopen it.
-- **Feedback:** the player plays, then tells Claude in the next session. No tooling.
+- **Feedback:** the player tells Claude in a session, or logs notes in the game. Notes go to `playtest/inbox/` on the `playtest-inbox` branch, which holds no game files and never merges, so sending one starts no deploy. On request, the [triage-playtest skill](.claude/skills/triage-playtest/SKILL.md) turns them into items in [docs/feedback/playtest.md](docs/feedback/playtest.md) and empties the inbox. Nothing is triaged or fixed automatically.
 
 ## 6. Services
 
 | Service | Used for | Cost |
 |---|---|---|
 | GitHub (repo, Actions, Pages) | Code, CI, hosting | Free for public repos |
+| GitHub contents API | Playtest notes, sent from the phone to the inbox branch with the player's own key | Free |
 
 Nothing else. No backend, no analytics, no accounts.
 
@@ -108,7 +109,7 @@ Nothing else. No backend, no analytics, no accounts.
 | 2026-10-12 | Commit straight to main | Player's pick |
 | 2026-10-12 | Lab scene from the start; no debug overlay yet | Player wants combo hunting; event log covers debugging |
 | 2026-10-12 | Event log as the core engine output; scenario tests; deep links | Player wants Claude to self-validate so loops are fast and their time goes to feel/UX/direction |
-| 2026-10-12 | Feedback by talking to Claude | Player's pick |
+| 2026-10-12 | Feedback by talking to Claude (extended 2026-12-28 by the playtest logger) | Player's pick |
 | 2026-10-12 | Renamed project folder and repo to `apprentices-notebook` | Matches the working title; public repo `lorddzzz/apprentices-notebook` |
 | 2026-10-12 | TypeScript pinned to ^6 (not 7) | svelte-check only supports TS ≤ 6 today; revisit when it supports 7 |
 | 2026-10-12 | Svelte MCP (remote) added to `.mcp.json` | Current Svelte 5 docs plus an autofixer that catches Svelte 4-isms |
@@ -228,3 +229,7 @@ Nothing else. No backend, no analytics, no accounts.
 | 2026-11-26 | **Art masters go to an external archive, not Git (UA-D15).** The pilot's four native PNGs total 7.4 MB (about 1.8 MB each); about 250 assets project to 275–460 MB, above the 300 MB line. `art-src/MASTERS.json` commits path, size and SHA-256 per master; `.gitignore` excludes `art-src/**/*.png` and `*.tiff`. Archive provider is still to choose. Git LFS rejected: free quota (1 GB storage and bandwidth) is too small once CI and clones pull masters | Git stays small and cloneable; the hash in Git proves an archived master is the one that was accepted. Shipped WebPs (about 12–13 MB) stay in Git |
 | 2026-12-20 | **Pure view-model helpers for the UX feedback build.** `spellSummary` (static effect summary from compiled spell and rune data, no simulation), `trailOf` (ink trail from overlay steps) and `boardFit` (contain-fit of the whole map) are pure and tested; UI components only render them. | [Plan](docs/plans/ux-feedback-1219-plan.md) |
 | 2026-12-20 | **App icons from painted art.** Two masters: a detailed painting (book with the APPRENTICE title) for `apple-touch-icon-180x180.png` (the iPhone home screen; iOS applies its own mask), `pwa-512x512.png` and `maskable-icon-512x512.png`, and a simpler book drawn as a rounded tile for the small spots: `favicon.ico` (16/32/48), `pwa-64x64.png` and `pwa-192x192.png` keep the tile's rounded outline on transparency. `scripts/icons.py` (Pillow + NumPy) makes all of them; `pnpm icons` runs it. Replaces `public/icon.svg` and the `@vite-pwa/assets-generator` config (the package stays in devDependencies until the next lockfile change). The masters are not in Git (UA-D15). | The simple tile stays clear down to 16 px. The home screen icon first used it too; the player switched it to the detailed art after seeing both on the phone |
+| 2026-12-28 | **Playtest logger in the game.** Three-finger tap, one screenshot, text and marks, and the game state around them. No audio, no recordings, no automatic triage or fixes. | Player's pick: feedback is richest at the moment it happens, and describing where it happened by hand costs more than the note |
+| 2026-12-28 | **Notes go to their own branch, `playtest-inbox`.** The phone writes one file per commit through GitHub's contents API, `note.json` last, so a folder without it is still arriving. Cleaning replaces the branch with a single parentless commit. | A push to `main` deploys and can update the game mid-play. Pictures never enter the game's history |
+| 2026-12-28 | **Notes are public.** The repo is, so notes and pictures are too, and GitHub can keep copies after a clean. | Player's pick for a prototype. A private inbox would change only the sender and the inbox script |
+| 2026-12-28 | **The key stays on the phone.** The player makes a fine-grained GitHub token (this repo, Contents read and write, with an expiry date) and pastes it in Settings. It is kept in `localStorage`, left out of saves, exports, notes and errors (anything shaped like a key is replaced by `[key]`), and never in the built files. | GitHub can't limit a token to one branch, so a leaked one could change the game until it is revoked |

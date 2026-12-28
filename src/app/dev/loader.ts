@@ -4,6 +4,7 @@ import { go } from '../router.svelte';
 import { saveText } from '../save';
 import { type ThresholdStore, threshold as thresholdStore } from '../threshold.svelte';
 import { FIXTURES, type Fixture, type FixtureId, isFixtureId } from './fixtures';
+import { fetchNote, noteRequested, runNote } from './noteLoader';
 
 /**
  * UF-4 / C8: the dev fixture loader. `instance.ts` sees a `#/fixture?…` hash before the game is
@@ -150,6 +151,11 @@ export async function runFixture(req: FixtureRequest, deps: LoaderDeps): Promise
 export function startFixtures(game: GameStore): void {
   const deps: LoaderDeps = { game, threshold: thresholdStore, doc: document as FixtureDocument };
   const run = (): void => {
+    const note = noteRequested(location.hash);
+    if (note) {
+      void runNote(note, { game, doc: deps.doc, read: fetchNote });
+      return;
+    }
     const req = fixtureRequest(location.hash);
     if (req) {
       setZeroArt(zeroArtRequested(location.hash));

@@ -287,6 +287,9 @@ export class Sequencer {
   private handle: number | null = null;
   private deadline: number | null = null;
   private active: ActiveRun | null = null;
+  private paused = false;
+  /** What was left of the shown step when the pause began. */
+  private remaining: number | null = null;
 
   constructor(private readonly clock: Clock) {}
 
@@ -333,8 +336,30 @@ export class Sequencer {
     this.finish();
   }
 
+  /** Holds the shown step until `resume`; a run started meanwhile waits on its first step. */
+  pause(): void {
+    if (this.paused) return;
+    this.paused = true;
+    if (this.deadline === null) return;
+    const left = Math.max(0, this.deadline - this.now());
+    this.cancel();
+    this.remaining = left;
+  }
+
+  resume(): void {
+    if (!this.paused) return;
+    this.paused = false;
+    const left = this.remaining;
+    this.remaining = null;
+    if (this.active && left !== null) this.schedule(this.active, left);
+  }
+
   shortenRemaining(ms: number): void {
     const run = this.active;
+    if (this.remaining !== null) {
+      this.remaining = Math.min(this.remaining, ms);
+      return;
+    }
     if (run && this.deadline !== null && this.deadline - this.now() > ms) {
       this.schedule(run, ms);
     }
@@ -360,6 +385,10 @@ export class Sequencer {
 
   private schedule(run: ActiveRun, ms: number): void {
     this.cancel();
+    if (this.paused) {
+      this.remaining = ms;
+      return;
+    }
     this.deadline = this.now() + ms;
     this.handle = this.clock.set(() => {
       if (this.active !== run) return;
@@ -385,5 +414,6 @@ export class Sequencer {
     if (this.handle !== null) this.clock.clear(this.handle);
     this.handle = null;
     this.deadline = null;
+    this.remaining = null;
   }
 }

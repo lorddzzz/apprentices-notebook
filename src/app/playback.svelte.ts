@@ -164,6 +164,15 @@ export class Playback {
     this.seq.shortenRemaining(this.stepMs(this.current));
   }
 
+  /** Freezes the step on screen (the playtest logger); `resume` plays on from the same step. */
+  pause(): void {
+    this.seq.pause();
+  }
+
+  resume(): void {
+    this.seq.resume();
+  }
+
   skip(): void {
     this.seq.skip();
   }

@@ -302,6 +302,7 @@
           y={at.y * CELL}
           width={CELL}
           height={CELL}
+          data-cell-at="{at.x},{at.y}"
           role="button"
           tabindex="0"
           aria-label={cellLabel(view, at)}

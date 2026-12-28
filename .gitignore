@@ -11,3 +11,5 @@ check.log
 # Art masters live in the external archive (UA-D15); hashes are in art-src/MASTERS.json
 art-src/**/*.png
 art-src/**/*.tiff
+# Notes pulled for triage (scripts/playtest/inbox.ts); the public copy is on the playtest-inbox branch
+playtest-inbox/
