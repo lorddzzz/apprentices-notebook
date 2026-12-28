@@ -21,6 +21,7 @@
   import Wiped from '../ui/screens/Wiped.svelte';
   import { resolveScreen } from './flow';
   import { game } from './instance';
+  import { settings } from './playtest/settings.svelte';
   import { go, router } from './router.svelte';
   import { shellMode } from './shell';
   import { toast } from './toasts.svelte';
@@ -124,6 +125,12 @@
   <TransitionLayer screen={resolved.screen} />
   <Toasts />
 </main>
+{#if settings.now.key}
+  <!-- Offline before the logger was ever loaded, the game goes on without it. -->
+  {#await import('../ui/components/playtest/PlaytestLayer.svelte').catch(() => null) then layer}
+    {#if layer}<layer.default />{/if}
+  {/await}
+{/if}
 {#if shell.hint && !hintDismissed}
   <OrientationHint ondismiss={() => (hintDismissed = true)} />
 {/if}
