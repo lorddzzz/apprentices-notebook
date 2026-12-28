@@ -250,3 +250,35 @@ test('DR3-31: a first-time beat holds longer than a repeat burst', () => {
   expect(holdMs(1, 1, false)).toBe(HOLD_MS[1]);
   expect(FIRST_HOLD_MS[1]).toBeGreaterThan(HOLD_MS[1]);
 });
+
+test('a paused step resumes with the time it had left', () => {
+  const controller = playback();
+  void controller.play(start, [burst, move]);
+  vi.advanceTimersByTime(HOLD_MS[1] - 100);
+  controller.pause();
+  vi.advanceTimersByTime(60_000);
+  expect(controller.current?.event.type).toBe('burst');
+  controller.resume();
+  expectHoldEndsAt(controller, 100);
+});
+
+test('a run started while paused waits on its first step', () => {
+  const controller = playback();
+  controller.pause();
+  void controller.play(start, [burst, move]);
+  vi.advanceTimersByTime(60_000);
+  expect(controller.current?.event.type).toBe('burst');
+  controller.resume();
+  expectHoldEndsAt(controller, HOLD_MS[1]);
+});
+
+test('skip ends a paused run, and resuming after it does nothing', () => {
+  const controller = playback();
+  void controller.play(start, [burst, move]);
+  controller.pause();
+  controller.skip();
+  expect(controller.playing).toBe(false);
+  controller.resume();
+  vi.advanceTimersByTime(60_000);
+  expect(controller.playing).toBe(false);
+});

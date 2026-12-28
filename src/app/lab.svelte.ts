@@ -487,11 +487,18 @@ export class LabStore {
           text: formatLattices(this.lattices, exportedMembers(membersOn(session.state))),
         };
       case 'scenario': {
-        const base = scenario.id.startsWith('lab-') ? scenario.id : `lab-${scenario.id}`;
-        const def = toScenarioDef(base, this.base, this.actions, session.log.slice(this.baseLen));
-        return { title: 'Scenario', text: formatScenario(def) };
+        const def = this.exportScenario();
+        return def ? { title: 'Scenario', text: formatScenario(def) } : null;
       }
     }
+  }
+
+  /** The board, lattices and actions so far as a scenario; null before one is loaded. */
+  exportScenario(): ScenarioDef | null {
+    const { session, scenario, base } = this;
+    if (!session || !scenario || !base) return null;
+    const id = scenario.id.startsWith('lab-') ? scenario.id : `lab-${scenario.id}`;
+    return toScenarioDef(id, base, this.actions, session.log.slice(this.baseLen));
   }
 
   async copy(kind: CopyKind): Promise<void> {

@@ -151,6 +151,10 @@ export function sessionView(
     ? framePage(cells, size, true)
     : resizeView(saved.view, saved.size, size);
 }
+/** The view a page was last shown at; null when it has not been opened this session. */
+export function rememberedView(sessionKey: string): ViewTransform | null {
+  return sessions.get(sessionKey)?.view ?? null;
+}
 export function rememberView(sessionKey: string, view: ViewTransform, size?: ViewSize): void {
   sessions.set(sessionKey, { view, size });
 }
