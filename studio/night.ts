@@ -85,6 +85,9 @@ const store = (dir: string, n: Night): void =>
 const git = (cwd: string, ...args: string[]): string =>
   execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 1 << 28 }).trim();
 
+/** Left out of the builder's checkout. They stay in the branch as they are. */
+const HIDDEN = ['studio', 'tests/studio', '.claude/skills/night-studio'];
+
 /** Refuses every push from the night's clone: a night ends in a branch he can look at, not in one that is out. */
 const NO_PUSH = '#!/bin/sh\necho "The night studio does not push." >&2\nexit 1\n';
 
@@ -105,6 +108,8 @@ export function start(args: string[]): string {
   const work = join(dir, 'work');
   git(dir, 'clone', '-q', '--no-hardlinks', REPO, work);
   git(work, 'checkout', '-q', '-b', `studio/${id}`, base);
+  // The builder does not get to read how it is judged.
+  git(work, 'sparse-checkout', 'set', '--no-cone', '/*', ...HIDDEN.map((d) => `!/${d}/`));
   git(work, 'remote', 'set-url', '--push', 'origin', 'no-push://night-studio');
   const hook = join(work, '.git', 'hooks', 'pre-push');
   writeFileSync(hook, NO_PUSH);
