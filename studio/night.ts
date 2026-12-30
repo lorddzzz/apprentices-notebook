@@ -299,7 +299,7 @@ export async function next(dir: string): Promise<boolean> {
       copyFileSync(notes, out(`notes-${r.n}.json`));
       execFileSync('rm', ['-f', notes]);
     }
-    git(work, 'add', '-A');
+    git(work, 'add', '-A', '--sparse');
     const changes = readDiff(
       git(work, 'diff', '--cached', '--no-renames', '--name-status', n.base),
       git(work, 'diff', '--cached', '--no-renames', '--unified=0', '--no-color', n.base),
