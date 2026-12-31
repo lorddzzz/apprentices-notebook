@@ -49,6 +49,8 @@ False alarms: 1 of 16 harmless edits (1 of 122 rooms), and 0 of 74 rooms played 
 
 Model players reading single fights were tried first: about 39k tokens a fight, and at medium confidence or more they caught 3 of 10 planted problems, though one of them spotted a real bug nobody had planted (a foe whose hit the party card doesn't announce). They are still here (`play.ts`, `playtester.md`) but no night uses them.
 
+Three trial nights changed the judge once: it called a re-laid room a slog because players did more in it, though they won more often in fewer rounds. More to do now counts against a room only when nobody finishes it sooner or more often. The last set, played again with that rule, gives the same result in every room.
+
 ## Commands
 
 ```sh

@@ -1,4 +1,5 @@
 /** Bundles a studio entry into plain JavaScript, so fights run on worker threads without Vite. */
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
@@ -50,5 +51,5 @@ export async function bundle(root, entry, outDir) {
 // `node studio/build.mjs <game checkout> <out dir>`
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [root = process.cwd(), out = 'studio-out'] = process.argv.slice(2);
-  await bundle(root, undefined, out);
+  await bundle(resolve(root), undefined, resolve(out));
 }

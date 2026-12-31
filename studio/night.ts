@@ -162,7 +162,8 @@ Write \`night-notes.json\` in the root of this checkout (it is not committed):
 }
 \`\`\`
 At most three decisions, only ones that are a matter of his taste, and at most three things under
-"unsure". He reads this on a phone: under 20 words in every field, 40 for "built".
+"unsure". The studio opens the game at phone size, plays it and puts its own numbers beside your
+words, so quote no win rates or rounds and don't list those checks as missing. He reads this on a phone: under 20 words in every field, 40 for "built".
 `;
 const firstBrief = (n: Night): string => `# Tonight's idea
 

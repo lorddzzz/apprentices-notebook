@@ -183,7 +183,13 @@ export function judge(before: RoomWatch, after: RoomWatch, look: Look = FULL): F
   const idle = moved('sitter', 'hurt', by(before, 'sitter'), by(after, 'sitter'), -1, look, 2);
   const lighter = each(EVERYONE, 'work', -1);
   say('easier', [...calmer, ...shorter, ...safer, ...lighter, idle]);
-  say('slog', [...each(EVERYONE, 'rounds', 1), ...each(EVERYONE, 'work', 1)], 2);
+  // An unfinished fight takes few actions. Winning more often, or in fewer rounds, is not a slog.
+  const better = (p: PlayerId): boolean =>
+    [moved(p, 'won', by(before, p), by(after, p), 1, AGAIN)]
+      .concat(moved(p, 'rounds', by(before, p), by(after, p), -1, AGAIN))
+      .some((e) => e !== null);
+  const longer = each(EVERYONE, 'work', 1).filter((e) => e && !better(e.who));
+  say('slog', [...each(EVERYONE, 'rounds', 1), ...longer], 2);
   say('nothingToDo', [...each(READERS, 'quiet', 1), ...each(READERS, 'idle', 1)]);
   say('fewerChoices', each(READERS, 'rivals', -1), 2);
   say('flatChemistry', each(EVERYONE, 'chains', -1), 2);

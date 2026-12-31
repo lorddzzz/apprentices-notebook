@@ -65,6 +65,14 @@ test('a complaint needs to show on both sets of fights', () => {
   expect(confirm(first, again).map((f) => f.what)).toEqual(['slog']);
 });
 
+test('more to do in a shorter fight is no slog, more to do for nothing is', () => {
+  const says = (was: Partial<FightRecord>, now: Partial<FightRecord>) =>
+    judge(room(1, was), room(1, now)).map((f) => f.what);
+  expect(says({ rounds: 9, work: 5 }, { rounds: 9, work: 8 })).toEqual(['slog']);
+  expect(says({ rounds: 9, work: 5 }, { rounds: 7, work: 8 })).not.toContain('slog');
+  expect(says({ rounds: 9, work: 5, won: false }, { rounds: 9, work: 8 })).not.toContain('slog');
+});
+
 test('a turned or mirrored board is the same board', () => {
   const a = 'P . o\n. r .\n. . =\n. . .';
   expect(alike(a, '. . . P\n. . r .\n. = . o')).toBe(1);

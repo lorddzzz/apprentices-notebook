@@ -223,7 +223,7 @@ export function reportOf(n: Night, notes: Notes, dir = ''): Report {
             ...(r?.looks ? [] : ['The real screen: this machine has no browser to open it in.']),
             ...FIXED_LIMITS,
           ],
-    foot: `${n.rounds.length} round${n.rounds.length === 1 ? '' : 's'}, ${fights} room tests${r ? `, checks passed: ${r.checks.map((c) => c.name).join(', ')}` : ''}. ${Math.round(n.agentMinutes)} min building, ${Math.round(n.rounds.reduce((k, x) => k + x.minutes, 0))} min checking.`,
+    foot: `${n.rounds.length} round${n.rounds.length === 1 ? '' : 's'}, ${fights} room tests${r ? `, checks passed: ${r.checks.map((c) => c.name).join(', ')}` : ''}. ${Math.round(n.agentMinutes)} min building, ${Math.round(n.rounds.reduce((k, x) => k + x.minutes, 0) - n.agentMinutes)} min checking.`,
     branch: n.branch,
     looks: (r?.looks ?? []).flatMap((x) => {
       const file = join(dir, 'out', `look-${r?.n}`, x.shot ?? '');
@@ -252,23 +252,27 @@ ${p.foot} Branch \`${p.branch}\`; the live game is untouched.
 }
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const KIND: [RegExp, string, string][] = [
-  [/^P/, 'start', 'P'],
-  [/^[a-zG](?![a-z]*~)/, 'foe', ''],
-  [/^@/, 'steam', ''],
-  [/^o/, 'oil', ''],
-  [/^i/, 'ink', ''],
-  [/^=/, 'brass', ''],
-  [/^w/, 'water', ''],
-];
+/** What a cell starts with, in the board notation of `src/engine/notation.ts`; other letters are foes. */
+const GROUND: Record<string, string> = {
+  '.': '',
+  o: 'oil',
+  i: 'ink',
+  w: 'water',
+  h: 'water',
+  '=': 'brass',
+  '#': 'brass',
+  '~': 'steam',
+  '@': 'steam',
+  '{': 'piece',
+};
 /** A small picture of a board, good enough to recognise the room. */
 export function boardHtml(layout: string): string {
   const rows = layout.split('\n').map((l) => l.trim().split(/\s+/));
   const cell = (t: string): string => {
-    if (t === '.') return '<i></i>';
-    if (t === 'o' || t === 'i') return `<i class="${t === 'o' ? 'oil' : 'ink'}"></i>`;
-    const kind = KIND.find(([re]) => re.test(t))?.[1] ?? 'other';
-    return `<i class="${kind}">${kind === 'foe' || kind === 'start' || kind === 'other' ? esc(t.replace(/[~@].*/, '')) : ''}</i>`;
+    const at = t[0] ?? '.';
+    if (at === 'P') return '<i class="start">P</i>';
+    const kind = GROUND[at] ?? (/[a-z]/i.test(at) && !'gl'.includes(at) ? 'foe' : 'other');
+    return `<i class="${kind}">${kind === 'foe' ? at : ''}</i>`;
   };
   return `<div class="board" style="--w:${rows[0]?.length ?? 6}">${rows.map((r) => r.map(cell).join('')).join('')}</div>`;
 }
@@ -314,7 +318,7 @@ p{margin:0 0 8px}ul{margin:0;padding-left:20px}li{margin:4px 0}.card{background:
 .card b{display:block}.soft,small,footer{color:var(--soft)}small{display:block;font-size:12px}footer{margin-top:24px;font-size:13px;overflow-wrap:anywhere}
 .room{display:flex;gap:12px;align-items:flex-start}.room>div:last-child{flex:1;min-width:0}
 .board{display:grid;grid-template-columns:repeat(var(--w),16px);gap:1px;flex:none}.board i{height:16px;border-radius:3px;background:var(--line);font:600 10px/16px system-ui;text-align:center;color:#fff}
-.board .foe{background:#a8322a}.board .start{background:#2f6f4f}.board .oil{background:#4a4034}.board .ink{background:#2f3f73}.board .brass{background:#b98a2e}.board .steam{background:#93a7ad}.board .water{background:#3f7fa6}.board .other{background:#77706a}
+.board .foe{background:#a8322a}.board .start{background:#2f6f4f}.board .oil{background:#4a4034}.board .ink{background:#2f3f73}.board .brass{background:#b98a2e}.board .steam{background:#93a7ad}.board .water{background:#3f7fa6}.board .other{background:#77706a}.board .piece{background:none;box-shadow:inset 0 0 0 2px var(--line)}
 img{display:block;width:100%;max-width:300px;border-radius:8px}.go{display:none;padding:12px;margin-top:8px;border-radius:8px;background:var(--accent);color:var(--bg);text-align:center;text-decoration:none;font-weight:600}.http .go{display:block}
 details{margin-top:8px}summary{cursor:pointer;color:var(--accent);padding:10px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}caption{text-align:left;font-weight:600;padding:4px 0}th,td{text-align:left;padding:4px 4px 4px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--soft)}
 </style><main><h1>${esc(p.title)}</h1><p>${esc(p.built)}</p>

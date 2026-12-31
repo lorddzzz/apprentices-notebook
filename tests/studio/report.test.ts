@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Numbers, RoomVerdict } from '../../studio/compare';
 import type { Night, Round } from '../../studio/night';
-import { asHtml, asText, reportOf } from '../../studio/report';
+import { asHtml, asText, boardHtml, reportOf } from '../../studio/report';
 
 const numbers = (over: Partial<Numbers> = {}): Numbers =>
   ({
@@ -120,4 +120,11 @@ describe('rooms nobody touched', () => {
     expect(say([])).toBe('All 9 fights saved in the old game open as they were.');
     expect(say(['The Seam/1 seed 3'])).toContain('1 of 9 fights saved in the old game start');
   });
+});
+
+test('a board shows foes by letter, and the ground without its code', () => {
+  const html = boardHtml('P{span} . {pencil} A\newv o r _');
+  expect(html.match(/class="foe">(.)/g)).toEqual(['A', 'e', 'r'].map((c) => `class="foe">${c}`));
+  expect(html).toContain('<i class="piece"></i>');
+  expect(html).not.toContain('{');
 });
