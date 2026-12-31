@@ -5,7 +5,7 @@
 
 ## How to use this doc
 
-- IDs are stable: move entries, never renumber. New IDs start after BL-138 (BL-127 district kit, BL-128 foundations, BL-129–131 the household split of BL-43).
+- IDs are stable: move entries, never renumber. New IDs start after BL-139 (BL-127 district kit, BL-128 foundations, BL-129–131 the household split of BL-43).
 - Sections: [1 Now](#1-now-correctness-and-plan-leftovers), [2 Build program](#2-build-program-order-of-execution), [3 Backlog](#3-backlog-ideas-ready-to-pick), [4 Tech](#4-tech-and-tooling), [5 Parked](#5-parked-cut-or-deferred), [6 Questions](#6-open-design-questions), [7 Done](#7-done-log).
 - An item gets a focused design round when needed, then an implementation plan. Items a plan absorbed point at it ("→ FD-6"); they leave this doc when that task merges. Update design/technical decisions with the build and move completed work to ROADMAP-done.md.
 - No standalone playtest tasks: the player supplies feedback when they choose; record resulting changes against the relevant item. `needs-feedback` means a decision depends on that feedback.
@@ -124,6 +124,7 @@ New possibilities arising from the shipped systems (all **proposals**):
 | BL-82 | File/share-sheet notebook backup | feature / S | save | idea | File export/import and an occasional backup nudge beyond text copy/paste. |
 | BL-83 | TypeScript 7 | tech / XS | tooling | blocked | Recheck supported Svelte tooling before changing the current ^6 range. |
 | BL-138 | Playtest logger | tool / M | all screens, tooling | built 2026-12-28, awaiting the phone test | Three-finger tap, screenshot, marks and game state, sent to the `playtest-inbox` branch; triage on request with the [triage-playtest skill](../.claude/skills/triage-playtest/SKILL.md). Left for the player: the key, and the phone test (capture and the gesture on iOS can't be checked anywhere else). |
+| BL-139 | Night studio | tool / L | tooling | prototype 2026-12-30, not switched on | One idea a night: a builder makes it in a clone, scripted players play the touched rooms on the old and the new game, it goes back until it holds, and a one-page report waits in the morning ([how it works](../studio/README.md), [skill](../.claude/skills/night-studio/SKILL.md)). Left for the player: where it runs, and protection on `main`. |
 | BL-84 | Development event inspector | tech / S | tooling | idea | Filter by cast origin, line and delayed object; useful for BL-105–109. |
 | BL-85 | Long-fight proof/replay cost | test / S | tooling | idea | Measure lifetime traces and proof after large jar/mark networks; optimize only observed costs. |
 | BL-86 | Dependency refresh | tech / S | tooling | idea | Check installed versions first; verify offline build, typecheck and tests after upgrades. |

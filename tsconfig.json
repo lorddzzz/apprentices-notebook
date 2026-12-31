@@ -20,5 +20,5 @@
       "$ui/*": ["./src/ui/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte", "tests/**/*.ts", "vite.config.ts"]
+  "include": ["src/**/*.ts", "studio/**/*.ts", "src/**/*.svelte", "tests/**/*.ts", "vite.config.ts"]
 }
