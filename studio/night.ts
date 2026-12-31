@@ -3,6 +3,7 @@
  *
  *   node studio/night.ts start --idea idea.md [--slug name] [--rounds 3] [--hours 6] [--home dir]
  *   node studio/night.ts run <night dir> --agent "<command that reads a brief on stdin>"
+ *   node studio/night.ts tonight [--ideas dir] [--home dir]   the first idea in the folder, for a clock
  *   node studio/night.ts next <night dir>     does the next step, stops when an agent has to work
  *   node studio/night.ts report <night dir>   writes the report again
  *   node studio/night.ts show <night dir> [--port 8090]   the report and the build, for a phone at home
@@ -17,7 +18,10 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
+  renameSync,
+  rmSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
@@ -89,6 +93,8 @@ const git = (cwd: string, ...args: string[]): string =>
 const HIDDEN = ['studio', 'tests/studio', '.claude/skills/night-studio'];
 
 /** Refuses every push from the night's clone: a night ends in a branch he can look at, not in one that is out. */
+const homeOf = (args: string[]): string =>
+  resolve(arg(args, 'home', join(REPO, '..', 'night-studio')));
 const NO_PUSH = '#!/bin/sh\necho "The night studio does not push." >&2\nexit 1\n';
 
 export function start(args: string[]): string {
@@ -100,7 +106,7 @@ export function start(args: string[]): string {
     .replace(/[^a-z0-9-]+/gi, '-')
     .toLowerCase();
   const id = `${day}-${slug}`;
-  const dir = join(resolve(arg(args, 'home', join(REPO, '..', 'night-studio'))), id);
+  const dir = join(homeOf(args), id);
   if (existsSync(dir))
     throw new Error(`${dir} is already there. Pick another --slug, or \`next\` to go on.`);
   mkdirSync(join(dir, 'out'), { recursive: true });
@@ -192,8 +198,9 @@ ${HOUSE}`;
 }
 
 /**
- * What the builder gets to see of this machine: enough to run, nothing to publish with. GitHub's
- * own rule on main is the real lock; this keeps an honest builder from slipping.
+ * What the builder gets to see of this machine: enough to run, nothing to publish with. The real lock
+ * is a machine user with no GitHub sign-in, or GitHub's own rule on main; this keeps an honest
+ * builder from slipping.
  */
 function builderEnv(dir: string): NodeJS.ProcessEnv {
   const keep =
@@ -207,6 +214,8 @@ function builderEnv(dir: string): NodeJS.ProcessEnv {
   };
 }
 
+/** Programs running now, each with its own group: stopping the night has to stop them too. */
+const live = new Set<number>();
 async function sh(
   cwd: string,
   cmd: string,
@@ -223,6 +232,7 @@ async function sh(
       out = (out + b.toString()).slice(-200_000);
     };
     p.stdout.on('data', keep);
+    if (p.pid) live.add(p.pid);
     p.stderr.on('data', keep);
     p.stdin.on('error', () => {});
     p.stdin.end(stdin);
@@ -236,6 +246,7 @@ async function sh(
       done({ ok: false, out: String(e), late });
     });
     p.on('close', (code) => {
+      if (p.pid) live.delete(p.pid);
       clearTimeout(timer);
       done({ ok: code === 0 && !late, out, late });
     });
@@ -644,6 +655,51 @@ async function run(dir: string, agent: string): Promise<void> {
   }
 }
 
+/** What a night started by a clock does: finish the one that was cut off, or else take the first idea. */
+export function pick(args: string[]): string | null {
+  const home = homeOf(args);
+  const cut = existsSync(home)
+    ? readdirSync(home)
+        .map((d) => join(home, d))
+        .filter((d) => existsSync(join(d, 'night.json')) && load(d).step !== 'done')
+        .sort()[0]
+    : undefined;
+  if (cut) return cut;
+  const ideas = resolve(arg(args, 'ideas', join(home, 'ideas')));
+  const first = existsSync(ideas)
+    ? readdirSync(ideas)
+        .filter((f) => f.endsWith('.md'))
+        .sort()[0]
+    : undefined;
+  if (!first) return null;
+  const dir = start(['--slug', first.slice(0, -3), ...args, '--idea', join(ideas, first)]);
+  renameSync(join(ideas, first), join(dir, 'idea.md'));
+  return dir;
+}
+/** One night at a time: a second clock tick leaves a running night alone. */
+async function tonight(args: string[]): Promise<void> {
+  const home = homeOf(args);
+  mkdirSync(home, { recursive: true });
+  const lock = join(home, 'running');
+  if (existsSync(lock)) {
+    try {
+      process.kill(Number(readFileSync(lock, 'utf8')), 0);
+      return console.log('A night is already running.');
+    } catch {
+      // Left by a night that was cut off.
+    }
+  }
+  writeFileSync(lock, String(process.pid));
+  try {
+    const dir = pick(args);
+    if (!dir) return console.log('No idea waiting, so no night.');
+    await run(dir, arg(args, 'agent', 'claude -p --permission-mode acceptEdits'));
+    console.log(`${load(dir).outcome}: ${join(dir, 'report.html')}`);
+  } finally {
+    rmSync(lock, { force: true });
+  }
+}
+
 async function main(): Promise<void> {
   const [cmd = '', ...rest] = process.argv.slice(2);
   const dir = rest[0] && !rest[0].startsWith('--') ? resolve(rest[0]) : '';
@@ -656,11 +712,26 @@ async function main(): Promise<void> {
       n.step === 'done' ? `done: ${n.outcome}` : `needs a builder: ${join(dir, 'brief.md')}`,
     );
   } else if (cmd === 'run') await run(dir, arg(rest, 'agent', 'claude -p'));
+  else if (cmd === 'tonight') await tonight(rest);
   else if (cmd === 'report') writeReport(dir, load(dir));
   else if (cmd === 'show') await show(dir, load(dir).best, Number(arg(rest, 'port', '8090')));
   else
     console.log(
-      `studio/night.ts start|run|next|built|report|show  (${availableParallelism()} cores here)`,
+      `studio/night.ts start|run|tonight|next|built|report|show  (${availableParallelism()} cores here)`,
     );
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  for (const signal of ['SIGINT', 'SIGTERM'] as const)
+    process.on(signal, () => {
+      for (const pid of live) {
+        try {
+          process.kill(-pid, 'SIGKILL');
+        } catch {
+          // Already gone.
+        }
+      }
+      console.log('Stopped. The night carries on from here next time.');
+      process.exit(130);
+    });
+  await main();
+}

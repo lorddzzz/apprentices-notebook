@@ -55,8 +55,15 @@ Three trial nights changed the judge once: it called a re-laid room a slog becau
 
 ```sh
 node studio/night.ts start|next|built|run|report|show  # a night; see .claude/skills/night-studio
+node studio/night.ts tonight --ideas <folder>        # for a clock: finishes a cut-off night, else takes the first idea
 node studio/build.mjs <checkout> <out>               # bundles the players with that checkout's game
 node <out>/studio.mjs score --set tuning|held|blind  # plants problems and counts what is caught
 node studio/night.ts show <night folder>             # the report and the build on the home network, with "Play this room"
 node <out>/studio.mjs audit                          # rooms that stand out in the game as it is
 ```
+
+## Running it from a clock
+
+Nothing in the repository starts a night. When the player wants one, a timer on the machine runs `git pull` and then `tonight`. Each idea is a short `.md` file in the ideas folder (`../night-studio/ideas` unless told otherwise) and leaves it when its night starts, so an empty folder means no night. One night runs at a time.
+
+Give it a machine user of its own that is not signed in to GitHub. The repository is public, so it can still pull, and then no builder can push whatever it tries.

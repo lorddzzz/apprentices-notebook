@@ -35,5 +35,6 @@ Never merge, push, or open a pull request, and never answer one of the report's 
 ## Never
 
 - Don't change `studio/` during a night, or judge with a version from the night's branch.
+- Don't set up a timer, or put ideas in the ideas folder, unless the player asks for it.
 - Don't raise the round or hour limit of a running night.
 - Don't fix real bugs the players trip over. Put them in the report.
